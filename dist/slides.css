@@ -97,6 +97,21 @@ h3 { font-size: 1.22rem; }
 .metrics dt { font-size: .875rem; margin-top: 6px; }
 .run-evidence { display: grid; gap: 6px; color: var(--muted); }
 .run-evidence strong { color: var(--ink); }
+.estimate-grid { display: grid; grid-template-columns: 1.14fr 1fr; gap: 24px; align-items: start; margin-top: 18px; }
+.estimate-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.estimate-table caption { text-align: left; font-weight: 750; margin-bottom: 5px; }
+.estimate-table th, .estimate-table td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.estimate-table th { text-align: left; font-weight: 500; padding-right: 8px; }
+.estimate-table td { text-align: right; color: var(--purple); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.estimate-total { padding: 12px 16px; color: #32225d; background: #eee7fb; border-top: 3px solid #7652ca; }
+.estimate-total .stage-tag { margin-bottom: 3px; }
+.estimate-value { font-size: clamp(2.15rem, 4vw, 3.2rem); line-height: 1.12; font-weight: 770; font-variant-numeric: tabular-nums; }
+.estimate-value small { font-size: 1rem; }
+.estimate-total > p:last-child { margin-top: 6px; font-size: .875rem; }
+.estimate-assumptions { margin-top: 12px; }
+.estimate-assumptions ul { padding-left: 1.25em; margin: 5px 0 0; color: var(--muted); font-size: .875rem; }
+.estimate-assumptions li + li { margin-top: 4px; }
+#no-ai-estimate .source { color: var(--muted); font-size: .875rem; }
 .impact { grid-template-columns: 1fr 1fr; }
 .impact-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; }
 .impact-heading span { background: #eee7fa; border-radius: 4px; padding: 3px 8px; color: #4d3280; white-space: nowrap; font-size: .875rem; font-weight: 700; }
@@ -121,6 +136,7 @@ h3 { font-size: 1.22rem; }
   .cover-brand { min-height: 0; aspect-ratio: 16/9; flex: auto; background-position: center; }
   .cover-caption { align-items: start; flex-direction: column; padding: 20px; }
   .paper::after { background-size: max(610px, 100%) auto; }
+  .estimate-grid { grid-template-columns: 1fr; gap: 18px; }
   .workflow, .impact, .milestones, .milestones.second-half, .ai-cases { grid-template-columns: 1fr; gap: 9px; margin-top: 21px; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .metrics div { min-height: 92px; }

@@ -253,6 +253,51 @@
         </div>
       </section>
 
+      <section class="slide paper" id="no-ai-estimate" aria-labelledby="estimate-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">2026.10.13 估算報告 · 盤點 6/29–10/12</p>
+            <h2 id="estimate-title" tabindex="-1">不用 AI 的工期估算</h2>
+            <p>在既有 N-Ticket 上交付同一批增量功能的推估。</p>
+          </header>
+
+          <div class="estimate-grid">
+            <table class="estimate-table">
+              <caption>估算涵蓋的九個工作模組</caption>
+              <thead class="sr-only"><tr><th scope="col">工作模組</th><th scope="col">估算人日</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">圖像伺服器與 NFS 圖片儲存</th><td>15–25 人日</td></tr>
+                <tr><th scope="row">Ticket API v1、權限、歷程與 OpenAPI</th><td>20–35 人日</td></tr>
+                <tr><th scope="row">動態欄位、編輯器、簽名與資料保護</th><td>15–25 人日</td></tr>
+                <tr><th scope="row">多場景與多組織平台基礎</th><td>25–40 人日</td></tr>
+                <tr><th scope="row">ISO 文件管理核心</th><td>35–55 人日</td></tr>
+                <tr><th scope="row">ISO 執行紀錄上傳、分組、作廢與恢復</th><td>15–25 人日</td></tr>
+                <tr><th scope="row">首頁場景、分類工作台與組織優先設定</th><td>20–35 人日</td></tr>
+                <tr><th scope="row">ISO 獨立入口、來源與流程範圍限制</th><td>15–25 人日</td></tr>
+                <tr><th scope="row">測試、部署、備份、回滾與文件</th><td>20–30 人日</td></tr>
+              </tbody>
+            </table>
+
+            <div class="estimate-aside">
+              <div class="estimate-total">
+                <p class="stage-tag">無 AI 情境 · 估算合計</p>
+                <p class="estimate-value">180–295 <small>人日</small></p>
+                <p>每月 20 個有效人日，約 9–15 個開發月。每月 15 個有效人日，約 12–20 個日曆月。</p>
+              </div>
+              <div class="estimate-assumptions">
+                <h3>估算假設</h3>
+                <ul>
+                  <li>由一位熟悉 PHP、JavaScript、PostgreSQL 的一般至資深工程師接手既有 PHP 7.1／PostgreSQL 9.5 系統，以非原作者的熟悉度估算。</li>
+                  <li>計入需求、設計、實作、測試、文件、6.69 部署及一輪返工，也計入舊程式、環境差異、本機環境不完整、手動部署與回滾。</li>
+                  <li>主管審批、外部稽核排程及跨部門等待另計。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p class="source">來源為 10/13《N-Ticket AI 開發成果與無 AI 工期估算》第五節。個別案例的 AI 省時與完成度提升待確認。</p>
+        </div>
+      </section>
+
       <section class="slide paper" id="impact" aria-labelledby="impact-title">
         <div class="slide-content">
           <header class="slide-header">
@@ -287,9 +332,10 @@
           <li><a href="#ai-second-half">AI 下半年</a></li>
           <li><a href="#workflow">隔離預演</a></li>
           <li><a href="#delivery">交付成果</a></li>
+          <li><a href="#no-ai-estimate">無 AI 估算</a></li>
           <li><a href="#impact">效率衡量</a></li>
         </ol>
-        <output id="progress" aria-live="polite">1 / 10</output>
+        <output id="progress" aria-live="polite">1 / 11</output>
       </div>
       <button type="button" id="next">下一頁</button>
     </nav>
