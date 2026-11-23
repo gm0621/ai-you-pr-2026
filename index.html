@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
+  <link rel="stylesheet" href="slides.css">
+  <script src="slides.js" defer></script>
+</head>
+<body>
+  <main class="presentation">
+    <header class="toolbar">
+      <div class="label"><b>AI × YOU</b><span>2026 Personal Review</span></div>
+      <button type="button" id="fullscreen" hidden>全螢幕</button>
+    </header>
+
+    <div class="deck" id="deck" aria-label="年度自評簡報">
+      <section class="slide cover" id="cover" aria-labelledby="cover-title">
+        <div class="cover-brand"><span class="sr-only">AI × YOU 打造個人高效工作新模式</span></div>
+        <div class="cover-caption">
+          <div>
+            <p class="eyebrow">2026 PERSONAL REVIEW</p>
+            <h1 id="cover-title" tabindex="-1">並行推進工作，<br class="mobile-break">用 AI 輔助交付</h1>
+          </div>
+          <p class="presenter">Gimmy <span>·</span> N-Partner</p>
+        </div>
+      </section>
+
+      <section class="slide paper" id="timeline" aria-labelledby="timeline-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">2026.11.09–11.13</p>
+            <h2 id="timeline-title" tabindex="-1">同一週推進三條工作線</h2>
+            <p>按日列出有紀錄的里程碑。精確的同時進行數待確認。</p>
+          </header>
+          <p class="scroll-hint">左右滑動查看完整五天紀錄</p>
+          <div class="timeline-scroll" role="region" aria-label="工作時間軸，可水平捲動" tabindex="0">
+            <table class="timeline">
+              <caption class="sr-only">11 月 9 日至 13 日並行工作時間軸</caption>
+              <thead><tr><th scope="col">工作線</th><th scope="col">11/09 <small>一</small></th><th scope="col">11/10 <small>二</small></th><th scope="col">11/11 <small>三</small></th><th scope="col">11/12 <small>四</small></th><th scope="col">11/13 <small>五</small></th></tr></thead>
+              <tbody>
+                <tr class="feature"><th scope="row">6.69 功能交付</th><td><span>部署欄位版本鎖、開單觸發器與簽核修正</span></td><td><span>部署 ISO 文件週期執行第一階段</span></td><td><span class="pending">部署複核<br>待確認</span></td><td><span class="empty" aria-label="未列里程碑">—</span></td><td><span>部署待處理、待簽署及檢視修正</span></td></tr>
+                <tr class="upgrade"><th scope="row">2.86 維護與升級</th><td><span>唯讀盤點與 DBA 交接</span></td><td><span>完成盤點與首輪 PHP 8 相容性檢查</span></td><td><span class="pending">該日交接複核<br>待確認</span></td><td><span>完成工單清單卡頓初步診斷</span></td><td><span>週結確認仍在 DBA 交接階段</span></td></tr>
+                <tr class="audit"><th scope="row">ISO 稽核紀錄</th><td><span>簽署並回驗 7 份 PDF（5 筆文件）</span></td><td><span class="empty" aria-label="未列里程碑">—</span></td><td><span class="empty" aria-label="未列里程碑">—</span></td><td><span class="empty" aria-label="未列里程碑">—</span></td><td><span>週結記載待簽清單歸零</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 工作日誌與 W46 週結</a></p>
+        </div>
+      </section>
+
+      <section class="slide paper" id="workflow" aria-labelledby="workflow-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">N-Ticket 2.86 隔離預演</p>
+            <h2 id="workflow-title" tabindex="-1">我怎麼用 AI 推進升級預演</h2>
+            <p>在 6.65 建立獨立預演環境，先驗證備份可還原至 PostgreSQL 17。</p>
+          </header>
+          <div class="workflow">
+            <article>
+              <p class="stage-tag">我設定範圍</p>
+              <h3>保留現有資料與服務</h3>
+              <p>我選定 PostgreSQL 17 作為預演目標，要求新環境與既有應用、資料庫及附件隔離。</p>
+            </article>
+            <article>
+              <p class="stage-tag">AI 協助準備</p>
+              <h3>起草腳本與整理證據</h3>
+              <p>我用 AI 起草唯讀盤點腳本，整理主機資源、相容性風險、驗收項目與交接文件。</p>
+            </article>
+            <article>
+              <p class="stage-tag">我執行與核對</p>
+              <h3>回看輸出，確認預演範圍</h3>
+              <p>我執行盤點並核對回傳結果。11/18 的紀錄確認備份已還原至隔離環境，並保留測試結果供交接。</p>
+            </article>
+          </div>
+          <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 11/17–11/18 工作日誌</a></p>
+        </div>
+      </section>
+
+      <section class="slide paper" id="delivery" aria-labelledby="delivery-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">2026.11.18 隔離預演結果</p>
+            <h2 id="delivery-title" tabindex="-1">完成備份還原與驗證</h2>
+            <p>取回 2.86 資料庫備份並核對 SHA 雜湊與目錄，再還原至 6.65 的隔離 PostgreSQL 17。</p>
+          </header>
+          <dl class="metrics">
+            <div><dt>資料表</dt><dd>422</dd></div>
+            <div><dt>索引</dt><dd>866</dd></div>
+            <div><dt>序列</dt><dd>64</dd></div>
+            <div class="metric-accent"><dt>該輪全套測試通過</dt><dd>171 <small>項</small></dd></div>
+          </dl>
+          <p class="note"><strong>交付範圍</strong>　隔離環境的備份還原、資料庫物件核對、測試結果與交接紀錄。2.86 正式切換待確認。</p>
+          <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 11/18 工作日誌</a></p>
+        </div>
+      </section>
+
+      <section class="slide paper" id="impact" aria-labelledby="impact-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">AI 輔助前後比較</p>
+            <h2 id="impact-title" tabindex="-1">省時與完成度仍待量測</h2>
+            <p>用相同範圍的任務比較，並把人工審查與驗收算進工時。</p>
+          </header>
+          <div class="impact">
+            <article>
+              <div class="impact-heading"><h3>節省工時</h3><span>待確認</span></div>
+              <p>以同類任務的人工工時為基準，扣除 AI 輔助後的總工時。總工時包含腳本審查、調整、執行與驗收。</p>
+            </article>
+            <article>
+              <div class="impact-heading"><h3>完成度提升</h3><span>待確認</span></div>
+              <p>用同一份驗收清單對照前後的完成項目、重工及交接證據完整度。這次已留下還原紀錄與 171 項通過的測試結果。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="controls" aria-label="簡報導覽">
+      <button type="button" id="previous">上一頁</button>
+      <div class="navigation">
+        <ol class="jump">
+          <li><a href="#cover" aria-current="page">開場</a></li>
+          <li><a href="#timeline">並行工作</a></li>
+          <li><a href="#workflow">AI 用法</a></li>
+          <li><a href="#delivery">交付成果</a></li>
+          <li><a href="#impact">效率衡量</a></li>
+        </ol>
+        <output id="progress" aria-live="polite">1 / 5</output>
+      </div>
+      <button type="button" id="next">下一頁</button>
+    </nav>
+  </main>
+</body>
+</html>
