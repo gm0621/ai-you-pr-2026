@@ -21,19 +21,107 @@
         <div class="cover-brand"><span class="sr-only">AI × YOU 打造個人高效工作新模式</span></div>
         <div class="cover-caption">
           <div>
-            <p class="eyebrow">2026 PERSONAL REVIEW</p>
-            <h1 id="cover-title" tabindex="-1">並行推進工作，<br class="mobile-break">用 AI 輔助交付</h1>
+            <p class="eyebrow">2026 PERSONAL REVIEW　·　1 月至 11 月 23 日</p>
+            <h1 id="cover-title" tabindex="-1">我的 2026 年度工作回顧</h1>
           </div>
           <p class="presenter">Gimmy <span>·</span> N-Partner</p>
+        </div>
+      </section>
+
+      <section class="slide paper" id="annual" aria-labelledby="annual-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">2026.01–11.23</p>
+            <h2 id="annual-title" tabindex="-1">四條工作線的年度里程碑</h2>
+            <p>按季標出可查證的里程碑，呈現各工作線在同一期間如何推進。</p>
+          </header>
+          <p class="scroll-hint">左右滑動查看各季紀錄</p>
+          <div class="timeline-scroll" role="region" aria-label="年度工作矩陣，可水平捲動" tabindex="0">
+            <table class="timeline annual-table">
+              <caption class="sr-only">2026 各季工作里程碑</caption>
+              <thead><tr><th scope="col">工作線</th><th scope="col">1–3 月</th><th scope="col">4–6 月</th><th scope="col">7–9 月</th><th scope="col">10–11/23</th></tr></thead>
+              <tbody>
+                <tr class="feature"><th scope="row">N-Ticket</th><td><span>第一階段修正與提交準備</span></td><td><span>多語系、動態篩選、電子簽章</span></td><td><span>工單 API 與動態欄位修正</span></td><td><span>6.69 功能分批部署、2.86 隔離預演</span></td></tr>
+                <tr class="upgrade"><th scope="row">NAPP</th><td><span>登入與登出狀態判斷</span></td><td><span class="empty" aria-label="未列里程碑">—</span></td><td><span>7.2.0 雙平台上傳驗證、推播資料表設計</span></td><td><span class="empty" aria-label="未列里程碑">—</span></td></tr>
+                <tr class="audit"><th scope="row">ISO 與教學</th><td><span>2 月 Coffee Time 分享</span></td><td><span class="empty" aria-label="未列里程碑">—</span></td><td><span>7 月資安意識教育訓練</span></td><td><span>ISO 紀錄歸檔、N-Cloud 教材</span></td></tr>
+                <tr class="quality"><th scope="row">開發品質</th><td><span class="empty" aria-label="未列里程碑">—</span></td><td><span>pre-commit 與 PHP 自動排版示範</span></td><td><span>工單資料保留測試</span></td><td><span>升級還原驗證、編輯歷程規劃</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="context-note">同一期間有多條工作線的里程碑。精確的同時進行數待確認。</p>
+        </div>
+      </section>
+
+      <section class="slide paper" id="first-half" aria-labelledby="first-half-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">2026.01–06</p>
+            <h2 id="first-half-title" tabindex="-1">上半年｜工單功能與開發品質</h2>
+          </header>
+          <div class="milestones">
+            <article>
+              <p class="stage-tag">1–3 月</p>
+              <h3>NAPP 登入整合與 N-Ticket 第一階段準備</h3>
+              <p>我交付 NAPP 登入與登出狀態判斷，提交已進入 GitLab develop。2 月完成 Coffee Time 分享，3 月推進 N-Ticket 第一階段修正與提交準備。</p>
+              <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/commit/e8a7302bc47b0af35018d0b5af8750ae4ab2f8a4">1 月 GitLab 提交</a> · <a href="https://app.notion.com/p/gmchiu/03-26-N-Ticket-32f9dd732cdf804f9bd3e7ff58d5e623">3 月 Notion 日誌</a></p>
+            </article>
+            <article>
+              <p class="stage-tag">4 月</p>
+              <h3>新增動態篩選，建立自動排版示範</h3>
+              <p>我補齊多語系、修正動態欄位並新增動態篩選。同月在本機示範專案提交 pre-commit 與 PHP CS Fixer 設定，提供 KR 2.2 的個人實作佐證。</p>
+              <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/commit/eadf548a33d1a9fc70cb07cc48d8dc86707de9ad">4 月 GitLab 提交</a></p>
+            </article>
+            <article>
+              <p class="stage-tag">5–6 月</p>
+              <h3>修正篩選與多選，推進電子簽章</h3>
+              <p>我修正 Select2 下拉篩選與處理人多選問題，兩筆提交已進入 develop。5 月啟動電子簽章開發，6 月處理單次簽署流程與待簽文件篩選。</p>
+              <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/commit/425dad0f1ce0b151b0a47ffc409d9f5de3e0e35c">篩選修正</a> · <a href="https://git.npartner.com/npartner/ncloud/-/commit/919b69afa1b954dce0a2456a9b05b5f3750cea8c">多選修正</a> · <a href="https://app.notion.com/p/gmchiu/05-26-3649dd732cdf80398c69e59aac9c4edd">電子簽章開發日誌</a></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide paper" id="second-half" aria-labelledby="second-half-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">2026.07–11.23</p>
+            <h2 id="second-half-title" tabindex="-1">下半年｜產品交付、ISO 與版本驗證</h2>
+          </header>
+          <div class="milestones second-half">
+            <article>
+              <p class="stage-tag">7–8 月</p>
+              <h3>推進工單 API、App 上傳與內訓</h3>
+              <p>我追蹤 API 擴充規格並執行 N-Ticket 測試，參與 NAPP 7.2.0 建置與雙平台上傳驗證。7/16 主講兩小時資安意識教育訓練，是否符合 KR 3.3 待確認。</p>
+              <p class="source"><a href="https://app.notion.com/p/gmchiu/2026-07-16-39f9dd732cdf8174a2e7c5a2b3a1a81e">7/16 工作日誌</a></p>
+            </article>
+            <article>
+              <p class="stage-tag">9 月</p>
+              <h3>修正工單資料遺失風險、設計推播資料表</h3>
+              <p>我推進工單 API 局部更新修正，部署至 2.86 並通過資料保留測試。另交付 NAPP 推播的裝置綁定、通知事件與發送紀錄三張資料表 SQL。</p>
+              <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/merge_requests/1084">動態欄位修正 MR</a></p>
+            </article>
+            <article>
+              <p class="stage-tag">10 月</p>
+              <h3>交付 ISO 功能並整理操作與教材</h3>
+              <p>我參與 6.69 的流程版本與 ISO 執行紀錄功能部署、驗收與歸檔。工作日誌記載 10 場會議、18 份檔案完成歸檔。N-Cloud Learning 月結記載建立 88 課地圖並發布前 18 課，教材的個人分工待確認。</p>
+              <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">10 月月結與 W44 週結</a></p>
+            </article>
+            <article>
+              <p class="stage-tag">11 月</p>
+              <h3>完成 API 發信選項與隔離還原驗證</h3>
+              <p>我推進工單發信選項部署並合併至 develop，參與 6.69 權限及表單版本功能交付，也完成 2.86 隔離還原驗證。11/23 提出可追查修改前後版本、修改人與時間的規劃。</p>
+              <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/merge_requests/1701">發信選項 MR</a> · <a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">11 月工作日誌</a></p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="slide paper" id="timeline" aria-labelledby="timeline-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">2026.11.09–11.13</p>
+            <p class="eyebrow">並行工作案例　·　2026.11.09–11.13</p>
             <h2 id="timeline-title" tabindex="-1">同一週推進三條工作線</h2>
-            <p>按日列出有紀錄的里程碑。精確的同時進行數待確認。</p>
+            <p>以 11 月的一週放大觀察，按日列出有紀錄的里程碑。</p>
           </header>
           <p class="scroll-hint">左右滑動查看完整五天紀錄</p>
           <div class="timeline-scroll" role="region" aria-label="工作時間軸，可水平捲動" tabindex="0">
@@ -123,12 +211,15 @@
       <div class="navigation">
         <ol class="jump">
           <li><a href="#cover" aria-current="page">開場</a></li>
-          <li><a href="#timeline">並行工作</a></li>
+          <li><a href="#annual">年度總覽</a></li>
+          <li><a href="#first-half">上半年</a></li>
+          <li><a href="#second-half">下半年</a></li>
+          <li><a href="#timeline">並行案例</a></li>
           <li><a href="#workflow">AI 用法</a></li>
           <li><a href="#delivery">交付成果</a></li>
           <li><a href="#impact">效率衡量</a></li>
         </ol>
-        <output id="progress" aria-live="polite">1 / 5</output>
+        <output id="progress" aria-live="polite">1 / 8</output>
       </div>
       <button type="button" id="next">下一頁</button>
     </nav>
