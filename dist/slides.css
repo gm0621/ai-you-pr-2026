@@ -37,7 +37,6 @@ h2 { font-size: clamp(1.8rem, 3.8vw, 3.05rem); letter-spacing: -.037em; }
 h3 { font-size: 1.22rem; }
 .presenter { color: #e2def2; white-space: nowrap; }
 .presenter span { color: #b191ff; padding: 0 4px; }
-.mobile-break { display: none; }
 .paper {
   background: #fff;
   border-top: 4px solid var(--navy);
@@ -64,6 +63,15 @@ h3 { font-size: 1.22rem; }
 .audit td span { color: #12554c; background: #e5f5f0; }
 .timeline td .pending { color: #57566b; background: #f0f0f5; }
 .timeline td .empty { color: #6e778a; background: transparent; }
+.quality td span { color: #69451e; background: #fbf0df; }
+.annual-table { min-width: 720px; }
+.context-note { color: var(--muted); margin-top: 14px; font-size: .875rem; }
+.milestones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.milestones.second-half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.milestones article { border-top: 3px solid #aa91e2; padding: 14px 16px; background: #f7f8fc; }
+.milestones article > p:not(.stage-tag):not(.source) { color: var(--muted); margin-top: 8px; }
+.milestones .stage-tag, .milestones .source { margin: 0 0 6px; }
+.milestones .source { margin: 9px 0 0; }
 .source { margin-top: 17px; }
 .source a { font-size: .875rem; color: #544093; text-underline-offset: 3px; }
 .workflow, .impact { display: grid; gap: 15px; margin-top: 31px; }
@@ -104,7 +112,7 @@ h3 { font-size: 1.22rem; }
   .cover-brand { min-height: 0; aspect-ratio: 16/9; flex: auto; background-position: center; }
   .cover-caption { align-items: start; flex-direction: column; padding: 20px; }
   .paper::after { background-size: max(610px, 100%) auto; }
-  .workflow, .impact { grid-template-columns: 1fr; gap: 9px; margin-top: 21px; }
+  .workflow, .impact, .milestones, .milestones.second-half { grid-template-columns: 1fr; gap: 9px; margin-top: 21px; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .metrics div { min-height: 92px; }
   .controls { display: grid; grid-template-columns: auto 1fr auto; row-gap: 7px; }
@@ -115,7 +123,6 @@ h3 { font-size: 1.22rem; }
   #progress { grid-column: 2; grid-row: 2; justify-self: center; }
 }
 @media (max-width: 420px) {
-  .mobile-break { display: initial; }
   .toolbar button { padding-inline: 7px; }
   .label { gap: 8px; }
 }
