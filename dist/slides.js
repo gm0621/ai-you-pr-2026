@@ -1,0 +1,69 @@
+const slides = [...document.querySelectorAll('.slide')];
+const links = [...document.querySelectorAll('.jump a')];
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const progress = document.querySelector('#progress');
+const fullscreen = document.querySelector('#fullscreen');
+let current = 0;
+
+function showSlide(focusHeading = false) {
+  const index = slides.findIndex(slide => '#' + slide.id === location.hash);
+  current = Math.max(0, index);
+  slides.forEach((slide, slideIndex) => {
+    slide.hidden = slideIndex !== current;
+  });
+  links.forEach((link, linkIndex) => {
+    if (linkIndex === current) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  previous.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  progress.textContent = (current + 1) + ' / ' + slides.length;
+  if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
+}
+
+function navigate(index, focusHeading = false) {
+  if (index < 0 || index >= slides.length || index === current) return;
+  history.pushState(null, '', '#' + slides[index].id);
+  showSlide(focusHeading);
+  if (previous.disabled && document.activeElement === previous) next.focus();
+  if (next.disabled && document.activeElement === next) previous.focus();
+}
+
+previous.addEventListener('click', () => navigate(current - 1));
+next.addEventListener('click', () => navigate(current + 1));
+links.forEach((link, index) => link.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  navigate(index, true);
+}));
+window.addEventListener('hashchange', () => showSlide());
+window.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target instanceof Element && event.target.closest('.timeline-scroll')) return;
+
+  const destinations = {
+    ArrowLeft: current - 1, PageUp: current - 1,
+    ArrowRight: current + 1, PageDown: current + 1,
+    Home: 0, End: slides.length - 1
+  };
+  if (!Object.hasOwn(destinations, event.key)) return;
+  event.preventDefault();
+  navigate(destinations[event.key], true);
+});
+
+if (document.fullscreenEnabled) {
+  fullscreen.hidden = false;
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      fullscreen.hidden = true;
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+}
+showSlide();
