@@ -95,8 +95,8 @@ h3 { font-size: 1.22rem; }
 .metrics dd { font-weight: 770; font-variant-numeric: tabular-nums; font-size: clamp(2.1rem, 4.8vw, 4rem); line-height: 1.1; }
 .metrics dd small { font-size: 1rem; }
 .metrics dt { font-size: .875rem; margin-top: 6px; }
-.note { color: var(--muted); }
-.note strong { color: var(--ink); }
+.run-evidence { display: grid; gap: 6px; color: var(--muted); }
+.run-evidence strong { color: var(--ink); }
 .impact { grid-template-columns: 1fr 1fr; }
 .impact-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; }
 .impact-heading span { background: #eee7fa; border-radius: 4px; padding: 3px 8px; color: #4d3280; white-space: nowrap; font-size: .875rem; font-weight: 700; }

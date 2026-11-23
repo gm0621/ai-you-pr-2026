@@ -97,7 +97,7 @@
             <article>
               <p class="stage-tag">9 月</p>
               <h3>修正工單資料遺失風險、設計推播資料表</h3>
-              <p>我推進工單 API 局部更新修正，部署至 2.86 並通過資料保留測試。另交付 NAPP 推播的裝置綁定、通知事件與發送紀錄三張資料表 SQL。</p>
+              <p>我推進工單 API 局部更新修正，部署至 2.86，通過資料保留測試並合併至 develop。另交付 NAPP 推播的裝置綁定、通知事件與發送紀錄三張資料表 SQL。</p>
               <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/merge_requests/1084">動態欄位修正 MR</a></p>
             </article>
             <article>
@@ -153,6 +153,7 @@
                 <div><dt>同期工作</dt><dd>推進電子簽章，並處理簽署狀態、列表篩選與待簽統計。</dd></div>
                 <div><dt>AI 協助</dt><dd>我提出單次簽署與待簽條件，請 Codex 追查畫面與後端查詢，協助修正資料判斷並執行語法檢查。</dd></div>
                 <div><dt>實際交付</dt><dd>電子簽章與篩選修正收錄於 6/18 本機提交，包含待簽清單與統計。正式部署待確認。</dd></div>
+                <div><dt>驗收紀錄</dt><dd>6/5 首輪 <strong>4 項</strong> PHP／JavaScript 語法檢查通過，我也回報簽名圖片與憑證可查看。正式端到端驗收待確認。</dd></div>
               </dl>
               <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
               <p class="case-evidence">Codex「調整單次簽名流程」 · Git 本機提交 <code>5cfa476</code></p>
@@ -163,6 +164,7 @@
                 <div><dt>同期工作</dt><dd>調整 NFS 圖片儲存路徑，同期改善瀏覽預覽與原圖的讀取流程。</dd></div>
                 <div><dt>AI 協助</dt><dd>我指定儲存位置與保留原圖的需求，請 Codex 追查 TinyMCE 上傳、後端儲存與預覽顯示，協助修改程式。</dd></div>
                 <div><dt>實際交付</dt><dd>完成 NFS 路徑設定與壓縮預覽程式，瀏覽先讀預覽、點擊可看原圖，並整理變更說明。正式部署待確認。</dd></div>
+                <div><dt>實測結果</dt><dd>6/30 上傳回應與檔案清單確認預覽檔已寫入。單張樣本由 <strong>156,723 B</strong> 到 <strong>146,670 B</strong>，檔案小 <strong>6.4%</strong>。載入時間待確認。</dd></div>
               </dl>
               <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
               <p class="case-evidence">Codex「評估 FTP/NFS 上傳方案」6/29–6/30 開發紀錄</p>
@@ -184,17 +186,19 @@
               <dl>
                 <div><dt>同期工作</dt><dd>處理工單資料保留，並補 API 文件、回歸測試及部署紀錄。9 月下旬亦推進 NAPP 推播設計。</dd></div>
                 <div><dt>AI 協助</dt><dd>我提供局部更新後其他欄位被清空的案例，請 Codex 定位資料合併問題、修改程式並補資料保留測試。</dd></div>
-                <div><dt>實際交付</dt><dd>修正已部署至 2.86，資料保留測試通過，程式、API 文件與測試已送 MR。最終合併狀態待確認。</dd></div>
+                <div><dt>實際交付</dt><dd>修正已部署至 2.86。GitLab MR !1084 同日合併至 develop。</dd></div>
+                <div><dt>驗收紀錄</dt><dd>本機 Controller 冒煙測試與 API 回歸測試通過。2.86 部署後通過 PHP 7.1 語法與資料保留冒煙測試。正式工單 PATCH 整合驗收待確認。</dd></div>
               </dl>
               <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
-              <p class="case-evidence"><a href="https://git.npartner.com/npartner/ncloud/-/merge_requests/1084">GitLab MR !1084</a> · Codex「修復 API 編輯清空動態欄位」</p>
+              <p class="case-evidence"><a href="https://git.npartner.com/npartner/ncloud/-/merge_requests/1084">GitLab MR !1084</a> · <a href="https://git.npartner.com/npartner/ncloud/-/blob/8ce58b3450d6dd985aa7644f9538c3623728eecd/www_ticket/docs/deployment/2026-09-21-286-api-dynamic-fields-patch.md">GitLab 部署與驗收紀錄</a></p>
             </article>
             <article class="ai-case">
               <header><p class="stage-tag">9/29 · NAPP</p><h3>推播資料表與 DBA 交付</h3></header>
               <dl>
                 <div><dt>同期工作</dt><dd>規劃 App 裝置註冊、後端推播與資料庫備份相容性。同月另處理 N-Ticket API 修正。</dd></div>
                 <div><dt>AI 協助</dt><dd>我整理 DBA 的命名規則，請 Codex 起草表結構，並同步更新索引、外鍵引用、檢查與回復 SQL。</dd></div>
-                <div><dt>實際交付</dt><dd>交付裝置綁定、通知事件與發送紀錄三張資料表的 SQL 與 ZIP。正式推播啟用待確認。</dd></div>
+                <div><dt>實際交付</dt><dd>交付裝置綁定、通知事件與發送紀錄三張資料表的 SQL 與 ZIP。</dd></div>
+                <div><dt>驗收紀錄</dt><dd>交付包含 <strong>4 支 SQL</strong>（前置檢查、建表、驗證、回復）及說明，已做靜態核對。PostgreSQL 實機往返測試與正式推播啟用待確認。</dd></div>
               </dl>
               <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
               <p class="case-evidence">Codex「確認推播資料庫欄位」9/29 交付紀錄</p>
@@ -234,7 +238,7 @@
       <section class="slide paper" id="delivery" aria-labelledby="delivery-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">2026.11.18 隔離預演結果</p>
+            <p class="eyebrow">2026.11.18–11.19 隔離預演結果</p>
             <h2 id="delivery-title" tabindex="-1">完成備份還原與驗證</h2>
             <p>取回 2.86 資料庫備份並核對 SHA 雜湊與目錄，再還原至 6.65 的隔離 PostgreSQL 17。</p>
           </header>
@@ -242,10 +246,10 @@
             <div><dt>資料表</dt><dd>422</dd></div>
             <div><dt>索引</dt><dd>866</dd></div>
             <div><dt>序列</dt><dd>64</dd></div>
-            <div class="metric-accent"><dt>該輪全套測試通過</dt><dd>171 <small>項</small></dd></div>
+            <div class="metric-accent"><dt>該輪腳本測試套件通過</dt><dd>171 <small>項</small></dd></div>
           </dl>
-          <p class="note"><strong>交付範圍</strong>　隔離環境的備份還原、資料庫物件核對、測試結果與交接紀錄。2.86 正式切換待確認。</p>
-          <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 11/18 工作日誌</a></p>
+          <div class="run-evidence"><p><strong>兩輪還原計時</strong>　同一份備份，首輪 <strong>400 秒</strong>，重跑 <strong>374 秒</strong>。這是資料庫程序執行時間。</p><p><strong>重跑驗證</strong>　兩輪各執行 43 支 migration，結構差異 0 行，472 張表的筆數全部一致。</p><p><strong>功能迴歸追蹤</strong>　11/23 整理 14 列驗收矩陣，其中 3 列僅部分驗證。2.86 正式切換待確認。</p></div>
+          <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 11/18 工作日誌</a> · N-Ticket HANDOFF（11/18–11/23）</p>
         </div>
       </section>
 
@@ -259,11 +263,11 @@
           <div class="impact">
             <article>
               <div class="impact-heading"><h3>節省工時</h3><span>待確認</span></div>
-              <p>以同類任務的人工工時為基準，扣除 AI 輔助後的總工時。總工時包含腳本審查、調整、執行與驗收。</p>
+              <p>可核對的秒數來自資料庫程序。五個案例尚缺同範圍的人工工時基準，包含審查、修正與驗收時間。</p>
             </article>
             <article>
               <div class="impact-heading"><h3>完成度提升</h3><span>待確認</span></div>
-              <p>用同一份驗收清單對照前後的完成項目、重工及交接證據完整度。這次已留下還原紀錄與 171 項通過的測試結果。</p>
+              <p>可核對本輪的測試與交付結果。前後改善幅度仍需用同一份清單，比對完成項目、重工次數和交接證據。</p>
             </article>
           </div>
         </div>
