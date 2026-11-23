@@ -115,6 +115,13 @@ h3 { font-size: 1.22rem; }
 .impact { grid-template-columns: 1fr 1fr; }
 .impact-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; }
 .impact-heading span { background: #eee7fa; border-radius: 4px; padding: 3px 8px; color: #4d3280; white-space: nowrap; font-size: .875rem; font-weight: 700; }
+.executive-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+.executive-points article { padding: 20px; border-top: 3px solid #aa91e2; background: #f7f8fc; }
+.executive-points article:nth-child(2) { border-color: #7652ca; background: #f2ecfb; }
+.executive-points h3 { margin-bottom: 9px; }
+.executive-points p { color: var(--muted); }
+.executive-points strong { color: var(--ink); }
+.executive-status { display: flex; flex-wrap: wrap; gap: 8px 25px; padding-top: 13px; margin-top: 22px; border-top: 1px solid var(--line); color: var(--purple); }
 .controls { margin-top: 13px; justify-content: space-between; gap: 8px; }
 .navigation { gap: 13px; justify-content: center; flex-wrap: wrap; }
 .jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; list-style: none; padding: 0; margin: 0; }
@@ -137,6 +144,7 @@ h3 { font-size: 1.22rem; }
   .cover-caption { align-items: start; flex-direction: column; padding: 20px; }
   .paper::after { background-size: max(610px, 100%) auto; }
   .estimate-grid { grid-template-columns: 1fr; gap: 18px; }
+  .executive-points { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
   .workflow, .impact, .milestones, .milestones.second-half, .ai-cases { grid-template-columns: 1fr; gap: 9px; margin-top: 21px; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .metrics div { min-height: 92px; }
