@@ -74,6 +74,15 @@ h3 { font-size: 1.22rem; }
 .milestones .source { margin: 9px 0 0; }
 .source { margin-top: 17px; }
 .source a { font-size: .875rem; color: #544093; text-underline-offset: 3px; }
+.ai-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.ai-case { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 14px 17px; border-top: 3px solid #aa91e2; background: #f7f8fc; }
+.ai-case header .stage-tag { margin-bottom: 4px; }
+.ai-case dl { display: grid; gap: 7px; }
+.ai-case dl div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 8px; }
+.ai-case dt { font-weight: 700; }
+.ai-case dd { color: var(--muted); }
+.case-status { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); color: var(--purple); font-weight: 650; font-size: .875rem; }
+.case-evidence, .case-evidence a { color: var(--muted); font-size: .875rem; text-underline-offset: 3px; }
 .workflow, .impact { display: grid; gap: 15px; margin-top: 31px; }
 .workflow { grid-template-columns: repeat(3, 1fr); }
 .workflow article, .impact article { padding: clamp(16px, 2.3vw, 28px); border: 1px solid var(--line); border-radius: 8px; background: #f7f8fc; }
@@ -112,7 +121,7 @@ h3 { font-size: 1.22rem; }
   .cover-brand { min-height: 0; aspect-ratio: 16/9; flex: auto; background-position: center; }
   .cover-caption { align-items: start; flex-direction: column; padding: 20px; }
   .paper::after { background-size: max(610px, 100%) auto; }
-  .workflow, .impact, .milestones, .milestones.second-half { grid-template-columns: 1fr; gap: 9px; margin-top: 21px; }
+  .workflow, .impact, .milestones, .milestones.second-half, .ai-cases { grid-template-columns: 1fr; gap: 9px; margin-top: 21px; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .metrics div { min-height: 92px; }
   .controls { display: grid; grid-template-columns: auto 1fr auto; row-gap: 7px; }
