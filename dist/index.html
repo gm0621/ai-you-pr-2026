@@ -139,6 +139,70 @@
         </div>
       </section>
 
+      <section class="slide paper" id="ai-first-half" aria-labelledby="ai-first-half-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">AI 使用年度回顧 · 上半年</p>
+            <h2 id="ai-first-half-title" tabindex="-1">用 AI 把需求落成程式修改</h2>
+            <p>上半年可追溯的 AI 開發紀錄集中在 6 月，涵蓋簽章和圖片上傳兩項工作。</p>
+          </header>
+          <div class="ai-cases">
+            <article class="ai-case">
+              <header><p class="stage-tag">6 月上旬 · N-Ticket</p><h3>單次簽署與待簽文件</h3></header>
+              <dl>
+                <div><dt>同期工作</dt><dd>推進電子簽章，並處理簽署狀態、列表篩選與待簽統計。</dd></div>
+                <div><dt>AI 協助</dt><dd>我提出單次簽署與待簽條件，請 Codex 追查畫面與後端查詢，協助修正資料判斷並執行語法檢查。</dd></div>
+                <div><dt>實際交付</dt><dd>電子簽章與篩選修正收錄於 6/18 本機提交，包含待簽清單與統計。正式部署待確認。</dd></div>
+              </dl>
+              <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
+              <p class="case-evidence">Codex「調整單次簽名流程」 · Git 本機提交 <code>5cfa476</code></p>
+            </article>
+            <article class="ai-case">
+              <header><p class="stage-tag">6/29–6/30 · N-Ticket</p><h3>圖片上傳與預覽</h3></header>
+              <dl>
+                <div><dt>同期工作</dt><dd>調整 NFS 圖片儲存路徑，同期改善瀏覽預覽與原圖的讀取流程。</dd></div>
+                <div><dt>AI 協助</dt><dd>我指定儲存位置與保留原圖的需求，請 Codex 追查 TinyMCE 上傳、後端儲存與預覽顯示，協助修改程式。</dd></div>
+                <div><dt>實際交付</dt><dd>完成 NFS 路徑設定與壓縮預覽程式，瀏覽先讀預覽、點擊可看原圖，並整理變更說明。正式部署待確認。</dd></div>
+              </dl>
+              <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
+              <p class="case-evidence">Codex「評估 FTP/NFS 上傳方案」6/29–6/30 開發紀錄</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide paper" id="ai-second-half" aria-labelledby="ai-second-half-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">AI 使用年度回顧 · 下半年</p>
+            <h2 id="ai-second-half-title" tabindex="-1">用 AI 協助修正與準備交接</h2>
+            <p>9 月下旬，同期處理 N-Ticket 工單資料問題與 NAPP 推播後端設計。</p>
+          </header>
+          <div class="ai-cases">
+            <article class="ai-case">
+              <header><p class="stage-tag">9/21 · N-Ticket</p><h3>API 局部更新與資料保留</h3></header>
+              <dl>
+                <div><dt>同期工作</dt><dd>處理工單資料保留，並補 API 文件、回歸測試及部署紀錄。9 月下旬亦推進 NAPP 推播設計。</dd></div>
+                <div><dt>AI 協助</dt><dd>我提供局部更新後其他欄位被清空的案例，請 Codex 定位資料合併問題、修改程式並補資料保留測試。</dd></div>
+                <div><dt>實際交付</dt><dd>修正已部署至 2.86，資料保留測試通過，程式、API 文件與測試已送 MR。最終合併狀態待確認。</dd></div>
+              </dl>
+              <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
+              <p class="case-evidence"><a href="https://git.npartner.com/npartner/ncloud/-/merge_requests/1084">GitLab MR !1084</a> · Codex「修復 API 編輯清空動態欄位」</p>
+            </article>
+            <article class="ai-case">
+              <header><p class="stage-tag">9/29 · NAPP</p><h3>推播資料表與 DBA 交付</h3></header>
+              <dl>
+                <div><dt>同期工作</dt><dd>規劃 App 裝置註冊、後端推播與資料庫備份相容性。同月另處理 N-Ticket API 修正。</dd></div>
+                <div><dt>AI 協助</dt><dd>我整理 DBA 的命名規則，請 Codex 起草表結構，並同步更新索引、外鍵引用、檢查與回復 SQL。</dd></div>
+                <div><dt>實際交付</dt><dd>交付裝置綁定、通知事件與發送紀錄三張資料表的 SQL 與 ZIP。正式推播啟用待確認。</dd></div>
+              </dl>
+              <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
+              <p class="case-evidence">Codex「確認推播資料庫欄位」9/29 交付紀錄</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="slide paper" id="workflow" aria-labelledby="workflow-title">
         <div class="slide-content">
           <header class="slide-header">
@@ -190,7 +254,7 @@
           <header class="slide-header">
             <p class="eyebrow">AI 輔助前後比較</p>
             <h2 id="impact-title" tabindex="-1">省時與完成度仍待量測</h2>
-            <p>用相同範圍的任務比較，並把人工審查與驗收算進工時。</p>
+            <p>年度案例已有可核對的交付與驗收紀錄，節省工時與完成度提升仍待補齊可比較的基準。</p>
           </header>
           <div class="impact">
             <article>
@@ -215,11 +279,13 @@
           <li><a href="#first-half">上半年</a></li>
           <li><a href="#second-half">下半年</a></li>
           <li><a href="#timeline">並行案例</a></li>
-          <li><a href="#workflow">AI 用法</a></li>
+          <li><a href="#ai-first-half">AI 上半年</a></li>
+          <li><a href="#ai-second-half">AI 下半年</a></li>
+          <li><a href="#workflow">隔離預演</a></li>
           <li><a href="#delivery">交付成果</a></li>
           <li><a href="#impact">效率衡量</a></li>
         </ol>
-        <output id="progress" aria-live="polite">1 / 8</output>
+        <output id="progress" aria-live="polite">1 / 10</output>
       </div>
       <button type="button" id="next">下一頁</button>
     </nav>
