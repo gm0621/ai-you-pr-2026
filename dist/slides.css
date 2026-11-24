@@ -30,6 +30,7 @@ button { font: inherit; cursor: pointer; }
 .cover-caption { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding: 26px 5% 30px; border-top: 1px solid #7965f9; background: linear-gradient(105deg, #0b1433 27%, #181238 75%, #241449); }
 .eyebrow { margin: 0 0 7px; font-size: .875rem; font-weight: 750; letter-spacing: .11em; color: var(--purple); }
 .cover .eyebrow { color: #c4b5ff; }
+.cover-lede { margin-top: 8px; color: #e2def2; }
 h1,h2,h3,p,dl,dd { margin: 0; }
 h1,h2,h3 { line-height: 1.24; }
 h1 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.035em; }
@@ -173,15 +174,17 @@ h3 { font-size: 1.22rem; }
 .product-gantt-conditions dt { color: var(--purple); font-weight: 750; }
 .product-gantt-conditions dd { margin-top: 2px; color: var(--muted); }
 .controls { margin-top: 13px; justify-content: space-between; gap: 8px; }
-.navigation { gap: 13px; justify-content: center; flex-wrap: wrap; }
-.jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; list-style: none; padding: 0; margin: 0; }
-.jump a { display: block; color: var(--muted); padding: 4px 8px; font-size: .875rem; border-radius: 5px; text-decoration: none; }
-.jump a:hover { color: var(--navy); text-decoration: underline; }
-.jump a[aria-current="page"] { color: #fff; background: var(--navy); }
+.navigation { gap: 12px; justify-content: center; min-width: 0; }
+.chapters { margin-bottom: 12px; }
+.chapters ol { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
+.chapters a { display: block; padding: 5px 11px; color: var(--muted); font-size: .875rem; font-weight: 650; border-radius: 5px; text-decoration: none; }
+.chapters a:hover { color: var(--navy); text-decoration: underline; }
+.chapters a[aria-current="location"] { color: white; background: var(--navy); }
+#slide-picker { min-width: 0; max-width: 100%; padding: 5px; border: 1px solid #cbd3e2; border-radius: 5px; background: #fff; color: var(--navy); font: inherit; font-size: .875rem; }
 #progress { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 :fullscreen { overflow: auto; }
-:fullscreen .presentation { width: min(calc((100dvh - 115px) * 1.85), calc(100% - 48px), 1500px); }
+:fullscreen .presentation { width: min(calc((100dvh - 156px) * 1.85), calc(100% - 48px), 1500px); }
 @media (max-width: 920px) {
   .scroll-hint { display: block; margin-top: 15px; color: var(--muted); font-size: .875rem; }
   .timeline-scroll { margin-top: 5px; }
@@ -200,12 +203,8 @@ h3 { font-size: 1.22rem; }
   .workflow, .impact, .milestones, .milestones.second-half, .ai-cases { grid-template-columns: 1fr; gap: 9px; margin-top: 21px; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .metrics div { min-height: 92px; }
-  .controls { display: grid; grid-template-columns: auto 1fr auto; row-gap: 7px; }
-  .navigation { display: contents; }
-  #previous { grid-column: 1; grid-row: 2; }
-  #next { grid-column: 3; grid-row: 2; }
-  .jump { grid-column: 1 / -1; grid-row: 1; }
-  #progress { grid-column: 2; grid-row: 2; justify-self: center; }
+  .chapters a { padding-inline: 6px; }
+  .navigation { flex-wrap: wrap; gap: 3px; }
 }
 @media (max-width: 420px) {
   .toolbar button { padding-inline: 7px; }
@@ -214,7 +213,7 @@ h3 { font-size: 1.22rem; }
 @media print {
   :root { background: white; }
   .presentation { width: 100%; padding: 0; }
-  .toolbar, .controls, .scroll-hint { display: none; }
+  .toolbar, .chapters, .controls, .scroll-hint { display: none; }
   .deck { box-shadow: none; overflow: visible; }
   .slide, .slide[hidden] { display: block; break-after: page; min-height: 0; print-color-adjust: exact; }
   .slide:last-child { break-after: auto; }

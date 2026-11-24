@@ -1,5 +1,7 @@
 const slides = [...document.querySelectorAll('.slide')];
-const links = [...document.querySelectorAll('.jump a')];
+const chapterLinks = [...document.querySelectorAll('.chapters a')];
+const chapterStarts = chapterLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
+const slidePicker = document.querySelector('#slide-picker');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
 const progress = document.querySelector('#progress');
@@ -12,10 +14,12 @@ function showSlide(focusHeading = false) {
   slides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== current;
   });
-  links.forEach((link, linkIndex) => {
-    if (linkIndex === current) link.setAttribute('aria-current', 'page');
+  const chapter = Math.max(0, chapterStarts.findLastIndex(start => start <= current));
+  chapterLinks.forEach((link, linkIndex) => {
+    if (linkIndex === chapter) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
+  slidePicker.value = slides[current].id;
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
   progress.textContent = (current + 1) + ' / ' + slides.length;
@@ -32,15 +36,18 @@ function navigate(index, focusHeading = false) {
 
 previous.addEventListener('click', () => navigate(current - 1));
 next.addEventListener('click', () => navigate(current + 1));
-links.forEach((link, index) => link.addEventListener('click', event => {
+chapterLinks.forEach((link, index) => link.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  navigate(index, true);
+  navigate(chapterStarts[index], true);
 }));
+slidePicker.addEventListener('change', () => {
+  navigate(slides.findIndex(slide => slide.id === slidePicker.value), true);
+});
 window.addEventListener('hashchange', () => showSlide());
 window.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.target instanceof Element && event.target.closest('.timeline-scroll')) return;
+  if (event.target instanceof Element && event.target.closest('.timeline-scroll, select')) return;
 
   const destinations = {
     ArrowLeft: current - 1, PageUp: current - 1,
