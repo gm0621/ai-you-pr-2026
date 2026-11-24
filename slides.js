@@ -1,6 +1,8 @@
 const slides = [...document.querySelectorAll('.slide')];
 const chapterLinks = [...document.querySelectorAll('.chapters a')];
 const chapterStarts = chapterLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
+const storyLinks = [...document.querySelectorAll('.storyline a')];
+const storyStarts = storyLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
 const slidePicker = document.querySelector('#slide-picker');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
@@ -11,7 +13,25 @@ const speakerButton = document.querySelector('#speaker-notes');
 const speakerDialog = document.querySelector('#speaker-dialog');
 const speakerSlideTitle = document.querySelector('#speaker-slide-title');
 const speakerContent = document.querySelector('#speaker-dialog-content');
+const revealSlide = document.querySelector('#workflow');
+const revealDetails = [...revealSlide.querySelectorAll('.reveal-detail')];
+const revealNext = document.querySelector('#reveal-next');
+const revealCount = document.querySelector('#reveal-count');
+const revealStatus = document.querySelector('#reveal-status');
+const revealLabels = ['揭曉 AI 的協助', '揭曉我如何驗證', '揭曉測試結果', '查看驗證明細'];
 let current = 0;
+let revealed = 0;
+
+function renderReveal() {
+  revealDetails.forEach((detail, index) => {
+    detail.hidden = index >= revealed;
+    detail.closest('.reveal-step').classList.toggle('is-revealed', index < revealed);
+  });
+  revealCount.textContent = `${revealed} / ${revealDetails.length}`;
+  revealNext.textContent = revealLabels[revealed];
+  next.textContent = revealed < revealDetails.length ? '下一步' : '下一頁';
+  previous.textContent = revealed > 0 ? '上一步' : '上一頁';
+}
 
 function showSlide(focusHeading = false) {
   if (speakerDialog.open) speakerDialog.close();
@@ -22,6 +42,11 @@ function showSlide(focusHeading = false) {
     slide.toggleAttribute('data-active', slideIndex === current);
   });
   const chapter = Math.max(0, chapterStarts.findLastIndex(start => start <= current));
+  const story = Math.max(0, storyStarts.findLastIndex(start => start <= current));
+  storyLinks.forEach((link, index) => {
+    if (index === story) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  });
   const chapterStart = chapter === 0 ? 0 : chapterStarts[chapter];
   const chapterTotal = (chapterStarts[chapter + 1] ?? slides.length) - chapterStart;
   const chapterPage = current - chapterStart + 1;
@@ -36,6 +61,14 @@ function showSlide(focusHeading = false) {
   slidePicker.value = slides[current].id;
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
+  revealed = 0;
+  revealStatus.textContent = '';
+  if (slides[current] === revealSlide) {
+    renderReveal();
+  } else {
+    previous.textContent = '上一頁';
+    next.textContent = '下一頁';
+  }
   progress.textContent = (current + 1) + ' / ' + slides.length;
   progress.setAttribute('aria-label', `${chapterLinks[chapter].textContent}，本章第 ${chapterPage} 頁，共 ${chapterTotal} 頁。全簡報第 ${current + 1} 頁，共 ${slides.length} 頁。`);
   chapterProgress.textContent = `本章 ${chapterPage} / ${chapterTotal}`;
@@ -50,9 +83,23 @@ function navigate(index, focusHeading = false) {
   if (next.disabled && document.activeElement === next) previous.focus();
 }
 
-previous.addEventListener('click', () => navigate(current - 1));
-next.addEventListener('click', () => navigate(current + 1));
-for (const link of document.querySelectorAll('.chapters a, .agenda-list a')) {
+function move(direction, focusHeading = false) {
+  if (slides[current] === revealSlide) {
+    const step = revealed + direction;
+    if (step >= 0 && step <= revealDetails.length) {
+      revealed = step;
+      renderReveal();
+      revealStatus.textContent = direction > 0 ? revealDetails[revealed - 1].innerText : `已揭曉 ${revealed} / ${revealDetails.length}`;
+      return;
+    }
+  }
+  navigate(current + direction, focusHeading);
+}
+
+previous.addEventListener('click', () => move(-1));
+next.addEventListener('click', () => move(1));
+revealNext.addEventListener('click', () => move(1, true));
+for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -68,14 +115,13 @@ window.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.target instanceof Element && event.target.closest('.timeline-scroll, select')) return;
 
-  const destinations = {
-    ArrowLeft: current - 1, PageUp: current - 1,
-    ArrowRight: current + 1, PageDown: current + 1,
-    Home: 0, End: slides.length - 1
-  };
-  if (!Object.hasOwn(destinations, event.key)) return;
-  event.preventDefault();
-  navigate(destinations[event.key], true);
+  if (['ArrowLeft', 'PageUp', 'ArrowRight', 'PageDown'].includes(event.key)) {
+    event.preventDefault();
+    move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1, true);
+  } else if (event.key === 'Home' || event.key === 'End') {
+    event.preventDefault();
+    navigate(event.key === 'Home' ? 0 : slides.length - 1, true);
+  }
 });
 
 const documentRoot = document.documentElement;
