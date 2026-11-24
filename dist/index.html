@@ -6,8 +6,8 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=weekly-focus">
-  <script src="slides.js?v=weekly-focus" defer></script>
+  <link rel="stylesheet" href="slides.css?v=cover-story">
+  <script src="slides.js?v=cover-story" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -38,16 +38,41 @@
 
     <div class="deck" id="deck" aria-label="年度自評簡報">
       <section class="slide cover" id="cover" aria-labelledby="cover-title">
-        <div class="cover-brand"><span class="sr-only">AI × YOU 打造個人高效工作新模式</span></div>
+        <div class="cover-brand">
+          <span class="sr-only">AI × YOU 打造個人高效工作新模式</span>
+          <div class="cover-moment" data-reveal-from="1" hidden>
+            <div class="cover-join" data-reveal-from="3" aria-hidden="true" hidden></div>
+            <div class="cover-beat cover-ai" data-reveal-from="1" hidden>
+              <span>AI</span><strong>AI 協助準備</strong>
+            </div>
+            <div class="cover-beat cover-you" data-reveal-from="2" hidden>
+              <span>YOU</span><strong>我執行與驗證</strong>
+            </div>
+            <div class="cover-beat cover-outcome" data-reveal-from="3" hidden>
+              <span>AI × YOU</span><strong>交付成果</strong>
+            </div>
+          </div>
+        </div>
         <div class="cover-caption">
           <div>
             <p class="eyebrow">2026 PERSONAL REVIEW　·　1 月至 11 月 23 日</p>
             <h1 id="cover-title" tabindex="-1">我的 2026 年度工作回顧</h1>
-            <p class="cover-lede">從 N-APP 改版與 ISO 27001 取證，到 N-Ticket 獨立銷售提案。</p>
           </div>
-          <p class="presenter">Gimmy <span>·</span> N-Partner</p>
+          <div class="cover-actions">
+            <p class="presenter">Gimmy <span>·</span> N-Partner</p>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">揭曉 AI 協助準備</button>
+              <span class="reveal-count" aria-hidden="true">0 / 3</span>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
+          </div>
         </div>
-        <template class="speaker-script"><p>大家好，我是 Gimmy。今天回顧今年的三件事：我如何並行推進 N-APP、N-Ticket 和 ISO 工作，AI 幫我做到哪一步，以及 N-Ticket 如何從內部使用走到獨立開賣。</p></template>
+        <template class="speaker-script">
+          <p><strong>開場</strong>　大家好，我是 Gimmy。這次的主題是 AI × You。我想先用三個畫面說明，AI 怎麼進到我的工作流程。</p>
+          <p><strong>第一下・AI 協助準備</strong>　我用 AI 幫忙起草腳本、盤點風險，先把要驗證的項目列出來。</p>
+          <p><strong>第二下・我執行與驗證</strong>　我負責定範圍、執行和核對結果。等一下會用 N-Ticket 隔離預演，說明這個分工。</p>
+          <p><strong>第三下・交付成果</strong>　兩邊接起來，才有可驗證的交付。接下來我會先回顧去年的目標和今年的成果，再講 AI 的實際貢獻，最後帶到 N-Ticket 的首發計畫。</p>
+        </template>
       </section>
 
       <section class="slide paper visual-slide" id="agenda" aria-labelledby="agenda-title">
@@ -70,10 +95,10 @@
       <section class="slide paper visual-slide" id="kickoff-follow-up" aria-labelledby="kickoff-follow-up-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">去年目標 · N-APP 改版</p>
+            <p class="eyebrow">過去回顧 · N-APP 改版</p>
             <h2 id="kickoff-follow-up-title" tabindex="-1">N-APP 完成雙平台上傳驗證</h2>
           </header>
-          <div class="key-cards visual-flow"><article><p class="card-label">年初</p><h3>登入／登出整合</h3></article><article><p class="card-label">7.2.0</p><h3>Android ＋ iOS</h3><p>建置、簽章與上傳驗證</p></article><article><p class="card-label">後端交付</p><h3>3 張推播資料表</h3><p>提供 DBA 建表 SQL</p></article></div><p class="slide-takeaway">公開上架與正式推播啟用待確認。</p>
+          <div class="key-cards visual-flow"><article><p class="card-label">去年承諾</p><h3>N-APP 改版</h3><p>改版與相容性</p></article><article><p class="card-label">今年驗證 · 7.2.0</p><h3>Android ＋ iOS</h3><p>建置・簽章・上傳</p></article><article><p class="card-label">今年交付</p><h3>3 張推播資料表</h3><p>建表 SQL 交付 DBA</p></article></div><p class="slide-takeaway">公開上架與正式推播啟用待確認。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><article class="ai-case">
               <header><h3>N-APP 改版與相容性</h3></header>
               <dl>
@@ -90,10 +115,10 @@
       <section class="slide paper visual-slide" id="iso-goal" aria-labelledby="iso-goal-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">去年目標 · ISO 27001 認證</p>
+            <p class="eyebrow">過去回顧 · ISO 27001 認證</p>
             <h2 id="iso-goal-title" tabindex="-1">11/11 取得 ISO 27001 證書</h2>
           </header>
-          <div class="key-cards visual-flow"><article><p class="card-label">我的工作</p><h3>資安內訓</h3><p>主講 7/16 資安意識訓練</p></article><article><p class="card-label">系統交付</p><h3>文件與簽核</h3><p>參與 N-Ticket 6.69 功能交付</p></article><article><p class="card-label">稽核準備</p><h3>10 場・18 份</h3><p>會議及檔案完成歸檔核對</p></article></div><p class="slide-takeaway">公司於 2026/11/11 取得 ISO/IEC 27001:2022 證書。</p>
+          <div class="key-cards visual-flow"><article><p class="card-label">去年承諾</p><h3>取證與系統化</h3><p>ISMS 文件與簽核</p></article><article><p class="card-label">今年落地</p><h3>內訓・文件・簽核</h3><p>7/16 主講・N-Ticket 6.69</p></article><article><p class="card-label">今年稽核準備</p><h3>10 場・18 份</h3><p>會議與檔案歸檔核對</p></article></div><p class="slide-takeaway">公司於 2026/11/11 取得 ISO/IEC 27001:2022 證書。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><article class="ai-case">
               <header><h3>ISO 27001 認證與 ISMS 系統化</h3></header>
               <dl>
@@ -112,7 +137,7 @@
         <div class="slide-content">
           <header class="slide-header gantt-reveal-header">
             <div>
-              <p class="eyebrow"><span class="annual-overview" data-reveal-until="1">2026 年度 · 月度甘特圖</span><span class="weekly-focus" data-reveal-from="1" hidden>2026 · 11/9–11/13</span></p>
+              <p class="eyebrow"><span class="annual-overview" data-reveal-until="1">過去回顧 · 2026 月度甘特圖</span><span class="weekly-focus" data-reveal-from="1" hidden>過去回顧 · 11/9–11/13</span></p>
               <h2 id="annual-gantt-title" tabindex="-1"><span class="annual-overview" data-reveal-until="1">一年裡，四條主線怎麼並行</span><span class="weekly-focus" data-reveal-from="1" hidden>同一週，三條工作線</span></h2>
             </div>
             <div class="reveal-controls">
@@ -175,7 +200,7 @@
       <section class="slide paper visual-slide" id="annual-gantt-details" aria-labelledby="annual-gantt-details-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">2026 年度 · 甘特圖細節</p>
+            <p class="eyebrow">過去回顧 · 2026 甘特圖細節</p>
             <h2 id="annual-gantt-details-title" tabindex="-1">哪些工作在同一期間推進？</h2>
           </header>
           <div class="key-cards key-cards-four">
@@ -193,7 +218,7 @@
       <section class="slide paper visual-slide" id="timeline" aria-labelledby="timeline-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">11/9–11/13 · 交付、升級與稽核</p>
+            <p class="eyebrow">過去回顧 · 11/9–11/13</p>
             <h2 id="timeline-title" tabindex="-1">同一週有三條工作線並行</h2>
           </header>
           <p class="scroll-hint">左右滑動查看完整五天紀錄</p>

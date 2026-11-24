@@ -3,6 +3,8 @@ const chapterLinks = [...document.querySelectorAll('.chapters a')];
 const chapterStarts = chapterLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
 const storyLinks = [...document.querySelectorAll('.storyline a')];
 const storyStarts = storyLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
+const storyNames = ['past', 'present', 'future'];
+const presentation = document.querySelector('.presentation');
 const slidePicker = document.querySelector('#slide-picker');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
@@ -14,6 +16,14 @@ const speakerDialog = document.querySelector('#speaker-dialog');
 const speakerSlideTitle = document.querySelector('#speaker-slide-title');
 const speakerContent = document.querySelector('#speaker-dialog-content');
 const revealSequences = {
+  cover: {
+    steps: [
+      ['揭曉 AI 協助準備', 'AI 協助準備'],
+      ['揭曉我執行與驗證', '我執行與驗證'],
+      ['會合成為交付成果', 'AI 與我會合，帶出交付成果']
+    ],
+    done: '進入簡報路線圖'
+  },
   'annual-gantt': {
     steps: [
       ['聚焦 11/9–11/13', '已聚焦 11 月 9 日至 13 日'],
@@ -48,6 +58,7 @@ function renderReveal() {
   slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? done;
   next.textContent = revealed < steps.length ? '下一步' : '下一頁';
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
+  previous.disabled = current === 0 && revealed === 0;
 }
 
 function showSlide(focusHeading = false) {
@@ -60,6 +71,7 @@ function showSlide(focusHeading = false) {
   });
   const chapter = Math.max(0, chapterStarts.findLastIndex(start => start <= current));
   const story = Math.max(0, storyStarts.findLastIndex(start => start <= current));
+  presentation.dataset.story = storyNames[story];
   storyLinks.forEach((link, index) => {
     if (index === story) link.setAttribute('aria-current', 'step');
     else link.removeAttribute('aria-current');
