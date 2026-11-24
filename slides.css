@@ -309,15 +309,24 @@ h3 { font-size: 1.22rem; }
 .visual-flow article + article::before { display: none; }
 .workflow-reveal .reveal-step { min-height: 172px; background: #f7f7fb; border-color: #dfdeea; }
 .workflow-reveal .reveal-step::after { background: #a6a1b7; box-shadow: 0 0 0 1px #a6a1b7; }
-.workflow-reveal .reveal-step.is-revealed { background: #f0eafa; border-color: #825dbd; }
-.workflow-reveal .reveal-step.is-revealed::after { background: #825dbd; box-shadow: 0 0 0 1px #825dbd; }
-.workflow-reveal .reveal-result.is-revealed { background: #e5f2ed; border-color: #43836b; }
+.workflow-reveal .reveal-step:has(.reveal-detail:not([hidden])) { background: #f0eafa; border-color: #825dbd; }
+.workflow-reveal .reveal-step:has(.reveal-detail:not([hidden]))::after { background: #825dbd; box-shadow: 0 0 0 1px #825dbd; }
+.workflow-reveal .reveal-result:has(.reveal-detail:not([hidden])) { background: #e5f2ed; border-color: #43836b; }
 .reveal-result .reveal-detail h3 { margin: 0; color: #176348; }
 .reveal-result strong { font-size: clamp(2.4rem, 5.2vw, 4.7rem); font-variant-numeric: tabular-nums; }
 .reveal-controls { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
 .reveal-controls button { padding: 7px 14px; color: #fff; background: var(--purple); border: 1px solid var(--purple); border-radius: 6px; }
 .reveal-controls button:hover { background: #452585; }
-#reveal-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.reveal-count { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gantt-reveal-header { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+.gantt-reveal-header .reveal-controls { flex-shrink: 0; margin: 0 0 3px; }
+.weekly-focus-table { min-width: 625px; }
+.weekly-focus-table th:first-child { width: 18%; }
+.weekly-focus-table tbody tr { height: clamp(61px, 9vh, 92px); }
+.weekly-focus-table tr[hidden] { display: table-row; visibility: hidden; }
+.weekly-focus-table td span { font-size: 1rem; }
+.weekly-focus-table:has(.weekly-milestone:not([hidden])) .certification-day { color: #176348; background: #d9eee3; }
+.weekly-milestone:not([hidden]) { display: block; border: 2px solid #47836e; border-radius: 5px; padding: 6px; background: #d9eee3; color: #176348; }
 .duration-bars { gap: 18px; }
 .duration-bars dd { padding-right: 6rem; }
 .duration-bars dd span { height: clamp(21px, 4vh, 38px); }
@@ -392,6 +401,9 @@ h3 { font-size: 1.22rem; }
   .slide[data-active] .gantt-bar { animation: chart-enter 260ms ease-out 75ms both; }
   .reveal-detail:not([hidden]) { animation: slide-enter 250ms ease-out both; }
   .reveal-result .reveal-detail:not([hidden]) { animation-duration: 380ms; }
+  .weekly-focus:not([hidden]) .weekly-focus-table,
+  .weekly-focus-table tbody tr:not([hidden]) > *,
+  .weekly-milestone:not([hidden]) { animation: slide-enter 240ms ease-out both; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chapters a[aria-current="location"]::after { transition: none; }
@@ -438,6 +450,7 @@ h3 { font-size: 1.22rem; }
   .visual-flow { padding-top: 0; }
   .visual-flow::before, .visual-flow article::after { display: none; }
   .workflow-reveal .reveal-step { min-height: 116px; }
+  .gantt-reveal-header { align-items: start; flex-direction: column; }
   .workflow, .impact, .milestones, .milestones.second-half, .ai-cases { grid-template-columns: 1fr; gap: 9px; margin-top: 21px; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .metrics div { min-height: 92px; }
@@ -480,5 +493,8 @@ h3 { font-size: 1.22rem; }
   .slide-content { overflow: visible; }
   .reveal-detail[hidden] { display: block; }
   .reveal-controls { display: none; }
+  div.annual-overview[hidden] { display: block; }
+  span.annual-overview[hidden] { display: inline; }
+  .weekly-focus { display: none; }
   .timeline { min-width: 0; }
 }

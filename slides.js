@@ -13,23 +13,40 @@ const speakerButton = document.querySelector('#speaker-notes');
 const speakerDialog = document.querySelector('#speaker-dialog');
 const speakerSlideTitle = document.querySelector('#speaker-slide-title');
 const speakerContent = document.querySelector('#speaker-dialog-content');
-const revealSlide = document.querySelector('#workflow');
-const revealDetails = [...revealSlide.querySelectorAll('.reveal-detail')];
-const revealNext = document.querySelector('#reveal-next');
-const revealCount = document.querySelector('#reveal-count');
-const revealStatus = document.querySelector('#reveal-status');
-const revealLabels = ['揭曉 AI 的協助', '揭曉我如何驗證', '揭曉測試結果', '查看驗證明細'];
+const revealSequences = {
+  'annual-gantt': {
+    steps: [
+      ['聚焦 11/9–11/13', '已聚焦 11 月 9 日至 13 日'],
+      ['亮起功能交付', '功能交付'],
+      ['亮起升級準備', '升級準備'],
+      ['亮起 ISO 稽核', 'ISO 稽核'],
+      ['標出 11/11 取證', '11 月 11 日取得 ISO 27001 證書']
+    ],
+    done: '查看年度細節'
+  },
+  workflow: {
+    steps: [
+      ['揭曉 AI 的協助', 'AI 協助起草盤點腳本'],
+      ['揭曉我如何驗證', '我執行隔離還原並核對輸出'],
+      ['揭曉測試結果', '171 項腳本測試通過']
+    ],
+    done: '查看驗證明細'
+  }
+};
 let current = 0;
 let revealed = 0;
+let activeReveal;
 
 function renderReveal() {
-  revealDetails.forEach((detail, index) => {
-    detail.hidden = index >= revealed;
-    detail.closest('.reveal-step').classList.toggle('is-revealed', index < revealed);
-  });
-  revealCount.textContent = `${revealed} / ${revealDetails.length}`;
-  revealNext.textContent = revealLabels[revealed];
-  next.textContent = revealed < revealDetails.length ? '下一步' : '下一頁';
+  const { steps, done } = activeReveal;
+  const slide = slides[current];
+  for (const item of slide.querySelectorAll('[data-reveal-from], [data-reveal-until]')) {
+    item.hidden = revealed < Number(item.dataset.revealFrom ?? 0)
+      || revealed >= Number(item.dataset.revealUntil ?? Infinity);
+  }
+  slide.querySelector('.reveal-count').textContent = `${revealed} / ${steps.length}`;
+  slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? done;
+  next.textContent = revealed < steps.length ? '下一步' : '下一頁';
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
 }
 
@@ -62,8 +79,9 @@ function showSlide(focusHeading = false) {
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
   revealed = 0;
-  revealStatus.textContent = '';
-  if (slides[current] === revealSlide) {
+  activeReveal = revealSequences[slides[current].id];
+  if (activeReveal) {
+    slides[current].querySelector('.reveal-status').textContent = '';
     renderReveal();
   } else {
     previous.textContent = '上一頁';
@@ -84,12 +102,14 @@ function navigate(index, focusHeading = false) {
 }
 
 function move(direction, focusHeading = false) {
-  if (slides[current] === revealSlide) {
+  if (activeReveal) {
+    const { steps } = activeReveal;
     const step = revealed + direction;
-    if (step >= 0 && step <= revealDetails.length) {
+    if (step >= 0 && step <= steps.length) {
       revealed = step;
       renderReveal();
-      revealStatus.textContent = direction > 0 ? revealDetails[revealed - 1].innerText : `已揭曉 ${revealed} / ${revealDetails.length}`;
+      slides[current].querySelector('.reveal-status').textContent =
+        direction > 0 ? steps[revealed - 1][1] : `已揭曉 ${revealed} / ${steps.length}`;
       return;
     }
   }
@@ -98,7 +118,9 @@ function move(direction, focusHeading = false) {
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
-revealNext.addEventListener('click', () => move(1, true));
+for (const button of document.querySelectorAll('.reveal-next')) {
+  button.addEventListener('click', () => move(1, true));
+}
 for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -131,7 +153,7 @@ speakerButton.addEventListener('click', () => {
   const slide = slides[current];
   const script = slide.querySelector('.speaker-script');
   const reference = slide.querySelector('.speaker-reference');
-  speakerSlideTitle.textContent = `${current + 1} / ${slides.length} · ${slide.querySelector('h1, h2').textContent}`;
+  speakerSlideTitle.textContent = `${current + 1} / ${slides.length} · ${slide.querySelector('h1, h2').innerText}`;
   speakerContent.replaceChildren(script.content.cloneNode(true));
   if (reference) speakerContent.append(reference.content.cloneNode(true));
   speakerDialog.showModal();
