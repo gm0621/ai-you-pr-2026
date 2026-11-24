@@ -5,6 +5,7 @@ const slidePicker = document.querySelector('#slide-picker');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
 const progress = document.querySelector('#progress');
+const chapterProgress = document.querySelector('#chapter-progress');
 const fullscreen = document.querySelector('#fullscreen');
 let current = 0;
 
@@ -13,16 +14,26 @@ function showSlide(focusHeading = false) {
   current = Math.max(0, index);
   slides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== current;
+    slide.toggleAttribute('data-active', slideIndex === current);
   });
   const chapter = Math.max(0, chapterStarts.findLastIndex(start => start <= current));
+  const chapterStart = chapter === 0 ? 0 : chapterStarts[chapter];
+  const chapterTotal = (chapterStarts[chapter + 1] ?? slides.length) - chapterStart;
+  const chapterPage = current - chapterStart + 1;
   chapterLinks.forEach((link, linkIndex) => {
-    if (linkIndex === chapter) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+    if (linkIndex === chapter) {
+      link.setAttribute('aria-current', 'location');
+      link.style.setProperty('--chapter-progress', `${chapterPage / chapterTotal * 100}%`);
+    } else {
+      link.removeAttribute('aria-current');
+    }
   });
   slidePicker.value = slides[current].id;
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
   progress.textContent = (current + 1) + ' / ' + slides.length;
+  progress.setAttribute('aria-label', `${chapterLinks[chapter].textContent}，本章第 ${chapterPage} 頁，共 ${chapterTotal} 頁。全簡報第 ${current + 1} 頁，共 ${slides.length} 頁。`);
+  chapterProgress.textContent = `本章 ${chapterPage} / ${chapterTotal}`;
   if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
 }
 
@@ -36,11 +47,13 @@ function navigate(index, focusHeading = false) {
 
 previous.addEventListener('click', () => navigate(current - 1));
 next.addEventListener('click', () => navigate(current + 1));
-chapterLinks.forEach((link, index) => link.addEventListener('click', event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  navigate(chapterStarts[index], true);
-}));
+for (const link of document.querySelectorAll('.chapters a, .agenda-list a')) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(slides.findIndex(slide => '#' + slide.id === link.hash), true);
+  });
+}
 slidePicker.addEventListener('change', () => {
   navigate(slides.findIndex(slide => slide.id === slidePicker.value), true);
 });

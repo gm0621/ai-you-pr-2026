@@ -209,6 +209,20 @@ h3 { font-size: 1.22rem; }
 .key-flow article + article { position: relative; }
 .key-flow article + article::before { content: ""; position: absolute; inset-block-start: 31px; left: -12px; width: 12px; border-top: 2px solid #9686b8; }
 .slide-takeaway { margin-top: 16px; color: var(--navy); font-weight: 650; }
+.agenda-list { list-style: none; padding: 0; margin: clamp(16px, 3vh, 32px) 0 0; max-width: 1040px; border-top: 1px solid var(--line); }
+.agenda-list li { border-bottom: 1px solid var(--line); }
+.agenda-list a {
+  display: grid;
+  grid-template-columns: minmax(9rem, 24%) 1fr;
+  align-items: baseline;
+  gap: 4px 18px;
+  padding: clamp(8px, 1.75vh, 19px) 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.agenda-list strong { color: var(--purple); font-size: clamp(1rem, 2vw, 1.35rem); }
+.agenda-list a:hover { background: #f0eafa; }
+.agenda-list a:hover strong { text-decoration: underline; }
 .slide-notes { margin-top: 17px; font-size: .875rem; color: var(--muted); }
 .slide-notes summary { width: fit-content; cursor: pointer; color: var(--purple); }
 .slide-notes-body { margin-top: 9px; padding: 6px 14px 14px; border-left: 2px solid var(--line); }
@@ -224,10 +238,44 @@ h3 { font-size: 1.22rem; }
 .chapters ol { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
 .chapters a { display: block; padding: 5px 11px; color: var(--muted); font-size: .875rem; font-weight: 650; border-radius: 5px; text-decoration: none; }
 .chapters a:hover { color: var(--navy); text-decoration: underline; }
-.chapters a[aria-current="location"] { color: white; background: var(--navy); }
+.chapters a[aria-current="location"] { position: relative; overflow: hidden; color: white; background: var(--navy); }
+.chapters a[aria-current="location"]::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 0 0;
+  width: var(--chapter-progress, 0%);
+  height: 3px;
+  background: #c6aef7;
+  transition: width 220ms ease-out;
+}
 #slide-picker { min-width: 0; max-width: 100%; padding: 5px; border: 1px solid #cbd3e2; border-radius: 5px; background: #fff; color: var(--navy); font: inherit; font-size: .875rem; }
-#progress { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chapter-progress { color: var(--purple); font-size: .875rem; font-weight: 650; white-space: nowrap; }
+#progress { min-inline-size: 7ch; font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+@keyframes slide-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes chart-enter {
+  from { opacity: 0; clip-path: inset(0 70% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .slide[data-active] :is(.slide-header, .cover-caption) {
+    animation: slide-enter 200ms ease-out both;
+  }
+  .slide[data-active] :is(.key-cards > article, .metrics > div, .feature-bars > div, .agenda-list > li) {
+    animation: slide-enter 220ms ease-out both;
+    animation-delay: var(--enter-delay, 50ms);
+  }
+  .slide[data-active] :is(.key-cards > article, .metrics > div, .feature-bars > div, .agenda-list > li):nth-child(2) { --enter-delay: 90ms; }
+  .slide[data-active] :is(.key-cards > article, .metrics > div, .feature-bars > div, .agenda-list > li):nth-child(3) { --enter-delay: 130ms; }
+  .slide[data-active] :is(.key-cards > article, .metrics > div, .feature-bars > div, .agenda-list > li):nth-child(n+4) { --enter-delay: 170ms; }
+  .slide[data-active] .gantt-bar { animation: chart-enter 260ms ease-out 75ms both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapters a[aria-current="location"]::after { transition: none; }
+}
 :is(:fullscreen, .presentation-fullscreen) .presentation {
   width: min(1840px, calc(100% - 32px));
   height: 100dvh;
@@ -267,12 +315,14 @@ h3 { font-size: 1.22rem; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .metrics div { min-height: 92px; }
   .chapters a { padding-inline: 6px; }
+  .chapter-progress { display: none; }
   .navigation { flex-wrap: wrap; gap: 3px; }
 }
 @media (max-width: 420px) {
   .toolbar button { padding-inline: 7px; }
   .label { gap: 8px; }
   .key-cards, .key-cards-two, .key-cards-four { grid-template-columns: 1fr; }
+  .agenda-list a { grid-template-columns: 1fr; }
 }
 @media print {
   :root { background: white; }
