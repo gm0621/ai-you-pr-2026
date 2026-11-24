@@ -6,8 +6,8 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=full-height-charts-2">
-  <script src="slides.js?v=fullscreen-layout" defer></script>
+  <link rel="stylesheet" href="slides.css?v=chapter-motion">
+  <script src="slides.js?v=chapter-motion" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -18,7 +18,7 @@
 
     <nav class="chapters" aria-label="簡報章節">
       <ol>
-        <li><a href="#kickoff-follow-up" aria-current="location">年度主線</a></li>
+        <li><a href="#agenda" aria-current="location">年度主線</a></li>
         <li><a href="#annual">交付與 OKR</a></li>
         <li><a href="#workflow">AI 與驗證</a></li>
         <li><a href="#nticket-business">產品提案</a></li>
@@ -36,6 +36,22 @@
             <p class="cover-lede">從 N-APP 改版與 ISO 27001 取證，到 N-Ticket 獨立銷售提案。</p>
           </div>
           <p class="presenter">Gimmy <span>·</span> N-Partner</p>
+        </div>
+      </section>
+
+      <section class="slide paper visual-slide" id="agenda" aria-labelledby="agenda-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">簡報路線圖</p>
+            <h2 id="agenda-title" tabindex="-1">從今年交付走到明年首發</h2>
+          </header>
+          <ol class="agenda-list" aria-label="依章節跳轉">
+            <li><a href="#kickoff-follow-up"><strong>年度主線</strong><span>去年訂下的 N-APP 與 ISO 27001，今年推進到哪裡？</span></a></li>
+            <li><a href="#annual"><strong>交付與 OKR</strong><span>同時推進哪些工作，交付了什麼？</span></a></li>
+            <li><a href="#workflow"><strong>AI 與驗證</strong><span>AI 幫了哪一步，哪些結果有實測？</span></a></li>
+            <li><a href="#nticket-business"><strong>產品提案</strong><span>如何把 ISO 經驗轉成 N-Ticket 獨立首發計畫？</span></a></li>
+            <li><a href="#executive-summary"><strong>年度總結</strong><span>用三個重點回顧成果與下一步。</span></a></li>
+          </ol>
         </div>
       </section>
 
@@ -677,6 +693,7 @@
         <select id="slide-picker" aria-label="選擇投影片">
           <optgroup label="年度主線">
             <option value="cover">開場</option>
+            <option value="agenda">簡報路線圖</option>
             <option value="kickoff-follow-up">N-APP 改版成果</option>
             <option value="iso-goal">ISO 27001 取證</option>
             <option value="annual-gantt">月度甘特圖</option>
@@ -713,7 +730,8 @@
             <option value="executive-summary">給主管的三個重點</option>
           </optgroup>
         </select>
-        <output id="progress" aria-live="polite">1 / 27</output>
+        <span id="chapter-progress" class="chapter-progress" aria-hidden="true"></span>
+        <output id="progress" aria-live="polite">1 / 28</output>
       </div>
       <button type="button" id="next">下一頁</button>
     </nav>
