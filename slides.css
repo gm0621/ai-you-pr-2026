@@ -26,6 +26,7 @@ button { font: inherit; cursor: pointer; }
 }
 .toolbar, .controls, .label, .navigation { display: flex; align-items: center; }
 .toolbar { justify-content: space-between; gap: 16px; min-height: 38px; margin-bottom: 12px; }
+.toolbar-actions { display: flex; gap: 7px; flex-shrink: 0; }
 .label { gap: 14px; font-size: .875rem; color: var(--muted); }
 .label b { color: var(--navy); letter-spacing: .07em; }
 .toolbar button, .controls button { border: 1px solid #cbd3e2; border-radius: 7px; padding: 6px 13px; color: var(--navy); background: #fff; white-space: nowrap; }
@@ -259,7 +260,50 @@ h3 { font-size: 1.22rem; }
 .agenda-point { margin-bottom: 5px; color: var(--purple); font-size: clamp(1.05rem, 2.1vw, 2rem); font-weight: 750; }
 .agenda-list a:hover { box-shadow: inset 0 0 0 2px #a68cdb; }
 .agenda-list a:hover strong { text-decoration: underline; }
-.speaker-notes .slide-notes-body p + p { margin-top: 6px; }
+.visual-flow { position: relative; padding-top: 24px; }
+.visual-flow::before {
+  content: "";
+  position: absolute;
+  inset: 8px 13% auto;
+  height: 3px;
+  background: #d1c5ee;
+}
+.visual-flow article { position: relative; }
+.visual-flow article::after {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #825dbd;
+  box-shadow: 0 0 0 1px #825dbd;
+}
+.visual-flow article + article::before { display: none; }
+.duration-bars { gap: 18px; }
+.duration-bars dd { padding-right: 6rem; }
+.duration-bars dd span { height: clamp(21px, 4vh, 38px); }
+.duration-bars dd b { font-size: clamp(1rem, 2.2vw, 1.8rem); white-space: nowrap; }
+#speaker-dialog {
+  width: min(680px, calc(100% - 32px));
+  max-height: min(82dvh, 760px);
+  padding: clamp(17px, 3vw, 30px);
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--purple);
+  border-radius: 10px;
+  box-shadow: 0 16px 48px #101c3d50;
+}
+#speaker-dialog::backdrop { background: #101c3d99; }
+.speaker-dialog-header { display: flex; justify-content: space-between; align-items: start; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 13px; }
+.speaker-dialog-header h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.speaker-dialog-header button { padding: 4px 12px; color: var(--navy); border: 1px solid #cbd3e2; background: white; border-radius: 6px; white-space: nowrap; }
+#speaker-slide-title { color: var(--muted); font-size: .875rem; margin-top: 5px; }
+#speaker-dialog-content { margin-top: 14px; font-size: 1.0625rem; }
+#speaker-dialog-content .slide-notes-body { overflow-x: auto; }
 .slide-notes { margin-top: 17px; font-size: .875rem; color: var(--muted); }
 .slide-notes summary { width: fit-content; cursor: pointer; color: var(--purple); }
 .slide-notes-body { margin-top: 9px; padding: 6px 14px 14px; border-left: 2px solid var(--line); }
@@ -348,6 +392,8 @@ h3 { font-size: 1.22rem; }
   .product-gantt-conditions { grid-template-columns: 1fr; gap: 8px; }
   .key-cards, .key-cards-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .key-flow article + article::before { display: none; }
+  .visual-flow { padding-top: 0; }
+  .visual-flow::before, .visual-flow article::after { display: none; }
   .workflow, .impact, .milestones, .milestones.second-half, .ai-cases { grid-template-columns: 1fr; gap: 9px; margin-top: 21px; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .metrics div { min-height: 92px; }
@@ -371,12 +417,17 @@ h3 { font-size: 1.22rem; }
 @media (max-width: 420px) {
   .toolbar button { padding-inline: 7px; }
   .label { gap: 8px; }
+  .toolbar { gap: 7px; }
+  .toolbar .label { flex-direction: column; align-items: start; gap: 1px; }
+  .toolbar .label span { font-size: .75rem; }
+  .toolbar-actions { gap: 5px; }
+  .toolbar-actions button { font-size: .875rem; }
   .key-cards, .key-cards-two, .key-cards-four { grid-template-columns: 1fr; }
 }
 @media print {
   :root { background: white; }
   .presentation { display: block; width: 100%; height: auto; min-height: 0; padding: 0; }
-  .toolbar, .chapters, .controls, .scroll-hint, .slide-notes { display: none; }
+  .toolbar, .chapters, .controls, .scroll-hint, .slide-notes, #speaker-dialog { display: none; }
   .deck { box-shadow: none; overflow: visible; }
   .slide, .slide[hidden] { display: block; break-after: page; height: auto; print-color-adjust: exact; }
   .slide:last-child { break-after: auto; }
