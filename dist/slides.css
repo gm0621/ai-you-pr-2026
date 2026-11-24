@@ -310,6 +310,30 @@ h3 { font-size: 1.22rem; }
 .icon-certificate::after { inset: auto auto 6px 10px; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .icon-checklist::before { inset: 5px 6px; border: 1.5px solid currentColor; border-radius: 2px; }
 .icon-checklist::after { inset: 10px auto auto 9px; width: 8px; height: 5px; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg); }
+.icon-upload::before { inset: 13px 5px 5px; border: 1.5px solid currentColor; border-top: 0; border-radius: 0 0 2px 2px; }
+.icon-upload::after { inset: 5px auto auto 9px; width: 8px; height: 8px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; transform: rotate(45deg); }
+.icon-filter::before { inset: 7px 5px auto; height: 1.5px; background: currentColor; }
+.icon-filter::after { inset: 8px auto auto 8px; width: 10px; height: 10px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.icon-pen::before { inset: 5px auto auto 11px; width: 5px; height: 15px; border: 1.5px solid currentColor; border-radius: 2px 2px 0 0; transform: rotate(40deg); }
+.icon-pen::after { inset: auto 6px 5px; border-top: 1.5px solid currentColor; }
+.icon-restore::before { inset: 6px; border: 1.5px solid currentColor; border-left-color: transparent; border-radius: 50%; }
+.icon-restore::after { inset: 6px auto auto 4px; width: 6px; height: 6px; border: solid currentColor; border-width: 0 0 1.5px 1.5px; }
+.icon-code::before, .icon-code::after { top: 10px; width: 7px; height: 7px; border: solid currentColor; transform: rotate(45deg); }
+.icon-code::before { left: 5px; border-width: 0 0 1.5px 1.5px; }
+.icon-code::after { right: 5px; border-width: 1.5px 1.5px 0 0; }
+.icon-search::before { inset: 5px auto auto 5px; width: 11px; height: 11px; border: 1.5px solid currentColor; border-radius: 50%; }
+.icon-search::after { inset: 15px auto auto 14px; width: 8px; height: 1.5px; background: currentColor; transform: rotate(45deg); transform-origin: left; }
+.icon-image::before { inset: 6px 5px; border: 1.5px solid currentColor; border-radius: 2px; }
+.icon-image::after { inset: 12px 10px auto auto; width: 7px; height: 7px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; transform: rotate(45deg); }
+.icon-modules::before { inset: 5px auto auto 5px; width: 6px; height: 6px; border: 1.5px solid currentColor; border-radius: 1px; }
+.icon-modules::after { inset: 5px 5px 5px auto; width: 6px; border: 1.5px solid currentColor; border-radius: 1px; }
+.icon-modules { background: linear-gradient(currentColor, currentColor) 5px 16px / 8px 1.5px no-repeat, #ffffffbc; }
+.icon-person::before { inset: 5px auto auto 10px; width: 6px; height: 6px; border: 1.5px solid currentColor; border-radius: 50%; }
+.icon-person::after { inset: 14px 6px 5px; border: 1.5px solid currentColor; border-radius: 8px 8px 2px 2px; }
+.icon-clock::before { inset: 5px; border: 1.5px solid currentColor; border-radius: 50%; }
+.icon-clock::after { inset: 9px auto auto 12px; width: 5px; height: 5px; border: solid currentColor; border-width: 0 0 1.5px 1.5px; }
+.icon-package::before { inset: 7px 5px 5px; border: 1.5px solid currentColor; border-radius: 2px; }
+.icon-package::after { inset: 7px 5px auto; height: 4px; border-bottom: 1.5px solid currentColor; }
 .key-numbers h3 { font-size: clamp(1.4rem, 3.1vw, 2.65rem); font-variant-numeric: tabular-nums; }
 .key-flow article + article { position: relative; }
 .key-flow article + article::before { content: ""; position: absolute; inset-block-start: 31px; left: -12px; width: 12px; border-top: 2px solid #9686b8; }
