@@ -147,6 +147,21 @@ h3 { font-size: 1.22rem; }
 .executive-points p { color: var(--muted); }
 .executive-points strong { color: var(--ink); }
 .executive-status { display: flex; flex-wrap: wrap; gap: 8px 25px; padding-top: 13px; margin-top: 22px; border-top: 1px solid var(--line); color: var(--purple); }
+.product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.product-grid article { padding: 14px 16px; border-top: 3px solid #aa91e2; background: #f7f8fc; }
+.product-grid h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.product-grid h3 span, .phase-date { color: var(--purple); font-size: .9rem; font-weight: 750; white-space: nowrap; }
+.product-grid p, .product-phases p { color: var(--muted); margin-top: 5px; }
+.product-scope, .product-phases { margin: 18px 0 0; }
+.product-scope { padding-left: 1.6em; }
+.product-scope li { padding: 6px 0 6px 5px; border-bottom: 1px solid var(--line); }
+.product-scope li::marker { color: var(--purple); font-weight: 750; }
+.product-phases { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.product-phases li { display: grid; grid-template-columns: 8.2rem 1fr; gap: 4px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.product-phases h3 { font-size: 1.05rem; }
+.product-phases p { margin-top: 2px; }
+.product-note { margin-top: 13px; color: var(--muted); font-size: .875rem; }
+.product-note a { color: var(--purple); white-space: nowrap; margin-left: .4em; }
 .controls { margin-top: 13px; justify-content: space-between; gap: 8px; }
 .navigation { gap: 13px; justify-content: center; flex-wrap: wrap; }
 .jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; list-style: none; padding: 0; margin: 0; }
@@ -170,6 +185,7 @@ h3 { font-size: 1.22rem; }
   .paper::after { background-size: max(610px, 100%) auto; }
   .estimate-grid { grid-template-columns: 1fr; gap: 18px; }
   .executive-points { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
+  .product-grid, .product-phases li { grid-template-columns: 1fr; }
   .workflow, .impact, .milestones, .milestones.second-half, .ai-cases { grid-template-columns: 1fr; gap: 9px; margin-top: 21px; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .metrics div { min-height: 92px; }

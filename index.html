@@ -420,6 +420,78 @@
           </div>
         </div>
       </section>
+      <section class="slide paper" id="nticket-completed" aria-labelledby="nticket-completed-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">N-Ticket 產品化 · 現有功能</p>
+            <h2 id="nticket-completed-title" tabindex="-1">已完成開發的 35 項功能</h2>
+            <p>六個範圍納入新 kernel 獨立版的回歸驗收。</p>
+          </header>
+          <div class="product-grid">
+            <article>
+              <h3>場景與工作入口 <span>5 項</span></h3>
+              <p>場景／分類導覽、組織優先設定工作台、我的待辦、個人列表欄位、複製為新工單。</p>
+            </article>
+            <article>
+              <h3>ISO 文件管理 <span>10 項</span></h3>
+              <p>文件一覽與版本歷程、建檔／改版精靈、三方簽名、分階核准人、取消申請、退回原因、組織內文件編號管理、文件類型維護、PDF 預覽與浮水印、ISO 文件 API。</p>
+            </article>
+            <article>
+              <h3>ISO 執行紀錄 <span>5 項</span></h3>
+              <p>多檔上傳與逐檔日期版本、作廢／恢復、紀錄機密等級、指定閱覽人、PPTX／掃描報告等格式支援。</p>
+            </article>
+            <article>
+              <h3>流程管理 <span>4 項</span></h3>
+              <p>流程中心與流程圖、表格直接選處理人、流程版本草稿／啟用、版本比較與檢查。</p>
+            </article>
+            <article>
+              <h3>角色與權限 <span>6 項</span></h3>
+              <p>場景等級、分類可見範圍、共用設定授權與說明、組織成員維護授權、多角色與個別權限編輯、角色名單與人員設定跳轉。</p>
+            </article>
+            <article>
+              <h3>欄位與表單維護 <span>5 項</span></h3>
+              <p>固定欄位總表與原值、場景欄位、分類欄位、依場景授權欄位維護、新舊工單表單版本隔離（含 ISO）。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide paper" id="nticket-scope" aria-labelledby="nticket-scope-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">N-Ticket 產品化 · 首發範圍</p>
+            <h2 id="nticket-scope-title" tabindex="-1">獨立開賣前的 7 項工作</h2>
+            <p>首發採用新 kernel，支援獨立部署與 N-Cloud 納管。</p>
+          </header>
+          <ol class="product-scope">
+            <li><strong>N-Cloud 納管</strong>　比照 N-Reporter 註冊至 N-Cloud，驗證裝置上線後可在 N-Cloud 查到狀態。</li>
+            <li><strong>獨立運行</strong>　與 Alan 確認要停用的 N-Reporter 功能和必須保留的服務，驗證停用後的功能與資源用量。</li>
+            <li><strong>登入入口</strong>　主入口從 <code>www_ticket</code> 改為 <code>www</code>，驗證登入、登出與登入後導頁。</li>
+            <li><strong>4 TB 磁區</strong>　無 NFS 時，圖像伺服器使用 Cassandra 磁區的做法待 Alan 驗證。有 NFS 時驗證掛載讀寫。ISO 文件類寫入 DB，驗證儲存與還原。</li>
+            <li><strong>管理設定</strong>　新增設定介面並呼叫 N-Reporter 原有功能，涵蓋 firmware／kernel 升級、SMTP、DB 設定檔／備份／回復／Purge 和憑證管理。</li>
+            <li><strong>PHP 8</strong>　在新 kernel 映像驗證 PHP 8 相容性，回歸既有 35 項功能與新接入的管理功能。</li>
+            <li><strong>使用者手冊</strong>　涵蓋部署、登入、N-Cloud 註冊、日常維運與常見問題，依候選版實測校對。</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="slide paper" id="product-roadmap" aria-labelledby="product-roadmap-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">N-Ticket 產品化 · 提案時程</p>
+            <h2 id="product-roadmap-title" tabindex="-1">1 月底完成功能，2 月下旬完成開賣驗收</h2>
+            <p>以 2026/11/30 啟動估算。需安排 1 位工程師專責開發，並有 Alan、N-Cloud 窗口與測試人員配合。</p>
+          </header>
+          <ol class="product-phases">
+            <li><span class="phase-date">12/1–12/11</span><div><h3>定案與盤點</h3><p>確認新 kernel 版本與測試映像、N-Cloud 納管規格、停用清單和 4 TB 磁區設計。用樣機驗證有／無 NFS 的路徑。</p></div></li>
+            <li><span class="phase-date">12/14–1/8</span><div><h3>整合獨立版</h3><p>接通 N-Cloud 註冊、切換登入入口、調整保留服務並整合儲存。同步盤點 PHP 8 相容性。</p></div></li>
+            <li><span class="phase-date">1/11–1/29</span><div><h3>完成功能與候選版</h3><p>完成管理設定與 PHP 8 修正，通過功能自測並交付測試映像。同步撰寫使用者手冊。</p></div></li>
+            <li><span class="phase-date">2027 年 2 月</span><div><h3>整機驗收與上市準備</h3><p>驗收 35 項既有功能與首發範圍，演練安裝、升級回復及 DB 備份還原，交付正式映像及手冊。阻擋開賣的缺陷關閉且驗收簽核後，即可獨立開賣。</p></div></li>
+          </ol>
+          <p class="product-note">先在 12/11 確認人力、測試環境與技術方案，再更新日期。若規格延後或既有維運占用開發人力，需重估交付日。<a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">11/24 升級預演紀錄</a></p>
+        </div>
+      </section>
+
       <section class="slide paper" id="executive-summary" aria-labelledby="executive-summary-title">
         <div class="slide-content">
           <header class="slide-header">
@@ -468,9 +540,12 @@
           <li><a href="#delivery">交付成果</a></li>
           <li><a href="#no-ai-estimate">無 AI 估算</a></li>
           <li><a href="#impact">效率衡量</a></li>
+          <li><a href="#nticket-completed">已完成 35 項</a></li>
+          <li><a href="#nticket-scope">首發範圍</a></li>
+          <li><a href="#product-roadmap">產品化時程</a></li>
           <li><a href="#executive-summary">年度總結</a></li>
         </ol>
-        <output id="progress" aria-live="polite">1 / 15</output>
+        <output id="progress" aria-live="polite">1 / 18</output>
       </div>
       <button type="button" id="next">下一頁</button>
     </nav>
