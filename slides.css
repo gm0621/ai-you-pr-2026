@@ -162,6 +162,12 @@ h3 { font-size: 1.22rem; }
 .product-phases p { margin-top: 2px; }
 .product-note { margin-top: 13px; color: var(--muted); font-size: .875rem; }
 .product-note a { color: var(--purple); white-space: nowrap; margin-left: .4em; }
+.product-gantt-scroll { margin-top: 14px; }
+.product-gantt { min-width: 845px; }
+.product-gantt .gantt-label { width: 125px; }
+.product-gantt td .gantt-bar { align-content: center; }
+.product-gantt td .alan-gate { color: #6b390c; background: #fff1dc; border: 1px dashed #9d580a; }
+.product-gantt tfoot td .gantt-bar { font-weight: 750; }
 .controls { margin-top: 13px; justify-content: space-between; gap: 8px; }
 .navigation { gap: 13px; justify-content: center; flex-wrap: wrap; }
 .jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; list-style: none; padding: 0; margin: 0; }
