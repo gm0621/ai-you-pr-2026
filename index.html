@@ -495,47 +495,51 @@
       <section class="slide paper" id="nticket-gantt" aria-labelledby="nticket-gantt-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">N-Ticket 產品化 · 2026 年 12 月至 2027 年 2 月</p>
-            <h2 id="nticket-gantt-title" tabindex="-1">獨立開賣前的 7 項工作甘特圖</h2>
-            <p>同欄橫條可並行推進。開發以 1 位專責工程師交錯安排，與各窗口、測試人員協作。</p>
+            <p class="eyebrow">N-Ticket 產品化 · 獨立開賣前的 7 項工作</p>
+            <h2 id="nticket-gantt-title" tabindex="-1">首發目標為 2027 年第一季</h2>
+            <p>提案時程從 2026 年 12 月排至 2027 年 3 月。同欄橫條可並行推進，開發由 1 位專責工程師交錯安排。</p>
           </header>
           <p class="scroll-hint">左右滑動查看完整時程</p>
           <div class="timeline-scroll product-gantt-scroll" role="region" aria-label="N-Ticket 開賣甘特圖，可水平捲動" tabindex="0">
             <table class="timeline gantt-table product-gantt">
-              <caption class="sr-only">七項工作按提案階段排列，含 Alan 確認點與交付目標</caption>
-              <colgroup><col class="gantt-label"><col><col><col><col><col><col></colgroup>
+              <caption class="sr-only">七項工作按提案階段排列，含 Alan 確認點、交付目標及 3 月緩衝</caption>
+              <colgroup><col class="gantt-label"><col><col><col><col><col><col><col class="gantt-future"></colgroup>
               <thead>
-                <tr><th scope="col">工作</th><th scope="col">12/1–12/11</th><th scope="col">12/14–12/25</th><th scope="col">12/28–1/8</th><th scope="col">1/11–1/29</th><th scope="col">2 月上中旬</th><th scope="col">2 月下旬</th></tr>
+                <tr><th scope="col">工作</th><th scope="col">12/1–12/11</th><th scope="col">12/14–12/25</th><th scope="col">12/28–1/8</th><th scope="col">1/11–1/29</th><th scope="col">2 月上中旬</th><th scope="col">2 月下旬</th><th scope="col" class="gantt-future">3 月緩衝</th></tr>
               </thead>
               <tbody>
                 <tr class="feature">
-                  <th scope="row">N-Cloud 納管</th><td><span class="gantt-bar">確認註冊規格</span></td><td colspan="2"><span class="gantt-bar">串接註冊、驗證裝置狀態</span></td><td class="gantt-gap" colspan="3"></td>
+                  <th scope="row">N-Cloud 納管</th><td><span class="gantt-bar">確認註冊規格</span></td><td colspan="2"><span class="gantt-bar">串接註冊、驗證裝置狀態</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">獨立運行</th><td><span class="gantt-bar alan-gate">待 Alan 確認停用清單</span></td><td colspan="2"><span class="gantt-bar">確認後停用服務、驗證功能與資源用量</span></td><td class="gantt-gap" colspan="3"></td>
+                  <th scope="row">獨立運行</th><td><span class="gantt-bar alan-gate">待 Alan 確認 N-Reporter 停用清單</span></td><td colspan="2"><span class="gantt-bar">確認後停用服務、驗證功能與資源用量</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">登入入口</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">切換至 www、驗證登入與導頁</span></td><td class="gantt-gap" colspan="3"></td>
+                  <th scope="row">登入入口</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">切換至 www、驗證登入與導頁</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">4 TB 磁區</th><td><span class="gantt-bar alan-gate">待 Alan 確認 Cassandra 方案</span></td><td colspan="2"><span class="gantt-bar">定案後整合有／無 NFS 路徑及 ISO 文件入 DB</span></td><td class="gantt-gap" colspan="3"></td>
+                  <th scope="row">4 TB 磁區</th><td><span class="gantt-bar alan-gate">待 Alan 確認無 NFS 時的 Cassandra 磁區方案</span></td><td colspan="2"><span class="gantt-bar">定案後整合有／無 NFS 路徑及 ISO 文件入 DB</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">管理設定</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">接入升級、SMTP、DB、憑證</span></td><td class="gantt-gap" colspan="2"></td>
+                  <th scope="row">管理設定</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">接入升級、SMTP、DB、憑證</span></td><td class="gantt-gap" colspan="2"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="upgrade">
-                  <th scope="row">PHP 8</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">盤點相容性、準備測試</span></td><td><span class="gantt-bar">相容修正與自測</span></td><td><span class="gantt-bar">新映像回歸</span></td><td class="gantt-gap"></td>
+                  <th scope="row">PHP 8</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">盤點相容性、準備測試</span></td><td><span class="gantt-bar">相容修正與自測</span></td><td><span class="gantt-bar">新映像回歸</span></td><td class="gantt-gap"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="upgrade">
-                  <th scope="row">使用者手冊</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">同步撰寫</span></td><td><span class="gantt-bar">依候選版校對</span></td><td><span class="gantt-bar">交付手冊</span></td>
+                  <th scope="row">使用者手冊</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">同步撰寫</span></td><td><span class="gantt-bar">依候選版校對</span></td><td><span class="gantt-bar">交付手冊</span></td><td class="gantt-future"></td>
                 </tr>
               </tbody>
               <tfoot>
-                <tr class="audit"><th scope="row">驗收與里程碑</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>1 月底完成功能</span></td><td><span class="gantt-bar">整機回歸與還原演練</span></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>2 月下旬完成開賣驗收</span></td></tr>
+                <tr class="audit"><th scope="row">驗收與里程碑</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>1 月底交候選版</span></td><td><span class="gantt-bar">整機回歸與還原演練</span></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>2 月下旬完成驗收</span></td><td class="gantt-future"><span class="gantt-bar gantt-buffer">修正與補驗</span></td></tr>
               </tfoot>
             </table>
           </div>
-          <p class="product-note">提案時程。12/11 以 Alan 的確認結果、測試映像與人力安排重估。整機驗收涵蓋既有 35 項功能及獨立版首發範圍。</p>
+          <dl class="product-gantt-conditions">
+            <div><dt>1 月底交候選版的前提</dt><dd>12/11 前定案 Alan 待確認事項與納管規格，備妥新 kernel 測試映像、確認人力及管理設定可沿用的功能。首發功能自測通過後交版。</dd></div>
+            <div><dt>2 月下旬完成驗收的前提</dt><dd>候選版如期交付、測試人力到位。既有 35 項及首發工作完成回歸，升級回復與備份還原通過，阻擋開賣的缺陷關閉並簽核。</dd></div>
+            <div><dt>3 月緩衝</dt><dd>若關鍵方案或驗收延後，依缺口重排，預留 3 月修正與補驗。通過開賣驗收後首發。</dd></div>
+          </dl>
         </div>
       </section>
 
