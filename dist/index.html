@@ -6,8 +6,8 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=story-reveal">
-  <script src="slides.js?v=story-reveal" defer></script>
+  <link rel="stylesheet" href="slides.css?v=weekly-focus">
+  <script src="slides.js?v=weekly-focus" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -110,40 +110,66 @@
 
       <section class="slide paper visual-slide gantt-slide" id="annual-gantt" aria-labelledby="annual-gantt-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2026 年度 · 月度甘特圖</p>
-            <h2 id="annual-gantt-title" tabindex="-1">一年裡，四條主線怎麼並行</h2>
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow"><span class="annual-overview" data-reveal-until="1">2026 年度 · 月度甘特圖</span><span class="weekly-focus" data-reveal-from="1" hidden>2026 · 11/9–11/13</span></p>
+              <h2 id="annual-gantt-title" tabindex="-1"><span class="annual-overview" data-reveal-until="1">一年裡，四條主線怎麼並行</span><span class="weekly-focus" data-reveal-from="1" hidden>同一週，三條工作線</span></h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">聚焦 11/9–11/13</button>
+              <span class="reveal-count" aria-hidden="true">0 / 5</span>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
-          <p class="scroll-hint">左右滑動查看完整月份</p>
-          <div class="timeline-scroll gantt-scroll" role="region" aria-label="年度甘特式總覽，可水平捲動" tabindex="0">
-            <table class="timeline gantt-table">
-              <caption class="sr-only">2026 年工作與里程碑按月分布</caption>
-              <colgroup><col class="gantt-label"><col><col><col><col><col><col><col><col><col><col><col><col class="gantt-future"></colgroup>
-              <thead><tr><th scope="col">工作線</th><th scope="col">1 月</th><th scope="col">2 月</th><th scope="col">3 月</th><th scope="col">4 月</th><th scope="col">5 月</th><th scope="col">6 月</th><th scope="col">7 月</th><th scope="col">8 月</th><th scope="col">9 月</th><th scope="col">10 月</th><th scope="col">11 月</th><th scope="col" class="gantt-future">12 月</th></tr></thead>
+          <div class="annual-overview" data-reveal-until="1">
+            <p class="scroll-hint">左右滑動查看完整月份</p>
+            <div class="timeline-scroll gantt-scroll" role="region" aria-label="年度甘特式總覽，可水平捲動" tabindex="0">
+              <table class="timeline gantt-table">
+                <caption class="sr-only">2026 年工作與里程碑按月分布</caption>
+                <colgroup><col class="gantt-label"><col><col><col><col><col><col><col><col><col><col><col><col class="gantt-future"></colgroup>
+                <thead><tr><th scope="col">工作線</th><th scope="col">1 月</th><th scope="col">2 月</th><th scope="col">3 月</th><th scope="col">4 月</th><th scope="col">5 月</th><th scope="col">6 月</th><th scope="col">7 月</th><th scope="col">8 月</th><th scope="col">9 月</th><th scope="col">10 月</th><th scope="col">11 月</th><th scope="col" class="gantt-future">12 月</th></tr></thead>
+                <tbody>
+                  <tr class="upgrade"><th scope="row">N-APP</th><td colspan="1"><span class="gantt-bar"><span class="sr-only">1 月，</span>登入整合</span></td><td colspan="5" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>雙平台驗證</span></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>推播 SQL</span></td><td colspan="2" class="gantt-gap"></td><td class="gantt-future"></td></tr>
+                  <tr class="feature"><th scope="row">N-Ticket 功能</th><td colspan="2" class="gantt-gap"></td><td colspan="4"><span class="gantt-bar"><span class="sr-only">3 至 6 月，</span>動態欄位・電子簽章</span></td><td colspan="3"><span class="gantt-bar"><span class="sr-only">7 至 9 月，</span>API 擴充・資料保留</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">10 至 11 月，</span>ISO／流程部署</span></td><td class="gantt-future"></td></tr>
+                  <tr class="quality"><th scope="row">N-Ticket 升級</th><td colspan="10" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>隔離預演</span></td><td class="gantt-future"></td></tr>
+                  <tr class="audit">
+                    <th scope="row">ISO／ISMS</th>
+                    <td colspan="3" class="gantt-gap"></td>
+                    <td colspan="7" class="gantt-phase-cell">
+                      <span class="gantt-bar gantt-phase"><span class="sr-only">4 月至 10 月的專案階段，</span><strong>4/22 啟動 ISMS</strong><span class="gantt-phase-detail">內訓・文件・稽核</span></span>
+                    </td>
+                    <td class="gantt-continue-cell">
+                      <span class="gantt-bar gantt-continuation">稽核</span>
+                    </td>
+                    <td class="gantt-future"></td>
+                  </tr>
+                  <tr class="audit"><th scope="row">內訓與教材</th><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">2 月，</span>分享</span></td><td colspan="4" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">7 月，</span>資安內訓</span></td><td colspan="2" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">10 月，</span>教材</span></td><td colspan="1" class="gantt-gap"></td><td class="gantt-future"></td></tr>
+                  <tr class="feature"><th scope="row">OKR 小組</th><td colspan="3" class="gantt-gap"></td><td><span class="gantt-bar"><span class="sr-only">4 月，</span>排版示範</span></td><td><span class="gantt-bar"><span class="sr-only">5 月，</span>小組規範</span></td><td colspan="6" class="gantt-gap"></td><td class="gantt-future"></td></tr>
+                  <tr class="quality"><th scope="row">開發品質</th><td colspan="8" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>保留測試</span></td><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>追溯規劃</span></td><td class="gantt-future"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="timeline-scroll weekly-focus" data-reveal-from="1" role="region" aria-label="11 月 9 日至 13 日工作時間軸" tabindex="0" hidden>
+            <table class="timeline weekly-focus-table">
+              <caption class="sr-only">功能交付、升級準備、ISO 稽核與取證</caption>
+              <thead><tr><th scope="col">工作線</th><th scope="col">11/9</th><th scope="col">11/10</th><th scope="col" class="certification-day">11/11</th><th scope="col">11/12</th><th scope="col">11/13</th></tr></thead>
               <tbody>
-                <tr class="upgrade"><th scope="row">N-APP</th><td colspan="1"><span class="gantt-bar"><span class="sr-only">1 月，</span>登入整合</span></td><td colspan="5" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>雙平台驗證</span></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>推播 SQL</span></td><td colspan="2" class="gantt-gap"></td><td class="gantt-future"></td></tr>
-                <tr class="feature"><th scope="row">N-Ticket 功能</th><td colspan="2" class="gantt-gap"></td><td colspan="4"><span class="gantt-bar"><span class="sr-only">3 至 6 月，</span>動態欄位・電子簽章</span></td><td colspan="3"><span class="gantt-bar"><span class="sr-only">7 至 9 月，</span>API 擴充・資料保留</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">10 至 11 月，</span>ISO／流程部署</span></td><td class="gantt-future"></td></tr>
-                <tr class="quality"><th scope="row">N-Ticket 升級</th><td colspan="10" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>隔離預演</span></td><td class="gantt-future"></td></tr>
-                <tr class="audit">
-                  <th scope="row">ISO／ISMS</th>
-                  <td colspan="3" class="gantt-gap"></td>
-                  <td colspan="7" class="gantt-phase-cell">
-                    <span class="gantt-bar gantt-phase"><span class="sr-only">4 月至 10 月的專案階段，</span><strong>4/22 啟動 ISMS</strong><span class="gantt-phase-detail">內訓・文件・稽核</span></span>
-                  </td>
-                  <td class="gantt-continue-cell">
-                    <span class="gantt-bar gantt-continuation"><strong>◆ 11/11</strong></span>
-                  </td>
-                  <td class="gantt-future"></td>
-                </tr>
-                <tr class="audit"><th scope="row">內訓與教材</th><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">2 月，</span>分享</span></td><td colspan="4" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">7 月，</span>資安內訓</span></td><td colspan="2" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">10 月，</span>教材</span></td><td colspan="1" class="gantt-gap"></td><td class="gantt-future"></td></tr>
-                <tr class="feature"><th scope="row">OKR 小組</th><td colspan="3" class="gantt-gap"></td><td><span class="gantt-bar"><span class="sr-only">4 月，</span>排版示範</span></td><td><span class="gantt-bar"><span class="sr-only">5 月，</span>小組規範</span></td><td colspan="6" class="gantt-gap"></td><td class="gantt-future"></td></tr>
-                <tr class="quality"><th scope="row">開發品質</th><td colspan="8" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>保留測試</span></td><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>追溯規劃</span></td><td class="gantt-future"></td></tr>
+                <tr class="feature" data-reveal-from="2" hidden><th scope="row">功能交付</th><td><span>欄位鎖・簽核</span></td><td><span>ISO 週期部署</span></td><td></td><td></td><td><span>待簽修正</span></td></tr>
+                <tr class="upgrade" data-reveal-from="3" hidden><th scope="row">升級準備</th><td><span>唯讀盤點・DBA</span></td><td><span>PHP 8 初檢</span></td><td></td><td><span>卡頓初診</span></td><td><span>DBA 交接中</span></td></tr>
+                <tr class="audit" data-reveal-from="4" hidden><th scope="row">ISO 稽核</th><td><span>回驗 7 份 PDF</span></td><td></td><td><strong class="weekly-milestone" data-reveal-from="5" hidden>◆ ISO 27001 取證</strong></td><td></td><td><span>待簽清單歸零</span></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="slide-takeaway">◆ 11/11 取得 ISO 27001 證書，之後轉入日常維護。</p>
         </div>
-        <template class="speaker-script"><p>這張圖從一月拉到年底，實績記到 11/23。看七到九月，N-APP 雙平台與推播、N-Ticket API、ISO 內訓與開發品質同時推進。十一月是另一個重疊點，功能部署、隔離預演和取證都在這裡。ISO 獲證後，文件和證據仍要維護。</p></template>
+        <template class="speaker-script">
+          <p><strong>全年</strong>　這張圖的實績記到 11/23。七到九月，N-APP 上傳與推播、N-Ticket API、資安內訓和開發品質同時推進。十一月是另一個重疊點。</p>
+          <p><strong>第一下・聚焦 11/9–11/13</strong>　我把全年拉近到這五天，看同一週怎麼並行。</p>
+          <p><strong>第二下・功能交付</strong>　6.69 先部署欄位版本鎖與簽核修正，再部署 ISO 文件週期功能，週五修正待處理、待簽與檢視。</p>
+          <p><strong>第三下・升級準備</strong>　2.86 同週做了唯讀盤點、DBA 交接和首輪 PHP 8 相容性檢查，也初步診斷工單清單卡頓。</p>
+          <p><strong>第四下・ISO 稽核</strong>　同一週簽署並回驗 7 份 PDF，週結記錄待簽清單歸零。</p>
+          <p><strong>第五下・取證</strong>　公司在 11/11 取得 ISO/IEC 27001:2022 證書。取證後，文件與證據繼續轉入日常維護。</p>
+        </template>
       </section>
 
       <section class="slide paper visual-slide" id="annual-gantt-details" aria-labelledby="annual-gantt-details-title">
@@ -319,21 +345,21 @@
           <div class="key-cards visual-flow workflow-reveal">
             <article class="reveal-step">
               <p class="card-label">AI 協助</p>
-              <div class="reveal-detail" hidden><h3>起草盤點腳本</h3><p>相容性風險・驗收清單</p></div>
+              <div class="reveal-detail" data-reveal-from="1" hidden><h3>起草盤點腳本</h3><p>相容性風險・驗收清單</p></div>
             </article>
             <article class="reveal-step">
               <p class="card-label">我執行與驗證</p>
-              <div class="reveal-detail" hidden><h3>隔離還原</h3><p>設定範圍・核對輸出</p></div>
+              <div class="reveal-detail" data-reveal-from="2" hidden><h3>隔離還原</h3><p>設定範圍・核對輸出</p></div>
             </article>
             <article class="reveal-step reveal-result">
               <p class="card-label">驗證結果</p>
-              <div class="reveal-detail" hidden><h3><strong>171</strong> 項</h3><p>腳本測試通過</p></div>
+              <div class="reveal-detail" data-reveal-from="3" hidden><h3><strong>171</strong> 項</h3><p>腳本測試通過</p></div>
             </article>
           </div>
           <div class="reveal-controls">
-            <button type="button" id="reveal-next">揭曉 AI 的協助</button>
-            <span id="reveal-count" aria-hidden="true">0 / 3</span>
-            <span id="reveal-status" class="sr-only" role="status"></span>
+            <button type="button" class="reveal-next">揭曉 AI 的協助</button>
+            <span class="reveal-count" aria-hidden="true">0 / 3</span>
+            <span class="reveal-status sr-only" role="status"></span>
           </div>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="workflow">
             <article>
