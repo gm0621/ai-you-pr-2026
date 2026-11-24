@@ -90,7 +90,7 @@
           <header class="slide-header">
             <p class="eyebrow">2026 年度總覽 · 1 月至 11/23</p>
             <h2 id="annual-gantt-title" tabindex="-1">各工作線在同一年如何並行</h2>
-            <p>同一欄呈現同月有紀錄的工作。跨月區段標示有紀錄的推進期間。</p>
+            <p>橫條標示工作推進的區間，同欄可看出工作重疊的月份。菱形標示里程碑。</p>
           </header>
           <p class="scroll-hint">左右滑動查看完整月份</p>
           <div class="timeline-scroll gantt-scroll" role="region" aria-label="年度甘特式總覽，可水平捲動" tabindex="0">
@@ -102,15 +102,25 @@
                 <tr class="upgrade"><th scope="row">N-APP</th><td colspan="1"><span class="gantt-bar"><span class="sr-only">1 月，</span>登入／登出</span></td><td colspan="5" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>7.2.0 雙平台驗證</span></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>推播 SQL</span></td><td colspan="2" class="gantt-gap"></td><td class="gantt-future"></td></tr>
                 <tr class="feature"><th scope="row">N-Ticket 功能</th><td colspan="2" class="gantt-gap"></td><td colspan="4"><span class="gantt-bar"><span class="sr-only">3 至 6 月，</span>第一階段、動態欄位與電子簽章</span></td><td colspan="3"><span class="gantt-bar"><span class="sr-only">7 至 9 月，</span>API 擴充與資料保留修正</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">10 至 11 月，</span>ISO／流程功能部署</span></td><td class="gantt-future"></td></tr>
                 <tr class="quality"><th scope="row">N-Ticket 升級</th><td colspan="10" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>隔離預演</span></td><td class="gantt-future"></td></tr>
-                <tr class="audit"><th scope="row">ISO 認證與稽核</th><td colspan="3" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">4 月，</span>ISMS 啟動</span></td><td colspan="5" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">10 月，</span>證據歸檔</span></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>11/11 獲證</span></td><td class="gantt-future"></td></tr>
+                <tr class="audit">
+                  <th scope="row">ISO／ISMS</th>
+                  <td colspan="3" class="gantt-gap"></td>
+                  <td colspan="7" class="gantt-phase-cell">
+                    <span class="gantt-bar gantt-phase"><span class="sr-only">4 月至 10 月的專案階段，</span><strong>4/22 啟動 ISMS</strong><span class="gantt-phase-detail">內訓、文件整理與稽核準備</span></span>
+                  </td>
+                  <td class="gantt-continue-cell">
+                    <span class="gantt-bar gantt-continuation"><strong>◆ 11/11 獲證</strong><small>持續維護</small></span>
+                  </td>
+                  <td class="gantt-future"></td>
+                </tr>
                 <tr class="audit"><th scope="row">內訓與教材</th><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">2 月，</span>Coffee Time</span></td><td colspan="4" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">7 月，</span>資安內訓</span></td><td colspan="2" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">10 月，</span>N-Cloud 教材</span></td><td colspan="1" class="gantt-gap"></td><td class="gantt-future"></td></tr>
                 <tr class="feature"><th scope="row">OKR 小組</th><td colspan="3" class="gantt-gap"></td><td><span class="gantt-bar"><span class="sr-only">4 月，</span>個人排版示範</span></td><td><span class="gantt-bar"><span class="sr-only">5 月，</span>小組文件更新</span></td><td colspan="6" class="gantt-gap"></td><td class="gantt-future"></td></tr>
                 <tr class="quality"><th scope="row">開發品質</th><td colspan="8" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>資料保留測試</span></td><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>編輯追溯規劃</span></td><td class="gantt-future"></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="context-note">空白月份沒有列入本頁的紀錄。12 月尚未納入本次回顧，圖上區段採月份粒度。</p>
-          <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 工作日誌與月結</a> · GitLab／Codex 交付紀錄 · AFNOR ASIA 證書 TTI26269-00</p>
+          <p class="context-note"><strong>獲證後仍在維護。</strong> 截至 11/23，仍有 ISO 文件簽署、狀態核對與證據留存紀錄。橫條採月份粒度，12 月尚未納入。</p>
+          <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 工作日誌與月結</a> · <a href="https://app.notion.com/p/34a9dd732cdf806f8de5da95c288fab5">4/22 ISMS 啟動</a> · <a href="https://app.notion.com/p/4219dd732cdf81c78cf6c0d7b43ae8c8">11/23 維護紀錄</a> · AFNOR ASIA 證書 TTI26269-00</p>
         </div>
       </section>
 
