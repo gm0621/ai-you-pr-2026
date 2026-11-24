@@ -65,6 +65,16 @@ h3 { font-size: 1.22rem; }
 .timeline td .empty { color: #6e778a; background: transparent; }
 .quality td span { color: #69451e; background: #fbf0df; }
 .annual-table { min-width: 720px; }
+.gantt-table { min-width: 995px; }
+.gantt-table .gantt-label { width: 124px; }
+.gantt-table th:first-child { width: auto; }
+.gantt-table th:not(:first-child) { text-align: center; }
+.gantt-table th, .gantt-table td { padding: 4px 3px; }
+.gantt-table td .gantt-bar { display: block; min-height: 35px; padding: 5px; text-align: center; font-size: .875rem; }
+.gantt-table td .gantt-bar .sr-only { padding: 0; }
+.gantt-table .gantt-future { background: #f0f2f7; }
+.gantt-table .gantt-gap { background: #fafbfe; }
+.gantt-scroll { margin-top: 16px; }
 .context-note { color: var(--muted); margin-top: 14px; font-size: .875rem; }
 .milestones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .milestones.second-half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
