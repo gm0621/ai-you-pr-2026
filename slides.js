@@ -41,6 +41,13 @@ const revealSequences = {
       ['揭曉測試結果', '171 項腳本測試通過']
     ],
     done: '查看驗證明細'
+  },
+  'nticket-business': {
+    steps: [
+      ['整合進 N-Ticket', '文件、簽核和執行證據已整合進 N-Ticket'],
+      ['展開 2027 Q1 首發時程', '1 月底交候選版，2 月下旬完成驗收，3 月預留修正與補驗']
+    ],
+    done: '查看首發範圍'
   }
 };
 let current = 0;
@@ -70,8 +77,8 @@ function showSlide(focusHeading = false) {
     slide.toggleAttribute('data-active', slideIndex === current);
   });
   const chapter = Math.max(0, chapterStarts.findLastIndex(start => start <= current));
-  const story = Math.max(0, storyStarts.findLastIndex(start => start <= current));
-  presentation.dataset.story = storyNames[story];
+  const story = storyStarts.findLastIndex(start => start <= current);
+  presentation.dataset.story = storyNames[story] ?? 'intro';
   storyLinks.forEach((link, index) => {
     if (index === story) link.setAttribute('aria-current', 'step');
     else link.removeAttribute('aria-current');
