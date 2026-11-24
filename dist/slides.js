@@ -7,9 +7,14 @@ const next = document.querySelector('#next');
 const progress = document.querySelector('#progress');
 const chapterProgress = document.querySelector('#chapter-progress');
 const fullscreen = document.querySelector('#fullscreen');
+const speakerButton = document.querySelector('#speaker-notes');
+const speakerDialog = document.querySelector('#speaker-dialog');
+const speakerSlideTitle = document.querySelector('#speaker-slide-title');
+const speakerContent = document.querySelector('#speaker-dialog-content');
 let current = 0;
 
 function showSlide(focusHeading = false) {
+  if (speakerDialog.open) speakerDialog.close();
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
   slides.forEach((slide, slideIndex) => {
@@ -59,6 +64,7 @@ slidePicker.addEventListener('change', () => {
 });
 window.addEventListener('hashchange', () => showSlide());
 window.addEventListener('keydown', event => {
+  if (speakerDialog.open) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.target instanceof Element && event.target.closest('.timeline-scroll, select')) return;
 
@@ -73,6 +79,18 @@ window.addEventListener('keydown', event => {
 });
 
 const documentRoot = document.documentElement;
+
+speakerButton.hidden = false;
+speakerButton.addEventListener('click', () => {
+  const slide = slides[current];
+  const script = slide.querySelector('.speaker-script');
+  const reference = slide.querySelector('.speaker-reference');
+  speakerSlideTitle.textContent = `${current + 1} / ${slides.length} · ${slide.querySelector('h1, h2').textContent}`;
+  speakerContent.replaceChildren(script.content.cloneNode(true));
+  if (reference) speakerContent.append(reference.content.cloneNode(true));
+  speakerDialog.showModal();
+  speakerDialog.scrollTop = 0;
+});
 
 function updateFullscreenButton() {
   const active = !!document.fullscreenElement || documentRoot.classList.contains('presentation-fullscreen');
@@ -97,7 +115,7 @@ fullscreen.addEventListener('click', async () => {
 });
 document.addEventListener('fullscreenchange', updateFullscreenButton);
 window.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !documentRoot.classList.contains('presentation-fullscreen')) return;
+  if (speakerDialog.open || event.key !== 'Escape' || !documentRoot.classList.contains('presentation-fullscreen')) return;
   documentRoot.classList.remove('presentation-fullscreen');
   updateFullscreenButton();
 });
