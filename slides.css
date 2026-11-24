@@ -81,6 +81,10 @@ h3 { font-size: 1.22rem; }
 .ai-case dl div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 8px; }
 .ai-case dt { font-weight: 700; }
 .ai-case dd { color: var(--muted); }
+.kickoff-tracks .ai-case { padding: 17px 19px; }
+.kickoff-tracks .ai-case:last-child { border-color: #7652ca; background: #f4effc; }
+.kickoff-tracks .case-evidence { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); }
+#kickoff-follow-up .context-note a { color: var(--purple); text-underline-offset: 3px; }
 .case-status { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); color: var(--purple); font-weight: 650; font-size: .875rem; }
 .case-evidence, .case-evidence a { color: var(--muted); font-size: .875rem; text-underline-offset: 3px; }
 .workflow, .impact { display: grid; gap: 15px; margin-top: 31px; }
