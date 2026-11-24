@@ -6,13 +6,20 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=speaker-notes">
-  <script src="slides.js?v=speaker-notes" defer></script>
+  <link rel="stylesheet" href="slides.css?v=story-reveal">
+  <script src="slides.js?v=story-reveal" defer></script>
 </head>
 <body>
   <main class="presentation">
     <header class="toolbar">
       <div class="label"><b>AI × YOU</b><span>2026 Personal Review</span></div>
+      <nav class="storyline" aria-label="報告主線">
+        <ol>
+          <li><a href="#agenda" aria-current="step"><strong>過去</strong><span>年度回顧</span></a></li>
+          <li><a href="#annual"><strong>現在</strong><span>交付與 AI</span></a></li>
+          <li><a href="#nticket-business"><strong>未來</strong><span>產品首發</span></a></li>
+        </ol>
+      </nav>
       <div class="toolbar-actions">
         <button type="button" id="speaker-notes" aria-haspopup="dialog" aria-controls="speaker-dialog" hidden>講者備忘錄</button>
         <button type="button" id="fullscreen" aria-pressed="false" hidden>全螢幕</button>
@@ -309,7 +316,25 @@
             <p class="eyebrow">N-Ticket 2.86 · 隔離預演</p>
             <h2 id="workflow-title" tabindex="-1">AI 協助準備，我負責驗證</h2>
           </header>
-          <div class="key-cards key-flow visual-flow"><article><p class="card-label">我設定範圍</p><h3>隔離環境</h3><p>應用・資料庫・附件</p></article><article><p class="card-label">AI 協助</p><h3>起草盤點腳本</h3><p>風險・驗收清單</p></article><article><p class="card-label">我執行與核對</p><h3>備份還原</h3><p>核對・留證</p></article></div>
+          <div class="key-cards visual-flow workflow-reveal">
+            <article class="reveal-step">
+              <p class="card-label">AI 協助</p>
+              <div class="reveal-detail" hidden><h3>起草盤點腳本</h3><p>相容性風險・驗收清單</p></div>
+            </article>
+            <article class="reveal-step">
+              <p class="card-label">我執行與驗證</p>
+              <div class="reveal-detail" hidden><h3>隔離還原</h3><p>設定範圍・核對輸出</p></div>
+            </article>
+            <article class="reveal-step reveal-result">
+              <p class="card-label">驗證結果</p>
+              <div class="reveal-detail" hidden><h3><strong>171</strong> 項</h3><p>腳本測試通過</p></div>
+            </article>
+          </div>
+          <div class="reveal-controls">
+            <button type="button" id="reveal-next">揭曉 AI 的協助</button>
+            <span id="reveal-count" aria-hidden="true">0 / 3</span>
+            <span id="reveal-status" class="sr-only" role="status"></span>
+          </div>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="workflow">
             <article>
               <p class="stage-tag">我設定範圍</p>
@@ -329,7 +354,12 @@
           </div>
           <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 11/17–11/18 工作日誌</a></p></div></details></template>
         </div>
-        <template class="speaker-script"><p>隔離預演由我決定 PostgreSQL 17 目標、隔離範圍和驗收條件。AI 協助起草唯讀盤點腳本、整理相容性風險和交接清單。我執行盤點、核對輸出，並在隔離環境完成還原驗證。</p></template>
+        <template class="speaker-script">
+          <p><strong>開場</strong>　我用 N-Ticket 2.86 的隔離預演，說明 AI 和我各自負責哪一段。</p>
+          <p><strong>第一下・AI 協助</strong>　AI 幫我起草唯讀盤點腳本，整理相容性風險、驗收項目和交接清單。</p>
+          <p><strong>第二下・我執行與驗證</strong>　我決定 PostgreSQL 17 目標、隔離範圍與驗收條件。我執行盤點，核對輸出，再於隔離環境完成備份還原並留存結果。</p>
+          <p><strong>第三下・揭曉結果</strong>　這一輪有 171 項腳本測試通過。這是隔離預演的驗證結果，2.86 正式切換仍待確認。</p>
+        </template>
       </section>
 
       <section class="slide paper visual-slide" id="delivery" aria-labelledby="delivery-title">
