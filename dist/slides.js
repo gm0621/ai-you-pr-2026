@@ -3,8 +3,17 @@ const chapterLinks = [...document.querySelectorAll('.chapters a')];
 const chapterStarts = chapterLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
 const storyLinks = [...document.querySelectorAll('.storyline a')];
 const storyStarts = storyLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
-const storyNames = ['past', 'present', 'future'];
+const storyChapters = [
+  { name: 'past', year: '2025', label: '過去', summary: '定下 N-APP 改版與 ISO 27001 取證目標' },
+  { name: 'present', year: '2026', label: '現在', summary: '並行交付，並用實測驗證 AI 協作成果' },
+  { name: 'future', year: '2027', label: '未來', summary: '把 ISO 經驗轉成 N-Ticket 的首發計畫' }
+];
 const presentation = document.querySelector('.presentation');
+const storyTransition = document.querySelector('.story-transition');
+const transitionYear = document.querySelector('#transition-year');
+const transitionLabel = document.querySelector('#transition-label');
+const transitionSummary = document.querySelector('#transition-summary');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const slidePicker = document.querySelector('#slide-picker');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
@@ -53,6 +62,31 @@ const revealSequences = {
 let current = 0;
 let revealed = 0;
 let activeReveal;
+let storyAnimation;
+
+function endStoryTransition() {
+  storyAnimation?.cancel();
+  storyAnimation = undefined;
+  storyTransition.hidden = true;
+}
+
+function updateStory(chapter) {
+  const prior = presentation.dataset.story;
+  presentation.dataset.story = chapter?.name ?? 'intro';
+  endStoryTransition();
+  if (!chapter || prior === chapter.name || reducedMotion.matches) return;
+
+  transitionYear.textContent = chapter.year;
+  transitionLabel.textContent = chapter.label;
+  transitionSummary.textContent = chapter.summary;
+  storyTransition.hidden = false;
+  storyAnimation = storyTransition.animate([
+    { opacity: 1 },
+    { opacity: 1, offset: .78 },
+    { opacity: 0 }
+  ], { duration: 1350, easing: 'ease-out', fill: 'forwards' });
+  storyAnimation.onfinish = endStoryTransition;
+}
 
 function renderReveal() {
   const { steps, done } = activeReveal;
@@ -78,7 +112,7 @@ function showSlide(focusHeading = false) {
   });
   const chapter = Math.max(0, chapterStarts.findLastIndex(start => start <= current));
   const story = storyStarts.findLastIndex(start => start <= current);
-  presentation.dataset.story = storyNames[story] ?? 'intro';
+  updateStory(storyChapters[story]);
   storyLinks.forEach((link, index) => {
     if (index === story) link.setAttribute('aria-current', 'step');
     else link.removeAttribute('aria-current');
@@ -121,6 +155,7 @@ function navigate(index, focusHeading = false) {
 }
 
 function move(direction, focusHeading = false) {
+  endStoryTransition();
   if (activeReveal) {
     const { steps } = activeReveal;
     const step = revealed + direction;
@@ -169,6 +204,7 @@ const documentRoot = document.documentElement;
 
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
+  endStoryTransition();
   const slide = slides[current];
   const script = slide.querySelector('.speaker-script');
   const reference = slide.querySelector('.speaker-reference');

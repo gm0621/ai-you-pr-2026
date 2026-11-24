@@ -6,8 +6,8 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=year-stages">
-  <script src="slides.js?v=year-stages" defer></script>
+  <link rel="stylesheet" href="slides.css?v=year-transitions">
+  <script src="slides.js?v=year-transitions" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -37,6 +37,13 @@
     </nav>
 
     <div class="deck" id="deck" aria-label="年度自評簡報">
+      <div class="story-transition" aria-hidden="true" hidden>
+        <div class="story-transition-copy">
+          <p id="transition-label" class="transition-label"></p>
+          <p id="transition-year" class="transition-year"></p>
+          <p id="transition-summary" class="transition-summary"></p>
+        </div>
+      </div>
       <section class="slide cover" id="cover" aria-labelledby="cover-title">
         <div class="cover-brand">
           <span class="sr-only">AI × YOU 打造個人高效工作新模式</span>
@@ -99,8 +106,8 @@
             <h2 id="past-2025-title" tabindex="-1">2025 年定下的兩個目標</h2>
           </header>
           <div class="key-cards key-cards-two">
-            <article><p class="card-label">產品</p><h3>N-APP 改版</h3><p>效能・相容性・硬體支援</p></article>
-            <article><p class="card-label">資安</p><h3>ISO 27001 取證</h3><p>內外稽・文件與簽核</p></article>
+            <article><p class="card-label"><span class="card-icon icon-devices" aria-hidden="true"></span>產品</p><h3>N-APP 改版</h3><p>效能・相容性・硬體支援</p></article>
+            <article><p class="card-label"><span class="card-icon icon-certificate" aria-hidden="true"></span>資安</p><h3>ISO 27001 取證</h3><p>內外稽・文件與簽核</p></article>
           </div>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><p class="source">依 2025–26 Kick Off 簡報第 2–5 頁與 <a href="https://app.notion.com/p/3199dd732cdf800894fcefc7ad88f0c9">年度目標</a>。</p></details></template>
         </div>
@@ -113,7 +120,7 @@
             <p class="eyebrow">2026 · N-APP 交付</p>
             <h2 id="kickoff-follow-up-title" tabindex="-1">N-APP 完成雙平台上傳驗證</h2>
           </header>
-          <div class="key-cards visual-flow"><article><p class="card-label">2026 年初</p><h3>登入整合</h3><p>登入・登出狀態</p></article><article><p class="card-label">今年驗證 · 7.2.0</p><h3>Android ＋ iOS</h3><p>建置・簽章・上傳</p></article><article><p class="card-label">今年交付</p><h3>3 張推播資料表</h3><p>建表 SQL 交付 DBA</p></article></div><p class="slide-takeaway">公開上架與正式推播啟用待確認。</p>
+          <div class="key-cards visual-flow"><article><p class="card-label"><span class="card-icon icon-login" aria-hidden="true"></span>2026 年初</p><h3>登入整合</h3><p>登入・登出狀態</p></article><article><p class="card-label"><span class="card-icon icon-devices" aria-hidden="true"></span>今年驗證 · 7.2.0</p><h3>Android ＋ iOS</h3><p>建置・簽章・上傳</p></article><article><p class="card-label"><span class="card-icon icon-database" aria-hidden="true"></span>今年交付</p><h3>3 張推播資料表</h3><p>建表 SQL 交付 DBA</p></article></div><p class="slide-takeaway">公開上架與正式推播啟用待確認。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><article class="ai-case">
               <header><h3>N-APP 改版與相容性</h3></header>
               <dl>
@@ -133,7 +140,7 @@
             <p class="eyebrow">2026 · ISO 27001 認證</p>
             <h2 id="iso-goal-title" tabindex="-1">11/11 取得 ISO 27001 證書</h2>
           </header>
-          <div class="key-cards visual-flow"><article><p class="card-label">2026/11/11</p><h3>公司取得證書</h3><p>ISO/IEC 27001:2022</p></article><article><p class="card-label">今年落地</p><h3>內訓・文件・簽核</h3><p>7/16 主講・N-Ticket 6.69</p></article><article><p class="card-label">今年稽核準備</p><h3>10 場・18 份</h3><p>會議與檔案歸檔核對</p></article></div>
+          <div class="key-cards visual-flow"><article><p class="card-label"><span class="card-icon icon-certificate" aria-hidden="true"></span>2026/11/11</p><h3>公司取得證書</h3><p>ISO/IEC 27001:2022</p></article><article><p class="card-label"><span class="card-icon icon-document" aria-hidden="true"></span>今年落地</p><h3>內訓・文件・簽核</h3><p>7/16 主講・N-Ticket 6.69</p></article><article><p class="card-label"><span class="card-icon icon-checklist" aria-hidden="true"></span>今年稽核準備</p><h3>10 場・18 份</h3><p>會議與檔案歸檔核對</p></article></div>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><article class="ai-case">
               <header><h3>ISO 27001 認證與 ISMS 系統化</h3></header>
               <dl>
@@ -421,15 +428,15 @@
           </header>
           <div class="key-cards visual-flow workflow-reveal">
             <article class="reveal-step">
-              <p class="card-label">AI 協助</p>
+              <p class="card-label"><span class="card-icon icon-document" aria-hidden="true"></span>AI 協助</p>
               <div class="reveal-detail" data-reveal-from="1" hidden><h3>起草盤點腳本</h3><p>相容性風險・驗收清單</p></div>
             </article>
             <article class="reveal-step">
-              <p class="card-label">我執行與驗證</p>
+              <p class="card-label"><span class="card-icon icon-checklist" aria-hidden="true"></span>我執行與驗證</p>
               <div class="reveal-detail" data-reveal-from="2" hidden><h3>隔離還原</h3><p>設定範圍・核對輸出</p></div>
             </article>
             <article class="reveal-step reveal-result">
-              <p class="card-label">驗證結果</p>
+              <p class="card-label"><span class="card-icon icon-certificate" aria-hidden="true"></span>驗證結果</p>
               <div class="reveal-detail" data-reveal-from="3" hidden><h3><strong>171</strong> 項</h3><p>腳本測試通過</p></div>
             </article>
           </div>
@@ -652,7 +659,7 @@
             <p class="eyebrow">2026 年度總結 · 給主管的三個重點</p>
             <h2 id="executive-summary-title" tabindex="-1">並行交付，並把 ISO 經驗轉成產品提案</h2>
           </header>
-          <div class="key-cards "><article><p class="card-label">年度成果</p><h3>N-APP 與 ISO 27001</h3><p>雙平台驗證・11/11 獲證</p></article><article><p class="card-label">AI 實際貢獻</p><h3>協助除錯與預演</h3><p>171 項腳本測試通過</p></article><article><p class="card-label">N-Ticket 交付</p><h3>35 項功能</h3><p>納入獨立版回歸驗收</p></article></div><p class="slide-takeaway">AI 節省工時與完成度提升待確認。</p>
+          <div class="key-cards "><article><p class="card-label"><span class="card-icon icon-devices" aria-hidden="true"></span>年度成果</p><h3>N-APP 與 ISO 27001</h3><p>雙平台驗證・11/11 獲證</p></article><article><p class="card-label"><span class="card-icon icon-checklist" aria-hidden="true"></span>AI 實際貢獻</p><h3>協助除錯與預演</h3><p>171 項腳本測試通過</p></article><article><p class="card-label"><span class="card-icon icon-database" aria-hidden="true"></span>N-Ticket 交付</p><h3>35 項功能</h3><p>納入獨立版回歸驗收</p></article></div><p class="slide-takeaway">AI 節省工時與完成度提升待確認。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="executive-points">
             <article>
               <h3>四條工作線並行推進</h3>
