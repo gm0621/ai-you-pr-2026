@@ -6,14 +6,14 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=uniform-height">
-  <script src="slides.js?v=chapter-navigation" defer></script>
+  <link rel="stylesheet" href="slides.css?v=full-height-charts-2">
+  <script src="slides.js?v=fullscreen-layout" defer></script>
 </head>
 <body>
   <main class="presentation">
     <header class="toolbar">
       <div class="label"><b>AI × YOU</b><span>2026 Personal Review</span></div>
-      <button type="button" id="fullscreen" hidden>全螢幕</button>
+      <button type="button" id="fullscreen" aria-pressed="false" hidden>全螢幕</button>
     </header>
 
     <nav class="chapters" aria-label="簡報章節">
@@ -78,12 +78,11 @@
         </div>
       </section>
 
-      <section class="slide paper visual-slide" id="annual-gantt" aria-labelledby="annual-gantt-title">
+      <section class="slide paper visual-slide gantt-slide" id="annual-gantt" aria-labelledby="annual-gantt-title">
         <div class="slide-content">
           <header class="slide-header">
             <p class="eyebrow">2026 年度 · 月度甘特圖</p>
             <h2 id="annual-gantt-title" tabindex="-1">一年裡，四條主線怎麼並行</h2>
-            <p>橫條代表推進期間，菱形代表里程碑。</p>
           </header>
           <p class="scroll-hint">左右滑動查看完整月份</p>
           <div class="timeline-scroll gantt-scroll" role="region" aria-label="年度甘特式總覽，可水平捲動" tabindex="0">
@@ -92,26 +91,42 @@
               <colgroup><col class="gantt-label"><col><col><col><col><col><col><col><col><col><col><col><col class="gantt-future"></colgroup>
               <thead><tr><th scope="col">工作線</th><th scope="col">1 月</th><th scope="col">2 月</th><th scope="col">3 月</th><th scope="col">4 月</th><th scope="col">5 月</th><th scope="col">6 月</th><th scope="col">7 月</th><th scope="col">8 月</th><th scope="col">9 月</th><th scope="col">10 月</th><th scope="col">11 月</th><th scope="col" class="gantt-future">12 月</th></tr></thead>
               <tbody>
-                <tr class="upgrade"><th scope="row">N-APP</th><td colspan="1"><span class="gantt-bar"><span class="sr-only">1 月，</span>登入／登出</span></td><td colspan="5" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>7.2.0 雙平台驗證</span></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>推播 SQL</span></td><td colspan="2" class="gantt-gap"></td><td class="gantt-future"></td></tr>
-                <tr class="feature"><th scope="row">N-Ticket 功能</th><td colspan="2" class="gantt-gap"></td><td colspan="4"><span class="gantt-bar"><span class="sr-only">3 至 6 月，</span>第一階段、動態欄位與電子簽章</span></td><td colspan="3"><span class="gantt-bar"><span class="sr-only">7 至 9 月，</span>API 擴充與資料保留修正</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">10 至 11 月，</span>ISO／流程功能部署</span></td><td class="gantt-future"></td></tr>
+                <tr class="upgrade"><th scope="row">N-APP</th><td colspan="1"><span class="gantt-bar"><span class="sr-only">1 月，</span>登入整合</span></td><td colspan="5" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>雙平台驗證</span></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>推播 SQL</span></td><td colspan="2" class="gantt-gap"></td><td class="gantt-future"></td></tr>
+                <tr class="feature"><th scope="row">N-Ticket 功能</th><td colspan="2" class="gantt-gap"></td><td colspan="4"><span class="gantt-bar"><span class="sr-only">3 至 6 月，</span>動態欄位・電子簽章</span></td><td colspan="3"><span class="gantt-bar"><span class="sr-only">7 至 9 月，</span>API 擴充・資料保留</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">10 至 11 月，</span>ISO／流程部署</span></td><td class="gantt-future"></td></tr>
                 <tr class="quality"><th scope="row">N-Ticket 升級</th><td colspan="10" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>隔離預演</span></td><td class="gantt-future"></td></tr>
                 <tr class="audit">
                   <th scope="row">ISO／ISMS</th>
                   <td colspan="3" class="gantt-gap"></td>
                   <td colspan="7" class="gantt-phase-cell">
-                    <span class="gantt-bar gantt-phase"><span class="sr-only">4 月至 10 月的專案階段，</span><strong>4/22 啟動 ISMS</strong><span class="gantt-phase-detail">內訓、文件整理與稽核準備</span></span>
+                    <span class="gantt-bar gantt-phase"><span class="sr-only">4 月至 10 月的專案階段，</span><strong>4/22 啟動 ISMS</strong><span class="gantt-phase-detail">內訓・文件・稽核</span></span>
                   </td>
                   <td class="gantt-continue-cell">
-                    <span class="gantt-bar gantt-continuation"><strong>◆ 11/11 獲證</strong><small>持續維護</small></span>
+                    <span class="gantt-bar gantt-continuation"><strong>◆ 11/11</strong></span>
                   </td>
                   <td class="gantt-future"></td>
                 </tr>
-                <tr class="audit"><th scope="row">內訓與教材</th><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">2 月，</span>Coffee Time</span></td><td colspan="4" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">7 月，</span>資安內訓</span></td><td colspan="2" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">10 月，</span>N-Cloud 教材</span></td><td colspan="1" class="gantt-gap"></td><td class="gantt-future"></td></tr>
-                <tr class="feature"><th scope="row">OKR 小組</th><td colspan="3" class="gantt-gap"></td><td><span class="gantt-bar"><span class="sr-only">4 月，</span>個人排版示範</span></td><td><span class="gantt-bar"><span class="sr-only">5 月，</span>小組文件更新</span></td><td colspan="6" class="gantt-gap"></td><td class="gantt-future"></td></tr>
-                <tr class="quality"><th scope="row">開發品質</th><td colspan="8" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>資料保留測試</span></td><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>編輯追溯規劃</span></td><td class="gantt-future"></td></tr>
+                <tr class="audit"><th scope="row">內訓與教材</th><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">2 月，</span>分享</span></td><td colspan="4" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">7 月，</span>資安內訓</span></td><td colspan="2" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">10 月，</span>教材</span></td><td colspan="1" class="gantt-gap"></td><td class="gantt-future"></td></tr>
+                <tr class="feature"><th scope="row">OKR 小組</th><td colspan="3" class="gantt-gap"></td><td><span class="gantt-bar"><span class="sr-only">4 月，</span>排版示範</span></td><td><span class="gantt-bar"><span class="sr-only">5 月，</span>小組規範</span></td><td colspan="6" class="gantt-gap"></td><td class="gantt-future"></td></tr>
+                <tr class="quality"><th scope="row">開發品質</th><td colspan="8" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>保留測試</span></td><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>追溯規劃</span></td><td class="gantt-future"></td></tr>
               </tbody>
             </table>
-          </div><p class="slide-takeaway">ISO 27001 於 11/11 獲證，之後轉入日常維護。</p>
+          </div>
+          <p class="slide-takeaway">◆ 11/11 取得 ISO 27001 證書，之後轉入日常維護。</p>
+        </div>
+      </section>
+
+      <section class="slide paper visual-slide" id="annual-gantt-details" aria-labelledby="annual-gantt-details-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">2026 年度 · 甘特圖細節</p>
+            <h2 id="annual-gantt-details-title" tabindex="-1">哪些工作在同一期間推進？</h2>
+          </header>
+          <div class="key-cards key-cards-four">
+            <article><p class="card-label">N-APP</p><h3>登入與上傳</h3><p>1 月整合登入／登出，7–8 月驗證 7.2.0 雙平台上傳，9 月交付推播 SQL。</p></article>
+            <article><p class="card-label">N-Ticket</p><h3>功能與升級</h3><p>上半年推進動態欄位與電子簽章，秋季交付 API 與 ISO 流程，11 月做隔離預演。</p></article>
+            <article><p class="card-label">ISO／ISMS</p><h3>取證後維護</h3><p>4/22 啟動，7 月主講資安內訓，11/11 獲證後持續維護文件與證據。</p></article>
+            <article><p class="card-label">OKR 與開發品質</p><h3>排版與測試</h3><p>4–5 月交付排版示範及小組規範，9 月測試資料保留，11 月規劃編輯追溯。</p></article>
+          </div>
           <details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><p class="context-note"><strong>獲證後仍在維護。</strong> 截至 11/23，仍有 ISO 文件簽署、狀態核對與證據留存紀錄。橫條採月份粒度，12 月尚未納入。</p>
           <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 工作日誌與月結</a> · <a href="https://app.notion.com/p/34a9dd732cdf806f8de5da95c288fab5">4/22 ISMS 啟動</a> · <a href="https://app.notion.com/p/4219dd732cdf81c78cf6c0d7b43ae8c8">11/23 維護紀錄</a> · AFNOR ASIA 證書 TTI26269-00</p></div></details>
         </div>
@@ -563,12 +578,11 @@
         </div>
       </section>
 
-      <section class="slide paper visual-slide" id="nticket-gantt" aria-labelledby="nticket-gantt-title">
+      <section class="slide paper visual-slide gantt-slide" id="nticket-gantt" aria-labelledby="nticket-gantt-title">
         <div class="slide-content">
           <header class="slide-header">
             <p class="eyebrow">N-Ticket · 2026.12–2027.03</p>
             <h2 id="nticket-gantt-title" tabindex="-1">七項開賣工作如何並行</h2>
-            <p>同欄工作可並行，虛線標示待 Alan 確認。</p>
           </header>
           <p class="scroll-hint">左右滑動查看完整時程</p>
           <div class="timeline-scroll product-gantt-scroll" role="region" aria-label="N-Ticket 開賣甘特圖，可水平捲動" tabindex="0">
@@ -580,37 +594,33 @@
               </thead>
               <tbody>
                 <tr class="feature">
-                  <th scope="row">N-Cloud 納管</th><td><span class="gantt-bar">確認註冊規格</span></td><td colspan="2"><span class="gantt-bar">串接註冊、驗證裝置狀態</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                  <th scope="row">N-Cloud 納管</th><td><span class="gantt-bar">定註冊規格</span></td><td colspan="2"><span class="gantt-bar">串接與驗證</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">獨立運行</th><td><span class="gantt-bar alan-gate">待 Alan 確認 N-Reporter 停用清單</span></td><td colspan="2"><span class="gantt-bar">確認後停用服務、驗證功能與資源用量</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                  <th scope="row">獨立運行</th><td><span class="gantt-bar alan-gate"><span class="sr-only">待 Alan 確認 N-Reporter </span>停用清單</span></td><td colspan="2"><span class="gantt-bar">調整並驗證服務</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">登入入口</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">切換至 www、驗證登入與導頁</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                  <th scope="row">登入入口</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">入口切換與測試</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">4 TB 磁區</th><td><span class="gantt-bar alan-gate">待 Alan 確認無 NFS 時的 Cassandra 磁區方案</span></td><td colspan="2"><span class="gantt-bar">定案後整合有／無 NFS 路徑及 ISO 文件入 DB</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                  <th scope="row">4 TB 磁區</th><td><span class="gantt-bar alan-gate"><span class="sr-only">待 Alan 確認無 NFS 時的 </span>Cassandra 方案</span></td><td colspan="2"><span class="gantt-bar">整合 NFS／磁區與 DB</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">管理設定</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">接入升級、SMTP、DB、憑證</span></td><td class="gantt-gap" colspan="2"></td><td class="gantt-future"></td>
+                  <th scope="row">管理設定</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">接入維運設定</span></td><td class="gantt-gap" colspan="2"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="upgrade">
-                  <th scope="row">PHP 8</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">盤點相容性、準備測試</span></td><td><span class="gantt-bar">相容修正與自測</span></td><td><span class="gantt-bar">新映像回歸</span></td><td class="gantt-gap"></td><td class="gantt-future"></td>
+                  <th scope="row">PHP 8</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">相容性盤點</span></td><td><span class="gantt-bar">修正與自測</span></td><td><span class="gantt-bar">新映像回歸</span></td><td class="gantt-gap"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="upgrade">
-                  <th scope="row">使用者手冊</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">同步撰寫</span></td><td><span class="gantt-bar">依候選版校對</span></td><td><span class="gantt-bar">交付手冊</span></td><td class="gantt-future"></td>
+                  <th scope="row">使用者手冊</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">同步撰寫</span></td><td><span class="gantt-bar">校對手冊</span></td><td><span class="gantt-bar">交付手冊</span></td><td class="gantt-future"></td>
                 </tr>
               </tbody>
               <tfoot>
-                <tr class="audit"><th scope="row">驗收與里程碑</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>1 月底交候選版</span></td><td><span class="gantt-bar">整機回歸與還原演練</span></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>2 月下旬完成驗收</span></td><td class="gantt-future"><span class="gantt-bar gantt-buffer">修正與補驗</span></td></tr>
+                <tr class="audit"><th scope="row">驗收里程碑</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>交候選版</span></td><td><span class="gantt-bar">回歸／還原</span></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>完成驗收</span></td><td class="gantt-future"><span class="gantt-bar gantt-buffer">修正與補驗</span></td></tr>
               </tfoot>
             </table>
-          </div><p class="slide-takeaway">1 月底交候選版，2 月下旬驗收，3 月預留修正與補驗。</p>
-          <details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><dl class="product-gantt-conditions">
-            <div><dt>1 月底交候選版的前提</dt><dd>12/11 前定案 Alan 待確認事項與納管規格，備妥新 kernel 測試映像、確認人力及管理設定可沿用的功能。首發功能自測通過後交版。</dd></div>
-            <div><dt>2 月下旬完成驗收的前提</dt><dd>候選版如期交付、測試人力到位。既有 35 項及首發工作完成回歸，升級回復與備份還原通過，阻擋開賣的缺陷關閉並簽核。</dd></div>
-            <div><dt>3 月緩衝</dt><dd>若關鍵方案或驗收延後，依缺口重排，預留 3 月修正與補驗。通過開賣驗收後首發。</dd></div>
-          </dl></div></details>
+          </div>
+          <p class="slide-takeaway">同欄可並行，虛線待 Alan 確認。3 月預留修正與補驗。</p>
         </div>
       </section>
 
@@ -621,6 +631,11 @@
             <h2 id="launch-acceptance-title" tabindex="-1">候選版與開賣驗收的前提</h2>
           </header>
           <div class="key-cards "><article><p class="card-label">1 月底交版</p><h3>規格與人力到位</h3><p>新 kernel 測試映像備妥、首發功能自測通過</p></article><article><p class="card-label">2 月下旬驗收</p><h3>整機回歸與簽核</h3><p>既有 35 項、首發範圍、升級回復與備份還原</p></article><article><p class="card-label">3 月緩衝</p><h3>修正與補驗</h3><p>依缺口重排，驗收通過後首發</p></article></div>
+          <details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><dl class="product-gantt-conditions">
+            <div><dt>1 月底交候選版的前提</dt><dd>12/11 前定案 Alan 待確認事項與納管規格，備妥新 kernel 測試映像、確認人力及管理設定可沿用的功能。首發功能自測通過後交版。</dd></div>
+            <div><dt>2 月下旬完成驗收的前提</dt><dd>候選版如期交付、測試人力到位。既有 35 項及首發工作完成回歸，升級回復與備份還原通過，阻擋開賣的缺陷關閉並簽核。</dd></div>
+            <div><dt>3 月緩衝</dt><dd>若關鍵方案或驗收延後，依缺口重排，預留 3 月修正與補驗。通過開賣驗收後首發。</dd></div>
+          </dl></div></details>
         </div>
       </section>
 
@@ -665,6 +680,7 @@
             <option value="kickoff-follow-up">N-APP 改版成果</option>
             <option value="iso-goal">ISO 27001 取證</option>
             <option value="annual-gantt">月度甘特圖</option>
+            <option value="annual-gantt-details">年度甘特圖細節</option>
             <option value="timeline">11 月並行案例</option>
           </optgroup>
           <optgroup label="交付與 OKR">
@@ -697,7 +713,7 @@
             <option value="executive-summary">給主管的三個重點</option>
           </optgroup>
         </select>
-        <output id="progress" aria-live="polite">1 / 26</output>
+        <output id="progress" aria-live="polite">1 / 27</output>
       </div>
       <button type="button" id="next">下一頁</button>
     </nav>

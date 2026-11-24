@@ -59,18 +59,33 @@ window.addEventListener('keydown', event => {
   navigate(destinations[event.key], true);
 });
 
-if (document.fullscreenEnabled) {
-  fullscreen.hidden = false;
-  fullscreen.addEventListener('click', async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-    } catch {
-      fullscreen.hidden = true;
-    }
-  });
-  document.addEventListener('fullscreenchange', () => {
-    fullscreen.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
-  });
+const documentRoot = document.documentElement;
+
+function updateFullscreenButton() {
+  const active = !!document.fullscreenElement || documentRoot.classList.contains('presentation-fullscreen');
+  fullscreen.textContent = active ? '退出全螢幕' : '全螢幕';
+  fullscreen.setAttribute('aria-pressed', String(active));
 }
+
+fullscreen.hidden = false;
+fullscreen.addEventListener('click', async () => {
+  if (document.fullscreenElement) {
+    await document.exitFullscreen();
+  } else if (documentRoot.classList.contains('presentation-fullscreen')) {
+    documentRoot.classList.remove('presentation-fullscreen');
+  } else {
+    try {
+      await documentRoot.requestFullscreen();
+    } catch {
+      documentRoot.classList.add('presentation-fullscreen');
+    }
+  }
+  updateFullscreenButton();
+});
+document.addEventListener('fullscreenchange', updateFullscreenButton);
+window.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !documentRoot.classList.contains('presentation-fullscreen')) return;
+  documentRoot.classList.remove('presentation-fullscreen');
+  updateFullscreenButton();
+});
 showSlide();
