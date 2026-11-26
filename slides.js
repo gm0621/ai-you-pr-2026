@@ -166,16 +166,19 @@ function navigate(index, focusHeading = false) {
   if (next.disabled && document.activeElement === next) previous.focus();
 }
 
+function setRevealStep(step, status) {
+  revealed = step;
+  renderReveal();
+  slides[current].querySelector('.reveal-status').textContent = status;
+}
+
 function move(direction, focusHeading = false) {
   endStoryTransition();
   if (activeReveal) {
     const { steps } = activeReveal;
     const step = revealed + direction;
     if (step >= 0 && step <= steps.length) {
-      revealed = step;
-      renderReveal();
-      slides[current].querySelector('.reveal-status').textContent =
-        direction > 0 ? steps[revealed - 1][1] : `已揭曉 ${revealed} / ${steps.length}`;
+      setRevealStep(step, direction > 0 ? steps[step - 1][1] : `已揭曉 ${step} / ${steps.length}`);
       return;
     }
   }
@@ -184,6 +187,14 @@ function move(direction, focusHeading = false) {
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
+for (const button of document.querySelectorAll('button[data-reveal-step]')) {
+  button.addEventListener('click', () => {
+    const step = Number(button.dataset.revealStep);
+    if (step === revealed) return;
+    endStoryTransition();
+    setRevealStep(step, activeReveal.steps[step - 1][1]);
+  });
+}
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
