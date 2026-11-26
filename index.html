@@ -461,20 +461,29 @@
 
       <section class="slide paper visual-slide" id="nticket-product-advantages" aria-labelledby="nticket-product-advantages-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2026 · N-Ticket 產品主線</p>
-            <h2 id="nticket-product-advantages-title" tabindex="-1">同一個問題，兩種工作場景</h2>
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">2026 · N-Ticket 產品主線</p>
+              <h2 id="nticket-product-advantages-title" tabindex="-1">同一個問題，兩種工作場景</h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">亮起 N-Cloud 告警</button>
+              <span class="reveal-count" aria-hidden="true">0 / 3</span>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
           <div class="product-scenes">
             <div class="product-scenes-inputs">
-              <article><h3>N-Cloud 告警</h3><p>偵測異常，通知 N-Ticket</p></article>
-              <article><h3>ISO 27001</h3><p>文件改版、簽核與例行留證</p></article>
+              <article class="reveal-detail" data-reveal-from="1" hidden><h3>N-Cloud 告警</h3><p>偵測異常，通知 N-Ticket</p></article>
+              <article class="reveal-detail" data-reveal-from="2" hidden><h3>ISO 27001</h3><p>文件改版、簽核與例行留證</p></article>
             </div>
-            <div class="product-scenes-merge" aria-hidden="true"></div>
-            <div class="product-scenes-hub">
+            <div class="product-scenes-merge" data-reveal-from="3" hidden aria-hidden="true">
+              <span></span><span></span>
+            </div>
+            <div class="product-scenes-hub reveal-detail" data-reveal-from="3" hidden>
               <h3>N-Ticket 場景機制</h3><p>依場景設定角色、流程與表單</p>
             </div>
-            <dl class="product-scenes-actions">
+            <dl class="product-scenes-actions reveal-detail" data-reveal-from="3" hidden>
               <div><dt>什麼時候</dt><dd>告警或到期</dd></div>
               <div><dt>什麼人</dt><dd>指定負責角色</dd></div>
               <div><dt>做什麼事</dt><dd>處理待辦並留紀錄</dd></div>
@@ -482,9 +491,9 @@
           </div>
         </div>
         <template class="speaker-script">
-          <p>我們的主要產品是 N-Cloud。N-Cloud 偵測到告警，就通知 N-Ticket。接下來我關心的是，誰接手、何時要處理，以及處理完有什麼紀錄。N-Ticket 把這些責任和工作步驟放進流程，讓該處理的事情有人處理。</p>
-          <p>我和 ISO 27001 顧問討論導入時，發現文件改版、分階簽核和例行留證也有同一個需求。這讓我提出開發場景機制：讓 N-Ticket 共用工單、待辦與歷程，各場景再依需求設定角色、流程和表單。告警可以交給值班人員追蹤，ISO 文件可以交給指定角色簽核，例行工作則留下執行證據。</p>
-          <p>這樣一套產品能力能支援兩種工作情境，也讓我們把內部導入 ISO 的做法，整理成企業可以沿用的場景。</p>
+          <p><strong>第一下・N-Cloud 告警</strong>　我們的主要產品是 N-Cloud。它偵測到告警，就通知 N-Ticket。接下來我關心的是，誰接手、何時要處理，以及處理完有什麼紀錄。N-Ticket 把責任和工作步驟放進流程，讓該處理的事情有人處理。</p>
+          <p><strong>第二下・ISO 27001</strong>　我和顧問討論企業導入和維護 ISO 27001 時，發現文件改版、分階簽核和例行留證也有相同需求。像是文件要由指定角色簽核，到期的工作要有人執行，做完還要留下稽核可查的證據。</p>
+          <p><strong>第三下・匯入 N-Ticket 場景機制</strong>　我把兩種需求整理成三個問題：什麼時候要做、什麼人負責、要做什麼事。我的做法是共用工單、待辦和歷程，各場景再設定角色、流程和表單。這樣告警能交給值班人員追蹤，ISO 也能沿用同一套工作機制，讓企業把導入與維護落到日常工作。</p>
         </template>
       </section>
 
