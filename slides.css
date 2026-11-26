@@ -871,28 +871,46 @@ h3 { font-size: 1.22rem; }
 .track-app { --track-accent: #115e99; }
 .track-iso { --track-accent: #126543; }
 .track-okr { --track-accent: #913b0d; }
-.annual-track-results > div {
+.annual-track-results > button {
+  color: inherit;
+  text-align: start;
   padding: clamp(7px, 1.4vh, 16px) clamp(7px, 1vw, 16px);
   border: 1px solid color-mix(in srgb, var(--track-accent) 36%, white);
   border-top: 5px solid var(--track-accent);
   border-radius: 8px;
   background: color-mix(in srgb, var(--track-accent) 14%, white);
 }
-.annual-track-results > div:has(dd[hidden]) {
+.annual-track-results > button:has(.reveal-detail[hidden]) {
   border-color: #dbe1ed;
   background: #f2f4f8;
 }
-.annual-track-results > div[aria-current="step"] {
+.annual-track-results > button:is([aria-current="step"], :focus-visible) {
   outline: 2px solid var(--track-accent);
   outline-offset: 1px;
 }
-.annual-track-results dt {
+.annual-track-results > button:hover {
+  background: color-mix(in srgb, var(--track-accent) 20%, white);
+}
+.annual-track-name {
+  display: block;
   color: var(--track-accent);
   font-size: clamp(.95rem, 1.45vw, 1.35rem);
   font-weight: 800;
 }
-.annual-track-results dd { margin: 4px 0 0; font-size: clamp(.875rem, 1.15vw, 1.08rem); }
-.annual-track-results dd[hidden] { display: block; visibility: hidden; }
+.annual-track-results button:hover .annual-track-name { text-decoration: underline; }
+#annual-gantt .annual-week-jump {
+  color: var(--purple);
+  background: #f2ecfa;
+  border-color: #c0aadf;
+  white-space: nowrap;
+}
+#annual-gantt .annual-week-jump:is(:hover, [aria-current="step"]) {
+  color: white;
+  background: var(--purple);
+  border-color: var(--purple);
+}
+.annual-track-results .reveal-detail { display: block; margin: 4px 0 0; font-size: clamp(.875rem, 1.15vw, 1.08rem); }
+.annual-track-results .reveal-detail[hidden] { visibility: hidden; }
 #annual-gantt .annual-overview .timeline-scroll { margin-top: clamp(10px, 1.9vh, 21px); }
 #annual-gantt .gantt-table tbody th {
   padding-left: 7px;
@@ -926,7 +944,7 @@ h3 { font-size: 1.22rem; }
 }
 :is(:fullscreen, .presentation-fullscreen) #annual-gantt .annual-overview .gantt-table { height: 100%; }
 @media print {
-  .annual-track-results dd[hidden], #annual-gantt .gantt-table tbody[hidden] { visibility: visible; }
+  .annual-track-results .reveal-detail[hidden], #annual-gantt .gantt-table tbody[hidden] { visibility: visible; }
 }
 
 .feature-reveal {
