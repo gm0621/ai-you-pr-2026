@@ -103,6 +103,10 @@ function renderReveal() {
     item.hidden = revealed < Number(item.dataset.revealFrom ?? 0)
       || revealed >= Number(item.dataset.revealUntil ?? Infinity);
   }
+  for (const step of slide.querySelectorAll('[data-reveal-step]')) {
+    if (revealed === Number(step.dataset.revealStep)) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  }
   slide.querySelector('.reveal-count').textContent = `${revealed} / ${steps.length}`;
   slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? done;
   next.textContent = revealed < steps.length ? '下一步' : '下一頁';
