@@ -47,6 +47,15 @@ const revealSequences = {
     ],
     done: '查看年度細節'
   },
+  'annual-gantt-details': {
+    steps: [
+      ['亮起 N-Ticket', 'N-Ticket 同步推進 6.69 功能部署與 2.86 升級隔離預演'],
+      ['亮起 ISO 27001', '11 月 11 日取得 ISO 27001 證書'],
+      ['亮起 N-APP', 'N-APP 雙平台驗證與推播 SQL 交付'],
+      ['亮起 OKR／開發品質', '排版示範與資料保留測試']
+    ],
+    done: '查看 11 月並行案例'
+  },
   'nticket-product-demo': {
     replay: replayProductHighlights,
     steps: [
