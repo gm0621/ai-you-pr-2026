@@ -401,7 +401,7 @@ h3 { font-size: 1.22rem; }
   gap: 4px 14px;
   margin-top: 9px;
 }
-.product-demo-progress {
+.reveal-step-list {
   display: flex;
   gap: clamp(3px, .6vw, 10px);
   list-style: none;
@@ -409,8 +409,8 @@ h3 { font-size: 1.22rem; }
   margin: 0;
   color: var(--muted);
 }
-.product-demo-progress li { display: flex; align-items: center; gap: clamp(3px, .6vw, 10px); }
-.product-demo-step-label {
+.reveal-step-list li { display: flex; align-items: center; gap: clamp(3px, .6vw, 10px); }
+.reveal-step-button {
   padding: 3px clamp(7px, 1vw, 15px);
   border: 1px solid #d8d3e8;
   border-radius: 999px;
@@ -420,8 +420,10 @@ h3 { font-size: 1.22rem; }
   font-weight: 700;
   white-space: nowrap;
 }
-.product-demo-step-label kbd { display: none; }
-:is(:fullscreen, .presentation-fullscreen) .product-demo-step-label kbd {
+.reveal-step-button kbd { display: none; }
+.scene-reveal-steps { margin-top: 9px; flex-wrap: wrap; }
+.scene-reveal-steps .reveal-step-button kbd,
+:is(:fullscreen, .presentation-fullscreen) .reveal-step-button kbd {
   display: inline-grid;
   min-width: 1.25em;
   margin-right: .3em;
@@ -493,8 +495,8 @@ h3 { font-size: 1.22rem; }
 }
 .product-scenes-actions dt { color: var(--purple); font-weight: 750; }
 .product-scenes-actions dd { margin: 2px 0 0; }
-.product-demo-step-label:hover { border-color: var(--purple); }
-.product-demo-step-label[aria-current="step"] {
+.reveal-step-button:hover { border-color: var(--purple); }
+.reveal-step-button[aria-current="step"] {
   color: #fff;
   border-color: var(--purple);
   background: var(--purple);
