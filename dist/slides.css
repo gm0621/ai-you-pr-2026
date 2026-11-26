@@ -394,7 +394,38 @@ h3 { font-size: 1.22rem; }
 .reveal-count { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #nticket-product-demo .slide-content { padding-top: clamp(16px, 3vh, 30px); padding-bottom: 12px; }
 #nticket-product-demo .reveal-controls { margin-top: 9px; }
-.product-demo-caption { margin-top: 9px; color: var(--muted); font-weight: 650; }
+.product-demo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 9px;
+}
+.product-demo-progress {
+  display: flex;
+  gap: clamp(3px, .6vw, 10px);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--muted);
+}
+.product-demo-progress li { display: flex; align-items: center; gap: clamp(3px, .6vw, 10px); }
+.product-demo-step-label {
+  padding: 3px clamp(7px, 1vw, 15px);
+  border: 1px solid #d8d3e8;
+  border-radius: 999px;
+  color: var(--ink);
+  background: #f4f2f9;
+  font-size: clamp(.875rem, 1.15vw, 1.05rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.product-demo-progress [aria-current="step"] .product-demo-step-label {
+  color: #fff;
+  border-color: var(--purple);
+  background: var(--purple);
+}
+.product-demo-caption { margin: 0; color: var(--muted); font-size: .875rem; font-weight: 650; }
 .product-demo-stage {
   display: grid;
   place-items: center;
@@ -405,7 +436,10 @@ h3 { font-size: 1.22rem; }
   border-radius: 10px;
   background: #f4f6fb;
 }
-.product-demo-intro { color: var(--purple); font-size: clamp(1.2rem, 2.8vw, 2.2rem); font-weight: 750; }
+.product-demo-stage:not(:has(.product-demo-shot:not([hidden]))) {
+  border-color: transparent;
+  background: transparent;
+}
 .product-demo-shot { margin: 0; text-align: center; }
 .product-demo-image { position: relative; min-width: 0; min-height: 0; }
 .product-demo-highlights {
@@ -616,12 +650,12 @@ h3 { font-size: 1.22rem; }
   display: grid;
   grid-template:
     "heading heading" auto
-    "caption controls" auto
+    "progress controls" auto
     "stage stage" minmax(0, 1fr)
     / minmax(0, 1fr) auto;
 }
 :is(:fullscreen, .presentation-fullscreen) #nticket-product-demo .slide-header { grid-area: heading; }
-:is(:fullscreen, .presentation-fullscreen) .product-demo-caption { grid-area: caption; align-self: center; }
+:is(:fullscreen, .presentation-fullscreen) .product-demo-meta { grid-area: progress; align-self: center; }
 :is(:fullscreen, .presentation-fullscreen) #nticket-product-demo .reveal-controls {
   grid-area: controls;
   justify-content: end;
