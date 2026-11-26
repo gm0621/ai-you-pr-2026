@@ -536,6 +536,12 @@ h3 { font-size: 1.22rem; }
   from { opacity: 0; transform: translateX(var(--pack-offset, 0)) scale(1.15); }
   to { opacity: 1; transform: translateX(0) scale(1); }
 }
+@keyframes product-highlight-pulse {
+  0% { opacity: 0; }
+  32% { opacity: 1; stroke: #793ff0; stroke-width: 7px; }
+  100% { opacity: 1; }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
   .story-transition:not([hidden]) .transition-year { animation: slide-enter 230ms ease-out both; }
   .story-transition:not([hidden]) .transition-summary { animation: slide-enter 260ms ease-out 110ms both; }
@@ -556,6 +562,9 @@ h3 { font-size: 1.22rem; }
   .slide[data-active] :is(.key-cards > article, .metrics > div, .feature-bars > div, .agenda-list > li):nth-child(n+4) { --enter-delay: 170ms; }
   .slide[data-active] .gantt-bar { animation: chart-enter 260ms ease-out 75ms both; }
   .reveal-detail:not([hidden]) { animation: slide-enter 250ms ease-out both; }
+  .product-demo-shot:not([hidden]) .product-demo-highlights rect {
+    animation: product-highlight-pulse 360ms ease-out 280ms both;
+  }
   .reveal-result .reveal-detail:not([hidden]) { animation-duration: 380ms; }
   .weekly-focus:not([hidden]) .weekly-focus-table,
   .weekly-focus-table tbody tr:not([hidden]) > *,
