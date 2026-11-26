@@ -43,6 +43,14 @@ const revealSequences = {
     ],
     done: '查看年度細節'
   },
+  'nticket-product-demo': {
+    steps: [
+      ['顯示建檔', '建立年度風險評估文件並送審'],
+      ['顯示簽核', '審核人從待辦完成分階核准'],
+      ['顯示留證', '上傳執行紀錄並依權限查閱']
+    ],
+    done: '查看核心優勢'
+  },
   workflow: {
     steps: [
       ['揭曉 AI 的協助', 'AI 協助起草盤點腳本'],
@@ -175,7 +183,7 @@ next.addEventListener('click', () => move(1));
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
-for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a')) {
+for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

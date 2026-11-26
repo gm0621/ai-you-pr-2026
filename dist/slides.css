@@ -392,6 +392,30 @@ h3 { font-size: 1.22rem; }
 .reveal-controls button { padding: 7px 14px; color: #fff; background: var(--purple); border: 1px solid var(--purple); border-radius: 6px; }
 .reveal-controls button:hover { background: #452585; }
 .reveal-count { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.product-demo-caption { margin-top: 16px; color: var(--muted); font-weight: 650; }
+.product-demo { margin-top: 14px; }
+.product-demo .reveal-step { min-height: clamp(124px, 21vh, 172px); }
+.product-demo-preview {
+  margin-top: 10px;
+  padding: clamp(7px, 1.2vw, 15px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.product-demo-preview h3 { margin: 0 0 5px; font-size: clamp(1rem, 1.6vw, 1.45rem); }
+.product-demo-preview span { color: var(--muted); font-weight: 600; }
+.product-launch-link { margin-top: 20px; }
+.product-launch-link a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--purple);
+  border-radius: 6px;
+  color: var(--purple);
+  background: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.product-launch-link a:hover { background: #f0eafa; }
 .gantt-reveal-header { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
 .gantt-reveal-header .reveal-controls { flex-shrink: 0; margin: 0 0 3px; }
 .weekly-focus-table { min-width: 625px; }
