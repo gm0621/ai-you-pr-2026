@@ -36,8 +36,8 @@ const revealSequences = {
   'annual-gantt': {
     steps: [
       ['亮起 N-Ticket', 'N-Ticket 功能交付與升級準備，完成 35 項功能，隔離預演 171 項測試通過'],
-      ['亮起 N-APP', 'N-APP 雙平台上傳驗證與三張推播資料表 SQL'],
       ['亮起 ISO 27001', 'ISO 從 4 月 22 日啟動到 11 月 11 日取證'],
+      ['亮起 N-APP', 'N-APP 雙平台上傳驗證與三張推播資料表 SQL'],
       ['亮起 OKR／開發品質', '提交前排版示範、資料保留測試及追溯規劃'],
       ['聚焦 11/9–11/13', '已聚焦 11 月 9 日至 13 日'],
       ['亮起功能交付', '功能交付'],
@@ -125,7 +125,9 @@ function renderReveal() {
       || revealed >= Number(item.dataset.revealUntil ?? Infinity);
   }
   for (const step of slide.querySelectorAll('[data-reveal-step]')) {
-    if (revealed === Number(step.dataset.revealStep)) step.setAttribute('aria-current', 'step');
+    const start = Number(step.dataset.revealStep);
+    const end = Number(step.dataset.revealStepEnd ?? start);
+    if (revealed >= start && revealed <= end) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
   }
   slide.querySelector('.reveal-count').textContent = `${revealed} / ${steps.length}`;
@@ -261,7 +263,7 @@ window.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.target instanceof Element && event.target.closest('.timeline-scroll, input, textarea, select, [contenteditable]')) return;
 
-  if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[123]$/.test(event.key)) {
+  if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[1-5]$/.test(event.key)) {
     const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]`);
     if (step) {
       event.preventDefault();

@@ -164,18 +164,19 @@
               <h2 id="annual-gantt-title" tabindex="-1"><span class="annual-overview" data-reveal-until="5">四條主線並行，交付一路推進</span><span class="weekly-focus" data-reveal-from="5" hidden>同一週，三條工作線</span></h2>
             </div>
             <div class="reveal-controls">
+              <button type="button" class="annual-week-jump" data-reveal-step="5" data-reveal-step-end="9" aria-label="跳到 11/9–11/13 週視圖">11/9–11/13</button>
               <button type="button" class="reveal-next">亮起 N-Ticket</button>
               <span class="reveal-count" aria-hidden="true">0 / 9</span>
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
+          <div role="group" class="annual-track-results" aria-label="四條主線與交付成果">
+            <button type="button" class="track-ticket" data-reveal-step="1"><span class="annual-track-name">N-Ticket</span><span class="reveal-detail" data-reveal-from="1" hidden><strong>35 項功能</strong> · 隔離預演 171 項測試通過</span></button>
+            <button type="button" class="track-iso" data-reveal-step="2"><span class="annual-track-name">ISO 27001</span><span class="reveal-detail" data-reveal-from="2" hidden><strong>11/11 取證</strong> · 10 場會議、18 份檔案歸檔核對</span></button>
+            <button type="button" class="track-app" data-reveal-step="3"><span class="annual-track-name">N-APP</span><span class="reveal-detail" data-reveal-from="3" hidden><strong>雙平台驗證</strong> · 3 張推播資料表 SQL</span></button>
+            <button type="button" class="track-okr" data-reveal-step="4"><span class="annual-track-name">OKR／開發品質</span><span class="reveal-detail" data-reveal-from="4" hidden><strong>PHP 排版檢查</strong> · 資料保留測試</span></button>
+          </div>
           <div class="annual-overview" data-reveal-until="5">
-            <dl class="annual-track-results" aria-label="四條主線與交付成果">
-              <div class="track-ticket" data-reveal-step="1"><dt>N-Ticket</dt><dd class="reveal-detail" data-reveal-from="1" hidden><strong>35 項功能</strong> · 隔離預演 171 項測試通過</dd></div>
-              <div class="track-app" data-reveal-step="2"><dt>N-APP</dt><dd class="reveal-detail" data-reveal-from="2" hidden><strong>雙平台驗證</strong> · 3 張推播資料表 SQL</dd></div>
-              <div class="track-iso" data-reveal-step="3"><dt>ISO 27001</dt><dd class="reveal-detail" data-reveal-from="3" hidden><strong>11/11 取證</strong> · 10 場會議、18 份檔案歸檔核對</dd></div>
-              <div class="track-okr" data-reveal-step="4"><dt>OKR／開發品質</dt><dd class="reveal-detail" data-reveal-from="4" hidden><strong>PHP 排版檢查</strong> · 資料保留測試</dd></div>
-            </dl>
             <p class="scroll-hint">左右滑動查看完整月份</p>
             <div class="timeline-scroll gantt-scroll" role="region" aria-label="年度甘特式總覽，可水平捲動" tabindex="0">
               <table class="timeline gantt-table">
@@ -186,10 +187,7 @@
                   <tr class="feature"><th scope="row">N-Ticket 功能</th><td colspan="2" class="gantt-gap"></td><td colspan="4"><span class="gantt-bar"><span class="sr-only">3 至 6 月，</span>動態欄位・電子簽章</span></td><td colspan="3"><span class="gantt-bar"><span class="sr-only">7 至 9 月，</span>API 擴充・資料保留</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">10 至 11 月，</span>ISO／流程部署</span></td><td class="gantt-future"></td></tr>
                   <tr class="quality"><th scope="row">N-Ticket 升級</th><td colspan="10" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>隔離預演</span></td><td class="gantt-future"></td></tr>
                 </tbody>
-                <tbody class="track-app" data-reveal-step="2" data-reveal-from="2" hidden aria-label="N-APP">
-                  <tr class="upgrade"><th scope="row">N-APP</th><td colspan="1"><span class="gantt-bar"><span class="sr-only">1 月，</span>登入整合</span></td><td colspan="5" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>雙平台驗證</span></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>推播 SQL</span></td><td colspan="2" class="gantt-gap"></td><td class="gantt-future"></td></tr>
-                </tbody>
-                <tbody class="track-iso" data-reveal-step="3" data-reveal-from="3" hidden aria-label="ISO 27001">
+                <tbody class="track-iso" data-reveal-step="2" data-reveal-from="2" hidden aria-label="ISO 27001">
                   <tr class="audit">
                     <th scope="row">ISO／ISMS</th>
                     <td colspan="3" class="gantt-gap"></td>
@@ -201,6 +199,9 @@
                     </td>
                     <td class="gantt-future"></td>
                   </tr>
+                </tbody>
+                <tbody class="track-app" data-reveal-step="3" data-reveal-from="3" hidden aria-label="N-APP">
+                  <tr class="upgrade"><th scope="row">N-APP</th><td colspan="1"><span class="gantt-bar"><span class="sr-only">1 月，</span>登入整合</span></td><td colspan="5" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>雙平台驗證</span></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>推播 SQL</span></td><td colspan="2" class="gantt-gap"></td><td class="gantt-future"></td></tr>
                 </tbody>
                 <tbody class="track-okr" data-reveal-step="4" data-reveal-from="4" hidden aria-label="OKR／開發品質">
                   <tr class="feature"><th scope="row">OKR 小組</th><td colspan="3" class="gantt-gap"></td><td><span class="gantt-bar"><span class="sr-only">4 月，</span>排版示範</span></td><td><span class="gantt-bar"><span class="sr-only">5 月，</span>小組規範</span></td><td colspan="6" class="gantt-gap"></td><td class="gantt-future"></td></tr>
@@ -223,9 +224,10 @@
         </div>
         <template class="speaker-script">
           <p><strong>全年總覽</strong>　實績記到 11/23。接下來每按一下，就把一條主線的成果和實際月份一起亮起。</p>
+          <p><strong>播放操作</strong>　主管提問時，可直接點成果卡，回到該主線和對應的月份。點「11/9–11/13」回到週視圖開頭。</p>
           <p><strong>第一下・N-Ticket</strong>　這是今年的產品主線。從動態欄位、電子簽章做到 API、ISO 與流程部署，共完成 35 項功能。十一月同步做升級隔離預演，171 項腳本測試通過。</p>
-          <p><strong>第二下・N-APP</strong>　年初做登入整合，七至八月完成 Android 和 iOS 上傳驗證，九月交付三張推播資料表的 SQL。</p>
-          <p><strong>第三下・ISO 27001</strong>　4/22 啟動 ISMS，期間進行內訓、文件與稽核工作，完成 10 場會議及 18 份檔案歸檔核對。公司在 11/11 取得證書。</p>
+          <p><strong>第二下・ISO 27001</strong>　4/22 啟動 ISMS，期間進行內訓、文件與稽核工作，完成 10 場會議及 18 份檔案歸檔核對。公司在 11/11 取得證書。</p>
+          <p><strong>第三下・N-APP</strong>　年初做登入整合，七至八月完成 Android 和 iOS 上傳驗證，九月交付三張推播資料表的 SQL。</p>
           <p><strong>第四下・OKR／開發品質</strong>　四到五月做 PHP 提交前排版示範和小組規範，九月推進資料保留測試，十一月規劃編輯追溯。四條線裡，七到十一月有多項交付重疊，下一步拉近看取證那一週。</p>
           <p><strong>第五下・聚焦 11/9–11/13</strong>　我把全年拉近到這五天，看同一週怎麼並行。</p>
           <p><strong>第六下・功能交付</strong>　6.69 先部署欄位版本鎖與簽核修正，再部署 ISO 文件週期功能，週五修正待處理、待簽與檢視。</p>
