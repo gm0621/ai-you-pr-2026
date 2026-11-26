@@ -213,13 +213,13 @@ function setRevealStep(step, status) {
   slides[current].querySelector('.reveal-status').textContent = status;
 }
 
-function selectRevealStep(step, status = activeReveal.steps[step - 1][1]) {
+function selectRevealStep(step) {
   if (step === revealed) {
     if (!reducedMotion.matches) activeReveal.replay?.(slides[current], step);
     return;
   }
   endStoryTransition();
-  setRevealStep(step, status);
+  setRevealStep(step, activeReveal.steps[step - 1][1]);
 }
 
 function replayProductHighlights(slide) {
@@ -238,7 +238,7 @@ function replayAnnualTrack(slide, step) {
   const card = slide.querySelector(`.annual-track-results > button[data-reveal-step="${step}"]`);
   if (!card) return;
   const bars = slide.querySelectorAll(`tbody[data-reveal-step="${step}"] .gantt-bar`);
-  highlightAnnualElements([card, ...bars], card);
+  highlightAnnualElements([card, ...bars]);
 }
 
 function replayAnnualOverview(slide, step) {
@@ -248,17 +248,19 @@ function replayAnnualOverview(slide, step) {
     return;
   }
   const elements = target.matches('tr') ? [...target.querySelectorAll('th, td > span')] : [target];
-  highlightAnnualElements(elements, target);
+  highlightAnnualElements(elements);
 }
 
-function highlightAnnualElements(elements, colorSource) {
+function highlightAnnualElements(elements) {
   cancelAnnualTrackHighlights();
-  const accent = getComputedStyle(colorSource).getPropertyValue('--track-accent').trim();
-  annualTrackHighlights = elements.map(element => element.animate([
-    { boxShadow: 'inset 0 0 0 0 transparent' },
-    { offset: .3, boxShadow: `inset 0 0 0 4px ${accent}` },
-    { boxShadow: 'inset 0 0 0 0 transparent' }
-  ], { duration: 480, easing: 'ease-out' }));
+  annualTrackHighlights = Array.from(elements, element => {
+    const accent = getComputedStyle(element).getPropertyValue('--track-accent').trim();
+    return element.animate([
+      { boxShadow: 'inset 0 0 0 0 transparent' },
+      { offset: .3, boxShadow: `inset 0 0 0 4px ${accent}` },
+      { boxShadow: 'inset 0 0 0 0 transparent' }
+    ], { duration: 480, easing: 'ease-out' });
+  });
 }
 
 function replaySceneMerge(slide, step) {
@@ -287,8 +289,17 @@ function move(direction, focusHeading = false) {
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
 for (const button of document.querySelectorAll('button[data-reveal-step]')) {
-  button.addEventListener('click', () => selectRevealStep(Number(button.dataset.revealStep), button.dataset.revealStatus));
+  button.addEventListener('click', () => selectRevealStep(Number(button.dataset.revealStep)));
 }
+const annualOverviewJump = document.querySelector('#annual-overview-jump');
+annualOverviewJump.addEventListener('click', () => {
+  endStoryTransition();
+  setRevealStep(Number(annualOverviewJump.dataset.overviewStep), '已顯示全年總覽與四條主線');
+  if (!reducedMotion.matches) {
+    const elements = slides[current].querySelectorAll('.annual-track-results > button, .gantt-table .gantt-bar');
+    highlightAnnualElements(elements);
+  }
+});
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
@@ -310,10 +321,12 @@ window.addEventListener('keydown', event => {
   if (target?.closest('input, textarea, select, [contenteditable]')) return;
 
   if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[0-9]$/.test(event.key)) {
-    const step = slides[current].querySelector(`button[data-reveal-key="${event.key}"], button[data-reveal-step="${event.key}"]:not([data-reveal-key])`);
-    if (step && !step.closest('[hidden]')) {
+    const shortcut = slides[current].querySelector(`button[data-reveal-key="${event.key}"]`);
+    const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]`);
+    const button = shortcut ?? (step?.closest('[hidden]') ? null : step);
+    if (button) {
       event.preventDefault();
-      if (!event.repeat && !event.isComposing) step.click();
+      if (!event.repeat && !event.isComposing) button.click();
       return;
     }
   }
