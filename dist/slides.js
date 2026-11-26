@@ -52,6 +52,7 @@ const revealSequences = {
     done: '查看場景機制'
   },
   'nticket-product-advantages': {
+    sceneShortcuts: true,
     steps: [
       ['亮起 N-Cloud 告警', 'N-Cloud 偵測異常，通知 N-Ticket'],
       ['亮起 ISO 27001', 'ISO 27001 包含文件改版、簽核與例行留證'],
@@ -180,6 +181,22 @@ function setRevealStep(step, status) {
   slides[current].querySelector('.reveal-status').textContent = status;
 }
 
+function selectSceneStep(step) {
+  if (step !== revealed) {
+    endStoryTransition();
+    setRevealStep(step, activeReveal.steps[step - 1][1]);
+    return;
+  }
+
+  if (step === 3 && !reducedMotion.matches) {
+    const lines = slides[current].querySelector('.product-scenes-merge');
+    for (const animation of lines.getAnimations({ subtree: true })) {
+      animation.currentTime = 0;
+      animation.play();
+    }
+  }
+}
+
 function move(direction, focusHeading = false) {
   endStoryTransition();
   if (activeReveal) {
@@ -236,9 +253,11 @@ window.addEventListener('keydown', event => {
 
   if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[123]$/.test(event.key)) {
     const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]`);
-    if (step) {
+    if (step || activeReveal?.sceneShortcuts) {
       event.preventDefault();
-      if (!event.repeat && !event.isComposing) step.click();
+      if (event.repeat || event.isComposing) return;
+      if (step) step.click();
+      else selectSceneStep(Number(event.key));
       return;
     }
   }
