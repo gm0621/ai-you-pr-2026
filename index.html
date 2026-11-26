@@ -406,29 +406,21 @@
             <p class="eyebrow">2026 · N-Ticket 產品主線</p>
             <h2 id="nticket-product-demo-title" tabindex="-1">一份 ISO 文件怎麼走完？</h2>
           </header>
-          <p class="product-demo-caption">年度風險評估 · 流程示意</p>
-          <div class="key-cards visual-flow workflow-reveal product-demo">
-            <article class="reveal-step">
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span>建檔</p>
-              <div class="product-demo-preview reveal-detail" data-reveal-from="1" hidden>
-                <h3>風險評估文件</h3>
-                <span>V1.0 · 送審</span>
-              </div>
-            </article>
-            <article class="reveal-step">
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></svg></span>簽核</p>
-              <div class="product-demo-preview reveal-detail" data-reveal-from="2" hidden>
-                <h3>分階核准</h3>
-                <span>我的待辦 · 已核准</span>
-              </div>
-            </article>
-            <article class="reveal-step">
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>留證</p>
-              <div class="product-demo-preview reveal-detail" data-reveal-from="3" hidden>
-                <h3>評估執行紀錄</h3>
-                <span>已上傳 · 可查閱</span>
-              </div>
-            </article>
+          <p class="product-demo-caption">N-Ticket 操作截圖 · 已去識別化</p>
+          <div class="product-demo-stage">
+            <p class="product-demo-intro" data-reveal-until="1">建檔 ・ 簽核 ・ 留證</p>
+            <figure class="product-demo-shot reveal-detail" data-reveal-from="1" data-reveal-until="2" hidden>
+              <img src="assets/nticket-pr-create.webp" alt="新增 ISO 文件畫面，顯示必填的文件編號、文件名稱及類型與版本欄位">
+              <figcaption><strong>建檔</strong>　填寫文件編號、名稱與版本</figcaption>
+            </figure>
+            <figure class="product-demo-shot reveal-detail" data-reveal-from="2" data-reveal-until="3" hidden>
+              <img src="assets/nticket-pr-approve.webp" alt="簽名項目視窗，顯示部門主管與執行幹事的待簽狀態">
+              <figcaption><strong>簽核</strong>　依角色確認待簽項目</figcaption>
+            </figure>
+            <figure class="product-demo-shot reveal-detail" data-reveal-from="3" hidden>
+              <img src="assets/nticket-pr-evidence.webp" alt="已遮蔽內容的執行紀錄，保留來源連結、機密等級和版本等欄位標籤">
+              <figcaption><strong>留證</strong>　回查來源連結與紀錄版本</figcaption>
+            </figure>
           </div>
           <div class="reveal-controls">
             <button type="button" class="reveal-next">顯示建檔</button>
@@ -437,10 +429,10 @@
           </div>
         </div>
         <template class="speaker-script">
-          <p><strong>開場</strong>　用一份年度風險評估文件示意。這個流程會依序走過建檔、簽核和留證。</p>
-          <p><strong>第一下・建檔</strong>　負責人用建檔／改版精靈建立第一版，選文件類型、填寫欄位，再送審。</p>
-          <p><strong>第二下・簽核</strong>　審核人從「我的待辦」處理，依分階規則核准或退回。後續可回查文件版本和核准歷程。</p>
-          <p><strong>第三下・留證</strong>　執行完成後，負責人上傳評估紀錄，依權限開放查閱。日後準備稽核時，就有文件版本、簽核歷程與執行紀錄可供核對。</p>
+          <p><strong>開場</strong>　我用三張去識別化的實際介面畫面，說明 ISO 文件從建檔、簽核到留證時，操作人員會看到什麼。</p>
+          <p><strong>第一下・建檔</strong>　從新增 ISO 文件開始。負責人先填文件編號和名稱，再指定類型和版本。文件準備完成後，循公司的流程送審。</p>
+          <p><strong>第二下・簽核</strong>　簽名項目會列出各角色的待簽狀態。這張畫面顯示部門主管和執行幹事兩個簽核項目，讓負責人清楚目前還等誰處理。</p>
+          <p><strong>第三下・留證</strong>　執行後可以在工單留下文件來源、版本和機密等級。日後準備稽核時，依權限回到這筆紀錄，再循來源連結找到證據。截圖中的文件內容與連結值已遮蔽。</p>
         </template>
       </section>
 
