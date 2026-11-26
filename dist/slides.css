@@ -871,11 +871,6 @@ h3 { font-size: 1.22rem; }
 .track-app { --track-accent: #115e99; }
 .track-iso { --track-accent: #126543; }
 .track-okr { --track-accent: #913b0d; }
-#annual-gantt-details .key-cards > article {
-  border-color: var(--track-accent);
-  background: color-mix(in srgb, var(--track-accent) 12%, white);
-}
-#annual-gantt-details .card-label { color: var(--track-accent); }
 .annual-track-results > button {
   color: inherit;
   text-align: start;
@@ -916,6 +911,21 @@ h3 { font-size: 1.22rem; }
 }
 .annual-track-results .reveal-detail { display: block; margin: 4px 0 0; font-size: clamp(.875rem, 1.15vw, 1.08rem); }
 .annual-track-results .reveal-detail[hidden] { visibility: hidden; }
+#annual-gantt-details .annual-track-results { margin-top: clamp(14px, 3.3vh, 39px); }
+#annual-gantt-details .annual-track-results > button {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 2.1vh, 25px) clamp(10px, 1.6vw, 24px);
+}
+#annual-gantt-details .annual-track-name { display: flex; align-items: center; gap: 8px; }
+#annual-gantt-details .card-icon { color: inherit; }
+#annual-gantt-details .reveal-detail { margin-top: 9px; }
+#annual-gantt-details .reveal-detail strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  line-height: 1.2;
+}
 #annual-gantt .annual-overview .timeline-scroll { margin-top: clamp(10px, 1.9vh, 21px); }
 #annual-gantt .gantt-table tbody th {
   padding-left: 7px;
