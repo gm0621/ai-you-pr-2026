@@ -61,6 +61,13 @@ const revealSequences = {
     ],
     done: '查看已交付功能'
   },
+  'nticket-completed': {
+    steps: [
+      ['揭曉開發成果', '已完成開發 35 項功能'],
+      ['展開六類功能', '六類功能，重點是 ISO 文件管理 10 項與執行紀錄 5 項']
+    ],
+    done: '查看功能交付與升級準備'
+  },
   workflow: {
     steps: [
       ['揭曉 AI 的協助', 'AI 協助起草盤點腳本'],

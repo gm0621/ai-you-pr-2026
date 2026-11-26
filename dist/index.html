@@ -161,7 +161,7 @@
           <header class="slide-header gantt-reveal-header">
             <div>
               <p class="eyebrow"><span class="annual-overview" data-reveal-until="1">2026 · 月度甘特圖</span><span class="weekly-focus" data-reveal-from="1" hidden>2026 · 11/9–11/13</span></p>
-              <h2 id="annual-gantt-title" tabindex="-1"><span class="annual-overview" data-reveal-until="1">一年裡，四條主線怎麼並行</span><span class="weekly-focus" data-reveal-from="1" hidden>同一週，三條工作線</span></h2>
+              <h2 id="annual-gantt-title" tabindex="-1"><span class="annual-overview" data-reveal-until="1">四條主線並行，交付一路推進</span><span class="weekly-focus" data-reveal-from="1" hidden>同一週，三條工作線</span></h2>
             </div>
             <div class="reveal-controls">
               <button type="button" class="reveal-next">聚焦 11/9–11/13</button>
@@ -170,16 +170,26 @@
             </div>
           </header>
           <div class="annual-overview" data-reveal-until="1">
+            <dl class="annual-track-results" aria-label="四條主線與交付成果">
+              <div class="track-ticket"><dt>N-Ticket</dt><dd><strong>35 項功能</strong> · 隔離預演 171 項測試通過</dd></div>
+              <div class="track-app"><dt>N-APP</dt><dd><strong>雙平台驗證</strong> · 3 張推播資料表 SQL</dd></div>
+              <div class="track-iso"><dt>ISO 27001</dt><dd><strong>11/11 取證</strong> · 10 場會議、18 份檔案歸檔核對</dd></div>
+              <div class="track-okr"><dt>OKR／開發品質</dt><dd><strong>PHP 排版檢查</strong> · 資料保留測試</dd></div>
+            </dl>
             <p class="scroll-hint">左右滑動查看完整月份</p>
             <div class="timeline-scroll gantt-scroll" role="region" aria-label="年度甘特式總覽，可水平捲動" tabindex="0">
               <table class="timeline gantt-table">
                 <caption class="sr-only">2026 年工作與里程碑按月分布</caption>
                 <colgroup><col class="gantt-label"><col><col><col><col><col><col><col><col><col><col><col><col class="gantt-future"></colgroup>
                 <thead><tr><th scope="col">工作線</th><th scope="col">1 月</th><th scope="col">2 月</th><th scope="col">3 月</th><th scope="col">4 月</th><th scope="col">5 月</th><th scope="col">6 月</th><th scope="col">7 月</th><th scope="col">8 月</th><th scope="col">9 月</th><th scope="col">10 月</th><th scope="col">11 月</th><th scope="col" class="gantt-future">12 月</th></tr></thead>
-                <tbody>
+                <tbody class="track-ticket" aria-label="N-Ticket">
                   <tr class="feature"><th scope="row">N-Ticket 功能</th><td colspan="2" class="gantt-gap"></td><td colspan="4"><span class="gantt-bar"><span class="sr-only">3 至 6 月，</span>動態欄位・電子簽章</span></td><td colspan="3"><span class="gantt-bar"><span class="sr-only">7 至 9 月，</span>API 擴充・資料保留</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">10 至 11 月，</span>ISO／流程部署</span></td><td class="gantt-future"></td></tr>
                   <tr class="quality"><th scope="row">N-Ticket 升級</th><td colspan="10" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>隔離預演</span></td><td class="gantt-future"></td></tr>
+                </tbody>
+                <tbody class="track-app" aria-label="N-APP">
                   <tr class="upgrade"><th scope="row">N-APP</th><td colspan="1"><span class="gantt-bar"><span class="sr-only">1 月，</span>登入整合</span></td><td colspan="5" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>雙平台驗證</span></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>推播 SQL</span></td><td colspan="2" class="gantt-gap"></td><td class="gantt-future"></td></tr>
+                </tbody>
+                <tbody class="track-iso" aria-label="ISO 27001">
                   <tr class="audit">
                     <th scope="row">ISO／ISMS</th>
                     <td colspan="3" class="gantt-gap"></td>
@@ -187,10 +197,12 @@
                       <span class="gantt-bar gantt-phase"><span class="sr-only">4 月至 10 月的專案階段，</span><strong>4/22 啟動 ISMS</strong><span class="gantt-phase-detail">內訓・文件・稽核</span></span>
                     </td>
                     <td class="gantt-continue-cell">
-                      <span class="gantt-bar gantt-continuation">稽核</span>
+                      <span class="gantt-bar gantt-continuation"><strong>11/11 取證</strong></span>
                     </td>
                     <td class="gantt-future"></td>
                   </tr>
+                </tbody>
+                <tbody class="track-okr" aria-label="OKR／開發品質">
                   <tr class="feature"><th scope="row">OKR 小組</th><td colspan="3" class="gantt-gap"></td><td><span class="gantt-bar"><span class="sr-only">4 月，</span>排版示範</span></td><td><span class="gantt-bar"><span class="sr-only">5 月，</span>小組規範</span></td><td colspan="6" class="gantt-gap"></td><td class="gantt-future"></td></tr>
                   <tr class="quality"><th scope="row">開發品質</th><td colspan="8" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">9 月，</span>保留測試</span></td><td colspan="1" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>追溯規劃</span></td><td class="gantt-future"></td></tr>
                 </tbody>
@@ -210,7 +222,7 @@
           </div>
         </div>
         <template class="speaker-script">
-          <p><strong>全年</strong>　這張圖的實績記到 11/23。N-Ticket 是今年的產品主線，功能交付從動態欄位與電子簽章推進到 API、ISO 與流程部署，十一月也同步做升級預演。N-APP、ISO／ISMS 和開發品質並行推進。</p>
+          <p><strong>全年</strong>　這張圖的實績記到 11/23。先看產品主線 N-Ticket，完成功能開發 35 項，升級隔離預演有 171 項腳本測試通過。同時，N-APP 完成 Android 與 iOS 上傳驗證，並交付三張推播資料表的 SQL。ISO 從 4/22 啟動到 11/11 取證，期間完成 10 場會議、18 份檔案的歸檔核對。OKR 與開發品質也做了 PHP 提交前排版示範、資料保留測試及追溯規劃。下方用相同顏色把四條主線對到實際月份。</p>
           <p><strong>第一下・聚焦 11/9–11/13</strong>　我把全年拉近到這五天，看同一週怎麼並行。</p>
           <p><strong>第二下・功能交付</strong>　6.69 先部署欄位版本鎖與簽核修正，再部署 ISO 文件週期功能，週五修正待處理、待簽與檢視。</p>
           <p><strong>第三下・升級準備</strong>　2.86 同週做了唯讀盤點、DBA 交接和首輪 PHP 8 相容性檢查，也初步診斷工單清單卡頓。</p>
@@ -505,11 +517,28 @@
 
       <section class="slide paper visual-slide" id="nticket-completed" aria-labelledby="nticket-completed-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2026 · N-Ticket 交付</p>
-            <h2 id="nticket-completed-title" tabindex="-1">已完成開發 35 項功能</h2>
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">2026 · N-Ticket 交付</p>
+              <h2 id="nticket-completed-title" tabindex="-1">N-Ticket 功能開發成果</h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">揭曉開發成果</button>
+              <span class="reveal-count" aria-hidden="true">0 / 2</span>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
-          <dl class="feature-bars"><div><dt>ISO 文件管理</dt><dd><span aria-hidden="true" style="--bar-size:100%"></span><b>10</b></dd></div><div><dt>角色與權限</dt><dd><span aria-hidden="true" style="--bar-size:60%"></span><b>6</b></dd></div><div><dt>場景與工作入口</dt><dd><span aria-hidden="true" style="--bar-size:50%"></span><b>5</b></dd></div><div><dt>ISO 執行紀錄</dt><dd><span aria-hidden="true" style="--bar-size:50%"></span><b>5</b></dd></div><div><dt>欄位與表單</dt><dd><span aria-hidden="true" style="--bar-size:50%"></span><b>5</b></dd></div><div><dt>流程管理</dt><dd><span aria-hidden="true" style="--bar-size:40%"></span><b>4</b></dd></div></dl>
+          <div class="feature-reveal">
+            <p class="feature-total reveal-detail" data-reveal-from="1" hidden><strong>35</strong> 項功能已完成開發</p>
+            <dl class="feature-bars reveal-detail" aria-label="六類已完成開發功能" data-reveal-from="2" hidden>
+              <div class="feature-iso"><dt>ISO 文件管理</dt><dd><span aria-hidden="true" style="--bar-size:100%"></span><b>10</b></dd></div>
+              <div class="feature-iso"><dt>ISO 執行紀錄</dt><dd><span aria-hidden="true" style="--bar-size:50%"></span><b>5</b></dd></div>
+              <div><dt>角色與權限</dt><dd><span aria-hidden="true" style="--bar-size:60%"></span><b>6</b></dd></div>
+              <div><dt>場景與工作入口</dt><dd><span aria-hidden="true" style="--bar-size:50%"></span><b>5</b></dd></div>
+              <div><dt>欄位與表單</dt><dd><span aria-hidden="true" style="--bar-size:50%"></span><b>5</b></dd></div>
+              <div><dt>流程管理</dt><dd><span aria-hidden="true" style="--bar-size:40%"></span><b>4</b></dd></div>
+            </dl>
+          </div>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="product-grid">
             <article>
               <h3>場景與工作入口 <span>5 項</span></h3>
@@ -537,7 +566,10 @@
             </article>
           </div></div></details></template>
         </div>
-        <template class="speaker-script"><p>目前已完成開發 35 項，最大一塊是 10 項 ISO 文件管理。另有角色權限、場景入口、ISO 執行紀錄、欄位表單與流程管理。這 35 項會進入新 kernel 獨立版的回歸驗收。</p></template>
+        <template class="speaker-script">
+          <p><strong>第一下・35 項</strong>　今年 N-Ticket 共完成 35 項功能開發。這些功能都會納入新 kernel 獨立版的回歸驗收。</p>
+          <p><strong>第二下・六類交付</strong>　先看兩項和 ISO 最直接相關的成果。文件管理有 10 項，包括建檔、改版、版本歷程和分階核准。執行紀錄有 5 項，包括上傳、保留版本及指定閱覽。底下四類是支援日常運作的角色權限、工作入口、欄位表單與流程管理。每一類的完整清單放在備查資料。</p>
+        </template>
       </section>
 
       <section class="slide paper visual-slide" id="nticket-product-verification" aria-labelledby="nticket-product-verification-title">
