@@ -51,6 +51,14 @@ const revealSequences = {
     ],
     done: '查看場景機制'
   },
+  'nticket-product-advantages': {
+    steps: [
+      ['亮起 N-Cloud 告警', 'N-Cloud 偵測異常，通知 N-Ticket'],
+      ['亮起 ISO 27001', 'ISO 27001 包含文件改版、簽核與例行留證'],
+      ['匯入 N-Ticket 場景機制', '兩條工作線匯入 N-Ticket，決定什麼時候、什麼人、做什麼事']
+    ],
+    done: '查看已交付功能'
+  },
   workflow: {
     steps: [
       ['揭曉 AI 的協助', 'AI 協助起草盤點腳本'],
