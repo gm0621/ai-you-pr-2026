@@ -34,7 +34,7 @@ const revealSequences = {
     done: '進入簡報路線圖'
   },
   'annual-gantt': {
-    replay: replayAnnualTrack,
+    replay: replayAnnualOverview,
     steps: [
       ['亮起 N-Ticket', 'N-Ticket 功能交付與升級準備，完成 35 項功能，隔離預演 171 項測試通過'],
       ['亮起 ISO 27001', 'ISO 從 4 月 22 日啟動到 11 月 11 日取證'],
@@ -237,10 +237,24 @@ function replayProductHighlights(slide) {
 function replayAnnualTrack(slide, step) {
   const card = slide.querySelector(`.annual-track-results > button[data-reveal-step="${step}"]`);
   if (!card) return;
-  cancelAnnualTrackHighlights();
-  const accent = getComputedStyle(card).getPropertyValue('--track-accent').trim();
   const bars = slide.querySelectorAll(`tbody[data-reveal-step="${step}"] .gantt-bar`);
-  annualTrackHighlights = [card, ...bars].map(element => element.animate([
+  highlightAnnualElements([card, ...bars], card);
+}
+
+function replayAnnualOverview(slide, step) {
+  const target = slide.querySelector(`.weekly-focus-table [data-reveal-step="${step}"]`);
+  if (!target) {
+    replayAnnualTrack(slide, step);
+    return;
+  }
+  const elements = target.matches('tr') ? [...target.querySelectorAll('th, td > span')] : [target];
+  highlightAnnualElements(elements, target);
+}
+
+function highlightAnnualElements(elements, colorSource) {
+  cancelAnnualTrackHighlights();
+  const accent = getComputedStyle(colorSource).getPropertyValue('--track-accent').trim();
+  annualTrackHighlights = elements.map(element => element.animate([
     { boxShadow: 'inset 0 0 0 0 transparent' },
     { offset: .3, boxShadow: `inset 0 0 0 4px ${accent}` },
     { boxShadow: 'inset 0 0 0 0 transparent' }
@@ -295,9 +309,9 @@ window.addEventListener('keydown', event => {
   const target = event.target instanceof Element ? event.target : null;
   if (target?.closest('input, textarea, select, [contenteditable]')) return;
 
-  if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[1-5]$/.test(event.key)) {
+  if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[1-9]$/.test(event.key)) {
     const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]`);
-    if (step) {
+    if (step && !step.closest('[hidden]')) {
       event.preventDefault();
       if (!event.repeat && !event.isComposing) step.click();
       return;

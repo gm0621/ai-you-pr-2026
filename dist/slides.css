@@ -559,10 +559,20 @@ h3 { font-size: 1.22rem; }
 .gantt-reveal-header { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
 .gantt-reveal-header .reveal-controls { flex-shrink: 0; margin: 0 0 3px; }
 .weekly-focus-table { min-width: 625px; }
+.weekly-step-controls { margin-top: clamp(8px, 1.6vh, 16px); }
+.weekly-step-controls .reveal-step-list { flex-wrap: wrap; }
+.weekly-step-controls:not([hidden]) + .timeline-scroll { margin-top: 6px; }
 .weekly-focus-table th:first-child { width: 18%; }
-.weekly-focus-table tbody tr { height: clamp(61px, 9vh, 92px); }
+.weekly-focus-table tbody tr { height: clamp(52px, 8vh, 92px); }
+.weekly-focus-table tbody :is(th, td) { padding-block: 4px; }
 .weekly-focus-table tr[hidden] { display: table-row; visibility: hidden; }
 .weekly-focus-table td span { font-size: 1rem; }
+.weekly-focus-table .feature { --track-accent: #6333a5; }
+.weekly-focus-table .upgrade { --track-accent: #115e99; }
+.weekly-focus-table .audit { --track-accent: #126543; }
+.weekly-focus-table tr[aria-current="step"] :is(th, td > span) {
+  background: color-mix(in srgb, var(--track-accent) 18%, white);
+}
 .weekly-focus-table:has(.weekly-milestone:not([hidden])) .certification-day { color: #176348; background: #d9eee3; }
 .weekly-milestone:not([hidden]) { display: block; border: 2px solid #47836e; border-radius: 5px; padding: 6px; background: #d9eee3; color: #176348; }
 .launch-packing { display: grid; place-items: center; min-height: clamp(127px, 22vh, 211px); margin-top: 16px; }
