@@ -205,8 +205,9 @@ function replayProductHighlights(slide) {
 
 function replaySceneMerge(slide, step) {
   if (step !== 3) return;
-  const lines = slide.querySelector('.product-scenes-merge');
-  for (const animation of lines.getAnimations({ subtree: true })) {
+  const groups = Array.from(slide.querySelectorAll('.product-scenes-merge, .product-scenes-actions'));
+  const animations = groups.flatMap(group => group.getAnimations({ subtree: true }));
+  for (const animation of animations) {
     animation.currentTime = 0;
     animation.play();
   }
