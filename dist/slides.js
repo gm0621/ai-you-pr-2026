@@ -190,7 +190,19 @@ next.addEventListener('click', () => move(1));
 for (const button of document.querySelectorAll('button[data-reveal-step]')) {
   button.addEventListener('click', () => {
     const step = Number(button.dataset.revealStep);
-    if (step === revealed) return;
+    if (step === revealed) {
+      if (reducedMotion.matches) return;
+      const frames = slides[current].querySelectorAll('.product-demo-shot:not([hidden]) .product-demo-highlights rect');
+      for (const frame of frames) {
+        for (const animation of frame.getAnimations()) animation.cancel();
+        frame.animate([
+          { offset: 0 },
+          { offset: .32, stroke: '#793ff0', strokeWidth: '7px' },
+          { offset: 1 }
+        ], { duration: 360, easing: 'ease-out' });
+      }
+      return;
+    }
     endStoryTransition();
     setRevealStep(step, activeReveal.steps[step - 1][1]);
   });
