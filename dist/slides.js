@@ -48,6 +48,7 @@ const revealSequences = {
     done: '查看年度細節'
   },
   'annual-gantt-details': {
+    replay: replayAnnualDetailCard,
     steps: [
       ['亮起 N-Ticket', 'N-Ticket 同步推進 6.69 功能部署與 2.86 升級隔離預演'],
       ['亮起 ISO 27001', '11 月 11 日取得 ISO 27001 證書'],
@@ -223,6 +224,19 @@ function replayProductHighlights(slide) {
       { offset: 1 }
     ], { duration: 360, easing: 'ease-out' });
   }
+}
+
+function replayAnnualDetailCard(slide, step) {
+  const card = slide.querySelector(`button[data-reveal-step="${step}"]`);
+  for (const animation of card.getAnimations()) {
+    if (animation.id === 'annual-detail-highlight') animation.cancel();
+  }
+  const accent = getComputedStyle(card).getPropertyValue('--track-accent').trim();
+  card.animate([
+    { boxShadow: 'inset 0 0 0 0 transparent' },
+    { offset: .3, boxShadow: `inset 0 0 0 4px ${accent}` },
+    { boxShadow: 'inset 0 0 0 0 transparent' }
+  ], { id: 'annual-detail-highlight', duration: 480, easing: 'ease-out' });
 }
 
 function replaySceneMerge(slide, step) {
