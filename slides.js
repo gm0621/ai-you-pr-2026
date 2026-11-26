@@ -34,6 +34,7 @@ const revealSequences = {
     done: '進入簡報路線圖'
   },
   'annual-gantt': {
+    replay: replayAnnualTrack,
     steps: [
       ['亮起 N-Ticket', 'N-Ticket 功能交付與升級準備，完成 35 項功能，隔離預演 171 項測試通過'],
       ['亮起 ISO 27001', 'ISO 從 4 月 22 日啟動到 11 月 11 日取證'],
@@ -48,7 +49,7 @@ const revealSequences = {
     done: '查看年度細節'
   },
   'annual-gantt-details': {
-    replay: replayAnnualDetailCard,
+    replay: replayAnnualTrack,
     steps: [
       ['亮起 N-Ticket', 'N-Ticket 同步推進 6.69 功能部署與 2.86 升級隔離預演'],
       ['亮起 ISO 27001', '11 月 11 日取得 ISO 27001 證書'],
@@ -102,7 +103,12 @@ let current = 0;
 let revealed = 0;
 let activeReveal;
 let storyAnimation;
-let annualDetailHighlight;
+let annualTrackHighlights = [];
+
+function cancelAnnualTrackHighlights() {
+  for (const animation of annualTrackHighlights) animation.cancel();
+  annualTrackHighlights = [];
+}
 
 function endStoryTransition() {
   storyAnimation?.cancel();
@@ -129,8 +135,7 @@ function updateStory(chapter) {
 }
 
 function renderReveal() {
-  annualDetailHighlight?.cancel();
-  annualDetailHighlight = undefined;
+  cancelAnnualTrackHighlights();
   const { steps, done } = activeReveal;
   const slide = slides[current];
   for (const item of slide.querySelectorAll('[data-reveal-from], [data-reveal-until]')) {
@@ -229,15 +234,17 @@ function replayProductHighlights(slide) {
   }
 }
 
-function replayAnnualDetailCard(slide, step) {
-  const card = slide.querySelector(`button[data-reveal-step="${step}"]`);
-  annualDetailHighlight?.cancel();
+function replayAnnualTrack(slide, step) {
+  const card = slide.querySelector(`.annual-track-results > button[data-reveal-step="${step}"]`);
+  if (!card) return;
+  cancelAnnualTrackHighlights();
   const accent = getComputedStyle(card).getPropertyValue('--track-accent').trim();
-  annualDetailHighlight = card.animate([
+  const bars = slide.querySelectorAll(`tbody[data-reveal-step="${step}"] .gantt-bar`);
+  annualTrackHighlights = [card, ...bars].map(element => element.animate([
     { boxShadow: 'inset 0 0 0 0 transparent' },
     { offset: .3, boxShadow: `inset 0 0 0 4px ${accent}` },
     { boxShadow: 'inset 0 0 0 0 transparent' }
-  ], { duration: 480, easing: 'ease-out' });
+  ], { duration: 480, easing: 'ease-out' }));
 }
 
 function replaySceneMerge(slide, step) {
@@ -285,7 +292,8 @@ window.addEventListener('hashchange', () => showSlide());
 window.addEventListener('keydown', event => {
   if (speakerDialog.open) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.target instanceof Element && event.target.closest('.timeline-scroll, input, textarea, select, [contenteditable]')) return;
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest('input, textarea, select, [contenteditable]')) return;
 
   if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[1-5]$/.test(event.key)) {
     const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]`);
@@ -296,6 +304,7 @@ window.addEventListener('keydown', event => {
     }
   }
 
+  if (target?.closest('.timeline-scroll')) return;
   if (['ArrowLeft', 'PageUp', 'ArrowRight', 'PageDown'].includes(event.key)) {
     event.preventDefault();
     move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1, true);
