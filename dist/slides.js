@@ -44,6 +44,7 @@ const revealSequences = {
     done: '查看年度細節'
   },
   'nticket-product-demo': {
+    replay: replayProductHighlights,
     steps: [
       ['顯示建檔', '顯示新增 ISO 文件的必填欄位'],
       ['顯示簽核', '顯示部門主管與執行幹事的待簽項目'],
@@ -52,7 +53,7 @@ const revealSequences = {
     done: '查看場景機制'
   },
   'nticket-product-advantages': {
-    sceneShortcuts: true,
+    replay: replaySceneMerge,
     steps: [
       ['亮起 N-Cloud 告警', 'N-Cloud 偵測異常，通知 N-Ticket'],
       ['亮起 ISO 27001', 'ISO 27001 包含文件改版、簽核與例行留證'],
@@ -181,19 +182,33 @@ function setRevealStep(step, status) {
   slides[current].querySelector('.reveal-status').textContent = status;
 }
 
-function selectSceneStep(step) {
-  if (step !== revealed) {
-    endStoryTransition();
-    setRevealStep(step, activeReveal.steps[step - 1][1]);
+function selectRevealStep(step) {
+  if (step === revealed) {
+    if (!reducedMotion.matches) activeReveal.replay?.(slides[current], step);
     return;
   }
+  endStoryTransition();
+  setRevealStep(step, activeReveal.steps[step - 1][1]);
+}
 
-  if (step === 3 && !reducedMotion.matches) {
-    const lines = slides[current].querySelector('.product-scenes-merge');
-    for (const animation of lines.getAnimations({ subtree: true })) {
-      animation.currentTime = 0;
-      animation.play();
-    }
+function replayProductHighlights(slide) {
+  const frames = slide.querySelectorAll('.product-demo-shot:not([hidden]) .product-demo-highlights rect');
+  for (const frame of frames) {
+    for (const animation of frame.getAnimations()) animation.cancel();
+    frame.animate([
+      { offset: 0 },
+      { offset: .32, stroke: '#793ff0', strokeWidth: '7px' },
+      { offset: 1 }
+    ], { duration: 360, easing: 'ease-out' });
+  }
+}
+
+function replaySceneMerge(slide, step) {
+  if (step !== 3) return;
+  const lines = slide.querySelector('.product-scenes-merge');
+  for (const animation of lines.getAnimations({ subtree: true })) {
+    animation.currentTime = 0;
+    animation.play();
   }
 }
 
@@ -213,24 +228,7 @@ function move(direction, focusHeading = false) {
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
 for (const button of document.querySelectorAll('button[data-reveal-step]')) {
-  button.addEventListener('click', () => {
-    const step = Number(button.dataset.revealStep);
-    if (step === revealed) {
-      if (reducedMotion.matches) return;
-      const frames = slides[current].querySelectorAll('.product-demo-shot:not([hidden]) .product-demo-highlights rect');
-      for (const frame of frames) {
-        for (const animation of frame.getAnimations()) animation.cancel();
-        frame.animate([
-          { offset: 0 },
-          { offset: .32, stroke: '#793ff0', strokeWidth: '7px' },
-          { offset: 1 }
-        ], { duration: 360, easing: 'ease-out' });
-      }
-      return;
-    }
-    endStoryTransition();
-    setRevealStep(step, activeReveal.steps[step - 1][1]);
-  });
+  button.addEventListener('click', () => selectRevealStep(Number(button.dataset.revealStep)));
 }
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
@@ -253,11 +251,9 @@ window.addEventListener('keydown', event => {
 
   if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[123]$/.test(event.key)) {
     const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]`);
-    if (step || activeReveal?.sceneShortcuts) {
+    if (step) {
       event.preventDefault();
-      if (event.repeat || event.isComposing) return;
-      if (step) step.click();
-      else selectSceneStep(Number(event.key));
+      if (!event.repeat && !event.isComposing) step.click();
       return;
     }
   }
