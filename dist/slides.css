@@ -392,18 +392,32 @@ h3 { font-size: 1.22rem; }
 .reveal-controls button { padding: 7px 14px; color: #fff; background: var(--purple); border: 1px solid var(--purple); border-radius: 6px; }
 .reveal-controls button:hover { background: #452585; }
 .reveal-count { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.product-demo-caption { margin-top: 16px; color: var(--muted); font-weight: 650; }
-.product-demo { margin-top: 14px; }
-.product-demo .reveal-step { min-height: clamp(124px, 21vh, 172px); }
-.product-demo-preview {
+#nticket-product-demo .slide-content { padding-top: clamp(16px, 3vh, 30px); padding-bottom: 12px; }
+#nticket-product-demo .reveal-controls { margin-top: 9px; }
+.product-demo-caption { margin-top: 9px; color: var(--muted); font-weight: 650; }
+.product-demo-stage {
+  display: grid;
+  place-items: center;
+  min-height: clamp(158px, 34vh, 345px);
+  padding: 10px;
   margin-top: 10px;
-  padding: clamp(7px, 1.2vw, 15px);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 10px;
+  background: #f4f6fb;
+}
+.product-demo-intro { color: var(--purple); font-size: clamp(1.2rem, 2.8vw, 2.2rem); font-weight: 750; }
+.product-demo-shot { margin: 0; text-align: center; }
+.product-demo-shot img {
+  display: block;
+  max-width: 100%;
+  max-height: min(33vh, 312px);
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
   background: #fff;
 }
-.product-demo-preview h3 { margin: 0 0 5px; font-size: clamp(1rem, 1.6vw, 1.45rem); }
-.product-demo-preview span { color: var(--muted); font-weight: 600; }
+.product-demo-shot figcaption { margin-top: 7px; color: var(--ink); }
+.product-demo-shot figcaption strong { color: var(--purple); }
 .product-launch-link { margin-top: 20px; }
 .product-launch-link a {
   display: inline-block;
