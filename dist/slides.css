@@ -871,6 +871,11 @@ h3 { font-size: 1.22rem; }
 .track-app { --track-accent: #115e99; }
 .track-iso { --track-accent: #126543; }
 .track-okr { --track-accent: #913b0d; }
+#annual-gantt-details .key-cards > article {
+  border-color: var(--track-accent);
+  background: color-mix(in srgb, var(--track-accent) 12%, white);
+}
+#annual-gantt-details .card-label { color: var(--track-accent); }
 .annual-track-results > button {
   color: inherit;
   text-align: start;
