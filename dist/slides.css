@@ -864,30 +864,70 @@ h3 { font-size: 1.22rem; }
 .annual-track-results {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: clamp(8px, 1.2vw, 20px);
   margin: clamp(8px, 1.5vh, 18px) 0 0;
 }
-.track-ticket { --track-accent: #643da6; }
-.track-app { --track-accent: #25578d; }
-.track-iso { --track-accent: #176348; }
-.track-okr { --track-accent: #86521b; }
+.track-ticket { --track-accent: #6333a5; }
+.track-app { --track-accent: #115e99; }
+.track-iso { --track-accent: #126543; }
+.track-okr { --track-accent: #913b0d; }
 .annual-track-results > div {
-  padding: 5px clamp(5px, 1vw, 14px);
-  border-left: 4px solid var(--track-accent);
-  background: color-mix(in srgb, var(--track-accent) 8%, white);
+  padding: clamp(7px, 1.4vh, 16px) clamp(7px, 1vw, 16px);
+  border: 1px solid color-mix(in srgb, var(--track-accent) 36%, white);
+  border-top: 5px solid var(--track-accent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--track-accent) 14%, white);
 }
-.annual-track-results dt { color: var(--track-accent); font-weight: 800; }
-.annual-track-results dd { margin: 0; font-size: clamp(.875rem, 1.2vw, 1rem); }
-#annual-gantt .annual-overview .timeline-scroll { margin-top: 8px; }
+.annual-track-results > div:has(dd[hidden]) {
+  border-color: #dbe1ed;
+  background: #f2f4f8;
+}
+.annual-track-results > div[aria-current="step"] {
+  outline: 2px solid var(--track-accent);
+  outline-offset: 1px;
+}
+.annual-track-results dt {
+  color: var(--track-accent);
+  font-size: clamp(.95rem, 1.45vw, 1.35rem);
+  font-weight: 800;
+}
+.annual-track-results dd { margin: 4px 0 0; font-size: clamp(.875rem, 1.15vw, 1.08rem); }
+.annual-track-results dd[hidden] { display: block; visibility: hidden; }
+#annual-gantt .annual-overview .timeline-scroll { margin-top: clamp(10px, 1.9vh, 21px); }
 #annual-gantt .gantt-table tbody th {
   padding-left: 7px;
-  border-left: 4px solid var(--track-accent);
+  border-left: 5px solid var(--track-accent);
 }
+#annual-gantt .gantt-table tbody + tbody tr:first-child > * {
+  border-top: clamp(4px, .7vh, 8px) solid white;
+}
+#annual-gantt .gantt-table :is(th, td) { padding-block: 2px; }
 #annual-gantt .gantt-table tbody .gantt-bar {
+  min-height: clamp(25px, 4vh, 62px);
   color: var(--track-accent);
-  background: color-mix(in srgb, var(--track-accent) 11%, white);
+  background: color-mix(in srgb, var(--track-accent) 21%, white);
+  font-size: clamp(.875rem, 1.25vw, 1.35rem);
 }
-#annual-gantt .gantt-table .gantt-phase::after { color: var(--track-accent); }
+#annual-gantt .gantt-table tbody[aria-current="step"] .gantt-bar {
+  background: color-mix(in srgb, var(--track-accent) 28%, white);
+}
+#annual-gantt .gantt-continuation time { display: block; }
+#annual-gantt .gantt-table tbody[hidden] { display: table-row-group; visibility: hidden; }
+#annual-gantt .gantt-table tbody[hidden] .gantt-bar { animation: none; }
+:is(:fullscreen, .presentation-fullscreen) #annual-gantt .slide-content:has(div.annual-overview:not([hidden])),
+:is(:fullscreen, .presentation-fullscreen) #annual-gantt div.annual-overview:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+:is(:fullscreen, .presentation-fullscreen) #annual-gantt div.annual-overview:not([hidden]),
+:is(:fullscreen, .presentation-fullscreen) #annual-gantt .annual-overview .gantt-scroll {
+  flex: 1;
+  min-height: 0;
+}
+:is(:fullscreen, .presentation-fullscreen) #annual-gantt .annual-overview .gantt-table { height: 100%; }
+@media print {
+  .annual-track-results dd[hidden], #annual-gantt .gantt-table tbody[hidden] { visibility: visible; }
+}
 
 .feature-reveal {
   display: grid;
