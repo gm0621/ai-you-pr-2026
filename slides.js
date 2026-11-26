@@ -102,6 +102,7 @@ let current = 0;
 let revealed = 0;
 let activeReveal;
 let storyAnimation;
+let annualDetailHighlight;
 
 function endStoryTransition() {
   storyAnimation?.cancel();
@@ -128,6 +129,8 @@ function updateStory(chapter) {
 }
 
 function renderReveal() {
+  annualDetailHighlight?.cancel();
+  annualDetailHighlight = undefined;
   const { steps, done } = activeReveal;
   const slide = slides[current];
   for (const item of slide.querySelectorAll('[data-reveal-from], [data-reveal-until]')) {
@@ -228,15 +231,13 @@ function replayProductHighlights(slide) {
 
 function replayAnnualDetailCard(slide, step) {
   const card = slide.querySelector(`button[data-reveal-step="${step}"]`);
-  for (const animation of card.getAnimations()) {
-    if (animation.id === 'annual-detail-highlight') animation.cancel();
-  }
+  annualDetailHighlight?.cancel();
   const accent = getComputedStyle(card).getPropertyValue('--track-accent').trim();
-  card.animate([
+  annualDetailHighlight = card.animate([
     { boxShadow: 'inset 0 0 0 0 transparent' },
     { offset: .3, boxShadow: `inset 0 0 0 4px ${accent}` },
     { boxShadow: 'inset 0 0 0 0 transparent' }
-  ], { id: 'annual-detail-highlight', duration: 480, easing: 'ease-out' });
+  ], { duration: 480, easing: 'ease-out' });
 }
 
 function replaySceneMerge(slide, step) {
