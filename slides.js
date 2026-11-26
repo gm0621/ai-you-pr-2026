@@ -291,15 +291,16 @@ next.addEventListener('click', () => move(1));
 for (const button of document.querySelectorAll('button[data-reveal-step]')) {
   button.addEventListener('click', () => selectRevealStep(Number(button.dataset.revealStep)));
 }
-const annualOverviewJump = document.querySelector('#annual-overview-jump');
-annualOverviewJump.addEventListener('click', () => {
-  endStoryTransition();
-  setRevealStep(Number(annualOverviewJump.dataset.overviewStep), '已顯示全年總覽與四條主線');
-  if (!reducedMotion.matches) {
-    const elements = slides[current].querySelectorAll('.annual-track-results > button, .gantt-table .gantt-bar');
-    highlightAnnualElements(elements);
-  }
-});
+for (const button of document.querySelectorAll('button[data-overview-step]')) {
+  button.addEventListener('click', () => {
+    endStoryTransition();
+    setRevealStep(Number(button.dataset.overviewStep), '已顯示四條主線與成果');
+    if (!reducedMotion.matches) {
+      const elements = slides[current].querySelectorAll('.annual-track-results > button, .gantt-table .gantt-bar');
+      highlightAnnualElements(elements);
+    }
+  });
+}
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
