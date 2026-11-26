@@ -213,13 +213,13 @@ function setRevealStep(step, status) {
   slides[current].querySelector('.reveal-status').textContent = status;
 }
 
-function selectRevealStep(step) {
+function selectRevealStep(step, status = activeReveal.steps[step - 1][1]) {
   if (step === revealed) {
     if (!reducedMotion.matches) activeReveal.replay?.(slides[current], step);
     return;
   }
   endStoryTransition();
-  setRevealStep(step, activeReveal.steps[step - 1][1]);
+  setRevealStep(step, status);
 }
 
 function replayProductHighlights(slide) {
@@ -287,7 +287,7 @@ function move(direction, focusHeading = false) {
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
 for (const button of document.querySelectorAll('button[data-reveal-step]')) {
-  button.addEventListener('click', () => selectRevealStep(Number(button.dataset.revealStep)));
+  button.addEventListener('click', () => selectRevealStep(Number(button.dataset.revealStep), button.dataset.revealStatus));
 }
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
@@ -309,8 +309,8 @@ window.addEventListener('keydown', event => {
   const target = event.target instanceof Element ? event.target : null;
   if (target?.closest('input, textarea, select, [contenteditable]')) return;
 
-  if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[1-9]$/.test(event.key)) {
-    const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]`);
+  if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[0-9]$/.test(event.key)) {
+    const step = slides[current].querySelector(`button[data-reveal-key="${event.key}"], button[data-reveal-step="${event.key}"]:not([data-reveal-key])`);
     if (step && !step.closest('[hidden]')) {
       event.preventDefault();
       if (!event.repeat && !event.isComposing) step.click();
