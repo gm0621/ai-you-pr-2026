@@ -420,6 +420,66 @@ h3 { font-size: 1.22rem; }
   font-weight: 700;
   white-space: nowrap;
 }
+.product-demo-step-label kbd { display: none; }
+:is(:fullscreen, .presentation-fullscreen) .product-demo-step-label kbd {
+  display: inline-grid;
+  min-width: 1.25em;
+  margin-right: .3em;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: inherit;
+  line-height: 1.1;
+}
+.product-scenes {
+  --scene-line: #9b83ce;
+  max-width: 1020px;
+  margin: clamp(14px, 3.7vh, 48px) auto 0;
+  text-align: center;
+}
+.product-scenes-inputs, .product-scenes-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1.5vw, 22px);
+}
+.product-scenes-inputs article {
+  border: 1px solid #c9d6e8;
+  border-top: 4px solid #486da4;
+  border-radius: 9px;
+  background: #eaf2fb;
+  padding: clamp(6px, 1.5vh, 19px) 5px;
+}
+.product-scenes-inputs article:nth-child(2) {
+  border-color: #c7dcd8;
+  border-top-color: #318173;
+  background: #eaf5f1;
+}
+.product-scenes h3 { margin: 0; font-size: clamp(1.1rem, 2.5vw, 2rem); }
+.product-scenes p { margin: 2px 0 0; }
+.product-scenes-merge {
+  height: clamp(12px, 3.3vh, 36px);
+  width: calc(50% + clamp(3px, .75vw, 11px));
+  margin-inline: auto;
+  border-inline: 2px solid var(--scene-line);
+  border-bottom: 2px solid var(--scene-line);
+  border-radius: 0 0 9px 9px;
+}
+.product-scenes-hub {
+  width: fit-content;
+  margin: 0 auto;
+  padding: clamp(6px, 1.6vh, 19px) clamp(15px, 4vw, 54px);
+  border-radius: 9px;
+  background: var(--purple);
+  color: white;
+}
+.product-scenes-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0 0; }
+.product-scenes-actions div {
+  padding: clamp(5px, 1.2vh, 13px) 3px;
+  border-top: 2px solid var(--scene-line);
+  background: #f2eff9;
+}
+.product-scenes-actions dt { color: var(--purple); font-weight: 750; }
+.product-scenes-actions dd { margin: 2px 0 0; }
 .product-demo-step-label:hover { border-color: var(--purple); }
 .product-demo-step-label[aria-current="step"] {
   color: #fff;

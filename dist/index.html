@@ -408,9 +408,9 @@
           </header>
           <div class="product-demo-meta">
             <ol class="product-demo-progress" aria-label="操作流程進度">
-              <li><button type="button" class="product-demo-step-label" data-reveal-step="1">建檔</button></li>
-              <li><span aria-hidden="true">→</span><button type="button" class="product-demo-step-label" data-reveal-step="2">簽核</button></li>
-              <li><span aria-hidden="true">→</span><button type="button" class="product-demo-step-label" data-reveal-step="3">留證</button></li>
+              <li><button type="button" class="product-demo-step-label" data-reveal-step="1" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>建檔</button></li>
+              <li><span aria-hidden="true">→</span><button type="button" class="product-demo-step-label" data-reveal-step="2" aria-keyshortcuts="2"><kbd aria-hidden="true">2</kbd>簽核</button></li>
+              <li><span aria-hidden="true">→</span><button type="button" class="product-demo-step-label" data-reveal-step="3" aria-keyshortcuts="3"><kbd aria-hidden="true">3</kbd>留證</button></li>
             </ol>
             <p class="product-demo-caption">操作截圖已去識別化</p>
           </div>
@@ -463,16 +463,28 @@
         <div class="slide-content">
           <header class="slide-header">
             <p class="eyebrow">2026 · N-Ticket 產品主線</p>
-            <h2 id="nticket-product-advantages-title" tabindex="-1">N-Ticket 的三個核心優勢</h2>
+            <h2 id="nticket-product-advantages-title" tabindex="-1">同一個問題，兩種工作場景</h2>
           </header>
-          <div class="key-cards visual-flow">
-            <article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 6h18" /><path d="M7 12h10" /><path d="M10 18h4" /></svg></span>開始使用</p><h3>有範本可照著填</h3></article>
-            <article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></svg></span>流程推進</p><h3>看得見下一步</h3></article>
-            <article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></svg></span>日常維護</p><h3>查得到歷程</h3></article>
+          <div class="product-scenes">
+            <div class="product-scenes-inputs">
+              <article><h3>N-Cloud 告警</h3><p>偵測異常，通知 N-Ticket</p></article>
+              <article><h3>ISO 27001</h3><p>文件改版、簽核與例行留證</p></article>
+            </div>
+            <div class="product-scenes-merge" aria-hidden="true"></div>
+            <div class="product-scenes-hub">
+              <h3>N-Ticket 場景機制</h3><p>依場景設定角色、流程與表單</p>
+            </div>
+            <dl class="product-scenes-actions">
+              <div><dt>什麼時候</dt><dd>告警或到期</dd></div>
+              <div><dt>什麼人</dt><dd>指定負責角色</dd></div>
+              <div><dt>做什麼事</dt><dd>處理待辦並留紀錄</dd></div>
+            </dl>
           </div>
         </div>
         <template class="speaker-script">
-          <p>第一，範本和改版精靈引導建檔。第二，工作台、待辦與分階核准，讓使用者知道下一步由誰處理。第三，文件與表單有版本管理，紀錄按權限查閱，支援後續維護和稽核查找。</p>
+          <p>我們的主要產品是 N-Cloud。N-Cloud 偵測到告警，就通知 N-Ticket。接下來我關心的是，誰接手、何時要處理，以及處理完有什麼紀錄。N-Ticket 把這些責任和工作步驟放進流程，讓該處理的事情有人處理。</p>
+          <p>我和 ISO 27001 顧問討論導入時，發現文件改版、分階簽核和例行留證也有同一個需求。這讓我提出開發場景機制：讓 N-Ticket 共用工單、待辦與歷程，各場景再依需求設定角色、流程和表單。告警可以交給值班人員追蹤，ISO 文件可以交給指定角色簽核，例行工作則留下執行證據。</p>
+          <p>這樣一套產品能力能支援兩種工作情境，也讓我們把內部導入 ISO 的做法，整理成企業可以沿用的場景。</p>
         </template>
       </section>
 
@@ -999,7 +1011,7 @@
           <optgroup label="2026 現在｜N-Ticket 產品">
             <option value="nticket-product">企業導入 ISO 的問題</option>
             <option value="nticket-product-demo">建檔、簽核與留證</option>
-            <option value="nticket-product-advantages">三個核心優勢</option>
+            <option value="nticket-product-advantages">N-Cloud 告警與 ISO 場景</option>
             <option value="nticket-completed">已完成開發 35 項</option>
             <option value="nticket-product-verification">功能交付與升級準備</option>
             <option value="nticket-product-launch">獨立開賣的產品方向</option>
