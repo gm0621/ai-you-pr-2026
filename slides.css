@@ -678,7 +678,11 @@ h3 { font-size: 1.22rem; }
   .reveal-detail:not([hidden]) { animation: slide-enter 250ms ease-out both; }
   .product-scenes-merge:not([hidden]) span { animation: product-scene-join 300ms ease-out both; }
   .product-scenes-hub:not([hidden]) { animation-delay: 215ms; }
-  .product-scenes-actions:not([hidden]) { animation-delay: 310ms; }
+  .product-scenes-actions:not([hidden]) > div {
+    animation: slide-enter 190ms ease-out 480ms both;
+  }
+  .product-scenes-actions:not([hidden]) > div:nth-child(2) { animation-delay: 690ms; }
+  .product-scenes-actions:not([hidden]) > div:nth-child(3) { animation-delay: 900ms; }
 
   .product-demo-shot:not([hidden]) .product-demo-highlights rect {
     animation: product-highlight-pulse 360ms ease-out 280ms both;
