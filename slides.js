@@ -49,7 +49,7 @@ const revealSequences = {
       ['顯示簽核', '顯示部門主管與執行幹事的待簽項目'],
       ['顯示留證', '顯示執行紀錄的來源與版本欄位']
     ],
-    done: '查看核心優勢'
+    done: '查看場景機制'
   },
   workflow: {
     steps: [
@@ -224,7 +224,16 @@ window.addEventListener('hashchange', () => showSlide());
 window.addEventListener('keydown', event => {
   if (speakerDialog.open) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.target instanceof Element && event.target.closest('.timeline-scroll, select')) return;
+  if (event.target instanceof Element && event.target.closest('.timeline-scroll, input, textarea, select, [contenteditable]')) return;
+
+  if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[123]$/.test(event.key)) {
+    const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]`);
+    if (step) {
+      event.preventDefault();
+      if (!event.repeat && !event.isComposing) step.click();
+      return;
+    }
+  }
 
   if (['ArrowLeft', 'PageUp', 'ArrowRight', 'PageDown'].includes(event.key)) {
     event.preventDefault();
