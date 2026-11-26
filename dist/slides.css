@@ -420,7 +420,8 @@ h3 { font-size: 1.22rem; }
   font-weight: 700;
   white-space: nowrap;
 }
-.product-demo-progress [aria-current="step"] .product-demo-step-label {
+.product-demo-step-label:hover { border-color: var(--purple); }
+.product-demo-step-label[aria-current="step"] {
   color: #fff;
   border-color: var(--purple);
   background: var(--purple);
