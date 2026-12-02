@@ -76,6 +76,7 @@ button { font: inherit; cursor: pointer; }
 .transition-summary { color: #fff; font-size: clamp(1.05rem, 2.6vw, 1.85rem); font-weight: 650; }
 .slide { position: relative; height: 100%; }
 .slide[hidden] { display: none; }
+.deck:has(:is(#cover, #ai-opening)[data-active]) { background: #090e26; }
 .cover { display: flex; flex-direction: column; color: white; background: #080e28; }
 .cover-brand {
   position: relative;

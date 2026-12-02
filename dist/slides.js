@@ -105,6 +105,7 @@ let revealed = 0;
 let activeReveal;
 let storyAnimation;
 let openingAdvance;
+let coverFade;
 let annualTrackHighlights = [];
 
 function cancelAnnualTrackHighlights() {
@@ -159,6 +160,8 @@ function renderReveal() {
 }
 
 function showSlide(focusHeading = false) {
+  coverFade?.cancel();
+  coverFade = undefined;
   if (speakerDialog.open) speakerDialog.close();
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
@@ -202,10 +205,32 @@ function showSlide(focusHeading = false) {
   if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
 }
 
-function navigate(index, focusHeading = false) {
+async function navigate(index, focusHeading = false) {
   if (index < 0 || index >= slides.length || index === current) return;
-  history.pushState(null, '', '#' + slides[index].id);
+  const from = slides[current];
+  const destination = slides[index];
+  const playCoverTransition = from.id === 'cover' && destination.id === 'ai-opening' && !reducedMotion.matches;
+  if (playCoverTransition) {
+    if (coverFade) return;
+    coverFade = from.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 320, easing: 'ease-in', fill: 'forwards'
+    });
+    try {
+      await coverFade.finished;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      throw error;
+    }
+  }
+  history.pushState(null, '', '#' + destination.id);
   showSlide(focusHeading);
+  if (playCoverTransition) {
+    destination.querySelector('.cover-robot-shell').animate([
+      { opacity: 0, filter: 'brightness(.5)' },
+      { opacity: 1, filter: 'brightness(1.6)', offset: .55 },
+      { opacity: 1, filter: 'brightness(1)' }
+    ], { duration: 520, easing: 'ease-out' });
+  }
   if (previous.disabled && document.activeElement === previous) next.focus();
   if (next.disabled && document.activeElement === next) previous.focus();
 }
