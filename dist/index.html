@@ -6,7 +6,7 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=ai-failover-guide">
+  <link rel="stylesheet" href="slides.css?v=ai-evidence-guide">
   <script src="slides.js?v=ai-failover-guide" defer></script>
 </head>
 <body>
@@ -273,13 +273,19 @@
                   <div class="incident-proof-grid incident-proof-pair">
                     <div class="incident-proof-record-slot" data-reveal-until="3">
                       <article class="incident-proof-record">
-                      <h4>證據留得夠嗎？</h4>
-                      <p class="incident-proof-result">查得到做了什麼</p>
-                      <ol aria-label="NT-0910 處置證據">
-                        <li><time datetime="09:12">09:12</time>切到備援線路</li>
-                        <li><time datetime="09:14">09:14</time>測試登入總部系統，失敗</li>
-                        <li><time datetime="09:26">09:26</time>臨時處置後，登入成功</li>
-                      </ol>
+                        <h4>證據留得夠嗎？</h4>
+                        <p class="incident-proof-result">查得到做了什麼</p>
+                        <ol aria-label="NT-0910 處置證據">
+                          <li><time datetime="09:12">09:12</time>切到備援線路</li>
+                          <li class="incident-proof-focus">
+                            <span><time datetime="09:14">09:14</time><strong>登入失敗</strong></span>
+                            <span class="incident-proof-pointer" aria-hidden="true">
+                              <span class="incident-pointer-arrow">←</span>
+                              <span class="cover-robot incident-robot"><span class="cover-robot-shell"><span class="cover-robot-face"><i></i><i></i></span></span></span>
+                            </span>
+                          </li>
+                          <li><time datetime="09:26">09:26</time>臨時處置後，登入成功</li>
+                        </ol>
                       </article>
                     </div>
                     <article class="incident-proof-verdict">
@@ -313,7 +319,7 @@
         </div>
         <template class="speaker-script">
           <p><strong>第五下</strong>　九點十分，分點線路中斷，無法登入總部系統。原先設計的控制是主線斷了就切備援，平常定期演練。等備援路徑亮起，機器人會提示我們下一個驗證重點：分點能不能登入總部系統。接下來用工單上的測試紀錄回答。</p>
-          <p><strong>第六下</strong>　工單已經結案，但還有兩件事要確認。第一，證據留得夠嗎？同一張單查得到切換時間、登入測試結果和恢復時間。第二，風險控制有效嗎？備援雖然切過去了，分點還是無法登入總部系統，直到臨時處置後才恢復。<strong>切換紀錄回答做了什麼，登入結果才回答備援有沒有保住服務。</strong></p>
+          <p><strong>第六下</strong>　先看機器人指的九點十四分。備援已經切過去，分點卻還是無法登入總部系統，直到臨時處置後才恢復。工單保留了切換、測試和恢復的紀錄，因此我們能判斷這次備援沒保住服務。<strong>下一步就從這個發現開出改善工單。</strong></p>
           <p><strong>第七下</strong>　這次備援沒保住服務，所以從原單指派改善，由網路維運負責人在七天內修正。到期再演練一次，切到備援後，分點能登入總部系統，才算複驗通過。告警有人接手，處理有據可查，改善有人追。</p>
           <p><strong>備查</strong>　有需要簽核的文件，可透過數位簽章稽核憑證查到哪份文件、誰在何時簽署，以及文件是否遭改動。</p>
           <p><strong>播放提示</strong>　全螢幕按 0 回到告警起點，按 5–7 可跳到此頁各步，再按 7 重播改善與複驗。</p>
