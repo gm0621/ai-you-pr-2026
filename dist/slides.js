@@ -34,6 +34,15 @@ const revealSequences = {
     done: '進入 2025 回顧',
     nextSlide: 'past-2025'
   },
+  'nticket-alert-handoff': {
+    steps: [
+      ['誰來處理？', '誰接手？幾點前回應？要做什麼？'],
+      ['N-Ticket 接住告警', '告警展開為 N-Ticket 工單，狀態為待接單'],
+      ['值班工程師接手', '網管值班工程師已接單，工單移到處理中'],
+      ['驗收並結案', '設備已恢復，值班主管已驗收，可從原始告警查到工單與處置結果']
+    ],
+    done: '下一頁'
+  },
   'annual-gantt': {
     replay: replayAnnualOverview,
     steps: [
@@ -341,7 +350,7 @@ for (const button of document.querySelectorAll('button[data-overview-step]')) {
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
-for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .cover-start')) {
+for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .cover-start, .cover-years a')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
