@@ -6,8 +6,8 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=robot-cover">
-  <script src="slides.js?v=robot-cover" defer></script>
+  <link rel="stylesheet" href="slides.css?v=original-pr-cover">
+  <script src="slides.js?v=original-pr-cover" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -47,6 +47,23 @@
         </div>
       </div>
       <section class="slide cover" id="cover" aria-labelledby="cover-title">
+        <div class="cover-brand cover-brand-original" role="img" aria-label="AI × YOU 打造個人高效工作新模式"></div>
+        <div class="cover-caption">
+          <div>
+            <p class="eyebrow">2026 PERSONAL REVIEW　·　1 月至 11 月 23 日</p>
+            <h1 id="cover-title" tabindex="-1">我的 2026 年度工作回顧</h1>
+          </div>
+          <div class="cover-actions">
+            <p class="presenter">Gimmy <span>·</span> N-Partner</p>
+            <a class="cover-start" href="#ai-opening">進入 AI 開場</a>
+          </div>
+        </div>
+        <template class="speaker-script">
+          <p>大家好，我是 Gimmy。今天的主題是 AI × YOU。我的年度回顧，從三個年份開始。</p>
+        </template>
+      </section>
+
+      <section class="slide cover" id="ai-opening" aria-labelledby="ai-opening-title">
         <div class="cover-brand">
           <p class="cover-wordmark">AI <span>×</span> YOU</p>
           <div class="cover-robot" aria-hidden="true">
@@ -63,7 +80,7 @@
         <div class="cover-caption">
           <div>
             <p class="eyebrow">2026 PERSONAL REVIEW　·　1 月至 11 月 23 日</p>
-            <h1 id="cover-title" tabindex="-1">我的 2026 年度工作回顧</h1>
+            <h2 id="ai-opening-title" tabindex="-1">我的 2026 年度工作回顧</h2>
           </div>
           <div class="cover-actions">
             <p class="presenter">Gimmy <span>·</span> N-Partner</p>
@@ -75,7 +92,6 @@
           </div>
         </div>
         <template class="speaker-script">
-          <p><strong>開場</strong>　大家好，我是 Gimmy。今天的主題是 AI × YOU，我想用三個年份回顧我的工作。</p>
           <p><strong>第一下・喚醒 AI</strong>　今年我把 AI 用在腳本草擬和準備驗證上。等一下會用 N-Ticket 隔離預演，說明 AI 幫了哪一步，以及我怎麼執行和核對結果。</p>
           <p><strong>第二下・三個年份</strong>　2025 回顧我從哪裡出發，2026 看今年並行推進的工作和交付成果，2027 則談下一步怎麼把 N-Ticket 推向首發。</p>
           <p><strong>第三下・進入 2025 回顧</strong>　我們先從 2025 開始。那次回顧，帶出了我今年的兩個重點，N-Ticket 和 ISO 27001。</p>
@@ -1079,7 +1095,8 @@
       <div class="navigation">
         <select id="slide-picker" aria-label="選擇投影片">
           <optgroup label="開場與 2025 過去">
-            <option value="cover">開場</option>
+            <option value="cover">PR 封面</option>
+            <option value="ai-opening">AI 機器人開場</option>
             <option value="agenda">簡報路線圖</option>
             <option value="past-2025">年度目標回顧</option>
           </optgroup>

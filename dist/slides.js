@@ -25,7 +25,7 @@ const speakerDialog = document.querySelector('#speaker-dialog');
 const speakerSlideTitle = document.querySelector('#speaker-slide-title');
 const speakerContent = document.querySelector('#speaker-dialog-content');
 const revealSequences = {
-  cover: {
+  'ai-opening': {
     steps: [
       ['喚醒 AI', '圓形變成 AI 機器人'],
       ['展開三個年份', '2025 回顧、2026 成果、2027 計畫'],
@@ -316,7 +316,7 @@ for (const button of document.querySelectorAll('button[data-overview-step]')) {
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
-for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a')) {
+for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .cover-start')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
