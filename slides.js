@@ -48,6 +48,7 @@ const revealSequences = {
   },
   'nticket-iso-controls': {
     replay: replayIncidentStep,
+    render: renderIncidentEvidence,
     stepOffset: 4,
     sequenceLength: 7,
     steps: [
@@ -129,6 +130,7 @@ let activeReveal;
 let storyAnimation;
 let openingAdvance;
 let coverFade;
+let incidentGuideTravel;
 let annualTrackHighlights = [];
 
 function cancelAnnualTrackHighlights() {
@@ -176,9 +178,9 @@ function renderRevealItems(slide, position) {
 
 function renderReveal() {
   cancelAnnualTrackHighlights();
-  const { steps, done, stepOffset = 0, sequenceLength = steps.length } = activeReveal;
+  const { steps, done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
   const slide = slides[current];
-  renderRevealItems(slide, revealed);
+  render(slide, revealed);
   slide.querySelector('.reveal-count').textContent = `${revealed + stepOffset} / ${sequenceLength}`;
   slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? done;
   next.textContent = revealed < steps.length ? '下一步' : '下一頁';
@@ -330,13 +332,75 @@ function replaySceneMerge(slide, step) {
 }
 
 function replayIncidentStep(slide, step) {
+  if (activeReveal.render && step === 3) {
+    activeReveal.render(slide, step);
+    return;
+  }
   slide.classList.add('incident-rewind');
   renderRevealItems(slide, Math.max(0, step - 1));
   // Commit the starting layout so the card can animate forward to the same step again.
   slide.getBoundingClientRect();
   slide.classList.remove('incident-rewind');
-  renderRevealItems(slide, step);
+  (activeReveal.render ?? renderRevealItems)(slide, step);
 }
+
+function incidentPointerPosition(pointer, target, shift = 0) {
+  const bounds = target.getBoundingClientRect();
+  const panelBounds = pointer.parentElement.getBoundingClientRect();
+  const x = bounds.right - panelBounds.left - pointer.offsetWidth - shift - 6;
+  const y = bounds.top - panelBounds.top + (bounds.height - pointer.offsetHeight) / 2;
+  return `translate(${x}px, ${y}px)`;
+}
+
+function renderIncidentEvidence(slide, step) {
+  incidentGuideTravel?.cancel();
+  const pointer = slide.querySelector('.incident-proof-pointer');
+  const record = slide.querySelector('.incident-proof-focus');
+
+  if (step < 3) {
+    renderRevealItems(slide, step);
+    if (step === 2) pointer.style.transform = incidentPointerPosition(pointer, record);
+    return;
+  }
+
+  let origin;
+  if (!reducedMotion.matches) {
+    slide.classList.add('incident-rewind');
+    renderRevealItems(slide, 2);
+    origin = incidentPointerPosition(pointer, record);
+    pointer.style.transform = origin;
+    slide.classList.remove('incident-rewind');
+  }
+  renderRevealItems(slide, step);
+  const verdict = slide.querySelector('.incident-proof-verdict');
+  // The improvement fields already use their final width while the card slides left.
+  const shift = verdict.getBoundingClientRect().left - pointer.parentElement.getBoundingClientRect().left;
+  const assignment = incidentPointerPosition(pointer, slide.querySelector('.incident-improvement-owner h4'), shift);
+  const retest = incidentPointerPosition(pointer, slide.querySelector('.incident-improvement-verify h4'), shift);
+  pointer.style.transform = retest;
+  if (origin) {
+    incidentGuideTravel = pointer.animate([
+      { transform: origin },
+      { offset: .13, transform: origin },
+      { offset: .43, transform: assignment },
+      { offset: .67, transform: assignment },
+      { transform: retest }
+    ], { duration: 1460, easing: 'ease-in-out' });
+    incidentGuideTravel.onfinish = () => {
+      if (!slide.hidden && revealed === 3) {
+        pointer.style.transform = incidentPointerPosition(pointer, slide.querySelector('.incident-improvement-verify h4'));
+      }
+    };
+  }
+}
+
+window.addEventListener('resize', () => {
+  const slide = slides[current];
+  const pointer = slide.querySelector('.incident-proof-pointer');
+  if (!pointer || pointer.hidden || incidentGuideTravel?.playState === 'running') return;
+  const target = slide.querySelector(revealed === 3 ? '.incident-improvement-verify h4' : '.incident-proof-focus');
+  pointer.style.transform = incidentPointerPosition(pointer, target);
+});
 
 function move(direction, focusHeading = false) {
   endStoryTransition();
