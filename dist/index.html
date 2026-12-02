@@ -6,8 +6,8 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=improvement-handoff-fit">
-  <script src="slides.js?v=improvement-focus" defer></script>
+  <link rel="stylesheet" href="slides.css?v=failover-case">
+  <script src="slides.js?v=failover-case" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -229,12 +229,18 @@
             <li><button type="button" class="reveal-step-button" data-reveal-step="3" data-reveal-key="7"><kbd aria-hidden="true">7</kbd>指派改善</button></li>
           </ol>
           <div class="incident-stage">
-            <div class="incident-controls">
-              <div data-reveal-from="1" data-reveal-until="3" hidden>
-                <p class="incident-iso-bridge">導入 ISO 後，用同一張工單驗證控制是否有效。</p>
-                <article><p class="incident-role">風險</p><p>線路中斷，分點連不上總部系統。</p></article>
-                <article><p class="incident-role">控制措施</p><p>設置備援並定期演練，確認切換後服務可用。</p></article>
+            <div class="incident-risk-scene" data-reveal-from="1" data-reveal-until="2" hidden>
+              <p class="incident-proof-context">NT-0910 · 09:10 分點對外線路中斷</p>
+              <h3>分點要查工單，總部系統卻連不上</h3>
+              <div class="incident-risk-map">
+                <div class="incident-risk-endpoint"><strong>分點</strong><span>要查一張工單</span></div>
+                <div class="incident-risk-paths">
+                  <div class="incident-risk-path incident-risk-primary"><strong>主線中斷</strong></div>
+                  <div class="incident-risk-path incident-risk-backup"><strong>控制措施 · 切換備援</strong></div>
+                </div>
+                <div class="incident-risk-endpoint"><strong>總部系統</strong><span>登入後才能查單</span></div>
               </div>
+              <p class="incident-risk-question">切到備援後，分點還查得到工單嗎？</p>
             </div>
             <div class="incident-evidence-ticket">
             <article class="incident-card">
@@ -298,7 +304,7 @@
           <p class="incident-conclusion" data-reveal-from="3" hidden>告警有人接手，處理有據可查，改善有人追。</p>
         </div>
         <template class="speaker-script">
-          <p><strong>第五下</strong>　導入 ISO 27001 後，我們把留證和改善放進 Ticket 流程。這張單今天不只用來派工，也能檢查當初設計的備援措施有沒有效。</p>
+          <p><strong>第五下</strong>　回到這筆案例：分點要查一張工單，九點十分主線卻斷了。原先設計的控制是主線斷了就切備援，平常定期演練。站在分點的角度，切完還要登入總部系統、能查單。接下來看同一張工單留下的紀錄。</p>
           <p><strong>第六下</strong>　工單已經結案，但還有兩件事要確認。第一，證據留得夠嗎？同一張單查得到切換時間、登入測試結果和恢復時間。第二，風險控制有效嗎？備援雖然切過去了，分點還是無法登入總部系統，直到臨時處置後才恢復。<strong>切換紀錄回答做了什麼，登入結果才回答備援有沒有保住服務。</strong></p>
           <p><strong>第七下</strong>　這次備援沒保住服務，所以從原單指派改善，由網路維運負責人在七天內修正。到期再演練一次，切到備援後，分點能登入總部系統，才算複驗通過。告警有人接手，處理有據可查，改善有人追。</p>
           <p><strong>備查</strong>　有需要簽核的文件，可透過數位簽章稽核憑證查到哪份文件、誰在何時簽署，以及文件是否遭改動。</p>
