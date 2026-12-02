@@ -5,7 +5,7 @@ const storyLinks = [...document.querySelectorAll('.storyline a')];
 const storyStarts = storyLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
 const storyChapters = [
   { name: 'past', year: '2025', label: '過去', summary: '回顧與承接：N-Ticket 與 ISO 27001' },
-  { name: 'present', year: '2026', label: '現在', summary: '並行交付，並用實測驗證 AI 協作成果' },
+  { name: 'present', year: '2026', label: '現在', summary: '先說工作構思，再沿時間軸看交付' },
   { name: 'future', year: '2027', label: '未來', summary: '把 ISO 經驗轉成 N-Ticket 的首發計畫' }
 ];
 const presentation = document.querySelector('.presentation');
