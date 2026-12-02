@@ -865,7 +865,7 @@ h3 { font-size: 1.22rem; }
 .incident-restart { display: inline-block; text-decoration: none; }
 .incident-controls, .incident-evidence-ticket { position: absolute; }
 .incident-controls { inset-inline-start: 3%; width: 26%; }
-.incident-controls article, .incident-log, .incident-improvement {
+.incident-controls article, .incident-improvement {
   padding: clamp(7px, 1.1vh, 14px);
   border: 1px solid #c8d5e5;
   border-radius: 8px;
@@ -887,10 +887,53 @@ h3 { font-size: 1.22rem; }
 .incident-evidence-detail {
   margin-top: 8px;
 }
+.incident-stage:has(.incident-log:not([hidden])) .incident-controls,
+.incident-stage:has(.incident-log:not([hidden])) .incident-evidence-ticket > .incident-card {
+  display: none;
+}
+.incident-stage:has(.incident-log:not([hidden])) .incident-evidence-ticket {
+  inset-inline-start: 4%;
+  width: 92%;
+}
+.incident-log { color: #142943; }
+.incident-proof-context {
+  color: #485e7d;
+  font-size: clamp(.85rem, 1.1vw, 1.1rem);
+  font-weight: 750;
+}
+.incident-stage .incident-log h3 {
+  font-size: clamp(1.5rem, 3vw, 3.2rem);
+  margin: 2px 0 clamp(7px, 1.4vh, 19px);
+}
+.incident-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 24px);
+}
+.incident-proof-grid article {
+  padding: clamp(9px, 1.8vh, 23px) clamp(10px, 1.65vw, 28px);
+  border: 1px solid #a2bbd5;
+  border-top: 5px solid #366896;
+  border-radius: 9px;
+  background: #f7fbff;
+}
+.incident-proof-grid h4 { margin: 0; font-size: clamp(1rem, 1.55vw, 1.45rem); line-height: 1.2; }
+.incident-proof-result {
+  margin: 4px 0 7px;
+  color: #194a76;
+  font-size: clamp(1.35rem, 2.8vw, 2.85rem);
+  font-weight: 780;
+  line-height: 1.15;
+}
 .incident-log ol { padding: 0; margin: 0; list-style: none; }
-.incident-log li { padding: 2px 4px; }
-.incident-log time { margin-inline-end: .5em; font-weight: 750; font-variant-numeric: tabular-nums; }
-.incident-log-failure { border-radius: 4px; background: #fdebdc; color: #823914; }
+.incident-log li, .incident-proof-verdict > p:last-child {
+  font-size: clamp(.95rem, 1.4vw, 1.35rem);
+  line-height: 1.4;
+}
+.incident-log li + li { margin-top: 3px; }
+.incident-log time { margin-inline-end: .6em; font-weight: 750; font-variant-numeric: tabular-nums; }
+.incident-proof-grid .incident-proof-verdict { border-color: #c87a47; background: #fff4e9; }
+.incident-proof-verdict .incident-proof-result { color: #88370c; }
 .incident-improvement { border-inline-start: 3px solid #25845e; }
 .incident-stage .incident-improvement h3 { font-size: clamp(1rem, 1.45vw, 1.3rem); margin-bottom: 4px; }
 .incident-conclusion {
@@ -906,6 +949,8 @@ h3 { font-size: 1.22rem; }
 }
 .incident-conclusion[hidden] { display: block; visibility: hidden; }
 @media (max-width: 680px) {
+  .incident-proof-grid { grid-template-columns: 1fr; }
+  .incident-stage:has(.incident-log:not([hidden])) .incident-evidence-ticket { width: auto; }
   .incident-origin { position: static; }
   .incident-stage { display: grid; flex-basis: auto; align-content: center; gap: 7px; padding: 8px; }
   .incident-stage :is(.incident-source, .incident-card, .incident-questions) {
@@ -951,6 +996,16 @@ h3 { font-size: 1.22rem; }
   .incident-evidence :is(.incident-controls > div, .incident-proof, .incident-log, .incident-improvement, .incident-conclusion):not([hidden]) {
     animation: slide-enter 300ms ease-out both;
   }
+  .incident-log:not([hidden]) .incident-proof-record { animation: slide-enter 360ms ease-out 100ms both; }
+  .incident-log:not([hidden]) .incident-proof-verdict {
+    animation: slide-enter 380ms ease-out 580ms both, incident-verdict 680ms ease-out 780ms;
+  }
+  .incident-log:not([hidden]) li { animation: slide-enter 230ms ease-out 200ms both; }
+  .incident-log:not([hidden]) li:nth-child(2) { animation-delay: 310ms; }
+  .incident-log:not([hidden]) li:nth-child(3) { animation-delay: 420ms; }
+}
+@keyframes incident-verdict {
+  35% { box-shadow: 0 0 0 5px #cd75384a; }
 }
 @keyframes incident-alert-enter {
   from { opacity: 0; transform: translateY(calc(-50% + 10px)); }

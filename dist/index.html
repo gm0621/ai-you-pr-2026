@@ -6,8 +6,8 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=alert-to-improvement">
-  <script src="slides.js?v=alert-to-improvement" defer></script>
+  <link rel="stylesheet" href="slides.css?v=control-proof-focus">
+  <script src="slides.js?v=control-proof-focus" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -262,18 +262,30 @@
             </article>
               <div class="incident-evidence-detail">
                 <div class="incident-log" data-reveal-from="2" data-reveal-until="3" hidden>
-                  <p class="incident-role">同一張工單的時間軸</p>
-                  <ol aria-label="NT-0910 處置證據">
-                    <li><time datetime="09:12">09:12</time>完成備援切換</li>
-                    <li class="incident-log-failure"><time datetime="09:14">09:14</time>關鍵系統驗證未通過</li>
-                    <li><time datetime="09:26">09:26</time>臨時處置後恢復</li>
-                  </ol>
+                  <p class="incident-proof-context">NT-0910 · 09:30 已驗收結案</p>
+                  <h3>處理完了，還要確認兩件事</h3>
+                  <div class="incident-proof-grid">
+                    <article class="incident-proof-record">
+                      <h4>證據留得夠嗎？</h4>
+                      <p class="incident-proof-result">查得到做了什麼</p>
+                      <ol aria-label="NT-0910 處置證據">
+                        <li><time datetime="09:12">09:12</time>切到備援線路</li>
+                        <li><time datetime="09:14">09:14</time>測試登入總部系統，失敗</li>
+                        <li><time datetime="09:26">09:26</time>臨時處置後，登入成功</li>
+                      </ol>
+                    </article>
+                    <article class="incident-proof-verdict">
+                      <h4>風險控制有效嗎？</h4>
+                      <p class="incident-proof-result">備援沒保住服務</p>
+                      <p>切換後，分點仍無法登入總部系統，直到臨時處置後才恢復。</p>
+                    </article>
+                  </div>
                 </div>
                 <article class="incident-improvement" data-reveal-from="3" hidden>
                   <p class="incident-role">驗證未通過 → 建立改善工單</p>
                   <h3>修正備援切換後的連線設定</h3>
                   <p>負責人：網路維運負責人 · 期限：7 天內（示意）</p>
-                  <p><strong>複驗：</strong>演練切換後，分點可正常使用總部系統</p>
+                  <p><strong>複驗</strong>　演練切到備援後，分點能登入總部系統。</p>
                 </article>
               </div>
             </div>
@@ -282,7 +294,7 @@
         </div>
         <template class="speaker-script">
           <p><strong>第五下</strong>　導入 ISO 27001 後，我們把留證和改善放進 Ticket 流程。這張單今天不只用來派工，也能檢查當初設計的備援措施有沒有效。</p>
-          <p><strong>第六下</strong>　九點十二分切到備援，但九點十四分，總部系統還是連不上，直到九點二十六分臨時處置後才恢復。<strong>切換紀錄證明做了什麼，服務驗證才看得出控制有沒有達到目的。</strong>這裡可以停一下。</p>
+          <p><strong>第六下</strong>　工單已經結案，但還有兩件事要確認。第一，證據留得夠嗎？同一張單查得到切換時間、登入測試結果和恢復時間。第二，風險控制有效嗎？備援雖然切過去了，分點還是無法登入總部系統，直到臨時處置後才恢復。<strong>切換紀錄回答做了什麼，登入結果才回答備援有沒有保住服務。</strong></p>
           <p><strong>第七下</strong>　驗證沒過，就從原單指派改善，訂期限再複驗。有需要簽核的文件，也能用稽核憑證查到哪份文件、誰簽的、何時簽的，以及文件是否遭改動。這就是整合 ISO 後，Ticket 更完整的地方：告警有人接手，處理有據可查，改善有人追。</p>
           <p><strong>播放提示</strong>　全螢幕按 0 回到告警起點，按 5–7 可跳到此頁各步。</p>
         </template>
