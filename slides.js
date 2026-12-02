@@ -332,7 +332,7 @@ function replaySceneMerge(slide, step) {
 }
 
 function replayIncidentStep(slide, step) {
-  if (activeReveal.render && step === 3) {
+  if (activeReveal.render && step >= 2) {
     activeReveal.render(slide, step);
     return;
   }
@@ -346,49 +346,63 @@ function replayIncidentStep(slide, step) {
 
 function incidentPointerPosition(pointer, target, shift = 0) {
   const bounds = target.getBoundingClientRect();
-  const panelBounds = pointer.parentElement.getBoundingClientRect();
-  const x = bounds.right - panelBounds.left - pointer.offsetWidth - shift - 6;
-  const y = bounds.top - panelBounds.top + (bounds.height - pointer.offsetHeight) / 2;
-  return `translate(${x}px, ${y}px)`;
+  const panel = pointer.parentElement;
+  const panelBounds = panel.getBoundingClientRect();
+  const dock = target.classList.contains('incident-risk-dock');
+  const scale = dock ? 1.35 : 1;
+  const right = dock ? bounds.left + (bounds.width + pointer.lastElementChild.offsetWidth * scale) / 2 : bounds.right - 6;
+  const x = right - panelBounds.left - panel.clientLeft - pointer.offsetWidth - shift;
+  const y = bounds.top - panelBounds.top - panel.clientTop + (bounds.height - pointer.offsetHeight) / 2;
+  return `translate(${x}px, ${y}px) scale(${scale})`;
+}
+
+function incidentGuideTarget(slide, step) {
+  const targets = ['.incident-risk-dock', '.incident-proof-focus', '.incident-improvement-verify h4'];
+  return slide.querySelector(targets[step - 1]);
 }
 
 function renderIncidentEvidence(slide, step) {
   incidentGuideTravel?.cancel();
   const pointer = slide.querySelector('.incident-proof-pointer');
-  const record = slide.querySelector('.incident-proof-focus');
-
-  if (step < 3) {
+  const target = step > 0 ? incidentGuideTarget(slide, step) : null;
+  if (step < 2) {
     renderRevealItems(slide, step);
-    if (step === 2) pointer.style.transform = incidentPointerPosition(pointer, record);
+    if (target) pointer.style.transform = incidentPointerPosition(pointer, target);
     return;
   }
 
   let origin;
   if (!reducedMotion.matches) {
     slide.classList.add('incident-rewind');
-    renderRevealItems(slide, 2);
-    origin = incidentPointerPosition(pointer, record);
+    renderRevealItems(slide, step - 1);
+    origin = incidentPointerPosition(pointer, incidentGuideTarget(slide, step - 1));
     pointer.style.transform = origin;
     slide.classList.remove('incident-rewind');
   }
   renderRevealItems(slide, step);
-  const verdict = slide.querySelector('.incident-proof-verdict');
-  // The improvement fields already use their final width while the card slides left.
-  const shift = verdict.getBoundingClientRect().left - pointer.parentElement.getBoundingClientRect().left;
-  const assignment = incidentPointerPosition(pointer, slide.querySelector('.incident-improvement-owner h4'), shift);
-  const retest = incidentPointerPosition(pointer, slide.querySelector('.incident-improvement-verify h4'), shift);
-  pointer.style.transform = retest;
+  let shift = 0;
+  if (step === 3) {
+    const verdict = slide.querySelector('.incident-proof-verdict');
+    // The improvement fields already use their final width while the card slides left.
+    shift = verdict.getBoundingClientRect().left - verdict.parentElement.getBoundingClientRect().left;
+  }
+  const destination = incidentPointerPosition(pointer, target, shift);
+  pointer.style.transform = destination;
   if (origin) {
-    incidentGuideTravel = pointer.animate([
-      { transform: origin },
-      { offset: .13, transform: origin },
-      { offset: .43, transform: assignment },
-      { offset: .67, transform: assignment },
-      { transform: retest }
-    ], { duration: 1460, easing: 'ease-in-out' });
+    const frames = [{ transform: origin }];
+    if (step === 3) {
+      const assignment = incidentPointerPosition(pointer, slide.querySelector('.incident-improvement-owner h4'), shift);
+      frames.push(
+        { offset: .13, transform: origin },
+        { offset: .43, transform: assignment },
+        { offset: .67, transform: assignment }
+      );
+    }
+    frames.push({ transform: destination });
+    incidentGuideTravel = pointer.animate(frames, { duration: step === 2 ? 650 : 1460, easing: 'ease-in-out' });
     incidentGuideTravel.onfinish = () => {
-      if (!slide.hidden && revealed === 3) {
-        pointer.style.transform = incidentPointerPosition(pointer, slide.querySelector('.incident-improvement-verify h4'));
+      if (!slide.hidden && revealed === step) {
+        pointer.style.transform = incidentPointerPosition(pointer, target);
       }
     };
   }
@@ -398,7 +412,7 @@ window.addEventListener('resize', () => {
   const slide = slides[current];
   const pointer = slide.querySelector('.incident-proof-pointer');
   if (!pointer || pointer.hidden || incidentGuideTravel?.playState === 'running') return;
-  const target = slide.querySelector(revealed === 3 ? '.incident-improvement-verify h4' : '.incident-proof-focus');
+  const target = incidentGuideTarget(slide, revealed);
   pointer.style.transform = incidentPointerPosition(pointer, target);
 });
 
