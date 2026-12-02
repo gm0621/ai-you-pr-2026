@@ -689,6 +689,10 @@ h3 { font-size: 1.22rem; }
   flex-direction: column;
   padding-block: clamp(14px, 3vh, 34px) 12px;
 }
+.incident-shortcuts {
+  flex-wrap: wrap;
+  margin-top: clamp(7px, 1.3vh, 14px);
+}
 .incident-stage {
   position: relative;
   flex: 1 0 290px;
@@ -868,6 +872,10 @@ h3 { font-size: 1.22rem; }
 }
 @keyframes incident-alert-enter {
   from { opacity: 0; transform: translateY(calc(-50% + 10px)); }
+}
+.incident-rewind :is(.incident-stage, .incident-stage *, .incident-summary) {
+  animation: none !important;
+  transition: none !important;
 }
 .weekly-focus-table { min-width: 625px; }
 .weekly-step-controls { margin-top: clamp(8px, 1.6vh, 16px); }
