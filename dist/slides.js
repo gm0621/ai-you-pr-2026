@@ -10,6 +10,7 @@ const storyChapters = [
 ];
 const presentation = document.querySelector('.presentation');
 const storyTransition = document.querySelector('.story-transition');
+const annualHandoff = document.querySelector('.annual-handoff');
 const transitionYear = document.querySelector('#transition-year');
 const transitionLabel = document.querySelector('#transition-label');
 const transitionSummary = document.querySelector('#transition-summary');
@@ -49,6 +50,7 @@ const revealSequences = {
   'nticket-iso-controls': {
     replay: replayIncidentStep,
     render: renderIncidentEvidence,
+    continueTo: playAnnualHandoff,
     stepOffset: 4,
     sequenceLength: 7,
     steps: [
@@ -56,7 +58,7 @@ const revealSequences = {
       ['查看處置證據', '工單留有切換和登入測試紀錄。本次備援未保住服務，臨時處置後才恢復'],
       ['指派改善並複驗', '指派修正連線設定，並在演練中再次驗證總部系統可用']
     ],
-    done: '下一頁'
+    done: '展開年度時間軸'
   },
   'annual-gantt': {
     replay: replayAnnualOverview,
@@ -131,6 +133,8 @@ let storyAnimation;
 let openingAdvance;
 let coverFade;
 let incidentGuideTravel;
+let annualHandoffAdvance;
+let annualHandoffTravel;
 let annualTrackHighlights = [];
 
 function cancelAnnualTrackHighlights() {
@@ -140,6 +144,10 @@ function cancelAnnualTrackHighlights() {
 
 function endStoryTransition() {
   clearTimeout(openingAdvance);
+  clearTimeout(annualHandoffAdvance);
+  annualHandoffTravel?.cancel();
+  annualHandoffTravel = undefined;
+  annualHandoff.hidden = true;
   storyAnimation?.cancel();
   storyAnimation = undefined;
   storyTransition.hidden = true;
@@ -271,6 +279,7 @@ function setRevealStep(step, status) {
 }
 
 function selectRevealStep(step) {
+  if (!annualHandoff.hidden) endStoryTransition();
   if (step === revealed) {
     if (!reducedMotion.matches) activeReveal.replay?.(slides[current], step);
     return;
@@ -421,10 +430,45 @@ window.addEventListener('resize', () => {
   pointer.style.transform = incidentPointerPosition(pointer, target);
 });
 
+function playAnnualHandoff() {
+  const slide = slides[current];
+  const origin = slide.querySelector('.incident-proof-pointer img').getBoundingClientRect();
+  const mascot = annualHandoff.querySelector('img');
+  const question = annualHandoff.querySelector('p').textContent;
+  const animate = !reducedMotion.matches;
+  annualHandoff.hidden = false;
+  slide.querySelector('.reveal-status').textContent = question;
+
+  if (animate) {
+    const destination = mascot.getBoundingClientRect();
+    const x = origin.left + origin.width / 2 - (destination.left + destination.width / 2);
+    const y = origin.top + origin.height / 2 - (destination.top + destination.height / 2);
+    annualHandoffTravel = mascot.animate([
+      { transform: `translate(${x}px, ${y}px) scale(${origin.width / destination.width})` },
+      { transform: 'none' }
+    ], { duration: 620, easing: 'cubic-bezier(.2,.7,.25,1)' });
+  }
+
+  annualHandoffAdvance = setTimeout(() => {
+    const destination = current + 1;
+    navigate(destination, true);
+    if (!animate) return;
+    const timeline = slides[destination].querySelector('.gantt-scroll');
+    timeline.animate([
+      { clipPath: 'inset(0 100% 0 0)', opacity: .4 },
+      { clipPath: 'inset(0 0 0 0)', opacity: 1 }
+    ], { duration: 560, easing: 'cubic-bezier(.2,.7,.25,1)' });
+  }, animate ? 2450 : 2050);
+}
+
 function move(direction, focusHeading = false) {
+  if (!annualHandoff.hidden) {
+    if (direction < 0) endStoryTransition();
+    return;
+  }
   endStoryTransition();
   if (activeReveal) {
-    const { steps, nextSlide } = activeReveal;
+    const { steps, nextSlide, continueTo } = activeReveal;
     const step = revealed + direction;
     if (step >= 0 && step <= steps.length) {
       setRevealStep(step, direction > 0 ? steps[step - 1][1] : `已揭曉 ${step} / ${steps.length}`);
@@ -437,6 +481,10 @@ function move(direction, focusHeading = false) {
     }
     if (nextSlide && direction > 0) {
       navigate(slides.findIndex(slide => slide.id === nextSlide), true);
+      return;
+    }
+    if (continueTo && direction > 0) {
+      continueTo();
       return;
     }
   }
