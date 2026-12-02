@@ -152,42 +152,17 @@ button { font: inherit; cursor: pointer; }
   background: radial-gradient(circle at 40% 25%, #ad8bff, #483689 56%, #15193f);
   box-shadow: 0 0 36px #9e75ff87, inset 0 0 17px #dbd1ff60;
 }
-.cover-robot-shell:has(.cover-robot-face:not([hidden])) {
-  inset: 9% -5% 11%;
-  border-radius: 29% / 37%;
+.np-mascot {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 24%;
+}
+.cover-robot-shell:has(.cover-mascot:not([hidden])) {
+  border-radius: 26%;
   border-color: #c3e4ff;
-  background: linear-gradient(155deg, #b4a0ff, #5c70b4 56%, #384274);
 }
-.cover-robot-face:not([hidden]) {
-  position: absolute;
-  inset: 19% 12%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 22%;
-  border: 1px solid #abc9ff;
-  border-radius: 26% / 42%;
-  background: #101c42;
-  box-shadow: inset 0 0 14px #72ace070;
-}
-.cover-robot-face i {
-  width: 12%;
-  height: 31%;
-  border-radius: 999px;
-  background: #aff3ff;
-  box-shadow: 0 0 12px #91efff;
-}
-.cover-robot-face::before {
-  position: absolute;
-  bottom: calc(100% + var(--robot-size) * .15);
-  left: 50%;
-  width: 7%;
-  height: 42%;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: linear-gradient(#b7f1ff 30%, #9caaff 30%);
-  content: "";
-}
+.cover-mascot { position: absolute; inset: 0; }
 .cover-years:not([hidden]) {
   --year-size: min(24vw, clamp(54px, 40cqh, 228px));
   position: absolute;
@@ -712,6 +687,7 @@ h3 { font-size: 1.22rem; }
   margin-top: clamp(7px, 1.3vh, 14px);
 }
 .incident-stage {
+  --incident-guide-size: clamp(27px, 4.5vh, 46px);
   position: relative;
   flex: 1 0 290px;
   margin-top: clamp(8px, 1.2vh, 18px);
@@ -799,6 +775,15 @@ h3 { font-size: 1.22rem; }
   box-shadow: 0 8px 24px #37347625;
 }
 .incident-card:has(.incident-flow:not([hidden])) > .incident-role { color: #593c98; }
+.incident-ticket-dock {
+  position: absolute;
+  inset: 8px 12px auto auto;
+  width: calc(var(--incident-guide-size) * 1.35);
+  height: calc(var(--incident-guide-size) * 1.35);
+}
+.incident-card:has(.incident-ticket-dock:not([hidden])) > :is(.incident-role, h3) {
+  padding-inline-end: calc(var(--incident-guide-size) * 1.5);
+}
 .incident-stage:has(.incident-flow:not([hidden])) .incident-monitor { opacity: .22; }
 .incident-flow, .incident-person, .incident-resolution {
   margin-top: clamp(8px, 1.6vh, 16px);
@@ -965,15 +950,9 @@ h3 { font-size: 1.22rem; }
   width: clamp(37px, 7vh, 76px);
   height: clamp(37px, 7vh, 76px);
 }
-.cover-robot.incident-robot {
-  --robot-size: clamp(37px, 7vh, 76px);
+.incident-evidence .incident-stage .incident-evidence-ticket .incident-card {
   position: relative;
   inset: auto;
-  flex: none;
-  transform: none;
-}
-.incident-evidence .incident-stage .incident-evidence-ticket .incident-card {
-  position: static;
   width: 100%;
   transform: none;
 }
@@ -1073,7 +1052,11 @@ h3 { font-size: 1.22rem; }
 }
 .incident-stage:has(.incident-risk-scene:not([hidden])) .incident-pointer-arrow { visibility: hidden; }
 .incident-pointer-arrow { font-size: 1.2em; line-height: 1; text-shadow: 0 0 8px #8aebff9c; }
-.incident-proof-pointer .incident-robot { --robot-size: clamp(27px, 4.5vh, 46px); }
+.incident-proof-pointer .incident-robot {
+  width: var(--incident-guide-size);
+  height: var(--incident-guide-size);
+  flex: none;
+}
 .incident-proof-grid .incident-proof-verdict { border-color: #e68a68; background: #38233e; color: #fff1eb; }
 .incident-proof-verdict > .incident-proof-result { color: #ffc5a3; }
 .incident-proof-grid .incident-proof-verdict:has(.incident-improvement:not([hidden])) {
@@ -1165,6 +1148,7 @@ h3 { font-size: 1.22rem; }
   .incident-risk-path strong { padding-inline: 4px; }
   .incident-card:has(.incident-resolution:not([hidden])) { display: block; }
   .incident-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #nticket-alert-handoff .incident-card:has(.incident-ticket-dock:not([hidden])) { position: relative; inset: auto; }
 }
 @keyframes incident-review-pass {
   0%, 85% { background: #5737a0; color: white; }
@@ -1194,15 +1178,19 @@ h3 { font-size: 1.22rem; }
   .incident-evidence :is(.incident-risk-scene, .incident-log):not([hidden]) {
     animation: incident-guide-reveal 300ms ease-out both;
   }
+  #nticket-alert-handoff .incident-ticket-dock:not([hidden]) {
+    animation: slide-enter 320ms ease-out 490ms both;
+  }
+  .incident-evidence .incident-risk-scene:not([hidden]) { animation-delay: 400ms; }
   .incident-stage:has(.incident-risk-scene:not([hidden])) .incident-evidence-ticket {
-    animation: incident-ticket-away 220ms ease-out both;
+    animation: incident-ticket-away 360ms ease-out 240ms both;
   }
-  .incident-risk-scene:not([hidden]) .incident-risk-map { animation: slide-enter 320ms ease-out 180ms both; }
+  .incident-risk-scene:not([hidden]) .incident-risk-map { animation: slide-enter 320ms ease-out 520ms both; }
   .incident-risk-scene:not([hidden]) .incident-risk-primary strong {
-    animation: slide-enter 260ms ease-out 380ms both, incident-verdict 650ms ease-out 480ms;
+    animation: slide-enter 260ms ease-out 690ms both, incident-verdict 650ms ease-out 780ms;
   }
-  .incident-risk-scene:not([hidden]) .incident-risk-backup strong { animation: slide-enter 260ms ease-out 840ms both; }
-  .incident-risk-scene:not([hidden]) .incident-risk-backup::before { animation: incident-route-draw 580ms ease-out 620ms both; }
+  .incident-risk-scene:not([hidden]) .incident-risk-backup strong { animation: slide-enter 260ms ease-out 1050ms both; }
+  .incident-risk-scene:not([hidden]) .incident-risk-backup::before { animation: incident-route-draw 580ms ease-out 930ms both; }
   .incident-risk-scene:not([hidden]) .incident-risk-backup::after {
     position: absolute;
     top: calc(50% - 2px);
@@ -1212,13 +1200,10 @@ h3 { font-size: 1.22rem; }
     background: #d2f8ff;
     box-shadow: 0 0 12px 3px #8aebffbd;
     content: "";
-    animation: incident-route-signal 580ms ease-in-out 620ms both;
+    animation: incident-route-signal 580ms ease-in-out 930ms both;
   }
   .incident-risk-scene:not([hidden]) .incident-risk-guide {
-    animation: incident-guide-reveal 420ms ease-out 1260ms both;
-  }
-  .incident-stage:has(.incident-risk-scene:not([hidden])) .incident-proof-pointer {
-    animation: incident-guide-reveal 420ms ease-out 1260ms both;
+    animation: incident-guide-reveal 360ms ease-out 1540ms both;
   }
   .incident-log:not([hidden]) .incident-proof-record { animation: incident-guide-reveal 360ms ease-out 100ms both; }
   .incident-proof-pair { transition: column-gap 500ms ease; }
@@ -1402,7 +1387,7 @@ h3 { font-size: 1.22rem; }
   .cover-robot, .cover-robot-shell {
     transition: top 560ms ease, transform 560ms ease, inset 400ms ease, border-radius 400ms ease;
   }
-  .cover-robot-face:not([hidden]) { animation: cover-year-enter 240ms ease-out 170ms both; }
+  .cover-mascot:not([hidden]) { animation: cover-year-enter 300ms ease-out 100ms both; }
   .cover-years:not([hidden])::before { animation: slide-enter 420ms ease-out 220ms both; }
   .cover-years:not([hidden]) li {
     animation: cover-year-enter 310ms cubic-bezier(.2,.7,.2,1) 190ms backwards;
