@@ -6,8 +6,8 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=alert-handoff">
-  <script src="slides.js?v=alert-handoff" defer></script>
+  <link rel="stylesheet" href="slides.css?v=alert-handoff-keys">
+  <script src="slides.js?v=alert-handoff-keys" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -143,6 +143,12 @@
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
+          <ol class="reveal-step-list incident-shortcuts" aria-label="告警處理步驟">
+            <li><button type="button" class="reveal-step-button" data-reveal-step="1"><kbd aria-hidden="true">1</kbd>提問</button></li>
+            <li><button type="button" class="reveal-step-button" data-reveal-step="2"><kbd aria-hidden="true">2</kbd>轉工單</button></li>
+            <li><button type="button" class="reveal-step-button" data-reveal-step="3"><kbd aria-hidden="true">3</kbd>接手</button></li>
+            <li><button type="button" class="reveal-step-button" data-reveal-step="4"><kbd aria-hidden="true">4</kbd>驗收結案</button></li>
+          </ol>
           <div class="incident-stage">
             <div class="incident-source">
               <div class="incident-monitor" data-reveal-until="4">
@@ -196,6 +202,7 @@
           <p><strong>第二下</strong>　N-Ticket 把同一筆告警接成工單，保留設備和時間，由 Process 定義處理到驗收的路徑。</p>
           <p><strong>第三下</strong>　People 接手。值班工程師在九點二十五分前回應，確認影響範圍並回填，工單就進到處理中。</p>
           <p><strong>第四下</strong>　設備恢復、主管驗收，再回到原告警，就查得到工單和結果。這就是我們想做到的處理體驗。</p>
+          <p><strong>播放提示</strong>　全螢幕按 1–4 跳到對應步驟。再按當前步驟的數字，就能重播該步。</p>
         </template>
       </section>
 

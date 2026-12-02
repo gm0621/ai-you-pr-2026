@@ -35,6 +35,7 @@ const revealSequences = {
     nextSlide: 'past-2025'
   },
   'nticket-alert-handoff': {
+    replay: replayIncidentStep,
     steps: [
       ['誰來處理？', '誰接手？幾點前回應？要做什麼？'],
       ['N-Ticket 接住告警', '告警展開為 N-Ticket 工單，狀態為待接單'],
@@ -147,20 +148,24 @@ function updateStory(chapter) {
   storyAnimation.onfinish = endStoryTransition;
 }
 
-function renderReveal() {
-  cancelAnnualTrackHighlights();
-  const { steps, done } = activeReveal;
-  const slide = slides[current];
+function renderRevealItems(slide, position) {
   for (const item of slide.querySelectorAll('[data-reveal-from], [data-reveal-until]')) {
-    item.hidden = revealed < Number(item.dataset.revealFrom ?? 0)
-      || revealed >= Number(item.dataset.revealUntil ?? Infinity);
+    item.hidden = position < Number(item.dataset.revealFrom ?? 0)
+      || position >= Number(item.dataset.revealUntil ?? Infinity);
   }
   for (const step of slide.querySelectorAll('[data-reveal-step]')) {
     const start = Number(step.dataset.revealStep);
     const end = Number(step.dataset.revealStepEnd ?? start);
-    if (revealed >= start && revealed <= end) step.setAttribute('aria-current', 'step');
+    if (position >= start && position <= end) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
   }
+}
+
+function renderReveal() {
+  cancelAnnualTrackHighlights();
+  const { steps, done } = activeReveal;
+  const slide = slides[current];
+  renderRevealItems(slide, revealed);
   slide.querySelector('.reveal-count').textContent = `${revealed} / ${steps.length}`;
   slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? done;
   next.textContent = revealed < steps.length ? '下一步' : '下一頁';
@@ -308,6 +313,15 @@ function replaySceneMerge(slide, step) {
     animation.currentTime = 0;
     animation.play();
   }
+}
+
+function replayIncidentStep(slide, step) {
+  slide.classList.add('incident-rewind');
+  renderRevealItems(slide, step - 1);
+  // Commit the starting layout so the card can animate forward to the same step again.
+  slide.getBoundingClientRect();
+  slide.classList.remove('incident-rewind');
+  renderRevealItems(slide, step);
 }
 
 function move(direction, focusHeading = false) {
