@@ -6,8 +6,9 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=ai-case-continuous">
-  <script src="slides.js?v=ai-case-continuous" defer></script>
+  <link rel="preload" as="image" href="assets/np-mascot.png">
+  <link rel="stylesheet" href="slides.css?v=np-mascot-handoff">
+  <script src="slides.js?v=np-mascot-handoff" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -68,7 +69,7 @@
           <p class="cover-wordmark">AI <span>×</span> YOU</p>
           <div class="cover-robot" aria-hidden="true">
             <div class="cover-robot-shell">
-              <div class="cover-robot-face" data-reveal-from="1" hidden><i></i><i></i></div>
+              <img class="cover-mascot np-mascot" src="assets/np-mascot.png" alt="" data-reveal-from="1" hidden>
             </div>
           </div>
           <ol class="cover-years" aria-label="簡報的三個年份" data-reveal-from="2" hidden>
@@ -167,6 +168,7 @@
               </div>
             </div>
             <article class="incident-card">
+              <span class="incident-ticket-dock" data-reveal-from="4" aria-hidden="true" hidden><img class="np-mascot" src="assets/np-mascot.png" alt=""></span>
               <p class="incident-role"><span data-reveal-until="2">N-Cloud 告警</span><span data-reveal-from="2" hidden>N-Ticket 工單 · NT-0910 · 來源 N-Cloud</span></p>
               <h3><time datetime="09:10">09:10</time>｜分點對外線路中斷</h3>
               <div class="incident-flow" data-reveal-from="2" hidden>
@@ -204,7 +206,7 @@
           <p>N-Ticket 最初是為了接住 N-Cloud 的告警而開發。用老闆提的 3P 來看，N-Cloud 先看見異常，N-Ticket 再把告警變成有人接手的工作。</p>
           <p><strong>第一下</strong>　告警響了，誰接手？幾點前要回應？要做什麼？這三個問題就是 N-Ticket 要解決的。</p>
           <p><strong>第二、三下</strong>　我們把告警接成同一張工單，交給網管值班工程師，沿著流程確認影響、切換備援，再驗證服務。</p>
-          <p><strong>第四下</strong>　九點二十六分服務恢復，九點三十分主管驗收。從原告警就能回查這張工單。後來導入 ISO，我們發現，這張工單還能回答另一個問題：備援有沒有真的保住服務？</p>
+          <p><strong>第四下</strong>　九點二十六分服務恢復，九點三十分主管驗收。從原告警就能回查這張工單。下一次點擊，公司機器人會帶著同一張單進入 ISO 頁，看備援有沒有真的保住服務。</p>
           <p><strong>播放提示</strong>　全螢幕按 0 重播最初的告警。按 1–4 跳到對應步驟，再按同一鍵可重播。結案後再按一次下一步，進到 ISO 的控制效果檢視。</p>
         </template>
       </section>
@@ -249,6 +251,7 @@
             </div>
             <div class="incident-evidence-ticket">
             <article class="incident-card">
+              <span class="incident-ticket-dock" aria-hidden="true"></span>
               <p class="incident-role">N-Ticket 工單 · NT-0910 · 來源 N-Cloud</p>
               <h3><time datetime="09:10">09:10</time>｜分點對外線路中斷</h3>
               <div class="incident-flow">
@@ -309,7 +312,7 @@
             </div>
             <span class="incident-proof-pointer" data-reveal-from="1" aria-hidden="true" hidden>
               <span class="incident-pointer-arrow">←</span>
-              <span class="cover-robot incident-robot"><span class="cover-robot-shell"><span class="cover-robot-face"><i></i><i></i></span></span></span>
+              <img class="np-mascot incident-robot" src="assets/np-mascot.png" alt="">
             </span>
           </div>
           <div class="incident-conclusion" data-reveal-from="3" hidden>
@@ -317,7 +320,7 @@
           </div>
         </div>
         <template class="speaker-script">
-          <p><strong>第五下</strong>　九點十分，分點線路中斷，無法登入總部系統。原先設計的控制是主線斷了就切備援，平常定期演練。等備援路徑亮起，機器人會提示我們下一個驗證重點：分點能不能登入總部系統。接下來用工單上的測試紀錄回答。</p>
+          <p><strong>第五下</strong>　機器人帶進同一張結案工單。我們回看九點十分，分點線路中斷，無法登入總部系統。主線斷了就切備援，平常也定期演練。備援線亮起後，機器人會指向驗證重點。接下來用工單上的測試紀錄回答。</p>
           <p><strong>第六下</strong>　跟著機器人從備援提示移到九點十四分的登入紀錄。備援已經切過去，分點卻還是無法登入總部系統，直到臨時處置後才恢復。工單保留了切換、測試和恢復的紀錄，因此我們能判斷這次備援沒保住服務。<strong>下一步就從這個發現開出改善工單。</strong></p>
           <p><strong>第七下</strong>　這次備援沒保住服務，所以從原單指派改善，由網路維運負責人在七天內修正。到期再演練一次，切到備援後，分點能登入總部系統，才算複驗通過。告警有人接手，處理有據可查，改善有人追。</p>
           <p><strong>備查</strong>　有需要簽核的文件，可透過數位簽章稽核憑證查到哪份文件、誰在何時簽署，以及文件是否遭改動。</p>

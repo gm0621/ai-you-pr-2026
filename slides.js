@@ -348,7 +348,7 @@ function incidentPointerPosition(pointer, target, shift = 0) {
   const bounds = target.getBoundingClientRect();
   const panel = pointer.parentElement;
   const panelBounds = panel.getBoundingClientRect();
-  const dock = target.classList.contains('incident-risk-dock');
+  const dock = target.matches('.incident-risk-dock, .incident-ticket-dock');
   const scale = dock ? 1.35 : 1;
   const right = dock ? bounds.left + (bounds.width + pointer.lastElementChild.offsetWidth * scale) / 2 : bounds.right - 6;
   const x = right - panelBounds.left - panel.clientLeft - pointer.offsetWidth - shift;
@@ -365,14 +365,14 @@ function renderIncidentEvidence(slide, step) {
   incidentGuideTravel?.cancel();
   const pointer = slide.querySelector('.incident-proof-pointer');
   const target = step > 0 ? incidentGuideTarget(slide, step) : null;
-  if (step < 2) {
+  if (!target) {
     renderRevealItems(slide, step);
-    if (target) pointer.style.transform = incidentPointerPosition(pointer, target);
     return;
   }
 
+  const animate = !reducedMotion.matches;
   let origin;
-  if (!reducedMotion.matches) {
+  if (animate && step > 1) {
     slide.classList.add('incident-rewind');
     renderRevealItems(slide, step - 1);
     origin = incidentPointerPosition(pointer, incidentGuideTarget(slide, step - 1));
@@ -380,6 +380,9 @@ function renderIncidentEvidence(slide, step) {
     slide.classList.remove('incident-rewind');
   }
   renderRevealItems(slide, step);
+  if (animate && step === 1) {
+    origin = incidentPointerPosition(pointer, slide.querySelector('.incident-ticket-dock'));
+  }
   let shift = 0;
   if (step === 3) {
     const verdict = slide.querySelector('.incident-proof-verdict');
@@ -390,6 +393,7 @@ function renderIncidentEvidence(slide, step) {
   pointer.style.transform = destination;
   if (origin) {
     const frames = [{ transform: origin }];
+    if (step === 1) frames.push({ offset: .44, transform: origin });
     if (step === 3) {
       const assignment = incidentPointerPosition(pointer, slide.querySelector('.incident-improvement-owner h4'), shift);
       frames.push(
@@ -399,7 +403,8 @@ function renderIncidentEvidence(slide, step) {
       );
     }
     frames.push({ transform: destination });
-    incidentGuideTravel = pointer.animate(frames, { duration: step === 2 ? 650 : 1460, easing: 'ease-in-out' });
+    const durations = [1480, 650, 1460];
+    incidentGuideTravel = pointer.animate(frames, { duration: durations[step - 1], easing: 'ease-in-out' });
     incidentGuideTravel.onfinish = () => {
       if (!slide.hidden && revealed === step) {
         pointer.style.transform = incidentPointerPosition(pointer, target);
