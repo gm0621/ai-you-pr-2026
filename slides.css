@@ -74,6 +74,52 @@ button { font: inherit; cursor: pointer; }
 .transition-label { font-size: clamp(.95rem, 2vw, 1.5rem); font-weight: 750; letter-spacing: .2em; }
 .transition-year { font-size: clamp(4rem, 15vw, 10rem); font-weight: 780; font-variant-numeric: tabular-nums; line-height: 1; margin: 6px 0 16px; }
 .transition-summary { color: #fff; font-size: clamp(1.05rem, 2.6vw, 1.85rem); font-weight: 650; }
+.annual-handoff:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 5vmin, 64px);
+  isolation: isolate;
+  text-align: center;
+  color: #f7f4ff;
+  pointer-events: none;
+}
+.annual-handoff::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 42%, #503a8d99, transparent 48%),
+    radial-gradient(ellipse at 85% 90%, #164259, transparent 65%),
+    #10132c;
+}
+.annual-handoff-copy {
+  display: grid;
+  justify-items: center;
+  gap: clamp(12px, 3vh, 36px);
+  max-width: 100%;
+}
+.annual-handoff-mascot {
+  width: clamp(58px, 16vmin, 150px);
+  aspect-ratio: 1;
+  border-radius: 24%;
+  box-shadow: 0 0 0 1px #96b9ff8f, 0 0 35px #8388e978;
+}
+.annual-handoff-copy p {
+  margin: 0;
+  font-size: clamp(1.68rem, 5.5vmin, 4.5rem);
+  font-weight: 780;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .annual-handoff:not([hidden])::before { animation: annual-handoff-shade 500ms ease-out both; }
+  .annual-handoff:not([hidden]) p { animation: slide-enter 370ms ease-out 380ms both; }
+}
+@keyframes annual-handoff-shade { from { opacity: 0; } to { opacity: 1; } }
 .slide { position: relative; height: 100%; }
 .slide[hidden] { display: none; }
 .deck:has(:is(#cover, #ai-opening)[data-active]) { background: #090e26; }
@@ -1620,7 +1666,7 @@ h3 { font-size: 1.22rem; }
   .key-cards, .key-cards-two, .key-cards-four { grid-template-columns: 1fr; }
 }
 @media print {
-  .story-transition:not([hidden]) { display: none; }
+  :is(.story-transition, .annual-handoff):not([hidden]) { display: none; }
   :root { background: white; }
   .presentation { display: block; width: 100%; height: auto; min-height: 0; padding: 0; }
   .toolbar, .chapters, .controls, .scroll-hint, .slide-notes, #speaker-dialog { display: none; }
