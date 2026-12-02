@@ -707,6 +707,13 @@ h3 { font-size: 1.22rem; }
   inset-block-start: 50%;
   transform: translateY(-50%);
 }
+.incident-origin {
+  position: absolute;
+  inset: clamp(8px, 2vh, 22px) 3% auto;
+  color: #263e5b;
+  font-size: clamp(1.02rem, 1.65vw, 1.55rem);
+  font-weight: 750;
+}
 .incident-source { inset-inline-start: 3%; width: 24%; }
 .incident-monitor, .incident-return, .incident-card {
   padding: clamp(10px, 2vh, 24px) clamp(10px, 1.3vw, 24px);
@@ -869,15 +876,15 @@ h3 { font-size: 1.22rem; }
 .incident-controls article + article { margin-top: 8px; }
 .incident-controls article:first-child { border-inline-start: 3px solid #bd6931; }
 .incident-controls article:last-child { border-inline-start: 3px solid #7053af; }
+.incident-iso-bridge { margin-bottom: 7px; color: #253e60; font-weight: 750; line-height: 1.3; }
+.incident-stage .incident-proof h3 { font-size: clamp(1rem, 1.55vw, 1.35rem); margin-bottom: 5px; }
+.incident-proof ul { margin: 0; padding-inline-start: 1.2em; }
 .incident-evidence .incident-stage .incident-evidence-ticket .incident-card {
   position: static;
   width: 100%;
   transform: none;
 }
 .incident-evidence-detail {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
   margin-top: 8px;
 }
 .incident-log ol { padding: 0; margin: 0; list-style: none; }
@@ -886,10 +893,20 @@ h3 { font-size: 1.22rem; }
 .incident-log-failure { border-radius: 4px; background: #fdebdc; color: #823914; }
 .incident-improvement { border-inline-start: 3px solid #25845e; }
 .incident-stage .incident-improvement h3 { font-size: clamp(1rem, 1.45vw, 1.3rem); margin-bottom: 4px; }
-.incident-conclusion li { font-weight: 700; }
-.incident-conclusion li + li { position: relative; }
-.incident-conclusion li + li::before { position: absolute; inset-inline-end: 99%; content: "→"; }
+.incident-conclusion {
+  margin-top: clamp(8px, 1.4vh, 14px);
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #e4dafa;
+  color: #372162;
+  text-align: center;
+  font-size: clamp(1rem, 1.55vw, 1.3rem);
+  font-weight: 780;
+  line-height: 1.3;
+}
+.incident-conclusion[hidden] { display: block; visibility: hidden; }
 @media (max-width: 680px) {
+  .incident-origin { position: static; }
   .incident-stage { display: grid; flex-basis: auto; align-content: center; gap: 7px; padding: 8px; }
   .incident-stage :is(.incident-source, .incident-card, .incident-questions) {
     position: static;
@@ -903,7 +920,6 @@ h3 { font-size: 1.22rem; }
   .incident-summary strong { display: block; }
   .incident-stage:has(.incident-return:not([hidden])) .incident-card,
   .incident-controls, .incident-evidence-ticket { position: static; width: auto; }
-  .incident-evidence-detail { grid-template-columns: 1fr; }
   .incident-card:has(.incident-resolution:not([hidden])) { display: block; }
   .incident-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -930,16 +946,16 @@ h3 { font-size: 1.22rem; }
     animation: slide-enter 240ms ease-out 250ms backwards;
   }
   .incident-evidence :is(.incident-flow, .incident-resolution):not([hidden]),
-  .incident-summary:not([hidden]):not(.incident-conclusion) { animation: none; }
+  .incident-summary:not([hidden]) { animation: none; }
   .incident-evidence .incident-flow li:last-child[aria-current="step"] { animation: none; }
-  .incident-evidence :is(.incident-controls, .incident-log, .incident-improvement):not([hidden]) {
+  .incident-evidence :is(.incident-controls > div, .incident-proof, .incident-log, .incident-improvement, .incident-conclusion):not([hidden]) {
     animation: slide-enter 300ms ease-out both;
   }
 }
 @keyframes incident-alert-enter {
   from { opacity: 0; transform: translateY(calc(-50% + 10px)); }
 }
-.incident-rewind :is(.incident-stage, .incident-stage *, .incident-summary) {
+.incident-rewind :is(.incident-stage, .incident-stage *, .incident-summary, .incident-conclusion) {
   animation: none !important;
   transition: none !important;
 }
