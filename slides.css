@@ -903,21 +903,21 @@ h3 { font-size: 1.22rem; }
 .incident-evidence-detail {
   margin-top: 8px;
 }
-.incident-stage:has(:is(.incident-log, .incident-improvement):not([hidden])) .incident-controls,
-.incident-stage:has(:is(.incident-log, .incident-improvement):not([hidden])) .incident-evidence-ticket > .incident-card {
+.incident-stage:has(.incident-log:not([hidden])) .incident-controls,
+.incident-stage:has(.incident-log:not([hidden])) .incident-evidence-ticket > .incident-card {
   display: none;
 }
-.incident-stage:has(:is(.incident-log, .incident-improvement):not([hidden])) .incident-evidence-ticket {
+.incident-stage:has(.incident-log:not([hidden])) .incident-evidence-ticket {
   inset-inline-start: 4%;
   width: 92%;
 }
-:is(.incident-log, .incident-improvement) { color: #142943; }
+.incident-log { color: #142943; }
 .incident-proof-context {
   color: #485e7d;
   font-size: clamp(.85rem, 1.1vw, 1.1rem);
   font-weight: 750;
 }
-.incident-stage :is(.incident-log, .incident-improvement) h3 {
+.incident-stage .incident-log h3 {
   font-size: clamp(1.5rem, 3vw, 3.2rem);
   margin: 2px 0 clamp(7px, 1.4vh, 19px);
 }
@@ -926,8 +926,25 @@ h3 { font-size: 1.22rem; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(8px, 1.5vw, 24px);
 }
+.incident-proof-pair {
+  --incident-proof-gap: clamp(8px, 1.5vw, 24px);
+  --incident-proof-padding: clamp(10px, 1.65vw, 28px);
+  container-type: inline-size;
+  display: flex;
+  gap: var(--incident-proof-gap);
+}
+.incident-proof-record-slot {
+  flex: 0 0 calc((100% - var(--incident-proof-gap)) / 2);
+  min-width: 0;
+  overflow: clip;
+}
+.incident-proof-record-slot[hidden] { display: block; flex-basis: 0%; height: 0; visibility: hidden; }
+.incident-proof-pair > .incident-proof-verdict { flex: 1; min-width: 0; }
+.incident-proof-pair:has(.incident-improvement:not([hidden])) {
+  column-gap: 0;
+}
 .incident-proof-grid article {
-  padding: clamp(9px, 1.8vh, 23px) clamp(10px, 1.65vw, 28px);
+  padding: clamp(9px, 1.8vh, 23px) var(--incident-proof-padding);
   border: 1px solid #a2bbd5;
   border-top: 5px solid #366896;
   border-radius: 9px;
@@ -942,14 +959,34 @@ h3 { font-size: 1.22rem; }
   line-height: 1.15;
 }
 .incident-log ol { padding: 0; margin: 0; list-style: none; }
-.incident-log li, .incident-proof-verdict > p:last-child {
+.incident-log li, .incident-verdict-detail {
   font-size: clamp(.95rem, 1.4vw, 1.35rem);
   line-height: 1.4;
 }
 .incident-log li + li { margin-top: 3px; }
 .incident-log time { margin-inline-end: .6em; font-weight: 750; font-variant-numeric: tabular-nums; }
 .incident-proof-grid .incident-proof-verdict { border-color: #c87a47; background: #fff4e9; }
-.incident-proof-verdict .incident-proof-result { color: #88370c; }
+.incident-proof-verdict > .incident-proof-result { color: #88370c; }
+.incident-proof-grid .incident-proof-verdict:has(.incident-improvement:not([hidden])) {
+  border-color: #ad744c;
+  background: #fffcf8;
+  padding-block: clamp(6px, 1.2vh, 16px);
+  overflow: clip;
+}
+.incident-proof-verdict:has(.incident-improvement:not([hidden])) > h4 { display: inline; }
+.incident-proof-verdict:has(.incident-improvement:not([hidden])) > .incident-proof-result {
+  display: inline;
+  font-size: clamp(1rem, 1.5vw, 1.45rem);
+  margin-inline-start: .6em;
+}
+.incident-improvement { width: calc(100cqw - 2 * var(--incident-proof-padding) - 2px); }
+.incident-improvement > h4 { margin: 2px 0 4px; font-size: clamp(1.1rem, 1.9vw, 1.8rem); }
+.incident-improvement .incident-proof-grid > article { padding-block: clamp(6px, .85vh, 14px); }
+.incident-improvement .incident-proof-result {
+  margin-block: 3px 4px;
+  font-size: clamp(1.25rem, 2.42vw, 2.65rem);
+  line-height: 1.12;
+}
 .incident-improvement-owner > p:last-child {
   font-size: clamp(1.05rem, 1.65vw, 1.65rem);
   line-height: 1.35;
@@ -978,7 +1015,9 @@ h3 { font-size: 1.22rem; }
 .incident-conclusion[hidden] { display: block; visibility: hidden; }
 @media (max-width: 680px) {
   .incident-proof-grid { grid-template-columns: 1fr; }
-  .incident-stage:has(:is(.incident-log, .incident-improvement):not([hidden])) .incident-evidence-ticket { width: auto; }
+  .incident-proof-pair { display: grid; }
+  .incident-proof-record-slot[hidden] { display: none; }
+  .incident-stage:has(.incident-log:not([hidden])) .incident-evidence-ticket { width: auto; }
   .incident-origin { position: static; }
   .incident-stage { display: grid; flex-basis: auto; align-content: center; gap: 7px; padding: 8px; }
   .incident-stage :is(.incident-source, .incident-card, .incident-questions) {
@@ -1021,21 +1060,25 @@ h3 { font-size: 1.22rem; }
   .incident-evidence :is(.incident-flow, .incident-resolution):not([hidden]),
   .incident-summary:not([hidden]) { animation: none; }
   .incident-evidence .incident-flow li:last-child[aria-current="step"] { animation: none; }
-  .incident-evidence :is(.incident-controls > div, .incident-log, .incident-improvement):not([hidden]) {
+  .incident-evidence :is(.incident-controls > div, .incident-log):not([hidden]) {
     animation: slide-enter 300ms ease-out both;
   }
   .incident-log:not([hidden]) .incident-proof-record { animation: slide-enter 360ms ease-out 100ms both; }
-  .incident-log:not([hidden]) .incident-proof-verdict {
+  .incident-proof-pair { transition: column-gap 500ms ease; }
+  .incident-proof-record-slot { transition: flex-basis 500ms ease; }
+  .incident-proof-verdict { transition: background-color 500ms ease, border-color 500ms ease; }
+  .incident-log:not([hidden]) .incident-proof-verdict:not(:has(.incident-improvement:not([hidden]))) {
     animation: slide-enter 380ms ease-out 580ms both, incident-verdict 680ms ease-out 780ms;
   }
   .incident-log:not([hidden]) li { animation: slide-enter 230ms ease-out 200ms both; }
   .incident-log:not([hidden]) li:nth-child(2) { animation-delay: 310ms; }
   .incident-log:not([hidden]) li:nth-child(3) { animation-delay: 420ms; }
-  .incident-improvement:not([hidden]) .incident-improvement-owner { animation: slide-enter 350ms ease-out 120ms both; }
+  .incident-improvement:not([hidden]) > h4 { animation: slide-enter 240ms ease-out 180ms both; }
+  .incident-improvement:not([hidden]) .incident-improvement-owner { animation: slide-enter 350ms ease-out 460ms both; }
   .incident-improvement:not([hidden]) .incident-improvement-verify {
-    animation: slide-enter 390ms ease-out 620ms both, incident-verify 610ms ease-out 830ms;
+    animation: slide-enter 390ms ease-out 920ms both, incident-verify 610ms ease-out 1120ms;
   }
-  .incident-conclusion:not([hidden]) { animation: slide-enter 300ms ease-out 1050ms both; }
+  .incident-conclusion:not([hidden]) { animation: slide-enter 300ms ease-out 1340ms both; }
 }
 @keyframes incident-verify {
   35% { box-shadow: 0 0 0 5px #25845e38; }

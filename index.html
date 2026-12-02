@@ -6,7 +6,7 @@
   <meta name="description" content="Gimmy 的 2026 Personal Review 網頁簡報">
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
-  <link rel="stylesheet" href="slides.css?v=improvement-focus">
+  <link rel="stylesheet" href="slides.css?v=improvement-handoff">
   <script src="slides.js?v=improvement-focus" defer></script>
 </head>
 <body>
@@ -256,11 +256,12 @@
               </div>
             </article>
               <div class="incident-evidence-detail">
-                <div class="incident-log" data-reveal-from="2" data-reveal-until="3" hidden>
+                <div class="incident-log" data-reveal-from="2" hidden>
                   <p class="incident-proof-context">NT-0910 · 09:30 已驗收結案</p>
-                  <h3>處理完了，還要確認兩件事</h3>
-                  <div class="incident-proof-grid">
-                    <article class="incident-proof-record">
+                  <h3><span data-reveal-until="3">處理完了，還要確認兩件事</span><span data-reveal-from="3" hidden>從發現到指派改善</span></h3>
+                  <div class="incident-proof-grid incident-proof-pair">
+                    <div class="incident-proof-record-slot" data-reveal-until="3">
+                      <article class="incident-proof-record">
                       <h4>證據留得夠嗎？</h4>
                       <p class="incident-proof-result">查得到做了什麼</p>
                       <ol aria-label="NT-0910 處置證據">
@@ -268,26 +269,26 @@
                         <li><time datetime="09:14">09:14</time>測試登入總部系統，失敗</li>
                         <li><time datetime="09:26">09:26</time>臨時處置後，登入成功</li>
                       </ol>
-                    </article>
+                      </article>
+                    </div>
                     <article class="incident-proof-verdict">
-                      <h4>風險控制有效嗎？</h4>
+                      <h4><span data-reveal-until="3">風險控制有效嗎？</span><span data-reveal-from="3" hidden>改善工單 · 來源 NT-0910</span></h4>
                       <p class="incident-proof-result">備援沒保住服務</p>
-                      <p>切換後，分點仍無法登入總部系統，直到臨時處置後才恢復。</p>
-                    </article>
-                  </div>
-                </div>
-                <div class="incident-improvement" data-reveal-from="3" hidden>
-                  <p class="incident-proof-context">NT-0910 · 備援沒保住服務</p>
-                  <h3>修正備援切換後的連線設定</h3>
-                  <div class="incident-proof-grid">
-                    <article class="incident-improvement-owner">
-                      <h4>誰負責、何時完成</h4>
-                      <p class="incident-proof-result">網路維運負責人</p>
-                      <p><strong>7 天內</strong>完成修正<span class="incident-example">（示意）</span></p>
-                    </article>
-                    <article class="incident-improvement-verify">
-                      <h4>怎麼確認改善有效？</h4>
-                      <p class="incident-proof-result">切到備援後，分點能登入總部系統</p>
+                      <p class="incident-verdict-detail" data-reveal-until="3">切換後，分點仍無法登入總部系統，直到臨時處置後才恢復。</p>
+                      <div class="incident-improvement" data-reveal-from="3" hidden>
+                        <h4>修正備援切換後的連線設定</h4>
+                        <div class="incident-proof-grid">
+                          <article class="incident-improvement-owner">
+                            <h4>誰負責、何時完成</h4>
+                            <p class="incident-proof-result">網路維運負責人</p>
+                            <p><strong>7 天內</strong>完成修正<span class="incident-example">（示意）</span></p>
+                          </article>
+                          <article class="incident-improvement-verify">
+                            <h4>怎麼確認改善有效？</h4>
+                            <p class="incident-proof-result">切到備援後，分點能登入總部系統</p>
+                          </article>
+                        </div>
+                      </div>
                     </article>
                   </div>
                 </div>
