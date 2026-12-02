@@ -27,11 +27,12 @@ const speakerContent = document.querySelector('#speaker-dialog-content');
 const revealSequences = {
   cover: {
     steps: [
-      ['揭曉 AI 協助準備', 'AI 協助準備'],
-      ['揭曉我執行與驗證', '我執行與驗證'],
-      ['會合成為交付成果', 'AI 與我會合，帶出交付成果']
+      ['喚醒 AI', '圓形變成 AI 機器人'],
+      ['展開三個年份', '2025 回顧、2026 成果、2027 計畫'],
+      ['開始 2025 回顧', '2025 亮起，開始年度回顧']
     ],
-    done: '進入簡報路線圖'
+    done: '進入 2025 回顧',
+    nextSlide: 'past-2025'
   },
   'annual-gantt': {
     replay: replayAnnualOverview,
@@ -103,6 +104,7 @@ let current = 0;
 let revealed = 0;
 let activeReveal;
 let storyAnimation;
+let openingAdvance;
 let annualTrackHighlights = [];
 
 function cancelAnnualTrackHighlights() {
@@ -111,6 +113,7 @@ function cancelAnnualTrackHighlights() {
 }
 
 function endStoryTransition() {
+  clearTimeout(openingAdvance);
   storyAnimation?.cancel();
   storyAnimation = undefined;
   storyTransition.hidden = true;
@@ -276,10 +279,19 @@ function replaySceneMerge(slide, step) {
 function move(direction, focusHeading = false) {
   endStoryTransition();
   if (activeReveal) {
-    const { steps } = activeReveal;
+    const { steps, nextSlide } = activeReveal;
     const step = revealed + direction;
     if (step >= 0 && step <= steps.length) {
       setRevealStep(step, direction > 0 ? steps[step - 1][1] : `已揭曉 ${step} / ${steps.length}`);
+      if (nextSlide && step === steps.length) {
+        const destination = slides.findIndex(slide => slide.id === nextSlide);
+        if (reducedMotion.matches) navigate(destination, true);
+        else openingAdvance = setTimeout(() => navigate(destination, true), 600);
+      }
+      return;
+    }
+    if (nextSlide && direction > 0) {
+      navigate(slides.findIndex(slide => slide.id === nextSlide), true);
       return;
     }
   }
