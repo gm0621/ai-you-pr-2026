@@ -36,11 +36,24 @@ const revealSequences = {
   },
   'nticket-alert-handoff': {
     replay: replayIncidentStep,
+    advanceWithFirstStep: true,
+    sequenceLength: 7,
     steps: [
       ['誰來處理？', '誰接手？幾點前回應？要做什麼？'],
       ['N-Ticket 接住告警', '告警展開為 N-Ticket 工單，狀態為待接單'],
       ['值班工程師接手', '網管值班工程師已接單，工單移到處理中'],
-      ['驗收並結案', '設備已恢復，值班主管已驗收，可從原始告警查到工單與處置結果']
+      ['驗收並結案', '09:26 服務恢復，09:30 主管驗收，原始告警可回查工單']
+    ],
+    done: '查看控制效果'
+  },
+  'nticket-iso-controls': {
+    replay: replayIncidentStep,
+    stepOffset: 4,
+    sequenceLength: 7,
+    steps: [
+      ['查看風險與控制', '對外線路中斷的風險，以及備援線路和演練的控制措施'],
+      ['查看處置證據', '09:12 完成備援切換，09:14 驗證未通過，09:26 臨時處置後恢復'],
+      ['指派改善並複驗', '指派修正連線設定，並在演練中再次驗證總部系統可用']
     ],
     done: '下一頁'
   },
@@ -163,17 +176,17 @@ function renderRevealItems(slide, position) {
 
 function renderReveal() {
   cancelAnnualTrackHighlights();
-  const { steps, done } = activeReveal;
+  const { steps, done, stepOffset = 0, sequenceLength = steps.length } = activeReveal;
   const slide = slides[current];
   renderRevealItems(slide, revealed);
-  slide.querySelector('.reveal-count').textContent = `${revealed} / ${steps.length}`;
+  slide.querySelector('.reveal-count').textContent = `${revealed + stepOffset} / ${sequenceLength}`;
   slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? done;
   next.textContent = revealed < steps.length ? '下一步' : '下一頁';
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
   previous.disabled = current === 0 && revealed === 0;
 }
 
-function showSlide(focusHeading = false) {
+function showSlide(focusHeading = false, startingStep = 0) {
   coverFade?.cancel();
   coverFade = undefined;
   if (speakerDialog.open) speakerDialog.close();
@@ -204,10 +217,10 @@ function showSlide(focusHeading = false) {
   slidePicker.value = slides[current].id;
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
-  revealed = 0;
+  revealed = startingStep;
   activeReveal = revealSequences[slides[current].id];
   if (activeReveal) {
-    slides[current].querySelector('.reveal-status').textContent = '';
+    slides[current].querySelector('.reveal-status').textContent = activeReveal.steps[revealed - 1]?.[1] ?? '';
     renderReveal();
   } else {
     previous.textContent = '上一頁';
@@ -219,7 +232,7 @@ function showSlide(focusHeading = false) {
   if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
 }
 
-async function navigate(index, focusHeading = false) {
+async function navigate(index, focusHeading = false, startingStep = 0) {
   if (index < 0 || index >= slides.length || index === current) return;
   const from = slides[current];
   const destination = slides[index];
@@ -237,7 +250,7 @@ async function navigate(index, focusHeading = false) {
     }
   }
   history.pushState(null, '', '#' + destination.id);
-  showSlide(focusHeading);
+  showSlide(focusHeading, startingStep);
   if (playCoverTransition) {
     destination.querySelector('.cover-robot-shell').animate([
       { opacity: 0, filter: 'brightness(.5)' },
@@ -261,7 +274,8 @@ function selectRevealStep(step) {
     return;
   }
   endStoryTransition();
-  setRevealStep(step, activeReveal.steps[step - 1][1]);
+  setRevealStep(step, activeReveal.steps[step - 1]?.[1] ?? '回到 N-Cloud 告警起點');
+  if (step === 0 && !reducedMotion.matches) activeReveal.replay?.(slides[current], step);
 }
 
 function replayProductHighlights(slide) {
@@ -317,7 +331,7 @@ function replaySceneMerge(slide, step) {
 
 function replayIncidentStep(slide, step) {
   slide.classList.add('incident-rewind');
-  renderRevealItems(slide, step - 1);
+  renderRevealItems(slide, Math.max(0, step - 1));
   // Commit the starting layout so the card can animate forward to the same step again.
   slide.getBoundingClientRect();
   slide.classList.remove('incident-rewind');
@@ -343,7 +357,8 @@ function move(direction, focusHeading = false) {
       return;
     }
   }
-  navigate(current + direction, focusHeading);
+  const startingStep = direction > 0 && activeReveal?.advanceWithFirstStep ? 1 : 0;
+  navigate(current + direction, focusHeading, startingStep);
 }
 
 previous.addEventListener('click', () => move(-1));
@@ -364,7 +379,7 @@ for (const button of document.querySelectorAll('button[data-overview-step]')) {
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
-for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .cover-start, .cover-years a')) {
+for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .cover-start, .cover-years a, .incident-restart')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -382,8 +397,8 @@ window.addEventListener('keydown', event => {
   if (target?.closest('input, textarea, select, [contenteditable]')) return;
 
   if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[0-9]$/.test(event.key)) {
-    const shortcut = slides[current].querySelector(`button[data-reveal-key="${event.key}"]`);
-    const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]`);
+    const shortcut = slides[current].querySelector(`[data-reveal-key="${event.key}"]`);
+    const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]:not([data-reveal-key])`);
     const button = shortcut ?? (step?.closest('[hidden]') ? null : step);
     if (button) {
       event.preventDefault();
