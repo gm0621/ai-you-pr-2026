@@ -96,10 +96,26 @@ button { font: inherit; cursor: pointer; }
   mask-image: radial-gradient(ellipse at center, black, transparent 80%);
   pointer-events: none;
 }
+.cover-brand-original {
+  background: #060f31 url("assets/ai-you-cover.jpg") center 22% / cover no-repeat;
+}
+.cover-brand-original::before { content: none; }
 .cover-caption { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding: 26px 5% 30px; border-top: 1px solid #7965f9; background: linear-gradient(105deg, #0b1433 27%, #181238 75%, #241449); }
+.cover-caption h2 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.035em; }
 .eyebrow { margin: 0 0 7px; font-size: .875rem; font-weight: 750; letter-spacing: .11em; color: var(--purple); }
 .cover .eyebrow { color: #c4b5ff; }
 .cover-actions { flex: 0 0 auto; }
+.cover-start {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 7px 14px;
+  color: white;
+  background: var(--purple);
+  border: 1px solid var(--purple);
+  border-radius: 6px;
+  text-decoration: none;
+}
+.cover-start:hover { background: #452585; }
 .cover-actions .reveal-controls { margin-top: 6px; }
 .cover-actions .reveal-count { color: #e2def2; }
 .cover-wordmark {
@@ -910,6 +926,7 @@ h3 { font-size: 1.22rem; }
   .gantt-slide .slide-takeaway { font-size: clamp(1rem, 1.8vh, 1.25rem); }
 }
 @media (max-width: 760px) {
+  .cover-brand-original { background-position: center; background-size: contain; }
   .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 7px; }
   .storyline { grid-column: 1 / -1; grid-row: 2; }
   .storyline ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
