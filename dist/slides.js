@@ -58,7 +58,7 @@ const revealSequences = {
       ['查看處置證據', '工單留有切換和登入測試紀錄。本次備援未保住服務，臨時處置後才恢復'],
       ['指派改善並複驗', '指派修正連線設定，並在演練中再次驗證總部系統可用']
     ],
-    done: '展開年度時間軸'
+    done: '進入年度轉場'
   },
   'annual-gantt': {
     replay: replayAnnualOverview,
@@ -133,8 +133,8 @@ let storyAnimation;
 let openingAdvance;
 let coverFade;
 let incidentGuideTravel;
-let annualHandoffAdvance;
 let annualHandoffTravel;
+let annualHandoffSource;
 let annualTrackHighlights = [];
 
 function cancelAnnualTrackHighlights() {
@@ -144,10 +144,14 @@ function cancelAnnualTrackHighlights() {
 
 function endStoryTransition() {
   clearTimeout(openingAdvance);
-  clearTimeout(annualHandoffAdvance);
   annualHandoffTravel?.cancel();
   annualHandoffTravel = undefined;
-  annualHandoff.hidden = true;
+  if (annualHandoffSource) {
+    annualHandoffSource.inert = false;
+    annualHandoffSource = undefined;
+    annualHandoff.hidden = true;
+    next.textContent = '下一頁';
+  }
   storyAnimation?.cancel();
   storyAnimation = undefined;
   storyTransition.hidden = true;
@@ -434,12 +438,12 @@ function playAnnualHandoff() {
   const slide = slides[current];
   const origin = slide.querySelector('.incident-proof-pointer img').getBoundingClientRect();
   const mascot = annualHandoff.querySelector('img');
-  const question = annualHandoff.querySelector('p').textContent;
-  const animate = !reducedMotion.matches;
+  annualHandoffSource = slide;
   annualHandoff.hidden = false;
-  slide.querySelector('.reveal-status').textContent = question;
-
-  if (animate) {
+  slide.inert = true;
+  next.textContent = '展開年度甘特圖';
+  annualHandoff.focus({ preventScroll: true });
+  if (!reducedMotion.matches) {
     const destination = mascot.getBoundingClientRect();
     const x = origin.left + origin.width / 2 - (destination.left + destination.width / 2);
     const y = origin.top + origin.height / 2 - (destination.top + destination.height / 2);
@@ -448,22 +452,28 @@ function playAnnualHandoff() {
       { transform: 'none' }
     ], { duration: 620, easing: 'cubic-bezier(.2,.7,.25,1)' });
   }
+}
 
-  annualHandoffAdvance = setTimeout(() => {
-    const destination = current + 1;
-    navigate(destination, true);
-    if (!animate) return;
-    const timeline = slides[destination].querySelector('.gantt-scroll');
-    timeline.animate([
-      { clipPath: 'inset(0 100% 0 0)', opacity: .4 },
-      { clipPath: 'inset(0 0 0 0)', opacity: 1 }
-    ], { duration: 560, easing: 'cubic-bezier(.2,.7,.25,1)' });
-  }, animate ? 2450 : 2050);
+async function openAnnualTimeline() {
+  if (annualHandoff.hidden) return;
+  const destination = slides.findIndex(slide => slide.id === 'annual-gantt');
+  await navigate(destination, true);
+  if (reducedMotion.matches) return;
+  const timeline = slides[destination].querySelector('.gantt-scroll');
+  timeline.animate([
+    { clipPath: 'inset(0 100% 0 0)', opacity: .4 },
+    { clipPath: 'inset(0 0 0 0)', opacity: 1 }
+  ], { duration: 560, easing: 'cubic-bezier(.2,.7,.25,1)' });
 }
 
 function move(direction, focusHeading = false) {
   if (!annualHandoff.hidden) {
-    if (direction < 0) endStoryTransition();
+    if (direction > 0) {
+      openAnnualTimeline();
+    } else {
+      endStoryTransition();
+      slides[current].querySelector('.reveal-next').focus({ preventScroll: true });
+    }
     return;
   }
   endStoryTransition();
@@ -494,6 +504,7 @@ function move(direction, focusHeading = false) {
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
+annualHandoff.addEventListener('click', openAnnualTimeline);
 for (const button of document.querySelectorAll('button[data-reveal-step]')) {
   button.addEventListener('click', () => selectRevealStep(Number(button.dataset.revealStep)));
 }
@@ -541,6 +552,7 @@ window.addEventListener('keydown', event => {
   if (target?.closest('.timeline-scroll')) return;
   if (['ArrowLeft', 'PageUp', 'ArrowRight', 'PageDown'].includes(event.key)) {
     event.preventDefault();
+    if (event.repeat && activeReveal?.continueTo && revealed === activeReveal.steps.length) return;
     move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1, true);
   } else if (event.key === 'Home' || event.key === 'End') {
     event.preventDefault();
@@ -552,7 +564,7 @@ const documentRoot = document.documentElement;
 
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
-  endStoryTransition();
+  if (annualHandoff.hidden) endStoryTransition();
   const slide = slides[current];
   const script = slide.querySelector('.speaker-script');
   const reference = slide.querySelector('.speaker-reference');
