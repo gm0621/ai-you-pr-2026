@@ -78,14 +78,18 @@ button { font: inherit; cursor: pointer; }
   position: absolute;
   inset: 0;
   z-index: 4;
+  width: 100%;
+  height: 100%;
   display: grid;
   place-items: center;
   padding: clamp(18px, 5vmin, 64px);
+  border: 0;
   isolation: isolate;
   text-align: center;
   color: #f7f4ff;
-  pointer-events: none;
+  background: transparent;
 }
+.annual-handoff:focus-visible { outline-offset: -4px; }
 .annual-handoff::before {
   content: "";
   position: absolute;
@@ -108,16 +112,20 @@ button { font: inherit; cursor: pointer; }
   border-radius: 24%;
   box-shadow: 0 0 0 1px #96b9ff8f, 0 0 35px #8388e978;
 }
-.annual-handoff-copy p {
-  margin: 0;
+.annual-handoff-question {
   font-size: clamp(1.68rem, 5.5vmin, 4.5rem);
   font-weight: 780;
   line-height: 1.22;
   text-wrap: balance;
 }
+.annual-handoff-action {
+  color: #dbe5ff;
+  font-size: clamp(.875rem, 2.4vmin, 1.35rem);
+}
 @media (prefers-reduced-motion: no-preference) {
   .annual-handoff:not([hidden])::before { animation: annual-handoff-shade 500ms ease-out both; }
-  .annual-handoff:not([hidden]) p { animation: slide-enter 370ms ease-out 380ms both; }
+  .annual-handoff:not([hidden]) .annual-handoff-question { animation: slide-enter 370ms ease-out 380ms both; }
+  .annual-handoff:not([hidden]) .annual-handoff-action { animation: slide-enter 240ms ease-out 680ms both; }
 }
 @keyframes annual-handoff-shade { from { opacity: 0; } to { opacity: 1; } }
 .slide { position: relative; height: 100%; }
