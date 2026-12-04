@@ -376,6 +376,16 @@ button { font: inherit; cursor: pointer; }
   font-variant-numeric: tabular-nums;
 }
 .cover-years span { font-size: clamp(.875rem, 3.6cqh, 1.5rem); }
+.cover-years kbd { display: none; }
+:is(:fullscreen, .presentation-fullscreen) .cover-years kbd {
+  display: inline-block;
+  margin-inline-start: .18em;
+  padding: 0 .3em;
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+  border-radius: 4px;
+  font: 650 clamp(.68rem, 2.25cqh, .95rem)/1.2 system-ui, sans-serif;
+  vertical-align: .1em;
+}
 .cover-years li[aria-current="step"] {
   z-index: 1;
   transform: scale(1.12);
