@@ -47,7 +47,7 @@ const revealSequences = {
   },
   'past-2025': {
     steps: [['連起兩個重點', '用 N-Ticket 把產品流程和風險管控接起來，支援派工、驗收、留證和追蹤改善']],
-    done: '查看目標對帳'
+    done: '前往 2026'
   },
   'nticket-alert-handoff': {
     replay: replayIncidentStep,
@@ -301,6 +301,12 @@ function renderRevealItems(slide, position) {
   }
 }
 
+function nextSlideLabel() {
+  const nextSlide = slides[reviewRoute[reviewRoute.indexOf(current) + 1]];
+  const journey = nextSlide && Object.hasOwn(chapterJourneys, nextSlide.id) ? chapterJourneys[nextSlide.id] : null;
+  return journey ? `前往 ${journey.to}` : '下一頁';
+}
+
 function renderReveal() {
   cancelAnnualTrackHighlights();
   const { steps, done, mainDone = done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
@@ -308,7 +314,7 @@ function renderReveal() {
   render(slide, revealed);
   slide.querySelector('.reveal-count').textContent = `${revealed + stepOffset} / ${sequenceLength}`;
   slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? (reviewRoute === mainReview ? mainDone : done);
-  next.textContent = revealed < steps.length ? '下一步' : '下一頁';
+  next.textContent = revealed < steps.length ? '下一步' : nextSlideLabel();
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
   previous.disabled = current === 0 && revealed === 0;
 }
@@ -374,9 +380,7 @@ function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
     renderReveal();
   } else {
     previous.textContent = '上一頁';
-    const nextSlide = slides[reviewRoute[page + 1]];
-    const journey = nextSlide && Object.hasOwn(chapterJourneys, nextSlide.id) ? chapterJourneys[nextSlide.id] : null;
-    next.textContent = journey ? `前往 ${journey.to}` : '下一頁';
+    next.textContent = nextSlideLabel();
   }
   progress.textContent = (page + 1) + ' / ' + reviewRoute.length;
   progress.setAttribute('aria-label', `${chapterLinks[chapter].textContent}，本章第 ${chapterPage} 頁，共 ${chapterTotal} 頁。${reviewMode.textContent}第 ${page + 1} 頁，共 ${reviewRoute.length} 頁。`);
