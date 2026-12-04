@@ -437,12 +437,17 @@ h3 { font-size: 1.22rem; }
 .paper {
   display: grid;
   grid-template-rows: minmax(0, 1fr) var(--slide-footer-height);
+  container-type: inline-size;
   background: #fff;
   border-top: 4px solid var(--navy);
 }
 .paper::after {
+  /* The artwork's bottom band is 109 px high and the logo center is 54 px from the bottom. */
+  --footer-art-width: max(100cqw, calc(var(--slide-footer-height) * 1920 / 109));
+  --footer-logo-center: calc(var(--footer-art-width) * 54 / 1920);
   content: "";
-  background: #080f31 url("assets/ai-you-content.jpg") right bottom / 100% auto no-repeat;
+  background: #080f31 url("assets/ai-you-content.jpg") right bottom / var(--footer-art-width) auto no-repeat;
+  background-position-y: calc(100% + var(--footer-logo-center) - var(--slide-footer-height) / 2);
 }
 .slide-content {
   padding: clamp(29px, 4vw, 53px) 5% 22px;
@@ -559,10 +564,8 @@ h3 { font-size: 1.22rem; }
 .product-phases p { margin-top: 2px; }
 .product-note { margin-top: 13px; color: var(--muted); font-size: .875rem; }
 .product-note a { color: var(--purple); white-space: nowrap; margin-left: .4em; }
-.product-gantt-scroll { margin-top: 14px; }
-.product-gantt { min-width: 770px; }
+.product-gantt { min-width: 700px; }
 .product-gantt .gantt-label { width: 118px; }
-.product-gantt td .alan-gate { color: #6b390c; background: #fff1dc; border: 1px dashed #9d580a; }
 .product-gantt tfoot td .gantt-bar { font-weight: 750; }
 .product-gantt td .gantt-buffer { color: var(--muted); background: #e1e5ef; }
 .product-gantt-conditions { display: grid; grid-template-columns: 1fr 1fr .75fr; gap: 12px; margin-top: 12px; font-size: .875rem; }
@@ -573,6 +576,29 @@ h3 { font-size: 1.22rem; }
 .gantt-slide h2 { font-size: clamp(1.8rem, 3.4vw, 2.75rem); }
 .gantt-slide .slide-header > p:last-child { margin-top: 4px; }
 .gantt-slide .slide-takeaway { margin-top: 9px; }
+#nticket-gantt .slide-content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.1vh, 14px);
+  padding-block: clamp(8px, 1.5vh, 18px);
+}
+.sales-gantt-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.sales-gantt-heading h2 {
+  font-size: clamp(1.05rem, 1.7vw, 1.55rem);
+  letter-spacing: 0;
+}
+.sales-gantt-heading p { color: var(--muted); font-size: .875rem; font-weight: 650; }
+#nticket-gantt :is(.scroll-hint, .product-gantt-scroll) { margin-top: 0; }
+@media screen {
+  #nticket-gantt .product-gantt-scroll { flex: 1 0 auto; }
+  #nticket-gantt .product-gantt { height: 100%; }
+}
 .key-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2024,7 +2050,6 @@ h3 { font-size: 1.22rem; }
   .cover-caption { align-items: start; flex-direction: column; padding: 20px; }
   .cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
   .cover-actions .reveal-controls { margin: 0; }
-  .paper::after { background-size: max(610px, 100%) auto; }
   .estimate-grid { grid-template-columns: 1fr; gap: 18px; }
   .executive-points { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
   .product-grid, .product-phases li { grid-template-columns: 1fr; }
