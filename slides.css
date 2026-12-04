@@ -2377,6 +2377,15 @@ h3 { font-size: 1.22rem; }
   .annual-detail-controls .annual-track-results > button { padding-block: 4px; }
   #annual-gantt-details .reveal-detail { font-size: .875rem; line-height: 1.25; }
 }
+@media (max-height: 700px) {
+  #annual-gantt-details .slide-header {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
 @media print {
   .annual-gantt-controls, .annual-detail-controls > .annual-view-jump { display: none; }
   .annual-track-results .reveal-detail[hidden], .annual-chart-slide .gantt-table tbody[hidden] { visibility: visible; }
