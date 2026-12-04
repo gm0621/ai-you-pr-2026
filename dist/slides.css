@@ -1645,23 +1645,6 @@ h3 { font-size: 1.22rem; }
   animation: none !important;
   transition: none !important;
 }
-.weekly-focus-table { min-width: 625px; }
-.weekly-step-controls { margin-top: clamp(8px, 1.6vh, 16px); }
-.weekly-step-controls .reveal-step-list { flex-wrap: wrap; }
-.weekly-step-controls:not([hidden]) + .timeline-scroll { margin-top: 6px; }
-.weekly-focus-table th:first-child { width: 18%; }
-.weekly-focus-table tbody tr { height: clamp(52px, 8vh, 92px); }
-.weekly-focus-table tbody :is(th, td) { padding-block: 4px; }
-.weekly-focus-table tr[hidden] { display: table-row; visibility: hidden; }
-.weekly-focus-table td span { font-size: 1rem; }
-.weekly-focus-table .feature { --track-accent: #6333a5; }
-.weekly-focus-table .upgrade { --track-accent: #115e99; }
-.weekly-focus-table .audit { --track-accent: #126543; }
-.weekly-focus-table tr[aria-current="step"] :is(th, td > span) {
-  background: color-mix(in srgb, var(--track-accent) 18%, white);
-}
-.weekly-focus-table:has(.weekly-milestone:not([hidden])) .certification-day { color: #176348; background: #d9eee3; }
-.weekly-milestone:not([hidden]) { display: block; border: 2px solid #47836e; border-radius: 5px; padding: 6px; background: #d9eee3; color: #176348; }
 .launch-packing { display: grid; place-items: center; min-height: clamp(127px, 22vh, 211px); margin-top: 16px; }
 .launch-inputs, .launch-package ul, .launch-q1 ol { margin: 0; padding: 0; list-style: none; }
 .launch-inputs:not([hidden]), .launch-package ul, .launch-q1 ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -1805,9 +1788,6 @@ h3 { font-size: 1.22rem; }
     animation: product-highlight-pulse 360ms ease-out 280ms both;
   }
   .reveal-result .reveal-detail:not([hidden]) { animation-duration: 380ms; }
-  .weekly-focus:not([hidden]) .weekly-focus-table,
-  .weekly-focus-table tbody tr:not([hidden]) > *,
-  .weekly-milestone:not([hidden]) { animation: slide-enter 240ms ease-out both; }
   .launch-package:not([hidden]) { animation: slide-enter 340ms ease-out both; }
   .launch-package:not([hidden]) li { animation: pack-in 430ms ease-out both; }
   .launch-package li:first-child { --pack-offset: -44%; }
@@ -2105,9 +2085,6 @@ h3 { font-size: 1.22rem; }
   .slide-content { overflow: visible; }
   .reveal-detail[hidden] { display: block; }
   .reveal-controls { display: none; }
-  div.annual-overview[hidden] { display: block; }
-  span.annual-overview[hidden] { display: inline; }
-  .weekly-focus { display: none; }
   .launch-inputs { display: none; }
   .launch-package[hidden], .launch-q1[hidden] { display: block; }
   .timeline { min-width: 0; }
@@ -2197,13 +2174,12 @@ h3 { font-size: 1.22rem; }
   justify-content: space-between;
   gap: 6px 12px;
 }
-.annual-gantt-controls .annual-track-results:not([hidden]) {
+.annual-gantt-controls .annual-track-results {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   flex: 1 1 24rem;
   gap: clamp(6px, .8vw, 14px);
   margin: 0;
 }
-.annual-gantt-controls .annual-track-results[hidden] { display: none; }
 .annual-gantt-controls .annual-track-results > button {
   min-height: clamp(34px, 4.8vh, 49px);
   padding: 3px clamp(5px, .8vw, 13px);
@@ -2216,7 +2192,6 @@ h3 { font-size: 1.22rem; }
 .annual-gantt-controls .annual-track-name { font-size: clamp(.875rem, 1.15vw, 1.125rem); }
 .annual-gantt-controls .reveal-controls { gap: 6px; margin: 0; font-size: .875rem; }
 .annual-gantt-controls .reveal-controls button { padding: 5px 9px; }
-.annual-gantt-controls .weekly-step-controls { margin: 0; }
 #annual-gantt .timeline-scroll { margin-top: 0; }
 #annual-gantt .gantt-table tbody th {
   padding-left: 7px;
@@ -2240,12 +2215,12 @@ h3 { font-size: 1.22rem; }
 #annual-gantt .gantt-table td:last-child .gantt-bar { font-size: clamp(.875rem, 1.15vw, 1.2rem); }
 #annual-gantt .track-iso td:last-child .gantt-bar { white-space: nowrap; }
 @media (max-width: 680px) {
-  .annual-gantt-controls .annual-track-results:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .annual-gantt-controls .annual-track-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 #annual-gantt .gantt-table tbody[hidden] { display: table-row-group; visibility: hidden; }
 #annual-gantt .gantt-table tbody[hidden] .gantt-bar { animation: none; }
 @media screen {
-  #annual-gantt div.annual-overview:not([hidden]) {
+  #annual-gantt .annual-overview {
     display: flex;
     flex: 1 0 auto;
     flex-direction: column;
