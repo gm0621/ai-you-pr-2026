@@ -320,14 +320,17 @@ button { font: inherit; cursor: pointer; }
 }
 @keyframes cover-antenna-wake { from { scale: 1 0; opacity: 0; } }
 @keyframes cover-eye-wake { from { scale: 1 .15; opacity: 0; } }
-.cover-years:not([hidden]) {
+#ai-opening .cover-brand {
   --year-size: min(24vw, clamp(54px, 35cqh, 228px));
+  --year-gap: clamp(12px, 5vw, 64px);
+}
+.cover-years:not([hidden]) {
   position: absolute;
   top: 50%;
   left: 50%;
   display: grid;
   grid-template-columns: repeat(3, var(--year-size));
-  gap: clamp(12px, 5vw, 64px);
+  gap: var(--year-gap);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -392,6 +395,9 @@ button { font: inherit; cursor: pointer; }
 #ai-opening[data-year-return="2027"] [data-year="2027"] {
   animation: opening-year-arrival 245ms ease-out 1040ms both;
 }
+#ai-opening[data-year-paused] .cover-brand { cursor: pointer; }
+#ai-opening[data-year-paused] .cover-robot { translate: calc(var(--year-size) + var(--year-gap)) 0; }
+#ai-opening[data-year-paused] [data-year="2027"] { animation: opening-year-arrival 0ms both; }
 @keyframes opening-year-arrival {
   to {
     color: #fff;
