@@ -25,7 +25,7 @@ button { font: inherit; cursor: pointer; }
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
 }
-.presentation:has(:is(.cover, #past-2025)[data-active]) { grid-template-columns: minmax(0, 1fr); }
+.presentation:has(:is(.cover, #past-2025, #nticket-business)[data-active]) { grid-template-columns: minmax(0, 1fr); }
 .toolbar, .controls, .label, .navigation { display: flex; align-items: center; }
 .toolbar { justify-content: space-between; gap: 16px; min-height: 38px; margin-bottom: 12px; }
 .toolbar-actions { display: flex; gap: 7px; flex-shrink: 0; }
@@ -1857,7 +1857,7 @@ h3 { font-size: 1.22rem; }
 
 @media (max-width: 920px) {
   .storyline a { gap: 4px; padding-inline: 7px; }
-  .presentation:has(:is(.cover, #past-2025)[data-active]) .storyline span { display: none; }
+  .presentation:has(:is(.cover, #past-2025, #nticket-business)[data-active]) .storyline span { display: none; }
   .scroll-hint { display: block; margin-top: 15px; color: var(--muted); font-size: .875rem; }
   .timeline-scroll { margin-top: 5px; }
   .timeline th:first-child { position: sticky; left: 0; z-index: 1; background: white; }
