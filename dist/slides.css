@@ -2200,6 +2200,9 @@ h3 { font-size: 1.22rem; }
 #annual-gantt .gantt-table tbody + tbody tr:first-child > * {
   border-top: clamp(4px, .7vh, 8px) solid white;
 }
+#annual-gantt .gantt-table .track-app + .track-ticket tr:first-child > * {
+  border-top-width: clamp(12px, 2vh, 24px);
+}
 #annual-gantt .gantt-table :is(th, td) { padding-block: 2px; }
 #annual-gantt .gantt-table tbody .gantt-bar {
   min-height: clamp(27px, 4.8vh, 62px);
