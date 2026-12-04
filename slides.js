@@ -139,6 +139,7 @@ let revealed = 0;
 let activeReveal;
 let storyAnimation;
 let yearCircleAnimations = [];
+let openingRobotTravel;
 let incidentGuideTravel;
 let annualHandoffTravel;
 let annualHandoffSource;
@@ -149,6 +150,11 @@ function cancelAnnualTrackHighlights() {
   annualTrackHighlights = [];
 }
 
+function resetOpeningRobot() {
+  openingRobotTravel?.cancel();
+  openingRobotTravel = undefined;
+}
+
 function endStoryTransition() {
   for (const animation of yearCircleAnimations) animation.cancel();
   yearCircleAnimations = [];
@@ -157,6 +163,7 @@ function endStoryTransition() {
     openingSlide.removeAttribute('data-year-transition-source');
     openingSlide.hidden = slides[current] !== openingSlide;
     openingSlide.inert = false;
+    resetOpeningRobot();
   }
   annualHandoffTravel?.cancel();
   annualHandoffTravel = undefined;
@@ -266,6 +273,7 @@ function updateReviewNavigation() {
 
 function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
   openingSlide.removeAttribute('data-cover-gathering');
+  if (!openingOrigin) resetOpeningRobot();
   if (speakerDialog.open) speakerDialog.close();
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
@@ -318,15 +326,33 @@ function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
   if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
 }
 
-function navigate(index, focusHeading = false, startingStep = 0) {
+async function navigate(index, focusHeading = false, startingStep = 0) {
   if (index < 0 || index >= slides.length || index === current) return;
   const from = slides[current];
   const destination = slides[index];
   const playCoverTransition = from.id === 'cover' && destination === openingSlide && !reducedMotion.matches;
   let openingOrigin;
   if (from === openingSlide && destination.id === 'past-2025' && revealed >= 2 && !reducedMotion.matches) {
-    if (revealed === 2) setRevealStep(3, activeReveal.steps[2][1]);
-    const circle = openingSlide.querySelector('.cover-years li[aria-current="step"]');
+    if (openingRobotTravel) return;
+    const circle = openingSlide.querySelector('.cover-years li[data-reveal-step="3"]');
+    const robot = openingSlide.querySelector('.cover-robot');
+    const robotBox = robot.getBoundingClientRect();
+    const circleBox = circle.getBoundingClientRect();
+    const distance = circleBox.left + circleBox.width / 2 - robotBox.left - robotBox.width / 2;
+    const travel = robot.animate([
+      { translate: '0 0' },
+      { translate: `${distance * .76}px -5px`, offset: .72 },
+      { translate: `${distance}px 0` }
+    ], { duration: 530, easing: 'cubic-bezier(.35,.02,.25,1)', fill: 'forwards' });
+    openingRobotTravel = travel;
+    try {
+      await travel.finished;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      throw error;
+    }
+    if (openingRobotTravel !== travel) return;
+    setRevealStep(3, activeReveal.steps[2][1]);
     const year = circle.querySelector('strong');
     openingOrigin = {
       circle: circle.getBoundingClientRect(),
@@ -533,6 +559,10 @@ async function openAnnualTimeline() {
 
 function move(direction, focusHeading = false) {
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
+  if (openingRobotTravel?.playState === 'running') {
+    if (direction > 0) return;
+    resetOpeningRobot();
+  }
   openingSlide.removeAttribute('data-cover-gathering');
   if (!annualHandoff.hidden) {
     if (direction > 0) {
@@ -548,9 +578,10 @@ function move(direction, focusHeading = false) {
     const { steps, nextSlide, continueTo } = activeReveal;
     const step = revealed + direction;
     if (step >= 0 && step <= steps.length) {
-      setRevealStep(step, direction > 0 ? steps[step - 1][1] : `已揭曉 ${step} / ${steps.length}`);
       if (nextSlide && step === steps.length) {
         navigate(slides.findIndex(slide => slide.id === nextSlide), true);
+      } else {
+        setRevealStep(step, direction > 0 ? steps[step - 1][1] : `已揭曉 ${step} / ${steps.length}`);
       }
       return;
     }
@@ -641,6 +672,7 @@ const documentRoot = document.documentElement;
 
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
+  if (slides[current] === openingSlide) resetOpeningRobot();
   if (annualHandoff.hidden) endStoryTransition();
   const slide = slides[current];
   const script = slide.querySelector(reviewRoute === mainReview ? '.speaker-main' : '.speaker-script');
