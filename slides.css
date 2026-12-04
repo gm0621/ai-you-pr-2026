@@ -2210,6 +2210,13 @@ h3 { font-size: 1.22rem; }
 #annual-gantt .gantt-table tbody[aria-current="step"] .gantt-bar {
   background: color-mix(in srgb, var(--track-accent) 28%, white);
 }
+#annual-gantt[data-demo-transition] :is(.annual-track-results > button, .gantt-table tbody):not(.track-ticket) {
+  opacity: .42;
+  outline-color: transparent;
+}
+#annual-gantt[data-demo-transition] .track-ticket .gantt-bar {
+  background: color-mix(in srgb, var(--track-accent) 35%, white);
+}
 #annual-gantt .gantt-continuation time { display: block; }
 #annual-gantt col.gantt-december { width: clamp(112px, 9.2vw, 150px); }
 #annual-gantt .gantt-table td:last-child .gantt-bar { font-size: clamp(.875rem, 1.15vw, 1.2rem); }
