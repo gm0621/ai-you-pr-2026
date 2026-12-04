@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=annual-gantt-iso-evidence">
-  <script src="slides.js?v=annual-gantt-iso-evidence" defer></script>
+  <link rel="stylesheet" href="slides.css?v=annual-gantt-compact">
+  <script src="slides.js?v=annual-gantt-compact" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -393,24 +393,30 @@
 
       <section class="slide paper visual-slide gantt-slide" id="annual-gantt" aria-labelledby="annual-gantt-title">
         <div class="slide-content">
-          <header class="slide-header gantt-reveal-header">
-            <div>
-              <p class="eyebrow"><span class="annual-overview" data-reveal-until="5">2026 · 月度甘特圖</span><span class="weekly-focus" data-reveal-from="5" hidden>2026 · 11/9–11/13</span></p>
-              <h2 id="annual-gantt-title" tabindex="-1"><span class="annual-overview" data-reveal-until="5">沿時間軸看四條工作線怎麼推進</span><span class="weekly-focus" data-reveal-from="5" hidden>同一週，三條工作線</span></h2>
+          <header class="annual-gantt-controls">
+            <h2 class="sr-only" id="annual-gantt-title" tabindex="-1"><span class="annual-overview" data-reveal-until="5">2026 年度甘特圖</span><span class="weekly-focus" data-reveal-from="5" hidden>11/9–11/13 週視圖</span></h2>
+            <div role="group" class="annual-track-results" aria-label="四條工作主線" data-reveal-until="5">
+              <button type="button" class="track-ticket" data-reveal-step="1" data-reveal-key="1"><span class="annual-track-name">N-Ticket<kbd aria-hidden="true">1</kbd></span></button>
+              <button type="button" class="track-iso" data-reveal-step="2" data-reveal-key="2"><span class="annual-track-name">ISO 27001<kbd aria-hidden="true">2</kbd></span></button>
+              <button type="button" class="track-app" data-reveal-step="3" data-reveal-key="3"><span class="annual-track-name">N-APP<kbd aria-hidden="true">3</kbd></span></button>
+              <button type="button" class="track-okr" data-reveal-step="4" data-reveal-key="4"><span class="annual-track-name">OKR／開發品質<kbd aria-hidden="true">4</kbd></span></button>
+            </div>
+            <div class="weekly-focus weekly-step-controls" data-reveal-from="5" hidden>
+              <ol class="reveal-step-list" aria-label="週視圖播放步驟">
+                <li><button type="button" class="reveal-step-button" data-reveal-key="0" data-overview-step="4"><kbd aria-hidden="true">0</kbd>全年總覽</button></li>
+                <li><button type="button" class="reveal-step-button" data-reveal-step="6"><kbd aria-hidden="true">6</kbd>功能交付</button></li>
+                <li><button type="button" class="reveal-step-button" data-reveal-step="7"><kbd aria-hidden="true">7</kbd>升級準備</button></li>
+                <li><button type="button" class="reveal-step-button" data-reveal-step="8"><kbd aria-hidden="true">8</kbd>ISO 稽核</button></li>
+                <li><button type="button" class="reveal-step-button" data-reveal-step="9"><kbd aria-hidden="true">9</kbd>11/11 取證</button></li>
+              </ol>
             </div>
             <div class="reveal-controls">
-              <button type="button" class="annual-view-jump" data-reveal-step="5" data-reveal-step-end="9" aria-label="跳到 11/9–11/13 週視圖"><kbd aria-hidden="true">5</kbd>11/9–11/13</button>
+              <button type="button" class="annual-view-jump" data-reveal-step="5" data-reveal-key="5" data-reveal-until="4" aria-label="跳到 11/9–11/13 週視圖"><kbd aria-hidden="true">5</kbd>11/9–11/13</button>
               <button type="button" class="reveal-next">亮起 N-Ticket</button>
               <span class="reveal-count" aria-hidden="true">0 / 9</span>
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
-          <div role="group" class="annual-track-results" aria-label="四條主線與交付成果">
-            <button type="button" class="track-ticket" data-reveal-step="1"><span class="annual-track-name">N-Ticket<kbd aria-hidden="true">1</kbd></span><span class="reveal-detail" data-reveal-from="1" hidden><strong>35 項功能</strong> · 隔離預演 171 項測試通過</span></button>
-            <button type="button" class="track-iso" data-reveal-step="2"><span class="annual-track-name">ISO 27001<kbd aria-hidden="true">2</kbd></span><span class="reveal-detail" data-reveal-from="2" hidden><strong>11/11 取證</strong> · 10 場會議、18 份檔案歸檔核對</span></button>
-            <button type="button" class="track-app" data-reveal-step="3"><span class="annual-track-name">N-APP<kbd aria-hidden="true">3</kbd></span><span class="reveal-detail" data-reveal-from="3" hidden><strong>9–10 月改版上架</strong> · 登入整合與雙平台驗證</span></button>
-            <button type="button" class="track-okr" data-reveal-step="4"><span class="annual-track-name">OKR／開發品質<kbd aria-hidden="true">4</kbd></span><span class="reveal-detail" data-reveal-from="4" hidden><strong>Coding Style &amp; IDE 規範</strong> · 測試與還原演練</span></button>
-          </div>
           <div class="annual-overview" data-reveal-until="5">
             <p class="scroll-hint">左右滑動查看完整月份</p>
             <div class="timeline-scroll gantt-scroll" role="region" aria-label="年度甘特式總覽，可水平捲動" tabindex="0">
@@ -445,15 +451,6 @@
               </table>
             </div>
           </div>
-          <div class="weekly-focus weekly-step-controls" data-reveal-from="5" hidden>
-            <ol class="reveal-step-list" aria-label="週視圖播放步驟">
-              <li><button type="button" class="reveal-step-button" data-reveal-key="0" data-overview-step="4"><kbd aria-hidden="true">0</kbd>全年總覽</button></li>
-              <li><button type="button" class="reveal-step-button" data-reveal-step="6"><kbd aria-hidden="true">6</kbd>功能交付</button></li>
-              <li><button type="button" class="reveal-step-button" data-reveal-step="7"><kbd aria-hidden="true">7</kbd>升級準備</button></li>
-              <li><button type="button" class="reveal-step-button" data-reveal-step="8"><kbd aria-hidden="true">8</kbd>ISO 稽核</button></li>
-              <li><button type="button" class="reveal-step-button" data-reveal-step="9"><kbd aria-hidden="true">9</kbd>11/11 取證</button></li>
-            </ol>
-          </div>
           <div class="timeline-scroll weekly-focus" data-reveal-from="5" role="region" aria-label="11 月 9 日至 13 日工作時間軸" tabindex="0" hidden>
             <table class="timeline weekly-focus-table">
               <caption class="sr-only">功能交付、升級準備、ISO 稽核與取證</caption>
@@ -468,7 +465,7 @@
         </div>
         <template class="speaker-script">
           <p><strong>全年總覽</strong>　年度回顧涵蓋一到十二月。每按一下，就把一條主線的成果和對應月份一起亮起。</p>
-          <p><strong>播放操作</strong>　提問時可點成果卡，或在全螢幕按 1–4 跳到對應主線。再按同一個數字，成果卡和月份會一起再亮一次。按 5 或點「11/9–11/13」切到週視圖開頭。週視圖可按 6–9 跳到各步，再按同一鍵重亮該工作線或取證標記。按 0 顯示全年總覽，四張成果卡和對應月份一起亮起。再按 0 可重播。</p>
+          <p><strong>播放操作</strong>　提問時可點主線名稱，或在全螢幕按 1–4 跳到對應主線。再按同一個數字，名稱與月份會一起亮一次。按 5 或點「11/9–11/13」切到週視圖開頭。週視圖可按 6–9 跳到各步，再按同一鍵重亮該工作線或取證標記。按 0 回全年總覽，四條主線與對應月份會一起亮起。再按 0 可重播。</p>
           <p><strong>第一下・N-Ticket</strong>　二月啟動 N-Ticket。從動態欄位、電子簽章做到 API、ISO 與流程部署，共完成 35 項功能。十一月做升級隔離預演，171 項腳本測試通過。十二月推進上線前優化、部署與測試。</p>
           <p><strong>第二下・ISO 27001</strong>　4/22 啟動 ISMS，期間進行內訓、文件與稽核工作，完成 10 場會議及 18 份檔案歸檔核對。公司在 11/11 取得證書，十二月持續維護 N-Ticket，辦理 ISO 文件簽核並保留執行證據。</p>
           <p><strong>第三下・N-APP</strong>　一到二月做登入整合，七到八月完成 Android 和 iOS 上傳驗證，九到十月改版上架。同期也交付三張推播資料表的 SQL。</p>
