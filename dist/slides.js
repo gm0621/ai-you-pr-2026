@@ -13,6 +13,8 @@ const storyChapters = [
 const presentation = document.querySelector('.presentation');
 const storyTransition = document.querySelector('.story-transition');
 const annualHandoff = document.querySelector('.annual-handoff');
+const openingSlide = document.querySelector('#ai-opening');
+const coverGatherArtwork = openingSlide.querySelector('.cover-gather-artwork');
 const transitionYear = document.querySelector('#transition-year');
 const transitionLabel = document.querySelector('#transition-label');
 const transitionSummary = document.querySelector('#transition-summary');
@@ -137,7 +139,6 @@ let revealed = 0;
 let activeReveal;
 let storyAnimation;
 let openingAdvance;
-let coverFade;
 let incidentGuideTravel;
 let annualHandoffTravel;
 let annualHandoffSource;
@@ -221,8 +222,7 @@ function updateReviewNavigation() {
 }
 
 function showSlide(focusHeading = false, startingStep = 0) {
-  coverFade?.cancel();
-  coverFade = undefined;
+  openingSlide.removeAttribute('data-cover-gathering');
   if (speakerDialog.open) speakerDialog.close();
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
@@ -275,32 +275,14 @@ function showSlide(focusHeading = false, startingStep = 0) {
   if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
 }
 
-async function navigate(index, focusHeading = false, startingStep = 0) {
+function navigate(index, focusHeading = false, startingStep = 0) {
   if (index < 0 || index >= slides.length || index === current) return;
   const from = slides[current];
   const destination = slides[index];
-  const playCoverTransition = from.id === 'cover' && destination.id === 'ai-opening' && !reducedMotion.matches;
-  if (playCoverTransition) {
-    if (coverFade) return;
-    coverFade = from.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 320, easing: 'ease-in', fill: 'forwards'
-    });
-    try {
-      await coverFade.finished;
-    } catch (error) {
-      if (error.name === 'AbortError') return;
-      throw error;
-    }
-  }
+  const playCoverTransition = from.id === 'cover' && destination === openingSlide && !reducedMotion.matches;
   history.pushState(null, '', '#' + destination.id);
   showSlide(focusHeading, startingStep);
-  if (playCoverTransition) {
-    destination.querySelector('.cover-robot-shell').animate([
-      { opacity: 0, filter: 'brightness(.5)' },
-      { opacity: 1, filter: 'brightness(1.6)', offset: .55 },
-      { opacity: 1, filter: 'brightness(1)' }
-    ], { duration: 520, easing: 'ease-out' });
-  }
+  if (playCoverTransition) openingSlide.setAttribute('data-cover-gathering', '');
   if (previous.disabled && document.activeElement === previous) next.focus();
   if (next.disabled && document.activeElement === next) previous.focus();
 }
@@ -496,6 +478,7 @@ async function openAnnualTimeline() {
 }
 
 function move(direction, focusHeading = false) {
+  openingSlide.removeAttribute('data-cover-gathering');
   if (!annualHandoff.hidden) {
     if (direction > 0) {
       openAnnualTimeline();
@@ -543,6 +526,7 @@ reviewMode.addEventListener('click', () => {
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
+coverGatherArtwork.addEventListener('animationend', () => openingSlide.removeAttribute('data-cover-gathering'));
 annualHandoff.addEventListener('click', openAnnualTimeline);
 for (const button of document.querySelectorAll('button[data-reveal-step]')) {
   button.addEventListener('click', () => selectRevealStep(Number(button.dataset.revealStep)));
@@ -591,6 +575,7 @@ window.addEventListener('keydown', event => {
   if (target?.closest('.timeline-scroll')) return;
   if (['ArrowLeft', 'PageUp', 'ArrowRight', 'PageDown'].includes(event.key)) {
     event.preventDefault();
+    if (event.repeat && slides[current] === openingSlide && revealed === 0) return;
     if (event.repeat && activeReveal?.continueTo && revealed === activeReveal.steps.length) return;
     move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1, true);
   } else if (event.key === 'Home' || event.key === 'End') {
