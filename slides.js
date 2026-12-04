@@ -11,8 +11,8 @@ const storyChapters = [
   { name: 'future', year: '2027', label: '未來', summary: '把 ISO 經驗轉成 N-Ticket 的首發計畫' }
 ];
 const chapterJourneys = {
-  'nticket-alert-handoff': { from: '2025', to: '2026' },
-  'nticket-business': { from: '2026', to: '2027', pauseAtYear: true }
+  'nticket-alert-handoff': { from: '2025', to: '2026', label: '工作構思' },
+  'nticket-business': { from: '2026', to: '2027', label: '首發計畫' }
 };
 const presentation = document.querySelector('.presentation');
 const storyTransition = document.querySelector('.story-transition');
@@ -369,14 +369,14 @@ function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
 
 async function navigate(index, focusHeading = false, startingStep = 0) {
   if (index < 0 || index >= slides.length || index === current) return;
+  const destination = slides[index];
   if (slides[current] === openingSlide && openingSlide.hasAttribute('data-year-paused')
-      && slides[index].id === 'nticket-business') {
+      && chapterJourneys[destination.id]?.to === openingSlide.dataset.yearPaused) {
     expandPausedYear();
     return;
   }
   if (openingSlide.hasAttribute('data-year-return')) resetOpeningRobot();
   const from = slides[current];
-  const destination = slides[index];
   const playCoverTransition = from.id === 'cover' && destination === openingSlide && !reducedMotion.matches;
   let openingOrigin;
   if (from === openingSlide && destination.id === 'past-2025' && revealed >= 2 && !reducedMotion.matches) {
@@ -399,11 +399,7 @@ async function navigate(index, focusHeading = false, startingStep = 0) {
   if (next.disabled && document.activeElement === next) previous.focus();
 }
 
-async function openChapterJourney(destination, { from, to, pauseAtYear }) {
-  if (reducedMotion.matches && !pauseAtYear) {
-    navigate(destination, true);
-    return;
-  }
+async function openChapterJourney({ from, to, label }) {
   const source = slides[current].id;
   history.pushState(null, '', '#ai-opening');
   showSlide(true, 2);
@@ -424,25 +420,20 @@ async function openChapterJourney(destination, { from, to, pauseAtYear }) {
     const travel = openingRobot.animate(frames, { duration: 1400, fill: 'both' });
     if (!await finishOpeningRobotTravel(travel)) return;
   }
-  if (pauseAtYear) {
-    openingSlide.setAttribute('data-year-paused', '');
-    openingRobotTravel?.cancel();
-    openingRobotTravel = undefined;
-    const continueButton = openingSlide.querySelector('.reveal-next');
-    continueButton.textContent = '展開 2027 首發計畫';
-    next.textContent = continueButton.textContent;
-    openingSlide.querySelector('.reveal-status').textContent = '2027 已亮起。點一下或按右方向鍵展開首發計畫。';
-    return;
-  }
-  history.replaceState(null, '', '#' + slides[destination].id);
-  showSlide(true);
+  openingSlide.dataset.yearPaused = to;
+  openingRobotTravel?.cancel();
+  openingRobotTravel = undefined;
+  const continueLabel = `展開 ${to} ${label}`;
+  openingSlide.querySelector('.reveal-next').textContent = continueLabel;
+  next.textContent = continueLabel;
+  openingSlide.querySelector('.reveal-status').textContent = `${to} 已亮起。點一下或按右方向鍵展開${label}。`;
 }
 
 function expandPausedYear() {
   if (slides[current] !== openingSlide || !openingSlide.hasAttribute('data-year-paused')) return;
-  const circle = openingSlide.querySelector('.cover-years [data-year="2027"]');
+  const circle = openingSlide.querySelector(`.cover-years [data-year="${openingSlide.dataset.yearPaused}"]`);
   const openingOrigin = reducedMotion.matches ? undefined : getOpeningYearOrigin(circle);
-  history.replaceState(null, '', '#nticket-business');
+  history.replaceState(null, '', circle.querySelector('a').hash);
   showSlide(true, 0, openingOrigin);
 }
 
@@ -686,7 +677,7 @@ function move(direction, focusHeading = false) {
   const destination = reviewRoute[reviewRoute.indexOf(current) + direction];
   const target = slides[destination];
   if (direction > 0 && target && Object.hasOwn(chapterJourneys, target.id)) {
-    openChapterJourney(destination, chapterJourneys[target.id]);
+    openChapterJourney(chapterJourneys[target.id]);
   } else {
     navigate(destination ?? -1, focusHeading, startingStep);
   }
@@ -774,7 +765,7 @@ speakerButton.addEventListener('click', () => {
   if (annualHandoff.hidden) endStoryTransition();
   const slide = slides[current];
   const script = slide === openingSlide && openingSlide.hasAttribute('data-year-paused')
-    ? slide.querySelector('.speaker-year-pause')
+    ? slide.querySelector(`.speaker-year-pause[data-year="${openingSlide.dataset.yearPaused}"]`)
     : slide.querySelector(reviewRoute === mainReview ? '.speaker-main' : '.speaker-script');
   const reference = slide.querySelector('.speaker-reference');
   speakerSlideTitle.textContent = `${progress.textContent} · ${slide.querySelector('h1, h2').innerText}`;
