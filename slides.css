@@ -633,6 +633,14 @@ h3 { font-size: 1.22rem; }
   line-height: 1.1;
 }
 .effort-table tbody :is(th, td) { vertical-align: middle; }
+.module-audit-table {
+  margin-block-start: 14px;
+  font-size: clamp(.81rem, 1.3vw, 1.03rem);
+}
+.module-audit-table :is(th, td) { padding-block: clamp(2px, .44vh, 5px); }
+.module-audit-table tbody th { width: 49%; }
+.module-audit-table td:nth-child(2) { width: 18%; }
+
 
 
 .key-cards-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
