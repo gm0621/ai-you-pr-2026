@@ -2262,8 +2262,21 @@ h3 { font-size: 1.22rem; }
   background: color-mix(in srgb, var(--track-accent) 21%, white);
 }
 .annual-gantt-controls .annual-track-name { font-size: clamp(.875rem, 1.15vw, 1.125rem); }
-.annual-gantt-controls .reveal-controls { gap: 6px; margin: 0; font-size: .875rem; }
-.annual-gantt-controls .reveal-controls button { padding: 5px 9px; }
+.annual-gantt-controls > .annual-view-jump {
+  margin-inline-start: auto;
+  min-height: 26px;
+  padding: 2px 7px;
+  border: 1px solid #cbd4e4;
+  border-radius: 4px;
+  color: #4b5671;
+  background: #fff;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+.annual-gantt-controls > .annual-view-jump:hover {
+  border-color: #9c8abf;
+  background: #f5f1fa;
+}
 #annual-gantt .timeline-scroll {
   margin-top: 0;
   border: 1px solid #d6deed;
@@ -2296,7 +2309,7 @@ h3 { font-size: 1.22rem; }
   font-weight: 650;
   line-height: 1.15;
 }
-#annual-gantt .gantt-table .gantt-gap { background: #f5f7fc; }
+#annual-gantt .gantt-table tbody td { background: #f9fafc; }
 #annual-gantt .gantt-table tbody + tbody tr:first-child > * {
   border-top: clamp(4px, .7vh, 8px) solid white;
 }
