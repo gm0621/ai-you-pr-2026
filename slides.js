@@ -85,7 +85,7 @@ const revealSequences = {
   },
   'annual-gantt': {
     replay: replayAnnualTrack,
-    mainContinueTo: openAnnualProductDemo,
+    mainContinueTo: openAnnualProductOverview,
     pauseAtEnd: true,
     steps: [
       ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
@@ -94,7 +94,7 @@ const revealSequences = {
       ['亮起 OKR／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練']
     ],
     done: '查看年度細節',
-    mainDone: '看產品實際畫面'
+    mainDone: '看 N-Ticket 功能'
   },
   'annual-gantt-details': {
     replay: replayAnnualTrack,
@@ -107,13 +107,12 @@ const revealSequences = {
     done: '查看 11 月並行案例'
   },
   'nticket-product-demo': {
-    replay: replayProductHighlights,
     steps: [
-      ['顯示建檔', '顯示新增 ISO 文件的必填欄位'],
-      ['顯示簽核', '顯示部門主管與執行幹事的待簽項目'],
-      ['顯示留證', '顯示執行紀錄的來源與版本欄位']
+      ['看建檔', 'ISO 文件建檔、簽核與留證'],
+      ['展開場景機制', '為整合 ISO，開發場景機制，可依工作設定角色、流程與表單'],
+      ['亮出產品賣點', '完成開發 35 項功能，支援多種工單流程、文件簽核與查找稽核證據']
     ],
-    done: '查看場景機制',
+    done: '看 ISO 導入需求',
     mainDone: '進入 AI 隔離預演'
   },
   'nticket-product-advantages': {
@@ -491,18 +490,6 @@ function selectRevealStep(step) {
   if (step === 0 && !reducedMotion.matches) activeReveal.replay?.(slides[current], step);
 }
 
-function replayProductHighlights(slide) {
-  const frames = slide.querySelectorAll('.product-demo-shot:not([hidden]) .product-demo-highlights rect');
-  for (const frame of frames) {
-    for (const animation of frame.getAnimations()) animation.cancel();
-    frame.animate([
-      { offset: 0 },
-      { offset: .32, stroke: '#793ff0', strokeWidth: '7px' },
-      { offset: 1 }
-    ], { duration: 360, easing: 'ease-out' });
-  }
-}
-
 function replayAnnualTrack(slide, step) {
   const card = slide.querySelector(`.annual-track-results > button[data-reveal-step="${step}"]`);
   if (!card) return;
@@ -523,7 +510,7 @@ function highlightAnnualElements(elements) {
   return annualTrackHighlights;
 }
 
-async function openAnnualProductDemo() {
+async function openAnnualProductOverview() {
   const source = slides[current];
   if (source.hasAttribute('data-demo-transition')) return;
   if (!reducedMotion.matches) {
