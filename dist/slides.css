@@ -1424,6 +1424,8 @@ h3 { font-size: 1.22rem; }
 #speaker-slide-title { color: var(--muted); font-size: .875rem; margin-top: 5px; }
 #speaker-dialog-content { margin-top: 14px; font-size: 1.0625rem; }
 #speaker-dialog-content > p + p { margin-top: 8px; }
+.speaker-time { color: var(--purple); font-size: .95rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.speaker-cue { color: var(--muted); font-size: .95rem; }
 #speaker-dialog-content .slide-notes-body { overflow-x: auto; }
 .slide-notes { margin-top: 17px; font-size: .875rem; color: var(--muted); }
 .slide-notes summary { width: fit-content; cursor: pointer; color: var(--purple); }
@@ -1436,6 +1438,9 @@ h3 { font-size: 1.22rem; }
 .feature-bars dd span { flex: none; width: var(--bar-size); height: 13px; background: #8867c7; border-radius: 3px; }
 .controls { margin-top: 13px; justify-content: space-between; gap: 8px; }
 .navigation { gap: 12px; justify-content: center; min-width: 0; }
+.controls #review-mode[aria-pressed="true"] { color: #fff; border-color: var(--purple); background: var(--purple); }
+.review-card-list { margin: .65em 0 0; padding-inline-start: 1.25em; color: var(--muted); }
+.review-card-list li + li { margin-block-start: .45em; }
 .chapters { margin-bottom: 12px; }
 .chapters ol { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
 .chapters a { display: block; padding: 5px 11px; color: var(--muted); font-size: .875rem; font-weight: 650; border-radius: 5px; text-decoration: none; }
