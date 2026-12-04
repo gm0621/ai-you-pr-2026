@@ -107,9 +107,11 @@ const revealSequences = {
     done: '查看 11 月並行案例'
   },
   'nticket-product-demo': {
+    render: renderProductOverview,
+    replay: replayProductOverview,
     steps: [
       ['看建檔', 'ISO 文件建檔、簽核與留證'],
-      ['展開場景機制', '為整合 ISO，開發場景機制，可依工作設定角色、流程與表單'],
+      ['匯入場景機制', 'N-Cloud 告警和 ISO 文件匯入同一場景機制，可依工作設定角色、流程與表單'],
       ['亮出產品賣點', '完成開發 35 項功能，支援多種工單流程、文件簽核與查找稽核證據']
     ],
     done: '看 ISO 導入需求',
@@ -488,6 +490,32 @@ function selectRevealStep(step) {
   endStoryTransition();
   setRevealStep(step, activeReveal.steps[step - 1]?.[1] ?? '回到 N-Cloud 告警起點');
   if (step === 0 && !reducedMotion.matches) activeReveal.replay?.(slides[current], step);
+}
+
+function renderProductOverview(slide, step) {
+  const iso = slide.querySelector('.product-overview-iso');
+  const cloud = slide.querySelector('.product-overview-ticket');
+  const origin = step === 2 && !iso.hidden && cloud.hidden && !reducedMotion.matches
+    ? iso.getBoundingClientRect()
+    : null;
+  renderRevealItems(slide, step);
+  if (origin) {
+    const destination = iso.getBoundingClientRect();
+    iso.animate([
+      { translate: `${origin.left - destination.left + (origin.width - destination.width) / 2}px 0` },
+      { translate: '0 0' }
+    ], { duration: 340, easing: 'cubic-bezier(.2,.75,.3,1)' });
+  }
+}
+
+function replayProductOverview(slide, step) {
+  const group = slide.querySelector([
+    '.product-overview-iso', '.product-overview-convergence', '.product-overview-outcomes'
+  ][step - 1]);
+  for (const animation of group?.getAnimations({ subtree: true }) ?? []) {
+    animation.currentTime = 0;
+    animation.play();
+  }
 }
 
 function replayAnnualTrack(slide, step) {
