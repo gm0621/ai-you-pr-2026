@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=year-number-shortcuts">
-  <script src="slides.js?v=goal-ledger-at-year-end" defer></script>
+  <link rel="stylesheet" href="slides.css?v=goal-pair-incident-flow">
+  <script src="slides.js?v=goal-pair-incident-flow" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -151,7 +151,7 @@
         <template class="speaker-script"><p>我先回顧 2025 年訂下的兩個重點，N-Ticket 和 ISO 27001。接著說明 2026 年怎麼把告警處理與 ISO 的證據、改善需求結合。構思講完，我會沿著年度時間軸回顧四條工作線怎麼並行、實際完成了什麼。我會用一份 ISO 文件介紹 N-Ticket 的產品流程，再用隔離預演說明 AI 幫忙準備了哪些工作，以及我如何執行和驗證。最後，我會說明怎麼把公司導入 ISO 的經驗轉成 N-Ticket 的產品提案，以及第一季首發前還要確認哪些條件。</p></template>
       </section>
 
-      <section class="slide paper visual-slide" id="past-2025" aria-labelledby="past-2025-title">
+      <section class="slide paper visual-slide goal-pair" id="past-2025" aria-labelledby="past-2025-title">
         <div class="slide-content">
           <header class="slide-header gantt-reveal-header">
             <div>
@@ -203,28 +203,26 @@
             <li><button type="button" class="reveal-step-button" data-reveal-step="3"><kbd aria-hidden="true">3</kbd>接手</button></li>
             <li><button type="button" class="reveal-step-button" data-reveal-step="4"><kbd aria-hidden="true">4</kbd>驗收結案</button></li>
           </ol>
-          <div class="incident-stage">
-            <p class="incident-origin" data-reveal-until="2">N-Ticket 最初是為了接住 N-Cloud 的告警。</p>
+          <div class="incident-stage incident-workspace">
+            <p class="incident-origin">N-Ticket 從接住 N-Cloud 的告警開始</p>
             <div class="incident-source">
-              <div class="incident-monitor" data-reveal-until="4">
-                <p class="incident-role">Product · N-Cloud</p>
-                <h3>分析分點連線</h3>
+              <div class="incident-monitor">
+                <p class="incident-role">N-Cloud</p>
+                <h3>分點連線監測</h3>
                 <div class="incident-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <p class="incident-monitor-status">對外線路 <strong>中斷</strong></p>
-              </div>
-              <div class="incident-return" data-reveal-from="4" hidden>
-                <p class="incident-role">原始告警 · N-Cloud</p>
-                <h3>09:10｜分點對外線路中斷</h3>
-                <p>關聯工單 <strong>NT-0910</strong></p>
-                <p>摘要：服務恢復，已驗收</p>
+                <p class="incident-monitor-status">09:10 對外線路 <strong>中斷</strong></p>
+                <p class="incident-return" data-reveal-from="4" hidden>關聯工單 <strong>NT-0910</strong> · 已驗收</p>
               </div>
             </div>
+            <div class="incident-link" aria-hidden="true"><span></span></div>
             <article class="incident-card">
               <span class="incident-ticket-dock" data-reveal-from="4" aria-hidden="true" hidden><img class="np-mascot" src="assets/np-mascot.png" alt=""></span>
               <p class="incident-role"><span data-reveal-until="2">N-Cloud 告警</span><span data-reveal-from="2" hidden>N-Ticket 工單 · NT-0910 · 來源 N-Cloud</span></p>
               <h3><time datetime="09:10">09:10</time>｜分點對外線路中斷</h3>
+              <ul class="incident-questions" data-reveal-from="1" data-reveal-until="2" hidden>
+                <li>誰接手？</li><li>幾點前回應？</li><li>要做什麼？</li>
+              </ul>
               <div class="incident-flow" data-reveal-from="2" hidden>
-                <p class="incident-role">Process · 處理流程</p>
                 <ol aria-label="工單處理狀態">
                   <li data-reveal-step="2">待接單</li>
                   <li data-reveal-step="3">處理中</li>
@@ -233,38 +231,32 @@
                 </ol>
               </div>
               <div class="incident-person" data-reveal-from="3" data-reveal-until="4" hidden>
-                <p class="incident-role">People · 值班接手</p>
                 <p><strong>網管值班工程師已接單</strong><span class="incident-deadline">09:25 前回應</span></p>
                 <p>確認影響、切換備援、驗證服務</p>
               </div>
               <div class="incident-resolution" data-reveal-from="4" hidden>
-                <p class="incident-role">People · 驗收完成</p>
-                <p><strong>09:26｜工程師完成臨時處置，服務恢復</strong></p>
+                <p><strong>09:26｜臨時處置後，服務恢復</strong></p>
                 <p>09:30｜值班主管驗收</p>
               </div>
             </article>
-            <ul class="incident-questions" data-reveal-from="1" data-reveal-until="2" hidden>
-              <li>誰接手？</li><li>幾點前回應？</li><li>要做什麼？</li>
-            </ul>
           </div>
-          <ul class="incident-summary" aria-label="老闆提出的 3P">
-            <li class="incident-summary-label">老闆提出的 3P</li>
-            <li data-reveal-step="0" data-reveal-step-end="4"><strong>Product</strong> 看見異常</li>
-            <li data-reveal-step="2" data-reveal-step-end="4"><strong>Process</strong> 定義怎麼處理</li>
-            <li data-reveal-step="3" data-reveal-step-end="4"><strong>People</strong> 接手並完成</li>
+          <ul class="incident-summary" aria-label="Product、Process、People">
+            <li data-reveal-step="0" data-reveal-step-end="1"><strong>Product</strong><span>看見異常</span></li>
+            <li data-reveal-step="2"><strong>Process</strong><span>定義處理步驟</span></li>
+            <li data-reveal-step="3" data-reveal-step-end="4"><strong>People</strong><span>接手並驗收</span></li>
           </ul>
         </div>
         <template class="speaker-script">
-          <p>N-Ticket 最初是為了接住 N-Cloud 的告警而開發。用老闆提的 3P 來看，N-Cloud 先看見異常，N-Ticket 再把告警變成有人接手的工作。</p>
-          <p><strong>第一下</strong>　告警響了，誰接手？幾點前要回應？要做什麼？這三個問題就是 N-Ticket 要解決的。</p>
-          <p><strong>第二、三下</strong>　我們把告警接成同一張工單，交給網管值班工程師，沿著流程確認影響、切換備援，再驗證服務。</p>
-          <p><strong>第四下</strong>　九點二十六分服務恢復，九點三十分主管驗收。從原告警就能回查這張工單。下一次點擊，公司機器人會帶著同一張單進入 ISO 頁，看備援有沒有真的保住服務。</p>
-          <p><strong>播放提示</strong>　全螢幕按 0 重播最初的告警。按 1–4 跳到對應步驟，再按同一鍵可重播。結案後再按一次下一步，進到 ISO 的控制效果檢視。</p>
+          <p>N-Ticket 最初是為了接住 N-Cloud 的告警。看這一筆案例，九點十分，N-Cloud 發現分點的對外線路中斷。</p>
+          <p><strong>第一下</strong>　先在這張告警停一下。誰接手？幾點前要回應？要做什麼？</p>
+          <p><strong>第二、三下</strong>　同一筆告警接成工單，來源和時間都保留。工單先等人接手。值班工程師一接單，流程就進到處理中，他要確認影響、切換備援、驗證服務。</p>
+          <p><strong>第四下</strong>　九點二十六分服務恢復，九點三十分主管驗收。現在從 N-Cloud 原告警也查得到工單。下一頁沿用這張單，再問一句：這次備援有沒有保住服務？</p>
+          <p><strong>播放提示</strong>　全螢幕按 0 重播告警。按 1–4 跳到對應步驟，再按同一鍵可重播。結案後再點一下進入 ISO 控制效果檢視。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">0:30–0:47</p>
-          <p>N-Ticket 起初要解決的問題很簡單。N-Cloud 看見異常，接下來誰要做、何時回應、怎麼驗收？我們用工單把人接進流程。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　可用 2 和 4 從告警轉到結案，再點一次進入 ISO 示意。</p>
+          <p>N-Cloud 發現分點斷線。誰接手、何時回應？同一筆告警進了 N-Ticket，工程師照流程處理，主管驗收。事情做完了，我們再用這張單看備援有沒有保住服務。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　在告警上留一拍，再依序點提問、轉工單、工程師接手、驗收結案。</p>
         </template>
       </section>
 
@@ -1211,16 +1203,39 @@
         <template class="speaker-script"><p>回到今年自訂的兩個重點。N-Ticket 已完成 35 項功能開發，公司於 11/11 取得 ISO 27001 證書。同步推進的 N-APP 也完成雙平台上傳驗證。我用 AI 協助除錯和預演準備，自己負責執行與驗證。接下來，會用今年的 ISO 經驗推進 N-Ticket 第一期獨立首發，先確認人力和技術前提。</p><p><strong>轉場</strong>　下一頁對照去年定下的兩個目標，確認今年的成果和還待驗收的項目。</p></template>
       </section>
 
-      <section class="slide paper visual-slide review-brief" id="goal-review" aria-labelledby="goal-review-title">
+      <section class="slide paper visual-slide goal-pair" id="goal-review" aria-labelledby="goal-review-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2026 · 年度目標對帳</p>
-            <h2 id="goal-review-title" tabindex="-1">去年定下的目標，今年做到哪裡？</h2>
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">2026 · 年度目標對帳</p>
+              <h2 id="goal-review-title" tabindex="-1">去年定下的目標，今年做到哪裡？</h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">亮起 N-Ticket</button>
+              <span class="reveal-count" aria-hidden="true">0 / 3</span>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
-          <div class="key-cards">
-            <article><p class="card-label">ISO 27001 · 已達成</p><h3>11/11 取得證書</h3><p>我主講內訓，參與文件、簽核與驗收</p></article>
-            <article><p class="card-label">N-Ticket · 功能開發已交付</p><h3>完成 35 項功能</h3><p>獨立版尚未驗收，列入 2027 Q1 計畫</p></article>
-            <article><p class="card-label">額外成果</p><h3>提出 ISO 產品方案</h3><p>和顧問討論，把內部導入經驗帶回產品</p></article>
+          <div class="key-cards key-cards-two">
+            <article data-reveal-step="1" data-reveal-step-end="3">
+              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2Z" /><path d="M13 8h.01M13 12h.01M13 16h.01" /></svg></span>N-Ticket</p>
+              <div class="goal-outcome" data-reveal-from="1" hidden>
+                <h3><strong>35</strong> 項功能完成開發</h3>
+                <p>獨立版待驗收</p>
+              </div>
+            </article>
+            <article data-reveal-step="2" data-reveal-step-end="3">
+              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></svg></span>ISO 27001</p>
+              <div class="goal-outcome" data-reveal-from="2" hidden>
+                <h3><strong>11/11</strong> 取得證書</h3>
+                <p>內訓・文件簽核・稽核驗收</p>
+              </div>
+            </article>
+            <div class="goal-merge-path" data-reveal-from="3" aria-hidden="true" hidden><i></i><i></i></div>
+          </div>
+          <div class="goal-merge-result" data-reveal-from="3" hidden>
+            <h3>提出 N-Ticket × ISO 產品方案</h3>
+            <p>把內部導入經驗帶給客戶 · 接續 2027 Q1 首發計畫</p>
           </div>
         </div>
         <template class="speaker-reference"><details class="slide-notes"><summary>對帳範圍與備查</summary><div class="slide-notes-body">
@@ -1228,11 +1243,18 @@
           <p>Notion 另列任務分配、測試小組及 CI/CD 推動小組，整體達成狀態待確認。已知個人交付可參照 OKR 頁的 PHP 提交前檢查示範。</p>
           <p class="source"><a href="https://app.notion.com/p/3199dd732cdf800894fcefc7ad88f0c9">Notion 自我設定年度目標</a> · AFNOR ASIA 證書 TTI26269-00</p>
         </div></details></template>
-        <template class="speaker-script"><p>ISO 27001 已達成，公司於 11 月 11 日取得證書。我主講資安內訓，也參與文件、簽核和驗收。N-Ticket 完成 35 項功能開發，獨立版開賣驗收排進明年第一季。我也和顧問討論，把內部導入經驗轉成產品方案。</p><p><strong>轉場</strong>　點「前往 2027」。等機器人停在亮起的 2027 下方，再點一下或按右方向鍵，進入 N-Ticket 首發計畫。</p></template>
+        <template class="speaker-script">
+          <p><strong>第一下・N-Ticket</strong>　回到去年訂下的兩個目標。N-Ticket 完成 35 項功能開發，獨立版的回歸測試與開賣驗收列入 2027 Q1 計畫。</p>
+          <p><strong>第二下・ISO 27001</strong>　公司在 11 月 11 日取得證書。我主講資安內訓，也參與文件、簽核與驗收。</p>
+          <p><strong>第三下・兩線匯流</strong>　和顧問討論後，我把公司導入 ISO 的經驗帶回 N-Ticket，提出讓企業在日常派工、驗收時就能留存證據、追蹤改善的產品方案。這個方向會帶進 2027 的首發計畫。</p>
+          <p><strong>轉場</strong>　點「前往 2027」。等機器人停在亮起的 2027 下方，再點一下或按右方向鍵進入首發計畫。</p>
+        </template>
         <template class="speaker-main">
           <p class="speaker-time">3:33–3:54</p>
-          <p>公司在 11 月 11 日取得 ISO 27001 證書。我主講資安內訓，也參與文件、簽核和驗收。N-Ticket 已完成 35 項功能開發，獨立版驗收在明年。我和顧問討論後，也提出把這套做法帶給客戶。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　點「前往 2027」。等機器人停在亮起的 2027 下方，再點一下或按右方向鍵，進入 N-Ticket 首發計畫。</p>
+          <p><strong>第一下</strong>　N-Ticket 完成 35 項功能，獨立版待驗收。</p>
+          <p><strong>第二下</strong>　公司 11 月 11 日取得 ISO 27001 證書，我主講內訓並參與文件、簽核與驗收。</p>
+          <p><strong>第三下</strong>　我和顧問把導入經驗整理成 N-Ticket 的 ISO 方案，讓客戶在日常流程就能留證、追蹤改善。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　點「前往 2027」。年份圈亮起後，再點一下或按右方向鍵進入首發計畫。</p>
         </template>
       </section>
 

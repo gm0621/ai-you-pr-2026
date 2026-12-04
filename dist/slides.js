@@ -49,6 +49,14 @@ const revealSequences = {
     steps: [['連起兩個重點', '用 N-Ticket 把產品流程和風險管控接起來，支援派工、驗收、留證和追蹤改善']],
     done: '前往 2026'
   },
+  'goal-review': {
+    steps: [
+      ['亮起 N-Ticket', 'N-Ticket 完成 35 項功能開發，獨立版待驗收'],
+      ['亮起 ISO 27001', '公司於 11 月 11 日取得 ISO 27001 證書'],
+      ['匯成產品方案', '提出 N-Ticket 與 ISO 產品方案，接續 2027 年第一季首發計畫']
+    ],
+    done: '前往 2027'
+  },
   'nticket-alert-handoff': {
     replay: replayIncidentStep,
     advanceWithFirstStep: true,
