@@ -25,7 +25,7 @@ button { font: inherit; cursor: pointer; }
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
 }
-.presentation:has(:is(.cover, .goal-pair, #nticket-alert-handoff, #nticket-business)[data-active]) { grid-template-columns: minmax(0, 1fr); }
+.presentation:has(:is(.cover, .goal-pair, .incident-slide, #nticket-business)[data-active]) { grid-template-columns: minmax(0, 1fr); }
 .toolbar, .controls, .label, .navigation { display: flex; align-items: center; }
 .toolbar { justify-content: space-between; gap: 16px; min-height: 38px; margin-bottom: 12px; }
 .toolbar-actions { display: flex; gap: 7px; flex-shrink: 0; }
@@ -1171,6 +1171,35 @@ h3 { font-size: 1.22rem; }
   color: #f5f1ff;
 }
 .incident-stage:has(.incident-risk-scene:not([hidden])) .incident-evidence-ticket { visibility: hidden; }
+.incident-risk-header {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(12px, 2.6vw, 40px);
+}
+.incident-risk-ticket {
+  position: relative;
+  z-index: 1;
+  padding: clamp(7px, 1.2vh, 14px) clamp(10px, 1.4vw, 22px);
+  padding-inline-end: calc(var(--incident-guide-size) * 1.5 + 14px);
+  border: 1px solid #ac9be5;
+  border-radius: 10px;
+  background: #f8f7ff;
+  box-shadow: 0 8px 26px #070b2850;
+  color: #192947;
+  font-size: clamp(.9rem, 1.35vw, 1.25rem);
+  font-weight: 750;
+  line-height: 1.3;
+}
+.incident-risk-ticket .incident-role { margin-bottom: 2px; color: #593c98; }
+.incident-risk-ticket-status { color: #176348; font-size: .875em; }
+.incident-risk-ticket-dock {
+  position: absolute;
+  inset: 50% 10px auto auto;
+  width: calc(var(--incident-guide-size) * 1.35);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+}
 .incident-stage .incident-risk-scene h3 {
   font-size: clamp(1.35rem, 2.8vw, 3rem);
   margin-top: 3px;
@@ -1475,6 +1504,7 @@ h3 { font-size: 1.22rem; }
   .incident-risk-scene, .incident-evidence-ticket { position: static; width: auto; }
   .incident-stage:has(.incident-risk-scene:not([hidden])) .incident-evidence-ticket { display: none; }
   .incident-risk-scene:not([hidden]) { grid-template-rows: auto auto auto; }
+  .incident-risk-header { grid-template-columns: 1fr; gap: 6px; }
   .incident-risk-map { gap: 5px; }
   .incident-risk-path strong { padding-inline: 4px; }
   .incident-evidence .incident-card:has(.incident-resolution:not([hidden])) { display: block; }
@@ -1505,16 +1535,13 @@ h3 { font-size: 1.22rem; }
   }
   .incident-evidence :is(.incident-flow, .incident-resolution):not([hidden]) { animation: none; }
   .incident-evidence .incident-flow li:last-child[aria-current="step"] { animation: none; }
-  .incident-evidence :is(.incident-risk-scene, .incident-log):not([hidden]) {
+  .incident-evidence .incident-log:not([hidden]) {
     animation: incident-guide-reveal 300ms ease-out both;
   }
   .incident-bridge:not([hidden]) { animation: slide-enter 320ms ease-out 480ms both; }
   .incident-bridge-guide::after { animation: slide-enter 240ms ease-out 570ms both; }
   .incident-bridge:not([hidden]) p { animation: slide-enter 300ms ease-out 660ms both; }
-  .incident-evidence .incident-risk-scene:not([hidden]) { animation-delay: 400ms; }
-  .incident-stage:has(.incident-risk-scene:not([hidden])) .incident-evidence-ticket {
-    animation: incident-ticket-away 360ms ease-out 240ms both;
-  }
+  .incident-risk-scene:not([hidden]) .incident-risk-header h3 { animation: slide-enter 280ms ease-out 460ms both; }
   .incident-risk-scene:not([hidden]) .incident-risk-map { animation: slide-enter 320ms ease-out 520ms both; }
   .incident-risk-scene:not([hidden]) .incident-risk-primary strong {
     animation: slide-enter 260ms ease-out 690ms both, incident-verdict 650ms ease-out 780ms;
@@ -1575,10 +1602,6 @@ h3 { font-size: 1.22rem; }
 @keyframes incident-guide-reveal {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-@keyframes incident-ticket-away {
-  from { visibility: visible; opacity: 1; }
-  to { visibility: hidden; opacity: 0; }
 }
 @keyframes incident-route-draw {
   from { clip-path: inset(0 100% 0 0); }
@@ -1978,7 +2001,7 @@ h3 { font-size: 1.22rem; }
 
 @media (max-width: 920px) {
   .storyline a { gap: 4px; padding-inline: 7px; }
-  .presentation:has(:is(.cover, .goal-pair, #nticket-alert-handoff, #nticket-business)[data-active]) .storyline span { display: none; }
+  .presentation:has(:is(.cover, .goal-pair, .incident-slide, #nticket-business)[data-active]) .storyline span { display: none; }
   .scroll-hint { display: block; margin-top: 15px; color: var(--muted); font-size: .875rem; }
   .timeline-scroll { margin-top: 5px; }
   .timeline th:first-child { position: sticky; left: 0; z-index: 1; background: white; }
