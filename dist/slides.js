@@ -92,9 +92,7 @@ const revealSequences = {
       ['亮起 N-Ticket', '2 月啟動 N-Ticket，完成 35 項功能。12 月推進上線前優化、部署與測試'],
       ['亮起 ISO 27001', '4 月 22 日啟動，11 月 11 日取證，12 月持續維護 N-Ticket，辦理 ISO 文件簽核與留證'],
       ['亮起 OKR／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練']
-    ],
-    done: '查看年度細節',
-    mainDone: '看 N-Ticket 功能'
+    ]
   },
   'annual-gantt-details': {
     replay: replayAnnualTrack,
@@ -320,8 +318,8 @@ function renderReveal(incidentOrigin) {
   const { steps, done, mainDone = done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
   const slide = slides[current];
   render(slide, revealed, incidentOrigin);
-  slide.querySelector('.reveal-count').textContent = `${revealed + stepOffset} / ${sequenceLength}`;
-  slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? (reviewRoute === mainReview ? mainDone : done);
+  slide.querySelector('.reveal-count')?.replaceChildren(`${revealed + stepOffset} / ${sequenceLength}`);
+  slide.querySelector('.reveal-next')?.replaceChildren(steps[revealed]?.[0] ?? (reviewRoute === mainReview ? mainDone : done));
   next.textContent = revealed < steps.length ? '下一步' : nextSlideLabel();
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
   previous.disabled = current === 0 && revealed === 0;
