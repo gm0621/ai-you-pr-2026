@@ -24,6 +24,9 @@ const transitionYear = document.querySelector('#transition-year');
 const transitionLabel = document.querySelector('#transition-label');
 const transitionSummary = document.querySelector('#transition-summary');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelector('.okr-code-source').replaceChildren(
+  document.querySelector('.okr-code-before code').cloneNode(true)
+);
 const slidePicker = document.querySelector('#slide-picker');
 const reviewMode = document.querySelector('#review-mode');
 const previous = document.querySelector('#previous');
@@ -131,7 +134,8 @@ const revealSequences = {
     done: '查看驗證明細'
   },
   okr: {
-    replay: replayOkrFormatting,
+    render: renderOkr,
+    replay: replayOkr,
     steps: [
       ['亮起共用規範', '小組整理格式化規則、命名規範與安裝指南'],
       ['播放 PHP 排版示範', '本機 pre-commit 自動整理 PHP 格式，GitLab MR 另有排版、測試與 OpenAPI 契約檢查'],
@@ -617,9 +621,25 @@ function replaySceneMerge(slide, step) {
   }
 }
 
-function replayOkrFormatting(slide, step) {
-  if (step !== 2) return;
-  for (const animation of slide.querySelector('.okr-demo').getAnimations({ subtree: true })) {
+function renderOkr(slide, step) {
+  const checks = slide.querySelector('.okr-ci');
+  checks.getAnimations().find(animation => animation.id === 'okr-checks-handoff')?.cancel();
+  const fromFormatting = step === 3 && !slide.querySelector('.okr-demo').hidden && !reducedMotion.matches;
+  const origin = fromFormatting && getComputedStyle(checks).visibility === 'visible'
+    ? checks.getBoundingClientRect().top : null;
+  renderRevealItems(slide, step);
+  if (origin !== null) {
+    checks.animate([
+      { transform: `translateY(${origin - checks.getBoundingClientRect().top}px)` },
+      { transform: 'translateY(0)' }
+    ], { id: 'okr-checks-handoff', duration: 320, easing: 'ease-out' });
+  }
+}
+
+function replayOkr(slide, step) {
+  if (step !== 2 && step !== 3) return;
+  const groups = slide.querySelectorAll(step === 2 ? '.okr-demo, .okr-ci' : '.okr-ci ul, .okr-goals');
+  for (const animation of [...groups].flatMap(group => group.getAnimations({ subtree: true }))) {
     animation.currentTime = 0;
     animation.play();
   }
