@@ -5,6 +5,7 @@
   --line: #dce2ee;
   --purple: #5531a0;
   --navy: #101c3d;
+  --template-light-trail: linear-gradient(180deg, #e449f8, #34dfff 50%, #8651ff 75%, transparent);
   --slide-footer-height: clamp(37px, 3.6vw, 58px);
   background: #edf0f7;
   color: var(--ink);
@@ -66,7 +67,10 @@ button { font: inherit; cursor: pointer; }
   place-items: center;
   padding: 20px;
   color: white;
-  background: radial-gradient(ellipse at 50% 43%, var(--story-accent), #101c3d 78%);
+  background:
+    var(--template-light-trail) 8% 0 / 3px 27% no-repeat,
+    var(--template-light-trail) 92% 6% / 4px 22% no-repeat,
+    radial-gradient(ellipse at 50% 43%, var(--story-accent), #101c3d 78%);
   pointer-events: none;
   text-align: center;
 }
@@ -96,6 +100,8 @@ button { font: inherit; cursor: pointer; }
   inset: 0;
   z-index: -1;
   background:
+    var(--template-light-trail) 8% 0 / 3px 29% no-repeat,
+    var(--template-light-trail) 92% 6% / 4px 24% no-repeat,
     radial-gradient(circle at 50% 42%, #503a8d99, transparent 48%),
     radial-gradient(ellipse at 85% 90%, #164259, transparent 65%),
     #10132c;
@@ -174,17 +180,19 @@ button { font: inherit; cursor: pointer; }
 .cover-start:hover { background: #452585; }
 .cover-actions .reveal-controls { margin-top: 6px; }
 .cover-actions .reveal-count { color: #e2def2; }
-.cover-wordmark {
+.cover-template-heading {
+  /* The heading, subtitle and light trails occupy the top 312 px of the 1920 px artwork. */
+  --opening-art-width: min(max(100cqw, 36rem), 195cqh);
   position: absolute;
-  inset: 9% 0 auto;
-  text-align: center;
-  color: #f8f6ff;
-  font-size: clamp(1.3rem, 10cqh, 4.8rem);
-  font-weight: 780;
-  letter-spacing: .2em;
-  line-height: 1;
+  top: 0;
+  left: 50%;
+  width: var(--opening-art-width);
+  height: calc(var(--opening-art-width) * .1625);
+  transform: translateX(-50%);
+  background: url("assets/ai-you-cover.jpg") center top / 100% auto no-repeat;
+  mask-image: linear-gradient(#000 89%, transparent), linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+  mask-composite: intersect;
 }
-.cover-wordmark span { color: #9eebff; }
 .cover-robot {
   --robot-size: clamp(50px, 43cqh, 212px);
   position: absolute;
@@ -195,7 +203,7 @@ button { font: inherit; cursor: pointer; }
   transform: translate(-50%, -50%);
 }
 .cover-brand:has(.cover-years:not([hidden])) .cover-robot {
-  top: 81%;
+  top: 84%;
   transform: translate(-50%, -50%) scale(.53);
 }
 .cover-robot-shell {
@@ -206,21 +214,63 @@ button { font: inherit; cursor: pointer; }
   background: radial-gradient(circle at 40% 25%, #ad8bff, #483689 56%, #15193f);
   box-shadow: 0 0 36px #9e75ff87, inset 0 0 17px #dbd1ff60;
 }
+.cover-robot-shell::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, #b4a0ff, #5c70b4 56%, #384274);
+  opacity: 0;
+  content: "";
+}
+.cover-robot-shell:has(.cover-robot-face:not([hidden])) {
+  inset: 9% -5% 11%;
+  border-radius: 29% / 37%;
+  border-color: #c3e4ff;
+}
+.cover-robot-shell:has(.cover-robot-face:not([hidden]))::before { opacity: 1; }
+.cover-robot-face:not([hidden]) {
+  position: absolute;
+  inset: 19% 12%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22%;
+  border: 1px solid #abc9ff;
+  border-radius: 26% / 42%;
+  background: #101c42;
+  box-shadow: inset 0 0 14px #72ace070;
+}
+.cover-robot-face::before {
+  position: absolute;
+  bottom: calc(100% + var(--robot-size) * .15);
+  left: 50%;
+  width: 7%;
+  height: 42%;
+  transform: translateX(-50%);
+  transform-origin: bottom;
+  border-radius: 999px;
+  background: linear-gradient(#b7f1ff 30%, #9caaff 30%);
+  content: "";
+}
+.cover-robot-face i {
+  width: 12%;
+  height: 31%;
+  border-radius: 999px;
+  background: #aff3ff;
+  box-shadow: 0 0 12px #91efff;
+}
 .np-mascot {
   width: 100%;
   height: 100%;
   object-fit: contain;
   border-radius: 24%;
 }
-.cover-robot-shell:has(.cover-mascot:not([hidden])) {
-  border-radius: 26%;
-  border-color: #c3e4ff;
-}
-.cover-mascot { position: absolute; inset: 0; }
+@keyframes cover-antenna-wake { from { scale: 1 0; opacity: 0; } }
+@keyframes cover-eye-wake { from { scale: 1 .15; opacity: 0; } }
 .cover-years:not([hidden]) {
-  --year-size: min(24vw, clamp(54px, 40cqh, 228px));
+  --year-size: min(24vw, clamp(54px, 35cqh, 228px));
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 50%;
   display: grid;
   grid-template-columns: repeat(3, var(--year-size));
@@ -748,6 +798,8 @@ h3 { font-size: 1.22rem; }
   border: 1px solid #534c88;
   border-radius: 14px;
   background:
+    var(--template-light-trail) 1% 0 / 2px 31% no-repeat,
+    var(--template-light-trail) 99% 8% / 3px 25% no-repeat,
     radial-gradient(circle, #bbbfff24 1px, transparent 1.5px) 50% 50% / 24px 24px,
     radial-gradient(ellipse at 48% 62%, #473386a0, transparent 68%),
     radial-gradient(ellipse at 91% 90%, #17516a82, transparent 54%),
@@ -1492,9 +1544,13 @@ h3 { font-size: 1.22rem; }
   .story-transition:not([hidden]) .transition-year { animation: slide-enter 230ms ease-out both; }
   .story-transition:not([hidden]) .transition-summary { animation: slide-enter 260ms ease-out 110ms both; }
   .cover-robot, .cover-robot-shell {
-    transition: top 560ms ease, transform 560ms ease, inset 400ms ease, border-radius 400ms ease;
+    transition: top 560ms ease, transform 560ms ease, inset 400ms ease, border-radius 400ms ease, border-color 400ms ease;
   }
-  .cover-mascot:not([hidden]) { animation: cover-year-enter 300ms ease-out 100ms both; }
+  .cover-robot-shell::before { transition: opacity 400ms ease; }
+  .cover-robot-face:not([hidden]) { animation: cover-year-enter 240ms ease-out 135ms both; }
+  .cover-robot-face:not([hidden])::before { animation: cover-antenna-wake 260ms ease-out 170ms both; }
+  .cover-robot-face:not([hidden]) i { animation: cover-eye-wake 180ms ease-out 340ms both; }
+  .cover-robot-face:not([hidden]) i + i { animation-delay: 420ms; }
   .cover-years:not([hidden])::before { animation: slide-enter 420ms ease-out 220ms both; }
   .cover-years:not([hidden]) li {
     animation: cover-year-enter 310ms cubic-bezier(.2,.7,.2,1) 190ms backwards;
