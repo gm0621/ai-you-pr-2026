@@ -85,10 +85,12 @@ const revealSequences = {
   },
   'annual-gantt': {
     replay: replayAnnualTrack,
+    mainContinueTo: openAnnualProductDemo,
+    pauseAtEnd: true,
     steps: [
+      ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
       ['亮起 N-Ticket', '2 月啟動 N-Ticket，完成 35 項功能。12 月推進上線前優化、部署與測試'],
       ['亮起 ISO 27001', '4 月 22 日啟動，11 月 11 日取證，12 月持續維護 N-Ticket，辦理 ISO 文件簽核與留證'],
-      ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
       ['亮起 OKR／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練']
     ],
     done: '查看年度細節',
@@ -97,9 +99,9 @@ const revealSequences = {
   'annual-gantt-details': {
     replay: replayAnnualTrack,
     steps: [
+      ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
       ['亮起 N-Ticket', '2 月啟動，11 月隔離預演，12 月推進上線前優化、部署與測試'],
       ['亮起 ISO 27001', '11 月 11 日取證，12 月持續維護 N-Ticket，辦理 ISO 文件簽核與留證'],
-      ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
       ['亮起 OKR／開發品質', 'Coding Style 與 IDE 規範、Playwright 測試、AI 腳本測試、整合上線與測試及還原演練']
     ],
     done: '查看 11 月並行案例'
@@ -339,6 +341,7 @@ function updateReviewNavigation() {
 }
 
 function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
+  cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
   incidentGuideTravel?.cancel();
   openingSlide.removeAttribute('data-cover-gathering');
@@ -504,7 +507,7 @@ function replayAnnualTrack(slide, step) {
   const card = slide.querySelector(`.annual-track-results > button[data-reveal-step="${step}"]`);
   if (!card) return;
   const bars = slide.querySelectorAll(`tbody[data-reveal-step="${step}"] .gantt-bar`);
-  highlightAnnualElements([card, ...bars]);
+  return highlightAnnualElements([card, ...bars]);
 }
 
 function highlightAnnualElements(elements) {
@@ -517,6 +520,29 @@ function highlightAnnualElements(elements) {
       { boxShadow: 'inset 0 0 0 0 transparent' }
     ], { duration: 480, easing: 'ease-out' });
   });
+  return annualTrackHighlights;
+}
+
+async function openAnnualProductDemo() {
+  const source = slides[current];
+  if (source.hasAttribute('data-demo-transition')) return;
+  if (!reducedMotion.matches) {
+    source.setAttribute('data-demo-transition', '');
+    try {
+      const ticket = source.querySelector('.annual-track-results .track-ticket');
+      const [highlight] = replayAnnualTrack(source, Number(ticket.dataset.revealStep));
+      await highlight.finished;
+    } catch (error) {
+      if (error.name !== 'AbortError') throw error;
+      return;
+    } finally {
+      source.removeAttribute('data-demo-transition');
+    }
+  }
+  if (slides[current] === source && revealed === activeReveal.steps.length) {
+    const destination = slides.findIndex(slide => slide.id === 'nticket-product-demo');
+    await navigate(destination, true, 1);
+  }
 }
 
 function replaySceneMerge(slide, step) {
@@ -717,7 +743,8 @@ function move(direction, focusHeading = false) {
   }
   endStoryTransition();
   if (activeReveal) {
-    const { steps, nextSlide, continueTo } = activeReveal;
+    const { steps, nextSlide, continueTo, mainContinueTo = continueTo } = activeReveal;
+    const continuePlayback = reviewRoute === mainReview ? mainContinueTo : continueTo;
     const step = revealed + direction;
     if (step >= 0 && step <= steps.length) {
       if (nextSlide && step === steps.length) {
@@ -731,8 +758,8 @@ function move(direction, focusHeading = false) {
       navigate(slides.findIndex(slide => slide.id === nextSlide), true);
       return;
     }
-    if (continueTo && direction > 0) {
-      continueTo();
+    if (continuePlayback && direction > 0) {
+      continuePlayback();
       return;
     }
   }
