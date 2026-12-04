@@ -84,17 +84,12 @@ const revealSequences = {
     done: '進入年度轉場'
   },
   'annual-gantt': {
-    replay: replayAnnualOverview,
+    replay: replayAnnualTrack,
     steps: [
       ['亮起 N-Ticket', '2 月啟動 N-Ticket，完成 35 項功能。12 月推進上線前優化、部署與測試'],
       ['亮起 ISO 27001', '4 月 22 日啟動，11 月 11 日取證，12 月持續維護 N-Ticket，辦理 ISO 文件簽核與留證'],
       ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
-      ['亮起 OKR／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練'],
-      ['聚焦 11/9–11/13', '已聚焦 11 月 9 日至 13 日'],
-      ['亮起功能交付', '功能交付'],
-      ['亮起升級準備', '升級準備'],
-      ['亮起 ISO 稽核', 'ISO 稽核'],
-      ['標出 11/11 取證', '11 月 11 日取得 ISO 27001 證書']
+      ['亮起 OKR／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練']
     ],
     done: '查看年度細節',
     mainDone: '看產品實際畫面'
@@ -510,16 +505,6 @@ function replayAnnualTrack(slide, step) {
   if (!card) return;
   const bars = slide.querySelectorAll(`tbody[data-reveal-step="${step}"] .gantt-bar`);
   highlightAnnualElements([card, ...bars]);
-}
-
-function replayAnnualOverview(slide, step) {
-  const target = slide.querySelector(`.weekly-focus-table [data-reveal-step="${step}"]`);
-  if (!target) {
-    replayAnnualTrack(slide, step);
-    return;
-  }
-  const elements = target.matches('tr') ? [...target.querySelectorAll('th, td > span')] : [target];
-  highlightAnnualElements(elements);
 }
 
 function highlightAnnualElements(elements) {
