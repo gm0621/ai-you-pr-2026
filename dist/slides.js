@@ -60,14 +60,15 @@ const revealSequences = {
   'nticket-alert-handoff': {
     replay: replayIncidentStep,
     advanceWithFirstStep: true,
+    pauseAtEnd: true,
     sequenceLength: 7,
     steps: [
       ['誰來處理？', '誰接手？幾點前回應？要做什麼？'],
       ['N-Ticket 接住告警', '告警展開為 N-Ticket 工單，狀態為待接單'],
       ['值班工程師接手', '網管值班工程師已接單，工單移到處理中'],
-      ['驗收並結案', '09:26 服務恢復，09:30 主管驗收，原始告警可回查工單']
+      ['驗收並結案', '09:26 服務恢復，09:30 主管驗收。服務恢復了，但備援真的有用嗎？']
     ],
-    done: '查看控制效果'
+    done: '進入 ISO 控制檢視'
   },
   'nticket-iso-controls': {
     replay: replayIncidentStep,
@@ -787,7 +788,7 @@ window.addEventListener('keydown', event => {
     event.preventDefault();
     if (event.repeat && slides[current] === openingSlide && revealed === 0) return;
     if (event.repeat && openingSlide.hasAttribute('data-year-paused')) return;
-    if (event.repeat && activeReveal?.continueTo && revealed === activeReveal.steps.length) return;
+    if (event.repeat && (activeReveal?.continueTo || activeReveal?.pauseAtEnd) && revealed === activeReveal.steps.length) return;
     move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1, true);
   } else if (event.key === 'Home' || event.key === 'End') {
     event.preventDefault();
