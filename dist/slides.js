@@ -761,10 +761,11 @@ window.addEventListener('keydown', event => {
   if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[0-9]$/.test(event.key)) {
     const shortcut = slides[current].querySelector(`[data-reveal-key="${event.key}"]`);
     const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]:not([data-reveal-key])`);
-    const button = shortcut ?? (step?.closest('[hidden]') ? null : step);
-    if (button) {
+    const yearIsHidden = shortcut?.closest('.cover-years[hidden]');
+    const control = (yearIsHidden ? null : shortcut) ?? (step?.closest('[hidden]') ? null : step);
+    if (control) {
       event.preventDefault();
-      if (!event.repeat && !event.isComposing) button.click();
+      if (!event.repeat && !event.isComposing) control.click();
       return;
     }
   }
