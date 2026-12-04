@@ -397,6 +397,7 @@ button { font: inherit; cursor: pointer; }
   animation: opening-year-arrival 245ms ease-out 1040ms both;
 }
 #ai-opening[data-year-paused] .cover-brand { cursor: pointer; }
+#ai-opening[data-year-paused="2025"] .cover-robot { translate: calc(-1 * (var(--year-size) + var(--year-gap))) 0; }
 #ai-opening[data-year-paused="2027"] .cover-robot { translate: calc(var(--year-size) + var(--year-gap)) 0; }
 #ai-opening[data-year-paused="2026"] [data-year="2026"],
 #ai-opening[data-year-paused="2027"] [data-year="2027"] {
