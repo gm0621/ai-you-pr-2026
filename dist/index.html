@@ -8,7 +8,7 @@
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
   <link rel="stylesheet" href="slides.css?v=november-gantt-handoff">
-  <script src="slides.js?v=november-gantt-handoff" defer></script>
+  <script src="slides.js?v=workflow-verification-roles" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -874,24 +874,24 @@
         <div class="slide-content">
           <header class="slide-header">
             <p class="eyebrow">N-Ticket 2.86 · 隔離預演</p>
-            <h2 id="workflow-title" tabindex="-1">AI 協助準備，我負責驗證</h2>
+            <h2 id="workflow-title" tabindex="-1">AI 起草查核，我到環境實跑</h2>
           </header>
           <div class="key-cards visual-flow workflow-reveal">
             <article class="reveal-step">
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span>AI 協助</p>
-              <div class="reveal-detail" data-reveal-from="1" hidden><h3>起草盤點腳本</h3><p>相容性風險・驗收清單</p></div>
+              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span>AI 交出什麼</p>
+              <div class="reveal-detail" data-reveal-from="1" hidden><h3>唯讀盤點腳本</h3><p>把主機、資料庫與附件的檢查寫成指令，整理待驗風險。</p></div>
             </article>
             <article class="reveal-step">
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>我執行與驗證</p>
-              <div class="reveal-detail" data-reveal-from="2" hidden><h3>隔離還原</h3><p>設定範圍・核對輸出</p></div>
+              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>我實際做什麼</p>
+              <div class="reveal-detail" data-reveal-from="2" hidden><h3>執行盤點與還原</h3><p>選定 PostgreSQL 17，劃定隔離範圍。親自跑腳本、核對輸出，再還原備份。</p></div>
             </article>
             <article class="reveal-step reveal-result">
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></svg></span>驗證結果</p>
-              <div class="reveal-detail" data-reveal-from="3" hidden><h3><strong>171</strong> 項</h3><p>腳本測試通過</p></div>
+              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></svg></span>11/18–11/19 · 隔離預演</p>
+              <div class="reveal-detail" data-reveal-from="3" hidden><h3><strong>171</strong> 項腳本測試</h3><p>測試通過，備份已還原。驗收矩陣仍有 3 列待補驗。</p></div>
             </article>
           </div>
           <div class="reveal-controls">
-            <button type="button" class="reveal-next">揭曉 AI 的協助</button>
+            <button type="button" class="reveal-next">看 AI 交出的腳本</button>
             <span class="reveal-count" aria-hidden="true">0 / 3</span>
             <span class="reveal-status sr-only" role="status"></span>
           </div>
@@ -903,7 +903,7 @@
             </article>
             <article>
               <p class="stage-tag">AI 協助準備</p>
-              <h3>起草腳本與整理證據</h3>
+              <h3>把要查的項目寫成可執行指令</h3>
               <p>我用 AI 起草唯讀盤點腳本，整理主機資源、相容性風險、驗收項目與交接文件。</p>
             </article>
             <article>
@@ -914,11 +914,11 @@
           </div>
           <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 11/17–11/18 工作日誌</a></p></div></details></template>
         </div>
-        <template class="speaker-script"><p>自己做，要翻舊程式、列風險、寫查核指令和備測試資料。這次我定好唯讀範圍與驗收條件，請 AI 起草腳本、整理檢查項目。我選定資料庫版本，自己執行盤點、核對輸出，再到隔離環境做還原。</p></template>
+        <template class="speaker-script"><p>我先定下哪些資料可以讀。AI 把主機、資料庫和附件的檢查寫成唯讀腳本，再列出待驗風險。我選定 PostgreSQL 十七，把預演環境隔離，親自跑腳本、核對輸出，再把備份還原到隔離環境。下一頁看實際通過了哪些測試。</p></template>
         <template class="speaker-main">
           <p class="speaker-time">1:40–2:05</p>
-          <p>自己做，要翻舊程式、列風險、寫查核指令和備測試資料。這次我定好唯讀範圍與驗收條件，請 AI 起草腳本、整理檢查項目。我選定資料庫版本，自己執行盤點、核對輸出，再到隔離環境做還原。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　依序點亮 AI 起草、我執行、測試結果，再進還原結果。</p>
+          <p>我先定下哪些資料可以讀。AI 把主機、資料庫和附件的檢查寫成唯讀腳本，再列出待驗風險。我選定 PostgreSQL 十七，把預演環境隔離，親自跑腳本、核對輸出，再把備份還原到隔離環境。下一頁看實際通過了哪些測試。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　依序亮出 AI 交付的腳本、我實際執行的步驟，再亮出測試結果。</p>
         </template>
       </section>
 
