@@ -605,6 +605,28 @@ h3 { font-size: 1.22rem; }
   gap: 12px;
   margin-top: clamp(18px, 3.3vw, 39px);
 }
+/* Match the deck's paper layout and keep six work examples on one slide. */
+.ai-work-table {
+  width: 100%;
+  margin-block-start: clamp(14px, 2vw, 26px);
+  border-collapse: collapse;
+  font-size: clamp(.85rem, 1.45vw, 1.15rem);
+  line-height: 1.35;
+}
+.ai-work-table :is(th, td) {
+  padding: clamp(6px, 1.15vh, 13px) clamp(8px, 1.25vw, 18px);
+  text-align: start;
+  vertical-align: top;
+}
+.ai-work-table thead {
+  color: #fff;
+  background: #332064;
+}
+.ai-work-table tbody tr { border-bottom: 1px solid var(--line); }
+.ai-work-table tbody tr:nth-child(odd) { background: #f2eff9; }
+.ai-work-table tbody th { width: 21%; color: var(--purple); }
+.ai-work-table td:nth-child(2) { width: 41%; }
+
 .key-cards-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .key-cards-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .key-cards article {
