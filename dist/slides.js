@@ -94,15 +94,6 @@ const revealSequences = {
       ['亮起 OKR／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練']
     ]
   },
-  'annual-gantt-details': {
-    replay: replayAnnualTrack,
-    steps: [
-      ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
-      ['亮起 N-Ticket', '2 月啟動，11 月隔離預演，12 月推進上線前優化、部署與測試'],
-      ['亮起 ISO 27001', '11 月 11 日取證，12 月持續維護 N-Ticket，辦理 ISO 文件簽核與留證'],
-      ['亮起 OKR／開發品質', 'Coding Style 與 IDE 規範、Playwright 測試、AI 腳本測試、整合上線與測試及還原演練']
-    ]
-  },
   'nticket-product-demo': {
     render: renderProductOverview,
     replay: replayProductOverview,
@@ -345,6 +336,7 @@ function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
   openingSlide.removeAttribute('data-cover-gathering');
   if (!openingOrigin) resetOpeningRobot();
   if (speakerDialog.open) speakerDialog.close();
+  if (location.hash === '#annual-gantt-details') history.replaceState(history.state, '', '#annual-gantt');
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
   if (!reviewRoute.includes(current)) reviewRoute = fullReview;
@@ -905,6 +897,4 @@ window.addEventListener('keydown', event => {
   documentRoot.classList.remove('presentation-fullscreen');
   updateFullscreenButton();
 });
-const annualOverview = document.querySelector('#annual-gantt .annual-overview');
-document.querySelector('.annual-detail-chart').append(annualOverview.cloneNode(true));
 showSlide();
