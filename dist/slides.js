@@ -160,6 +160,7 @@ let yearCircleAnimations = [];
 let openingRobotTravel;
 let chapterJourneySource;
 let incidentGuideTravel;
+let incidentTicketTravel;
 let annualHandoffTravel;
 let annualHandoffSource;
 let annualTrackHighlights = [];
@@ -316,11 +317,11 @@ function nextSlideLabel() {
   return journey ? `前往 ${journey.to}` : '下一頁';
 }
 
-function renderReveal() {
+function renderReveal(incidentOrigin) {
   cancelAnnualTrackHighlights();
   const { steps, done, mainDone = done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
   const slide = slides[current];
-  render(slide, revealed);
+  render(slide, revealed, incidentOrigin);
   slide.querySelector('.reveal-count').textContent = `${revealed + stepOffset} / ${sequenceLength}`;
   slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? (reviewRoute === mainReview ? mainDone : done);
   next.textContent = revealed < steps.length ? '下一步' : nextSlideLabel();
@@ -343,6 +344,8 @@ function updateReviewNavigation() {
 }
 
 function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
+  incidentTicketTravel?.cancel();
+  incidentGuideTravel?.cancel();
   openingSlide.removeAttribute('data-cover-gathering');
   if (!openingOrigin) resetOpeningRobot();
   if (speakerDialog.open) speakerDialog.close();
@@ -407,6 +410,8 @@ async function navigate(index, focusHeading = false, startingStep = 0) {
   if (openingSlide.hasAttribute('data-year-return')) resetOpeningRobot();
   const from = slides[current];
   const playCoverTransition = from.id === 'cover' && destination === openingSlide && !reducedMotion.matches;
+  const incidentOrigin = from.id === 'nticket-alert-handoff' && destination.id === 'nticket-iso-controls'
+    && startingStep === 1 && !reducedMotion.matches ? getIncidentTransferOrigin(from) : undefined;
   let openingOrigin;
   if (from === openingSlide && destination.id === 'past-2025' && revealed >= 2 && !reducedMotion.matches) {
     if (!await moveRobotTo2025()) return;
@@ -414,7 +419,8 @@ async function navigate(index, focusHeading = false, startingStep = 0) {
     openingOrigin = getOpeningYearOrigin(openingSlide.querySelector('.cover-years [data-year="2025"]'));
   }
   history.pushState(null, '', '#' + destination.id);
-  showSlide(focusHeading, startingStep, openingOrigin);
+  showSlide(focusHeading, incidentOrigin ? 0 : startingStep, openingOrigin);
+  if (incidentOrigin) setRevealStep(startingStep, activeReveal.steps[0][1], incidentOrigin);
   if (playCoverTransition) openingSlide.setAttribute('data-cover-gathering', '');
   if (previous.disabled && document.activeElement === previous) next.focus();
   if (next.disabled && document.activeElement === next) previous.focus();
@@ -470,9 +476,9 @@ function expandPausedYear() {
   showSlide(true, 0, openingOrigin);
 }
 
-function setRevealStep(step, status) {
+function setRevealStep(step, status, incidentOrigin) {
   revealed = step;
-  renderReveal();
+  renderReveal(incidentOrigin);
   slides[current].querySelector('.reveal-status').textContent = status;
 }
 
@@ -539,7 +545,7 @@ function replaySceneMerge(slide, step) {
 }
 
 function replayIncidentStep(slide, step) {
-  if (activeReveal.render && step >= 2) {
+  if (activeReveal.render && step > 0) {
     activeReveal.render(slide, step);
     return;
   }
@@ -552,10 +558,11 @@ function replayIncidentStep(slide, step) {
 }
 
 function incidentPointerPosition(pointer, target, shift = 0) {
-  const bounds = target.getBoundingClientRect();
+  const element = target instanceof Element ? target : null;
+  const bounds = element?.getBoundingClientRect() ?? target;
   const panel = pointer.parentElement;
   const panelBounds = panel.getBoundingClientRect();
-  const dock = target.matches('.incident-risk-dock, .incident-ticket-dock');
+  const dock = !element || element.matches('.incident-risk-dock, .incident-ticket-dock, .incident-risk-ticket-dock');
   const scale = dock ? 1.35 : 1;
   const right = dock ? bounds.left + (bounds.width + pointer.lastElementChild.offsetWidth * scale) / 2 : bounds.right - 6;
   const x = right - panelBounds.left - panel.clientLeft - pointer.offsetWidth - shift;
@@ -568,7 +575,37 @@ function incidentGuideTarget(slide, step) {
   return slide.querySelector(targets[step - 1]);
 }
 
-function renderIncidentEvidence(slide, step) {
+function getIncidentTransferOrigin(slide) {
+  return {
+    card: slide.querySelector('.incident-card').getBoundingClientRect(),
+    robot: slide.querySelector('.incident-bridge-guide img, .incident-ticket-dock').getBoundingClientRect()
+  };
+}
+
+function animateIncidentTransfer(slide, pointer, origin, destination) {
+  const ticket = slide.querySelector('.incident-risk-ticket');
+  const dock = slide.querySelector('.incident-risk-ticket-dock');
+  const card = ticket.getBoundingClientRect();
+  const parked = incidentPointerPosition(pointer, dock);
+  const x = origin.card.left + (origin.card.width - card.width) / 2 - card.left;
+  const y = origin.card.top + (origin.card.height - card.height) / 2 - card.top;
+  const easing = 'cubic-bezier(.24,.75,.3,1)';
+  const duration = 1480;
+  const landing = .31;
+  incidentTicketTravel = ticket.animate([
+    { transform: `translate(${x}px, ${y}px)` },
+    { transform: 'translate(0, 0)' }
+  ], { duration: duration * landing, easing });
+  return pointer.animate([
+    { transform: incidentPointerPosition(pointer, origin.robot), easing },
+    { offset: landing, transform: parked },
+    { offset: .66, transform: parked, easing: 'ease-in-out' },
+    { transform: destination }
+  ], { duration });
+}
+
+function renderIncidentEvidence(slide, step, incidentOrigin) {
+  incidentTicketTravel?.cancel();
   incidentGuideTravel?.cancel();
   const pointer = slide.querySelector('.incident-proof-pointer');
   const target = step > 0 ? incidentGuideTarget(slide, step) : null;
@@ -579,17 +616,18 @@ function renderIncidentEvidence(slide, step) {
 
   const animate = !reducedMotion.matches;
   let origin;
-  if (animate && step > 1) {
+  if (animate && !incidentOrigin) {
     slide.classList.add('incident-rewind');
     renderRevealItems(slide, step - 1);
-    origin = incidentPointerPosition(pointer, incidentGuideTarget(slide, step - 1));
-    pointer.style.transform = origin;
+    if (step === 1) {
+      incidentOrigin = getIncidentTransferOrigin(slide);
+    } else {
+      origin = incidentPointerPosition(pointer, incidentGuideTarget(slide, step - 1));
+      pointer.style.transform = origin;
+    }
     slide.classList.remove('incident-rewind');
   }
   renderRevealItems(slide, step);
-  if (animate && step === 1) {
-    origin = incidentPointerPosition(pointer, slide.querySelector('.incident-ticket-dock'));
-  }
   let shift = 0;
   if (step === 3) {
     const verdict = slide.querySelector('.incident-proof-verdict');
@@ -598,9 +636,10 @@ function renderIncidentEvidence(slide, step) {
   }
   const destination = incidentPointerPosition(pointer, target, shift);
   pointer.style.transform = destination;
-  if (origin) {
+  if (incidentOrigin) {
+    incidentGuideTravel = animateIncidentTransfer(slide, pointer, incidentOrigin, destination);
+  } else if (origin) {
     const frames = [{ transform: origin }];
-    if (step === 1) frames.push({ offset: .44, transform: origin });
     if (step === 3) {
       const assignment = incidentPointerPosition(pointer, slide.querySelector('.incident-improvement-owner h4'), shift);
       frames.push(
@@ -610,8 +649,9 @@ function renderIncidentEvidence(slide, step) {
       );
     }
     frames.push({ transform: destination });
-    const durations = [1480, 650, 1460];
-    incidentGuideTravel = pointer.animate(frames, { duration: durations[step - 1], easing: 'ease-in-out' });
+    incidentGuideTravel = pointer.animate(frames, { duration: step === 3 ? 1460 : 650, easing: 'ease-in-out' });
+  }
+  if (incidentOrigin || origin) {
     incidentGuideTravel.onfinish = () => {
       if (!slide.hidden && revealed === step) {
         pointer.style.transform = incidentPointerPosition(pointer, target);
