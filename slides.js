@@ -1,4 +1,6 @@
 const slides = [...document.querySelectorAll('.slide')];
+const fullReview = slides.map((_, index) => index);
+const mainReview = fullReview.filter(index => slides[index].querySelector('.speaker-main'));
 const chapterLinks = [...document.querySelectorAll('.chapters a')];
 const chapterStarts = chapterLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
 const storyLinks = [...document.querySelectorAll('.storyline a')];
@@ -16,6 +18,7 @@ const transitionLabel = document.querySelector('#transition-label');
 const transitionSummary = document.querySelector('#transition-summary');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const slidePicker = document.querySelector('#slide-picker');
+const reviewMode = document.querySelector('#review-mode');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
 const progress = document.querySelector('#progress');
@@ -73,7 +76,8 @@ const revealSequences = {
       ['亮起 ISO 稽核', 'ISO 稽核'],
       ['標出 11/11 取證', '11 月 11 日取得 ISO 27001 證書']
     ],
-    done: '查看年度細節'
+    done: '查看年度細節',
+    mainDone: '看產品實際畫面'
   },
   'annual-gantt-details': {
     replay: replayAnnualTrack,
@@ -92,7 +96,8 @@ const revealSequences = {
       ['顯示簽核', '顯示部門主管與執行幹事的待簽項目'],
       ['顯示留證', '顯示執行紀錄的來源與版本欄位']
     ],
-    done: '查看場景機制'
+    done: '查看場景機制',
+    mainDone: '進入 AI 隔離預演'
   },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
@@ -123,10 +128,11 @@ const revealSequences = {
       ['整合進 N-Ticket', '文件、簽核和執行證據已整合進 N-Ticket'],
       ['展開 2027 Q1 首發時程', '1 月底交候選版，2 月下旬完成驗收，3 月預留修正與補驗']
     ],
-    done: '查看首發範圍'
+    done: '查看首發計畫'
   }
 };
 let current = 0;
+let reviewRoute = mainReview;
 let revealed = 0;
 let activeReveal;
 let storyAnimation;
@@ -190,14 +196,28 @@ function renderRevealItems(slide, position) {
 
 function renderReveal() {
   cancelAnnualTrackHighlights();
-  const { steps, done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
+  const { steps, done, mainDone = done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
   const slide = slides[current];
   render(slide, revealed);
   slide.querySelector('.reveal-count').textContent = `${revealed + stepOffset} / ${sequenceLength}`;
-  slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? done;
+  slide.querySelector('.reveal-next').textContent = steps[revealed]?.[0] ?? (reviewRoute === mainReview ? mainDone : done);
   next.textContent = revealed < steps.length ? '下一步' : '下一頁';
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
   previous.disabled = current === 0 && revealed === 0;
+}
+
+function updateReviewNavigation() {
+  const inMainReview = reviewRoute === mainReview;
+  reviewMode.textContent = inMainReview ? '5 分鐘主講' : '完整簡報';
+  reviewMode.setAttribute('aria-pressed', String(inMainReview));
+  reviewMode.title = inMainReview ? '切換到完整簡報' : '切換到 5 分鐘主講';
+  for (const group of slidePicker.querySelectorAll('optgroup')) {
+    for (const option of group.children) {
+      const index = slides.findIndex(slide => slide.id === option.value);
+      option.hidden = !reviewRoute.includes(index);
+    }
+    group.hidden = [...group.children].every(option => option.hidden);
+  }
 }
 
 function showSlide(focusHeading = false, startingStep = 0) {
@@ -206,6 +226,8 @@ function showSlide(focusHeading = false, startingStep = 0) {
   if (speakerDialog.open) speakerDialog.close();
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
+  if (!reviewRoute.includes(current)) reviewRoute = fullReview;
+  updateReviewNavigation();
   slides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== current;
     slide.toggleAttribute('data-active', slideIndex === current);
@@ -218,9 +240,15 @@ function showSlide(focusHeading = false, startingStep = 0) {
     else link.removeAttribute('aria-current');
   });
   const chapterStart = chapter === 0 ? 0 : chapterStarts[chapter];
-  const chapterTotal = (chapterStarts[chapter + 1] ?? slides.length) - chapterStart;
-  const chapterPage = current - chapterStart + 1;
+  const chapterEnd = chapterStarts[chapter + 1] ?? slides.length;
+  const chapterPages = reviewRoute.filter(index => index >= chapterStart && index < chapterEnd);
+  const chapterTotal = chapterPages.length;
+  const chapterPage = chapterPages.indexOf(current) + 1;
   chapterLinks.forEach((link, linkIndex) => {
+    const chapterTarget = reviewRoute.find(index => index >= chapterStarts[linkIndex]
+      && index < (chapterStarts[linkIndex + 1] ?? slides.length));
+    link.parentElement.hidden = chapterTarget === undefined;
+    if (chapterTarget !== undefined) link.hash = slides[chapterTarget].id;
     if (linkIndex === chapter) {
       link.setAttribute('aria-current', 'location');
       link.style.setProperty('--chapter-progress', `${chapterPage / chapterTotal * 100}%`);
@@ -229,8 +257,9 @@ function showSlide(focusHeading = false, startingStep = 0) {
     }
   });
   slidePicker.value = slides[current].id;
-  previous.disabled = current === 0;
-  next.disabled = current === slides.length - 1;
+  const page = reviewRoute.indexOf(current);
+  previous.disabled = page === 0;
+  next.disabled = page === reviewRoute.length - 1;
   revealed = startingStep;
   activeReveal = revealSequences[slides[current].id];
   if (activeReveal) {
@@ -240,8 +269,8 @@ function showSlide(focusHeading = false, startingStep = 0) {
     previous.textContent = '上一頁';
     next.textContent = '下一頁';
   }
-  progress.textContent = (current + 1) + ' / ' + slides.length;
-  progress.setAttribute('aria-label', `${chapterLinks[chapter].textContent}，本章第 ${chapterPage} 頁，共 ${chapterTotal} 頁。全簡報第 ${current + 1} 頁，共 ${slides.length} 頁。`);
+  progress.textContent = (page + 1) + ' / ' + reviewRoute.length;
+  progress.setAttribute('aria-label', `${chapterLinks[chapter].textContent}，本章第 ${chapterPage} 頁，共 ${chapterTotal} 頁。${reviewMode.textContent}第 ${page + 1} 頁，共 ${reviewRoute.length} 頁。`);
   chapterProgress.textContent = `本章 ${chapterPage} / ${chapterTotal}`;
   if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
 }
@@ -499,8 +528,18 @@ function move(direction, focusHeading = false) {
     }
   }
   const startingStep = direction > 0 && activeReveal?.advanceWithFirstStep ? 1 : 0;
-  navigate(current + direction, focusHeading, startingStep);
+  navigate(reviewRoute[reviewRoute.indexOf(current) + direction] ?? -1, focusHeading, startingStep);
 }
+
+reviewMode.hidden = false;
+reviewMode.addEventListener('click', () => {
+  reviewRoute = reviewRoute === mainReview ? fullReview : mainReview;
+  if (reviewRoute.includes(current)) {
+    showSlide(false, revealed);
+  } else {
+    navigate(reviewRoute.findLast(index => index < current), true);
+  }
+});
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
@@ -556,7 +595,7 @@ window.addEventListener('keydown', event => {
     move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1, true);
   } else if (event.key === 'Home' || event.key === 'End') {
     event.preventDefault();
-    navigate(event.key === 'Home' ? 0 : slides.length - 1, true);
+    navigate(event.key === 'Home' ? reviewRoute[0] : reviewRoute.at(-1), true);
   }
 });
 
@@ -566,9 +605,9 @@ speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
   if (annualHandoff.hidden) endStoryTransition();
   const slide = slides[current];
-  const script = slide.querySelector('.speaker-script');
+  const script = slide.querySelector(reviewRoute === mainReview ? '.speaker-main' : '.speaker-script');
   const reference = slide.querySelector('.speaker-reference');
-  speakerSlideTitle.textContent = `${current + 1} / ${slides.length} · ${slide.querySelector('h1, h2').innerText}`;
+  speakerSlideTitle.textContent = `${progress.textContent} · ${slide.querySelector('h1, h2').innerText}`;
   speakerContent.replaceChildren(script.content.cloneNode(true));
   if (reference) speakerContent.append(reference.content.cloneNode(true));
   speakerDialog.showModal();
