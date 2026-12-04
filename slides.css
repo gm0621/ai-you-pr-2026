@@ -633,6 +633,10 @@ h3 { font-size: 1.22rem; }
   line-height: 1.1;
 }
 .effort-table tbody :is(th, td) { vertical-align: middle; }
+.feature-effort-table tbody th { width: 18%; }
+.feature-effort-table td:nth-child(2) { width: 39%; }
+.feature-effort-table td strong { color: #332064; font-variant-numeric: tabular-nums; }
+
 .module-audit-table {
   margin-block-start: 14px;
   font-size: clamp(.81rem, 1.3vw, 1.03rem);

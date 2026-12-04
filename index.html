@@ -1022,10 +1022,39 @@
           </div></details></template>
         </div>
         <template class="speaker-script"><p>場景拆開看，首頁和工作台可獨立歸屬八小時五十六分。另有四小時零六分橫跨兩個場景模組，平台基礎沒有單獨計時。人工估算涵蓋整個模組，目前還不能算子功能省了多少。</p></template>
+      </section>
+
+      <section class="slide paper visual-slide" id="nticket-feature-comparison" aria-labelledby="nticket-feature-comparison-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">同範圍對照 · 純人工為事後估算</p>
+            <h2 id="nticket-feature-comparison-title" tabindex="-1">P44 與 P72 的人工工時估算</h2>
+          </header>
+          <table class="ai-work-table feature-effort-table">
+            <thead><tr><th scope="col">工作階段</th><th scope="col">P44 · 場景 → 分類 → 工單</th><th scope="col">P72 · 分類設定工作台</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">實作</th><td>75–135 分｜場景／分類入口與權限</td><td>150–270 分｜摘要、導覽與樣板載入</td></tr>
+              <tr><th scope="row">測試</th><td>30–60 分｜聚焦回歸與語法檢查</td><td>45–90 分｜工作台與樣板行為的聚焦檢查</td></tr>
+              <tr><th scope="row">技術驗收</th><td>15–30 分｜備份、部署、雜湊與入口</td><td>15–30 分｜備份、部署、雜湊與回應</td></tr>
+              <tr><th scope="row">純人工估算</th><td><strong>2 小時–3 小時 45 分</strong></td><td><strong>3 小時 30 分–6 小時 30 分</strong></td></tr>
+              <tr><th scope="row">協作日誌時窗</th><td>13 分｜查核何時完成未記錄</td><td><strong>2 小時 55 分</strong>｜涵蓋實作、聚焦測試及技術驗收</td></tr>
+              <tr><th scope="row">推估省時</th><td>時窗範圍未對齊</td><td><strong>35 分–3 小時 35 分</strong>（約 <strong>17–55%</strong>）</td></tr>
+            </tbody>
+          </table>
+          <p class="slide-takeaway">兩項都以 6.69 的技術驗收為界，登入後瀏覽器驗收另計。</p>
+          <template class="speaker-reference"><details class="slide-notes"><summary>步驟、估算假設與證據</summary><div class="slide-notes-body">
+            <p><strong>估算假設</strong>　由一位熟悉既有 N-Ticket 的工程師，在相同程式基線、可部署環境和既有元件上進行。低值為改動順利、高值含一輪小幅修正與複驗。未將日誌時窗拆成各階段分鐘數。兩案均不含 DB migration、完整回歸套件或登入後瀏覽器驗收。</p>
+            <p><strong>P44｜8/31 14:47–15:00（13 分）</strong>　從 P35–P43 後的基線出發，沿用既有工單列表路徑。工單管理先按權限列場景，再列分類；管理者設定保持原入口。日誌在該段記載實作，改版紀錄的部署備份時間為 14:57:49，落在區間內。改版紀錄另證實 RED／GREEN、聚焦回歸、語法檢查、部署標記、雜湊及登入頁連通，未標出各驗證的結束時間。僅靠 13 分的日誌區間，無法確認涵蓋完整技術驗收。</p>
+            <p><strong>P44 純人工推估</strong>　實作 75–135 分（定位與沿用既有入口 15–30；場景、分類及狀態 45–75；權限與舊路徑核對 15–30）。測試 30–60 分（聚焦回歸和語法）。技術驗收 15–30 分（備份、部署、標記、雜湊與入口）。</p>
+            <p><strong>P72｜9/2 11:10–14:05（175 分）</strong>　從 P68–P71 已有的入口／樣板定位出發，新增工作台摘要和五項導覽，沿用既有 API／欄位／Layout 元件。改版紀錄列出既有樣板、無樣板、首張樣板建立後的狀態，以及通過的聚焦驗證；日誌同段記載 6.69 部署與權限、雜湊、HTTP 核對，備份時間 14:03:44。P73 起的 Sticky Tabs 與欄位庫改動屬後續時窗。</p>
+            <p><strong>P72 純人工推估</strong>　實作 150–270 分（入口與摘要 30–60；五項導覽與舊元件接線 60–105；樣板狀態與非同步載入 60–105）。測試 45–90 分（工作台與樣板行為的聚焦檢查）。技術驗收 15–30 分（備份、部署、雜湊、權限與 HTTP）。以同範圍的人工估算 210–390 分，減日誌時窗 175 分，得 35–215 分；除以各端的人工估算，約 17–55%。這是估算差額，日誌時窗包含 AI 協作期間的人工操作與程序等待。</p>
+            <p class="source"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">8/31 工作日誌</a> · <a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">9/2 工作日誌</a> · P44、P72 改版／部署與驗證紀錄</p>
+          </div></details></template>
+        </div>
+        <template class="speaker-script"><p>P四十四有十三分鐘日誌，但驗收何時完成沒有紀錄。P七十二從實作、測試到部署查核，記了兩小時五十五分。對照純人工估算，推估少三十五分鐘到三小時三十五分。</p></template>
         <template class="speaker-main">
           <p class="speaker-time">3:19–3:39</p>
-          <p>場景拆開看，首頁和工作台可獨立歸屬八小時五十六分。另有四小時零六分橫跨兩個場景模組，平台基礎沒有單獨計時。人工估算涵蓋整個模組，目前還不能算子功能省了多少。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　先指出兩個場景模組，再對照可單獨歸屬的時段和共用時段。</p>
+          <p>P四十四有十三分鐘日誌，但驗收何時完成沒有紀錄。P七十二從實作、測試到部署查核，記了兩小時五十五分。對照純人工估算，推估少三十五分鐘到三小時三十五分。</p>
         </template>
       </section>
 
@@ -1640,6 +1669,7 @@
             <option value="nticket-preflight-impact">N-Ticket 預檢與取捨</option>
             <option value="ai-delivery-time">AI 處理時間與交付</option>
             <option value="impact">N-Ticket 與場景功能工時</option>
+            <option value="nticket-feature-comparison">P44 與 P72 同範圍估算</option>
             <option value="nticket-module-audit">39 段開發工時歸屬</option>
             <option value="ai-first-half">AI 案例｜電子簽章</option>
             <option value="ai-image">AI 案例｜圖片預覽</option>
