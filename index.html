@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=november-gantt-handoff">
-  <script src="slides.js?v=march-test-okr" defer></script>
+  <link rel="stylesheet" href="slides.css?v=okr-three-steps">
+  <script src="slides.js?v=okr-three-steps" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1129,7 +1129,56 @@
             <p class="eyebrow">2026 · 開發品質 OKR</p>
             <h2 id="okr-title" tabindex="-1">把程式碼品質檢查接到提交前</h2>
           </header>
-          <div class="key-cards visual-flow"><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg></span>我的交付 · KR 2.2</p><h3>PHP 提交前自動排版</h3><p>pre-commit ＋ PHP CS Fixer</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span>小組產出 · O1／O2</p><h3>共用開發規範</h3><p>格式化、命名與安裝指南</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></span>目標值 · 待實測</p><h3>審查時間 −20%</h3><p>格式退件重工 −30%</p></article></div>
+          <div class="okr-playback">
+            <ol class="reveal-step-list" aria-label="OKR 介紹進度">
+              <li><button type="button" class="reveal-step-button" data-reveal-step="1" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>共用規範</button></li>
+              <li><button type="button" class="reveal-step-button" data-reveal-step="2" aria-keyshortcuts="2"><kbd aria-hidden="true">2</kbd>PHP 排版</button></li>
+              <li><button type="button" class="reveal-step-button" data-reveal-step="3" aria-keyshortcuts="3"><kbd aria-hidden="true">3</kbd>成效目標</button></li>
+            </ol>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">亮起共用規範</button>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
+          </div>
+          <div class="okr-stage">
+            <div class="okr-standards key-cards visual-flow reveal-detail" data-reveal-from="1" data-reveal-until="2" hidden>
+              <article><h3>格式化規則</h3><p>PHP、JavaScript 等語言的排版設定</p></article>
+              <article><h3>命名規範</h3><p>讓變數、函式與類別名稱一致</p></article>
+              <article><h3>安裝指南</h3><p>共用 IDE 設定與 pre-commit 操作</p></article>
+            </div>
+            <div class="okr-demo reveal-detail" data-reveal-from="2" data-reveal-until="3" hidden>
+              <p class="okr-panel-label"><strong>我的本機示範</strong> <span>pre-commit ＋ PHP CS Fixer</span></p>
+              <div class="okr-code-compare">
+                <figure>
+                  <figcaption>提交前</figcaption>
+                  <pre><code>function total($price,$quantity){return $price*$quantity;}</code></pre>
+                </figure>
+                <span class="okr-code-arrow" aria-hidden="true">→</span>
+                <figure class="okr-code-after">
+                  <figcaption>自動排版後</figcaption>
+                  <pre><code>function total($price, $quantity)
+{
+    return $price * $quantity;
+}</code></pre>
+                </figure>
+              </div>
+              <div class="okr-ci">
+                <p class="okr-panel-label"><strong>GitLab MR 檢查</strong> <span>N-Cloud／N-Ticket</span></p>
+                <ul>
+                  <li><strong>排版與 Lint</strong><span>Laravel Pint・ESLint<br>clang-format・Perl 檢查</span></li>
+                  <li><strong>相容性與測試</strong><span>多版本 PHP・PHPStan<br>N-Ticket PHP／JavaScript 測試</span></li>
+                  <li><strong>API 契約</strong><span>N-Cloud OpenAPI 檢查</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="okr-goals reveal-detail" data-reveal-from="3" hidden>
+              <p class="okr-panel-label"><strong>成效目標</strong> <span>待實測</span></p>
+              <div class="okr-goal-grid">
+                <article><strong>−20%</strong><h3>程式碼審查時間</h3></article>
+                <article><strong>−30%</strong><h3>格式問題造成的退件重工</h3></article>
+              </div>
+            </div>
+          </div>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="executive-points">
             <article>
               <p class="stage-tag">個人交付 · KR 2.2</p>
@@ -1140,21 +1189,32 @@
             <article>
               <p class="stage-tag">小組產出 · O1、O2</p>
               <h3>整理格式化、命名與安裝指南</h3>
-              <p>Notion 已將 PHP／JavaScript 格式化及 PHP 命名規範標為完工，並留有 pre-commit 安裝與示範。共用開發設定採用率、核心專案導入、攔截成功率及 CI 阻擋率待確認。</p>
+              <p>Notion 已將 PHP／JavaScript 格式化及 PHP 命名規範標為完工，並留有 pre-commit 安裝與示範。N-Cloud／N-Ticket 原始碼儲存庫已有 pre-commit 設定。個人 hook 安裝率、全團隊採用率與提交前攔截成功率待確認。</p>
               <p class="source"><a href="https://app.notion.com/p/3309dd732cdf80788533df0105a392e2">格式化規範</a> · <a href="https://app.notion.com/p/3359dd732cdf802880cad9a58e4dbded">命名規範</a> · <a href="https://app.notion.com/p/3679dd732cdf80fea0e1f5b580b2afd1">安裝指南</a></p>
+            </article>
+            <article>
+              <p class="stage-tag">GitLab · N-Cloud／N-Ticket</p>
+              <h3>合併請求有排版、測試與契約檢查</h3>
+              <p>核對 12/4 的 develop。符合目標分支與檔案變更條件的 MR 會跑 check-coding-style。PHP 用 Laravel Pint，JavaScript 用 ESLint，C/C++ 用 clang-format，Perl 用 perltidy／Perl::Critic。排版後若讓 CI 工作區產生差異，該工作會失敗，開發者須在本機修正後再提交。</p>
+              <p>另配置多版本 PHP 的語法與連結檢查、PHPStan、N-Ticket PHP／JavaScript 測試及 N-Cloud OpenAPI 契約檢查。各次流水線結果、合併阻擋設定與成效比率待查。</p>
             </article>
             <article>
               <p class="stage-tag">成效與分享 · KR 3.1–3.3</p>
               <h3>審查、重工及分享待核對</h3>
-              <p>審查時間縮短 20%、退件重工減少 30% 是目標值，實測待確認。7/16 Coffee Time 已完成資安意識分享，是否包含 KR 3.3 指定的 AI 重構或測試示範待確認。</p>
+              <p>第一項從開發完成量到程式碼審查通過，目標縮短 20%。第二項看格式問題造成的退件重工，目標減少 30%。兩項皆待實測。7/16 Coffee Time 已完成資安意識分享，是否包含 KR 3.3 指定的 AI 重構或測試示範待確認。</p>
               <p class="source"><a href="https://app.notion.com/p/3309dd732cdf80af8367ebb721d599f8">小組 OKR 原文</a> · <a href="https://app.notion.com/p/39f9dd732cdf8174a2e7c5a2b3a1a81e">7/16 工作日誌</a></p>
             </article>
           </div></div></details></template>
         </div>
-        <template class="speaker-script"><p>我在 KR 2.2 的具體交付是 pre-commit 加上 PHP CS Fixer 的本機示範。小組另整理格式化、命名和安裝指南。審查縮短 20% 和重工減少 30% 是目標值，目前仍待實測。7/16 的資安分享是否符合 KR 3.3，也待確認。</p></template>
+        <template class="speaker-script">
+          <p><strong>第一下・共用規範</strong>　我們先把排版、命名和工具安裝整理成共用指南，讓同事有一致的設定可以開始。</p>
+          <p><strong>第二下・PHP 自動排版</strong>　我把 PHP CS Fixer 接進本機 pre-commit。用一段計算金額的小函式示範。工具把逗號、運算子、縮排和大括號整理好，計算結果相同。GitLab 的 MR 另用 Laravel Pint 等工具檢查差異，並依條件執行 PHP 相容性、N-Ticket 測試與 N-Cloud OpenAPI 契約檢查。</p>
+          <p><strong>第三下・成效目標</strong>　我們要看審查時間能否縮短 20%，以及格式問題造成的退件重工能否減少 30%。兩項都還待實測。</p>
+        </template>
         <template class="speaker-main">
-          <p class="speaker-time">3:31–3:47</p>
-          <p>在開發品質 OKR，我把 PHP 排版接進提交前檢查，做成可重跑的本機示範。小組也整理了格式化、命名與安裝指南。審查時間和格式退件重工的改善幅度，還待實測。</p>
+          <p class="speaker-time">3:31–3:56</p>
+          <p>小組先整理共用規範。我用 pre-commit 示範 PHP 提交前自動排版，同一段程式一下就能看出差異。GitLab 的 MR 也有排版、相容性、測試和 API 契約檢查。審查縮短兩成、格式重工減少三成，都是待實測的目標。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　第一下亮規範，第二下等右側程式碼排版完成，再點一下顯示兩項目標。</p>
         </template>
       </section>
 
@@ -1237,7 +1297,7 @@
           <p><strong>轉場</strong>　點「前往 2027」。等機器人停在亮起的 2027 下方，再點一下或按右方向鍵進入首發計畫。</p>
         </template>
         <template class="speaker-main">
-          <p class="speaker-time">3:47–4:04</p>
+          <p class="speaker-time">3:56–4:13</p>
           <p>回到去年的兩個目標，N-Ticket 已交付功能，公司也完成 ISO 取證。我和顧問把導入經驗整理成產品方案，接下來要帶給客戶。</p>
           <p class="speaker-cue"><strong>播放提示</strong>　依序亮出 N-Ticket、ISO 取證與產品方案，再前往 2027。</p>
           <p class="speaker-cue"><strong>轉場</strong>　點「前往 2027」。年份圈亮起後，再點一下或按右方向鍵進入首發計畫。</p>
@@ -1294,7 +1354,7 @@
           <p><strong>第二下・展開 2027 Q1</strong>　規格、測試映像、人力與 Alan 待確認事項如期定案，目標是 1 月底交候選版、2 月下旬完成開賣驗收。若關鍵項目延後，3 月預留修正、回歸測試與補驗。驗收通過後再首發。</p>
         </template>
         <template class="speaker-main">
-          <p class="speaker-time">4:04–4:15</p>
+          <p class="speaker-time">4:13–4:24</p>
           <p>獨立版會把文件、簽核和留證放進同一套產品，讓企業在日常工作中留下稽核證據。</p>
           <p class="speaker-cue"><strong>播放提示</strong>　先點整合，下一步到首發時程。</p>
         </template>
@@ -1348,7 +1408,7 @@
         </div>
         <template class="speaker-script"><p>首發目標是 2027 年第一季。以一位專責工程師和測試支援估算，1 月底交候選版，2 月下旬完成開賣驗收。如果關鍵決策或驗收延後，三月預留修正、回歸測試與補驗。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">4:15–4:26</p>
+          <p class="speaker-time">4:24–4:35</p>
           <p>首發目標是明年第一季。資源到位後，一月底交候選版、二月下旬驗收，三月預留回歸測試與補驗。</p>
         </template>
       </section>
@@ -1433,7 +1493,7 @@
         </div>
         <template class="speaker-script"><p>我想補上今年最缺的比較基準。第一季開始記錄準備、審查、修正和驗收的人工時間，第二季用同一套驗收條件，比較同類任務有無 AI 的工時、一次通過情況與返工。上半年整理成小組可以重用的隔離預演範本。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">4:26–4:37</p>
+          <p class="speaker-time">4:35–4:46</p>
           <p>明年我會用相同的驗收條件記錄人工和 AI 協作工時，上半年整理出可重跑的預演範本。</p>
         </template>
       </section>
@@ -1451,7 +1511,7 @@
         </div>
         <template class="speaker-script"><p>為了守住候選版和驗收目標，我希望先確認專責工程師、測試支援和新 kernel 映像，請 Alan 優先確認服務停用清單及無 NFS 儲存方案。另外建議從一個產品小組試行共用清單，每次發版都留下版本、測試證據、回復方式和負責人。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">4:37–4:49</p>
+          <p class="speaker-time">4:46–4:58</p>
           <p>希望公司先確認首發資源，再由一個小組試行共用驗收清單，讓同事從已驗證的地方繼續。謝謝大家。</p>
         </template>
       </section>

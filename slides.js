@@ -130,6 +130,14 @@ const revealSequences = {
     ],
     done: '查看驗證明細'
   },
+  okr: {
+    steps: [
+      ['亮起共用規範', '小組整理格式化規則、命名規範與安裝指南'],
+      ['播放 PHP 排版示範', '本機 pre-commit 自動整理 PHP 格式，GitLab MR 另有排版、測試與 OpenAPI 契約檢查'],
+      ['顯示兩項成效目標', '審查時間縮短 20%，格式退件重工減少 30%，兩項目標皆待實測']
+    ],
+    done: '進入年度總結'
+  },
   'nticket-business': {
     steps: [
       ['整合進 N-Ticket', '文件、簽核和執行證據已整合進 N-Ticket'],

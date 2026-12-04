@@ -861,6 +861,124 @@ h3 { font-size: 1.22rem; }
 }
 .product-overview-controls .reveal-controls { margin: 0; }
 .product-overview-controls .reveal-controls button { padding: 4px 9px; }
+#okr .slide-content { padding: clamp(10px, 2.4vh, 30px) 4% 10px; }
+#okr h2 { font-size: clamp(1.55rem, 3.15vw, 2.9rem); }
+.okr-playback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-block: clamp(6px, 1.3vh, 16px);
+}
+.okr-playback .reveal-step-list { flex-wrap: wrap; }
+.okr-playback .reveal-controls { margin: 0; }
+.okr-playback .reveal-controls button { padding: 4px 9px; }
+.okr-stage { max-width: 1450px; margin-inline: auto; }
+.okr-stage .okr-standards { margin-top: clamp(14px, 4vh, 52px); }
+.okr-stage [hidden] { display: none; }
+.okr-panel-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  color: var(--ink);
+  font-size: clamp(.9rem, 1.45vw, 1.22rem);
+}
+.okr-panel-label span { color: var(--muted); font-size: .875rem; }
+.okr-code-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(5px, 1.2vw, 16px);
+  margin-block: 5px clamp(6px, 1.55vh, 18px);
+}
+.okr-code-compare figure {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: clamp(6px, 1.3vh, 15px) clamp(7px, 1.3vw, 19px);
+  border: 1px solid #57618b;
+  border-radius: 9px;
+  color: #f0efff;
+  background: #172143;
+}
+.okr-code-compare figcaption {
+  color: #c9b9fa;
+  font-size: .875rem;
+  font-weight: 750;
+}
+.okr-code-compare .okr-code-after {
+  border-color: #79d0d8;
+  background: linear-gradient(120deg, #22234c, #173d4f);
+}
+.okr-code-after figcaption { color: #9deef2; }
+.okr-code-compare pre {
+  min-width: 0;
+  margin: 5px 0 0;
+  font-size: clamp(.82rem, 1.28vw, 1.35rem);
+  line-height: 1.36;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.okr-code-arrow { align-self: center; color: var(--purple); font-size: clamp(1rem, 2vw, 2.15rem); }
+.okr-ci ul, .okr-goal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 15px);
+}
+.okr-ci ul { margin: 5px 0 0; padding: 0; list-style: none; }
+.okr-ci li {
+  padding: clamp(4px, .95vh, 10px) clamp(5px, 1vw, 14px);
+  border: 1px solid #d5d7e9;
+  border-top: 3px solid #8066c4;
+  border-radius: 6px;
+  background: #f3effa;
+  font-size: clamp(.86rem, 1.2vw, 1.04rem);
+  line-height: 1.3;
+}
+.okr-ci li span { display: block; margin-top: 2px; }
+.okr-goals { padding-block: clamp(8px, 3.2vh, 38px); }
+.okr-goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 9px; }
+.okr-goal-grid article {
+  padding: clamp(12px, 5vh, 55px) 7px;
+  border: 1px solid #c7b5ec;
+  border-top: 3px solid #8066c4;
+  border-radius: 9px;
+  text-align: center;
+  background: #f0eafa;
+}
+.okr-goal-grid strong {
+  display: block;
+  color: var(--purple);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.okr-goal-grid h3 { font-size: clamp(1rem, 2.05vw, 2rem); }
+@keyframes okr-code-scan {
+  from { transform: translateX(-100%); opacity: 0; }
+  25% { opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .okr-demo:not([hidden]) .okr-code-after { animation: slide-enter 250ms ease-out 240ms both; }
+  .okr-demo:not([hidden]) .okr-code-after::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(90deg, transparent, #7be6ff40, transparent);
+    pointer-events: none;
+    animation: okr-code-scan 480ms ease-out 320ms both;
+  }
+  .okr-demo:not([hidden]) .okr-ci { animation: slide-enter 240ms ease-out 650ms both; }
+  .okr-goals:not([hidden]) article { animation: slide-enter 240ms ease-out 130ms both; }
+  .okr-goals:not([hidden]) article + article { animation-delay: 330ms; }
+}
+@media print {
+  .okr-stage .okr-standards[hidden], .okr-stage .okr-demo[hidden], .okr-stage .okr-goals[hidden] { display: block; }
+  .okr-playback { display: none; }
+}
 .product-overview {
   --product-cloud: #bc9cff;
   --product-iso: #8ce8ed;
