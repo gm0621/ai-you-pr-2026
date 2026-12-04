@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=annual-gantt-clean">
-  <script src="slides.js?v=annual-gantt-clean" defer></script>
+  <link rel="stylesheet" href="slides.css?v=annual-gantt-details-layout">
+  <script src="slides.js?v=annual-gantt-details-layout" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -391,7 +391,7 @@
         </template>
       </section>
 
-      <section class="slide paper visual-slide gantt-slide" id="annual-gantt" aria-labelledby="annual-gantt-title">
+      <section class="slide paper visual-slide gantt-slide annual-chart-slide" id="annual-gantt" aria-labelledby="annual-gantt-title">
         <div class="slide-content">
           <header class="annual-gantt-controls">
             <h2 class="sr-only" id="annual-gantt-title" tabindex="-1">2026 年度甘特圖</h2>
@@ -415,8 +415,8 @@
                   <tr class="upgrade"><th scope="row">N-APP<span class="gantt-track-context">並行交付</span></th><td colspan="2"><span class="gantt-bar"><span class="sr-only">1 至 2 月，</span>登入整合</span></td><td colspan="4" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>雙平台驗證</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">9 至 10 月，</span>改版上架</span></td><td colspan="2" class="gantt-gap"></td></tr>
                 </tbody>
                 <tbody class="track-ticket" data-reveal-step="2" data-reveal-from="2" hidden aria-label="N-Ticket">
-                  <tr class="feature"><th scope="row">N-Ticket 功能</th><td class="gantt-gap"></td><td><span class="gantt-bar"><span class="sr-only">2 月，</span>啟動</span></td><td colspan="4"><span class="gantt-bar"><span class="sr-only">3 至 6 月，</span>動態欄位・電子簽章</span></td><td colspan="3"><span class="gantt-bar"><span class="sr-only">7 至 9 月，</span>API 擴充・資料保留</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">10 至 11 月，</span>ISO／流程部署</span></td><td><span class="gantt-bar"><span class="sr-only">12 月，</span>上線前<br>優化部署<br>與測試</span></td></tr>
-                  <tr class="quality"><th scope="row">N-Ticket 升級</th><td colspan="10" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>隔離預演</span></td><td class="gantt-gap"></td></tr>
+                  <tr class="feature"><th scope="row">N-Ticket 功能</th><td class="gantt-gap"></td><td><span class="gantt-bar"><span class="sr-only">2 月，</span>啟動</span></td><td colspan="4"><span class="gantt-bar"><span class="sr-only">3 至 6 月，</span>動態欄位・<wbr>電子簽章</span></td><td colspan="3"><span class="gantt-bar"><span class="sr-only">7 至 9 月，</span>API 擴充・<wbr>資料保留</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">10 至 11 月，</span>ISO／<wbr>流程部署</span></td><td><span class="gantt-bar"><span class="sr-only">12 月，</span>上線前優化<br>部署與測試</span></td></tr>
+                  <tr class="quality"><th scope="row">N-Ticket 升級</th><td colspan="10" class="gantt-gap"></td><td colspan="1"><span class="gantt-bar"><span class="sr-only">11 月，</span>隔離<wbr>預演</span></td><td class="gantt-gap"></td></tr>
                 </tbody>
                 <tbody class="track-iso" data-reveal-step="3" data-reveal-from="3" hidden aria-label="ISO 27001">
                   <tr class="audit">
@@ -454,43 +454,39 @@
         </template>
       </section>
 
-      <section class="slide paper visual-slide" id="annual-gantt-details" aria-labelledby="annual-gantt-details-title">
+      <section class="slide paper visual-slide gantt-slide annual-chart-slide" id="annual-gantt-details" aria-labelledby="annual-gantt-details-title">
         <div class="slide-content">
-          <header class="slide-header gantt-reveal-header">
-            <div>
-              <p class="eyebrow">2026 · 甘特圖細節</p>
-              <h2 id="annual-gantt-details-title" tabindex="-1">哪些工作在同一期間推進？</h2>
-            </div>
-            <div class="reveal-controls">
-              <button type="button" class="annual-view-jump" data-reveal-key="0" data-overview-step="4"><kbd aria-hidden="true">0</kbd>顯示全部</button>
-              <button type="button" class="reveal-next">亮起 N-APP</button>
-              <span class="reveal-count" aria-hidden="true">0 / 4</span>
-              <span class="reveal-status sr-only" role="status"></span>
-            </div>
+          <header class="slide-header">
+            <h2 id="annual-gantt-details-title" tabindex="-1">哪些工作在同一期間推進？</h2>
           </header>
-          <div role="group" class="annual-track-results" aria-label="四條主線與交付細節">
-            <button type="button" class="track-app" data-reveal-step="1">
-              <span class="annual-track-name"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg></span>N-APP 並行交付<kbd aria-hidden="true">1</kbd></span>
-              <span class="reveal-detail" data-reveal-from="1" hidden><strong>9–10 月改版上架</strong><span>1–2 月登入整合<br>7–8 月雙平台驗證</span></span>
-            </button>
-            <button type="button" class="track-ticket" data-reveal-step="2">
-              <span class="annual-track-name"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></svg></span>N-Ticket<kbd aria-hidden="true">2</kbd></span>
-              <span class="reveal-detail" data-reveal-from="2" hidden><strong>2 月起推進 N-Ticket</strong><span>11 月隔離預演<br>12 月上線前優化、部署與測試</span></span>
-            </button>
-            <button type="button" class="track-iso" data-reveal-step="3">
-              <span class="annual-track-name"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></svg></span>ISO 27001<kbd aria-hidden="true">3</kbd></span>
-              <span class="reveal-detail" data-reveal-from="3" hidden><strong>11/11 取證</strong><span>4/22 啟動 ISMS<br>12 月 N-Ticket 維護<br>文件簽核與留證</span></span>
-            </button>
-            <button type="button" class="track-okr" data-reveal-step="4">
-              <span class="annual-track-name"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>OKR 與開發品質<kbd aria-hidden="true">4</kbd></span>
-              <span class="reveal-detail" data-reveal-from="4" hidden><strong>規範與測試</strong><span>4–5 月 Coding Style &amp; IDE 規範<br>4–6 月 Playwright 測試<br>7–10 月 AI 腳本測試<br>11–12 月整合上線、測試與還原演練</span></span>
-            </button>
+          <div class="annual-detail-controls">
+            <div role="group" class="annual-track-results" aria-label="四條主線與交付細節">
+              <button type="button" class="track-app" data-reveal-step="1">
+                <span class="annual-track-name"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg></span>N-APP 並行交付<kbd aria-hidden="true">1</kbd></span>
+                <span class="reveal-detail" data-reveal-from="1" hidden><strong>9–10 月改版上架</strong><span>1–2 月登入整合<br>7–8 月雙平台驗證</span></span>
+              </button>
+              <button type="button" class="track-ticket" data-reveal-step="2">
+                <span class="annual-track-name"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></svg></span>N-Ticket<kbd aria-hidden="true">2</kbd></span>
+                <span class="reveal-detail" data-reveal-from="2" hidden><strong>2 月起推進 N-Ticket</strong><span>11 月隔離預演<br>12 月上線前優化、部署與測試</span></span>
+              </button>
+              <button type="button" class="track-iso" data-reveal-step="3">
+                <span class="annual-track-name"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></svg></span>ISO 27001<kbd aria-hidden="true">3</kbd></span>
+                <span class="reveal-detail" data-reveal-from="3" hidden><strong>11/11 取證</strong><span>4/22 啟動 ISMS<br>12 月 N-Ticket 維護<br>文件簽核與留證</span></span>
+              </button>
+              <button type="button" class="track-okr" data-reveal-step="4">
+                <span class="annual-track-name"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>OKR 與開發品質<kbd aria-hidden="true">4</kbd></span>
+                <span class="reveal-detail" data-reveal-from="4" hidden><strong>規範、測試與還原</strong><span>Coding Style &amp; IDE 規範<br>Playwright 測試・AI 腳本測試<br>整合上線・測試・還原演練</span></span>
+              </button>
+            </div>
+            <button type="button" class="annual-view-jump" data-reveal-key="0" data-overview-step="4" aria-keyshortcuts="0">顯示全部</button>
+            <span class="reveal-status sr-only" role="status"></span>
           </div>
+          <div class="annual-detail-chart"></div>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><p class="context-note"><strong>獲證後仍在維護。</strong> 截至 11/23，仍有 ISO 文件簽署、狀態核對與證據留存紀錄。甘特圖以月份呈現，涵蓋 1–12 月。</p>
           <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 工作日誌與月結</a> · <a href="https://app.notion.com/p/34a9dd732cdf806f8de5da95c288fab5">4/22 ISMS 啟動</a> · <a href="https://app.notion.com/p/4219dd732cdf81c78cf6c0d7b43ae8c8">11/23 維護紀錄</a> · AFNOR ASIA 證書 TTI26269-00</p></div></details></template>
         </div>
         <template class="speaker-script">
-          <p><strong>播放提示</strong>　依序播放以下四段。提問時可點成果卡，或在全螢幕按 1–4 跳段。再按同一個數字，該卡會再亮一次。按 0 可一次亮起四張成果卡，再按 0 重播。</p>
+          <p><strong>播放提示</strong>　按右方向鍵依序亮起成果卡與對應月份。提問時可點成果卡，或在全螢幕按 1–4 跳段。再按同一個數字，該卡與月份會再亮一次。按 0 或點「顯示全部」，會一次亮起四張成果卡及月份，再按 0 可重播。</p>
           <p><strong>N-APP・並行交付</strong>　一到二月做登入整合，七到八月完成 Android 和 iOS 上傳驗證，九到十月改版上架。九月另交付三張推播資料表的 SQL。</p>
           <p><strong>N-Ticket・功能交付與升級準備</strong>　二月啟動 N-Ticket。功能從動態欄位、電子簽章推進到 API，十到十一月分批部署 6.69 的 ISO 與流程功能，十一月也完成 2.86 升級隔離預演。十二月推進產品上線前的優化、部署與測試。</p>
           <p><strong>ISO 27001・11/11 取證</strong>　另一條主線從 4/22 啟動 ISMS，推進文件與稽核。公司在 N-Ticket 部署與升級準備並行的同一週，於 11/11 取得證書。取證後延續文件簽署、狀態核對與留證，十二月持續維護 N-Ticket，辦理 ISO 文件簽核並保留執行證據。</p>

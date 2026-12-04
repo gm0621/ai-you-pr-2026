@@ -101,8 +101,7 @@ const revealSequences = {
       ['亮起 N-Ticket', '2 月啟動，11 月隔離預演，12 月推進上線前優化、部署與測試'],
       ['亮起 ISO 27001', '11 月 11 日取證，12 月持續維護 N-Ticket，辦理 ISO 文件簽核與留證'],
       ['亮起 OKR／開發品質', 'Coding Style 與 IDE 規範、Playwright 測試、AI 腳本測試、整合上線與測試及還原演練']
-    ],
-    done: '查看 11 月並行案例'
+    ]
   },
   'nticket-product-demo': {
     render: renderProductOverview,
@@ -906,4 +905,6 @@ window.addEventListener('keydown', event => {
   documentRoot.classList.remove('presentation-fullscreen');
   updateFullscreenButton();
 });
+const annualOverview = document.querySelector('#annual-gantt .annual-overview');
+document.querySelector('.annual-detail-chart').append(annualOverview.cloneNode(true));
 showSlide();
