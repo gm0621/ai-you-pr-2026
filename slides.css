@@ -25,7 +25,7 @@ button { font: inherit; cursor: pointer; }
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
 }
-.presentation:has(.cover[data-active]) { grid-template-columns: minmax(0, 1fr); }
+.presentation:has(:is(.cover, #past-2025)[data-active]) { grid-template-columns: minmax(0, 1fr); }
 .toolbar, .controls, .label, .navigation { display: flex; align-items: center; }
 .toolbar { justify-content: space-between; gap: 16px; min-height: 38px; margin-bottom: 12px; }
 .toolbar-actions { display: flex; gap: 7px; flex-shrink: 0; }
@@ -79,6 +79,15 @@ button { font: inherit; cursor: pointer; }
 .transition-label { font-size: clamp(.95rem, 2vw, 1.5rem); font-weight: 750; letter-spacing: .2em; }
 .transition-year { font-size: clamp(4rem, 15vw, 10rem); font-weight: 780; font-variant-numeric: tabular-nums; line-height: 1; margin: 6px 0 16px; }
 .transition-summary { color: #fff; font-size: clamp(1.05rem, 2.6vw, 1.85rem); font-weight: 650; }
+.story-transition[data-year-circle] {
+  background:
+    var(--template-light-trail) 8% 0 / 3px 27% no-repeat,
+    var(--template-light-trail) 92% 6% / 4px 22% no-repeat,
+    radial-gradient(ellipse at 50% 46%, #49347c, #171b3f 60%, #0b102c);
+}
+.story-transition[data-year-circle] .transition-year { animation: none; }
+.story-transition[data-year-circle] .transition-summary { animation: none; }
+#ai-opening[data-year-transition-source] { position: absolute; inset: 0; z-index: 2; }
 .annual-handoff:not([hidden]) {
   position: absolute;
   inset: 0;
@@ -1621,28 +1630,79 @@ h3 { font-size: 1.22rem; }
   .launch-q1:not([hidden]) { animation: chart-enter 360ms ease-out both; }
 }
 @media screen {
-  [data-story="past"] { --story-accent: #824b2c; --story-tint: #fff3e7; }
+  [data-story="past"] { --story-accent: #59418c; --story-tint: #f3eefe; }
   [data-story="present"] { --story-accent: #245488; --story-tint: #eaf3fd; }
   [data-story="future"] { --story-accent: #155d52; --story-tint: #e8f6ee; }
   :is([data-story="past"], [data-story="present"], [data-story="future"]) .storyline a[aria-current="step"] { background: var(--story-accent); }
   :is([data-story="past"], [data-story="present"], [data-story="future"]) .paper[data-active] { border-top-color: var(--story-accent); }
   :is([data-story="past"], [data-story="present"], [data-story="future"]) .paper[data-active] .slide-content { background: linear-gradient(110deg, var(--story-tint), #fff 62%); }
   :is([data-story="past"], [data-story="present"], [data-story="future"]) .paper[data-active] .eyebrow { color: var(--story-accent); }
+  #past-2025.paper[data-active] { border-top-color: #8d6ae5; color: #f6f4ff; }
+  #past-2025.paper[data-active] .slide-content {
+    background:
+      var(--template-light-trail) 2% 0 / 3px 32% no-repeat,
+      var(--template-light-trail) 98% 5% / 4px 27% no-repeat,
+      radial-gradient(circle, #bbbfff28 1px, transparent 1.5px) 50% 50% / 24px 24px,
+      radial-gradient(ellipse at 19% 6%, #3d2a75, transparent 65%),
+      radial-gradient(ellipse at 92% 77%, #164057, transparent 60%),
+      #0b102c;
+  }
+  #past-2025.paper[data-active] .eyebrow { color: #dcc9ff; }
   #past-2025 .eyebrow::before {
     content: "";
     display: inline-block;
     width: 8px;
     height: 8px;
     margin-right: 8px;
-    border: 2px solid #a16a45;
+    border: 2px solid currentColor;
+    box-shadow: 0 0 11px #b894ff;
     border-radius: 50%;
     vertical-align: .1em;
   }
-  #past-2025 .key-cards article { background: #f8ebdc; border-color: #a16a45; }
-  #past-2025 .card-label { color: #824b2c; }
+  #past-2025 .key-cards { position: relative; gap: clamp(14px, 2.8vw, 42px); }
+  #past-2025 .key-cards article {
+    --goal-color: #c9b2ff;
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--goal-color) 48%, transparent);
+    border-top: 3px solid var(--goal-color);
+    border-radius: 12px;
+    background: linear-gradient(150deg, #24204f, #131831);
+    box-shadow: 0 18px 34px #070b24a0;
+  }
+  #past-2025 .key-cards article:nth-child(2) {
+    --goal-color: #9ae9f4;
+    background: linear-gradient(150deg, #193652, #131831);
+  }
+  #past-2025 .key-cards p { color: #dae3f7; }
+  #past-2025 .key-cards :is(.card-label, .card-icon) { color: var(--goal-color); }
+  #past-2025 .card-icon {
+    border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+    box-shadow: 0 0 13px color-mix(in srgb, currentColor 24%, transparent);
+  }
   [data-story="present"] .feature-bars dd span { background: #497eb6; }
   [data-story="present"] .metric-accent { background: #e1edf9; border-color: #366da7; }
   [data-story="future"] .reveal-controls button { background: #155d52; border-color: #155d52; }
+}
+@media screen and (min-width: 761px) {
+  #past-2025 .key-cards::before {
+    position: absolute;
+    inset: -13px 25% auto;
+    height: 1px;
+    background: linear-gradient(90deg, #c9b2ff, #9ae9f4);
+    content: "";
+  }
+  #past-2025 .key-cards article::before {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    width: 7px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--goal-color);
+    box-shadow: 0 0 11px var(--goal-color);
+    transform: translate(-50%, -50%);
+    content: "";
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .chapters a[aria-current="location"]::after { transition: none; }
@@ -1697,7 +1757,7 @@ h3 { font-size: 1.22rem; }
 
 @media (max-width: 920px) {
   .storyline a { gap: 4px; padding-inline: 7px; }
-  .presentation:has(.cover[data-active]) .storyline span { display: none; }
+  .presentation:has(:is(.cover, #past-2025)[data-active]) .storyline span { display: none; }
   .scroll-hint { display: block; margin-top: 15px; color: var(--muted); font-size: .875rem; }
   .timeline-scroll { margin-top: 5px; }
   .timeline th:first-child { position: sticky; left: 0; z-index: 1; background: white; }

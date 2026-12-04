@@ -138,7 +138,7 @@ let reviewRoute = mainReview;
 let revealed = 0;
 let activeReveal;
 let storyAnimation;
-let openingAdvance;
+let yearCircleAnimations = [];
 let incidentGuideTravel;
 let annualHandoffTravel;
 let annualHandoffSource;
@@ -150,7 +150,14 @@ function cancelAnnualTrackHighlights() {
 }
 
 function endStoryTransition() {
-  clearTimeout(openingAdvance);
+  for (const animation of yearCircleAnimations) animation.cancel();
+  yearCircleAnimations = [];
+  if (storyTransition.hasAttribute('data-year-circle')) {
+    storyTransition.removeAttribute('data-year-circle');
+    openingSlide.removeAttribute('data-year-transition-source');
+    openingSlide.hidden = slides[current] !== openingSlide;
+    openingSlide.inert = false;
+  }
   annualHandoffTravel?.cancel();
   annualHandoffTravel = undefined;
   if (annualHandoffSource) {
@@ -164,7 +171,7 @@ function endStoryTransition() {
   storyTransition.hidden = true;
 }
 
-function updateStory(chapter) {
+function updateStory(chapter, openingOrigin) {
   const prior = presentation.dataset.story;
   presentation.dataset.story = chapter?.name ?? 'intro';
   endStoryTransition();
@@ -174,11 +181,47 @@ function updateStory(chapter) {
   transitionLabel.textContent = chapter.label;
   transitionSummary.textContent = chapter.summary;
   storyTransition.hidden = false;
+  if (openingOrigin) {
+    expandOpeningYear(openingOrigin);
+    return;
+  }
   storyAnimation = storyTransition.animate([
     { opacity: 1 },
     { opacity: 1, offset: .78 },
     { opacity: 0 }
   ], { duration: 1350, easing: 'ease-out', fill: 'forwards' });
+  storyAnimation.onfinish = endStoryTransition;
+}
+
+function expandOpeningYear({ circle, year, fontSize }) {
+  openingSlide.hidden = false;
+  openingSlide.inert = true;
+  openingSlide.setAttribute('data-year-transition-source', '');
+  storyTransition.setAttribute('data-year-circle', '');
+
+  const panel = storyTransition.getBoundingClientRect();
+  const target = transitionYear.getBoundingClientRect();
+  const x = circle.left - panel.left + circle.width / 2;
+  const y = circle.top - panel.top + circle.height / 2;
+  const start = `circle(${circle.width / 2}px at ${x}px ${y}px)`;
+  const finish = `circle(${Math.hypot(panel.width, panel.height) / 2 + 2}px at 50% 50%)`;
+  const dx = year.left + year.width / 2 - target.left - target.width / 2;
+  const dy = year.top + year.height / 2 - target.top - target.height / 2;
+  const scale = fontSize / Number.parseFloat(getComputedStyle(transitionYear).fontSize);
+  const entrance = { duration: 650, easing: 'cubic-bezier(.25,.72,.25,1)', fill: 'both' };
+  yearCircleAnimations = [
+    storyTransition.animate([{ clipPath: start }, { clipPath: finish }], entrance),
+    transitionYear.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${scale})` }, { transform: 'none' }], entrance),
+    ...[transitionLabel, transitionSummary].map(element => element.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 280, delay: 330, fill: 'both'
+    }))
+  ];
+  yearCircleAnimations[0].onfinish = () => { openingSlide.hidden = true; };
+  storyAnimation = storyTransition.animate([
+    { opacity: 1, offset: 0 },
+    { opacity: 1, offset: .77 },
+    { opacity: 0 }
+  ], { duration: 1380, easing: 'ease-out', fill: 'both' });
   storyAnimation.onfinish = endStoryTransition;
 }
 
@@ -221,7 +264,7 @@ function updateReviewNavigation() {
   }
 }
 
-function showSlide(focusHeading = false, startingStep = 0) {
+function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
   openingSlide.removeAttribute('data-cover-gathering');
   if (speakerDialog.open) speakerDialog.close();
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
@@ -234,7 +277,7 @@ function showSlide(focusHeading = false, startingStep = 0) {
   });
   const chapter = Math.max(0, chapterStarts.findLastIndex(start => start <= current));
   const story = storyStarts.findLastIndex(start => start <= current);
-  updateStory(storyChapters[story]);
+  updateStory(storyChapters[story], openingOrigin);
   storyLinks.forEach((link, index) => {
     if (index === story) link.setAttribute('aria-current', 'step');
     else link.removeAttribute('aria-current');
@@ -280,8 +323,19 @@ function navigate(index, focusHeading = false, startingStep = 0) {
   const from = slides[current];
   const destination = slides[index];
   const playCoverTransition = from.id === 'cover' && destination === openingSlide && !reducedMotion.matches;
+  let openingOrigin;
+  if (from === openingSlide && destination.id === 'past-2025' && revealed >= 2 && !reducedMotion.matches) {
+    if (revealed === 2) setRevealStep(3, activeReveal.steps[2][1]);
+    const circle = openingSlide.querySelector('.cover-years li[aria-current="step"]');
+    const year = circle.querySelector('strong');
+    openingOrigin = {
+      circle: circle.getBoundingClientRect(),
+      year: year.getBoundingClientRect(),
+      fontSize: Number.parseFloat(getComputedStyle(year).fontSize)
+    };
+  }
   history.pushState(null, '', '#' + destination.id);
-  showSlide(focusHeading, startingStep);
+  showSlide(focusHeading, startingStep, openingOrigin);
   if (playCoverTransition) openingSlide.setAttribute('data-cover-gathering', '');
   if (previous.disabled && document.activeElement === previous) next.focus();
   if (next.disabled && document.activeElement === next) previous.focus();
@@ -478,6 +532,7 @@ async function openAnnualTimeline() {
 }
 
 function move(direction, focusHeading = false) {
+  if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   openingSlide.removeAttribute('data-cover-gathering');
   if (!annualHandoff.hidden) {
     if (direction > 0) {
@@ -495,9 +550,7 @@ function move(direction, focusHeading = false) {
     if (step >= 0 && step <= steps.length) {
       setRevealStep(step, direction > 0 ? steps[step - 1][1] : `已揭曉 ${step} / ${steps.length}`);
       if (nextSlide && step === steps.length) {
-        const destination = slides.findIndex(slide => slide.id === nextSlide);
-        if (reducedMotion.matches) navigate(destination, true);
-        else openingAdvance = setTimeout(() => navigate(destination, true), 600);
+        navigate(slides.findIndex(slide => slide.id === nextSlide), true);
       }
       return;
     }
