@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-work-overview">
+  <link rel="stylesheet" href="slides.css?v=nticket-effort-comparison">
   <script src="slides.js?v=march-test-okr" defer></script>
 </head>
 <body>
@@ -989,10 +989,38 @@
           <p class="slide-takeaway">Codex 各輪處理時間加總，扣除輪次間等待。簡報構思與審閱未另計。</p>
           <template class="speaker-reference"><p class="source"><a href="https://app.notion.com/p/4229dd732cdf813f809eebbdb627f394">GitLab 工時明細</a> · <a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">年度簡報交付紀錄</a></p></template>
         </div>
-        <template class="speaker-script"><p>預檢少做了一項工作，這一項沒有單獨計時。接下來看兩筆有工時紀錄的交付。GitLab 記錄二十一分鐘，二十四個檔案整理成四份。年度簡報交付二十九頁和五分鐘講稿，二十七輪共一小時十五分十三秒。兩筆都是 Codex 處理時間。簡報的構思和審閱沒有另行計時。</p></template>
+        <template class="speaker-script"><p>GitLab 用二十一分鐘整理成四份主紀錄。年度簡報的 Codex 處理時間是一小時十五分十三秒，交付二十九頁和講稿。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">3:06–3:34</p>
-          <p>預檢少做了一項工作，這一項沒有單獨計時。接下來看兩筆有工時紀錄的交付。GitLab 記錄二十一分鐘，二十四個檔案整理成四份。年度簡報交付二十九頁和五分鐘講稿，二十七輪共一小時十五分十三秒。兩筆都是 Codex 處理時間。簡報的構思和審閱沒有另行計時。</p>
+          <p class="speaker-time">3:06–3:19</p>
+          <p>GitLab 用二十一分鐘整理成四份主紀錄。年度簡報的 Codex 處理時間是一小時十五分十三秒，交付二十九頁和講稿。</p>
+        </template>
+      </section>
+
+      <section class="slide paper visual-slide" id="impact" aria-labelledby="impact-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">10/13 無 AI 工期估算 · 涵蓋 6/29–10/12 的開發範圍</p>
+            <h2 id="impact-title" tabindex="-1">N-Ticket 與場景功能的工時比較</h2>
+          </header>
+          <table class="ai-work-table effort-table">
+            <thead><tr><th scope="col">開發範圍</th><th scope="col">一人開發（無 AI 估算）</th><th scope="col">AI 協作實際總工時</th><th scope="col">工時節省率</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">N-Ticket 九個模組</th><td><strong>180–295</strong> 人日</td><td>缺同範圍工時</td><td>待確認</td></tr>
+              <tr><th scope="row">其中兩個場景模組</th><td><strong>45–75</strong> 人日</td><td>缺同範圍工時</td><td>待確認</td></tr>
+            </tbody>
+          </table>
+          <p class="slide-takeaway">場景小計包含在九個模組內。AI 協作工時需含開發、審查、修正與驗收。</p>
+          <template class="speaker-reference"><details class="slide-notes"><summary>工期口徑與來源</summary><div class="slide-notes-body">
+            <p>場景小計為「多場景與多組織平台基礎」25–40 人日，加「首頁場景、分類工作台與組織優先設定」20–35 人日。ISO 文件和共用測試、部署另列在九個模組中。</p>
+            <p>無 AI 估算假設一位熟悉既有技術的工程師，依 10/13 報告範圍計入開發、測試、文件、部署與一輪返工。工時節省率＝（無 AI 工時－AI 協作總工時）÷ 無 AI 工時。兩側用相同範圍與驗收標準。</p>
+            <p class="source"><a href="#no-ai-estimate">九個模組估算明細</a> · <a href="https://app.notion.com/p/3f89dd732cdf81cc8207f4c4f8c72d35">10/13 工作日誌</a></p>
+          </div></details></template>
+        </div>
+        <template class="speaker-script"><p>十月估算，N-Ticket 九個模組由一人開發要一百八十到二百九十五人日，其中兩個場景模組是四十五到七十五人日。AI 協作的同範圍總工時還沒盤出來，節省比例目前無法計算。</p></template>
+        <template class="speaker-main">
+          <p class="speaker-time">3:19–3:39</p>
+          <p>十月估算，N-Ticket 九個模組由一人開發要一百八十到二百九十五人日，其中兩個場景模組是四十五到七十五人日。AI 協作的同範圍總工時還沒盤出來，節省比例目前無法計算。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　強調兩筆都是無 AI 估算。場景小計包含在九個模組內。</p>
         </template>
       </section>
 
@@ -1129,27 +1157,6 @@
         <template class="speaker-script"><p>這是十月針對六到十月九個模組做的無 AI 情境估算，範圍是 180 到 295 人日。假設一位熟悉 PHP、JavaScript 與 PostgreSQL 的工程師接手既有系統，計入測試、部署及一輪返工，跨部門等待與審批另計。</p></template>
       </section>
 
-      <section class="slide paper visual-slide" id="impact" aria-labelledby="impact-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">AI 成效衡量</p>
-            <h2 id="impact-title" tabindex="-1">AI 省時與完成度提升待確認</h2>
-          </header>
-          <div class="key-cards "><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>已有紀錄</p><h3>交付與測試</h3><p>證據可查</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16.5 12" /></svg></span>節省工時</p><h3>待確認</h3><p>缺人工工時基準</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></span>完成度提升</p><h3>待確認</h3><p>缺同範圍前後驗收</p></article></div>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="impact">
-            <article>
-              <div class="impact-heading"><h3>節省工時</h3><span>待確認</span></div>
-              <p>可核對的秒數來自資料庫程序。五個案例尚缺同範圍的人工工時基準，包含審查、修正與驗收時間。</p>
-            </article>
-            <article>
-              <div class="impact-heading"><h3>完成度提升</h3><span>待確認</span></div>
-              <p>可核對本輪的測試與交付結果。前後改善幅度仍需用同一份清單，比對完成項目、重工次數和交接證據。</p>
-            </article>
-          </div></div></details></template>
-        </div>
-        <template class="speaker-script"><p>目前可以核對交付、腳本、測試及交接結果。要回答省時多少，還缺同範圍的人工工時。要知道完成度提升多少，也缺同一清單的前後驗收結果，所以兩項都先列為待確認。</p></template>
-      </section>
-
       <section class="slide paper visual-slide" id="okr" aria-labelledby="okr-title">
         <div class="slide-content">
           <header class="slide-header">
@@ -1180,7 +1187,7 @@
         </div>
         <template class="speaker-script"><p>我在 KR 2.2 的具體交付是 pre-commit 加上 PHP CS Fixer 的本機示範。小組另整理格式化、命名和安裝指南。審查縮短 20% 和重工減少 30% 是目標值，目前仍待實測。7/16 的資安分享是否符合 KR 3.3，也待確認。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">3:34–3:54</p>
+          <p class="speaker-time">3:39–3:59</p>
           <p>在開發品質 OKR，我把 PHP 排版接進提交前檢查，做成可重跑的本機示範。小組也整理了格式化、命名與安裝指南。審查時間和格式退件重工的改善幅度，還待實測。</p>
         </template>
       </section>
@@ -1264,7 +1271,7 @@
           <p><strong>轉場</strong>　點「前往 2027」。等機器人停在亮起的 2027 下方，再點一下或按右方向鍵進入首發計畫。</p>
         </template>
         <template class="speaker-main">
-          <p class="speaker-time">3:54–4:07</p>
+          <p class="speaker-time">3:59–4:12</p>
           <p>今年 N-Ticket 交付功能，公司完成 ISO 取證。我也和顧問把導入經驗整理成產品方案。</p>
           <p class="speaker-cue"><strong>播放提示</strong>　依序亮出 N-Ticket、ISO 取證與產品方案，再前往 2027。</p>
           <p class="speaker-cue"><strong>轉場</strong>　點「前往 2027」。年份圈亮起後，再點一下或按右方向鍵進入首發計畫。</p>
@@ -1321,7 +1328,7 @@
           <p><strong>第二下・展開 2027 Q1</strong>　規格、測試映像、人力與 Alan 待確認事項如期定案，目標是 1 月底交候選版、2 月下旬完成開賣驗收。若關鍵項目延後，3 月預留修正、回歸測試與補驗。驗收通過後再首發。</p>
         </template>
         <template class="speaker-main">
-          <p class="speaker-time">4:07–4:18</p>
+          <p class="speaker-time">4:12–4:23</p>
           <p>獨立版會把文件、簽核和留證放進同一套產品，讓企業在日常工作中留下稽核證據。</p>
           <p class="speaker-cue"><strong>播放提示</strong>　先點整合，下一步到首發時程。</p>
         </template>
@@ -1375,7 +1382,7 @@
         </div>
         <template class="speaker-script"><p>首發目標是 2027 年第一季。以一位專責工程師和測試支援估算，1 月底交候選版，2 月下旬完成開賣驗收。如果關鍵決策或驗收延後，三月預留修正、回歸測試與補驗。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">4:18–4:30</p>
+          <p class="speaker-time">4:23–4:35</p>
           <p>首發目標是明年第一季。資源到位後，一月底交候選版、二月下旬驗收，三月預留回歸測試與補驗。</p>
         </template>
       </section>
@@ -1460,7 +1467,7 @@
         </div>
         <template class="speaker-script"><p>我想補上今年最缺的比較基準。第一季開始記錄準備、審查、修正和驗收的人工時間，第二季用同一套驗收條件，比較同類任務有無 AI 的工時、一次通過情況與返工。上半年整理成小組可以重用的隔離預演範本。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">4:30–4:41</p>
+          <p class="speaker-time">4:35–4:46</p>
           <p>明年我會用相同的驗收條件記錄人工和 AI 協作工時，上半年整理出可重跑的預演範本。</p>
         </template>
       </section>
@@ -1478,7 +1485,7 @@
         </div>
         <template class="speaker-script"><p>為了守住候選版和驗收目標，我希望先確認專責工程師、測試支援和新 kernel 映像，請 Alan 優先確認服務停用清單及無 NFS 儲存方案。另外建議從一個產品小組試行共用清單，每次發版都留下版本、測試證據、回復方式和負責人。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">4:41–4:52</p>
+          <p class="speaker-time">4:46–4:57</p>
           <p>希望公司先確認首發資源，再由小組試行共用驗收清單，讓同事從已驗證的地方接手。謝謝大家。</p>
         </template>
       </section>
@@ -1524,12 +1531,12 @@
             <option value="restore-timing">兩輪還原實測</option>
             <option value="nticket-preflight-impact">N-Ticket 預檢與取捨</option>
             <option value="ai-delivery-time">AI 處理時間與交付</option>
+            <option value="impact">N-Ticket 與場景功能工時</option>
             <option value="ai-first-half">AI 案例｜電子簽章</option>
             <option value="ai-image">AI 案例｜圖片預覽</option>
             <option value="ai-second-half">AI 案例｜工單 API</option>
             <option value="ai-push">AI 案例｜推播 SQL</option>
             <option value="no-ai-estimate">10 月無 AI 工期估算</option>
-            <option value="impact">AI 效率衡量</option>
           </optgroup>
           <optgroup label="2026 現在｜OKR">
             <option value="okr">開發品質 OKR</option>
