@@ -40,7 +40,7 @@ const revealSequences = {
     steps: [
       ['喚醒 AI', '圓形變成 AI 機器人'],
       ['展開三個年份', '2025 回顧、2026 成果、2027 計畫'],
-      ['開始 2025 回顧', '2025 亮起，開始年度回顧']
+      ['亮起 2025', '2025 已亮起，等你繼續']
     ],
     done: '進入 2025 回顧',
     nextSlide: 'past-2025'
@@ -192,6 +192,23 @@ async function finishOpeningRobotTravel(travel) {
     throw error;
   }
   return openingRobotTravel === travel;
+}
+
+async function moveRobotTo2025() {
+  if (reducedMotion.matches) return true;
+  if (openingRobotTravel) return false;
+  const circle = openingSlide.querySelector('.cover-years [data-year="2025"]');
+  const distance = openingRobotOffset(circle);
+  const travel = openingRobot.animate([
+    { translate: '0 0' },
+    { translate: `${distance * .76}px -5px`, offset: .72 },
+    { translate: `${distance}px 0` }
+  ], { duration: 530, easing: 'cubic-bezier(.35,.02,.25,1)', fill: 'forwards' });
+  return finishOpeningRobotTravel(travel);
+}
+
+function getPausedYearCircle() {
+  return openingSlide.querySelector(`.cover-years [data-year="${openingSlide.dataset.yearPaused}"]`);
 }
 
 function endStoryTransition() {
@@ -370,8 +387,7 @@ function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
 async function navigate(index, focusHeading = false, startingStep = 0) {
   if (index < 0 || index >= slides.length || index === current) return;
   const destination = slides[index];
-  if (slides[current] === openingSlide && openingSlide.hasAttribute('data-year-paused')
-      && chapterJourneys[destination.id]?.to === openingSlide.dataset.yearPaused) {
+  if (slides[current] === openingSlide && getPausedYearCircle()?.querySelector('a').hash === '#' + destination.id) {
     expandPausedYear();
     return;
   }
@@ -380,17 +396,9 @@ async function navigate(index, focusHeading = false, startingStep = 0) {
   const playCoverTransition = from.id === 'cover' && destination === openingSlide && !reducedMotion.matches;
   let openingOrigin;
   if (from === openingSlide && destination.id === 'past-2025' && revealed >= 2 && !reducedMotion.matches) {
-    if (openingRobotTravel) return;
-    const circle = openingSlide.querySelector('.cover-years li[data-reveal-step="3"]');
-    const distance = openingRobotOffset(circle);
-    const travel = openingRobot.animate([
-      { translate: '0 0' },
-      { translate: `${distance * .76}px -5px`, offset: .72 },
-      { translate: `${distance}px 0` }
-    ], { duration: 530, easing: 'cubic-bezier(.35,.02,.25,1)', fill: 'forwards' });
-    if (!await finishOpeningRobotTravel(travel)) return;
+    if (!await moveRobotTo2025()) return;
     setRevealStep(3, activeReveal.steps[2][1]);
-    openingOrigin = getOpeningYearOrigin(circle);
+    openingOrigin = getOpeningYearOrigin(openingSlide.querySelector('.cover-years [data-year="2025"]'));
   }
   history.pushState(null, '', '#' + destination.id);
   showSlide(focusHeading, startingStep, openingOrigin);
@@ -420,20 +428,32 @@ async function openChapterJourney({ from, to, label }) {
     const travel = openingRobot.animate(frames, { duration: 1400, fill: 'both' });
     if (!await finishOpeningRobotTravel(travel)) return;
   }
-  openingSlide.dataset.yearPaused = to;
+  pauseOpeningYear(to, label);
+}
+
+async function start2025Pause() {
+  if (!await moveRobotTo2025()) return;
+  setRevealStep(3, activeReveal.steps[2][1]);
+  pauseOpeningYear('2025', '年度回顧');
+}
+
+function pauseOpeningYear(year, label) {
+  openingSlide.dataset.yearPaused = year;
   openingRobotTravel?.cancel();
   openingRobotTravel = undefined;
-  const continueLabel = `展開 ${to} ${label}`;
+  const continueLabel = `展開 ${year} ${label}`;
   openingSlide.querySelector('.reveal-next').textContent = continueLabel;
   next.textContent = continueLabel;
-  openingSlide.querySelector('.reveal-status').textContent = `${to} 已亮起。點一下或按右方向鍵展開${label}。`;
+  openingSlide.querySelector('.reveal-status').textContent = `${year} 已亮起。點一下或按右方向鍵展開${label}。`;
 }
 
 function expandPausedYear() {
   if (slides[current] !== openingSlide || !openingSlide.hasAttribute('data-year-paused')) return;
-  const circle = openingSlide.querySelector(`.cover-years [data-year="${openingSlide.dataset.yearPaused}"]`);
+  const circle = getPausedYearCircle();
   const openingOrigin = reducedMotion.matches ? undefined : getOpeningYearOrigin(circle);
-  history.replaceState(null, '', circle.querySelector('a').hash);
+  const hash = circle.querySelector('a').hash;
+  if (chapterJourneySource) history.replaceState(null, '', hash);
+  else history.pushState(null, '', hash);
   showSlide(true, 0, openingOrigin);
 }
 
@@ -629,10 +649,15 @@ async function openAnnualTimeline() {
 
 function move(direction, focusHeading = false) {
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
-  if (chapterJourneySource && slides[current] === openingSlide) {
+  if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
     if (direction < 0) {
-      history.replaceState(null, '', '#' + chapterJourneySource);
-      showSlide(true);
+      if (chapterJourneySource) {
+        history.replaceState(null, '', '#' + chapterJourneySource);
+        showSlide(true);
+      } else {
+        resetOpeningRobot();
+        setRevealStep(2, activeReveal.steps[1][1]);
+      }
     } else {
       expandPausedYear();
     }
@@ -658,7 +683,7 @@ function move(direction, focusHeading = false) {
     const step = revealed + direction;
     if (step >= 0 && step <= steps.length) {
       if (nextSlide && step === steps.length) {
-        navigate(slides.findIndex(slide => slide.id === nextSlide), true);
+        start2025Pause();
       } else {
         setRevealStep(step, direction > 0 ? steps[step - 1][1] : `已揭曉 ${step} / ${steps.length}`);
       }
@@ -761,7 +786,7 @@ const documentRoot = document.documentElement;
 
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
-  if (slides[current] === openingSlide && !openingSlide.hasAttribute('data-year-return')) resetOpeningRobot();
+  if (slides[current] === openingSlide && !openingSlide.matches('[data-year-return], [data-year-paused]')) resetOpeningRobot();
   if (annualHandoff.hidden) endStoryTransition();
   const slide = slides[current];
   const script = slide === openingSlide && openingSlide.hasAttribute('data-year-paused')
