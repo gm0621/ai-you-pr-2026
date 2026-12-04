@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=nticket-product-story">
-  <script src="slides.js?v=nticket-product-story" defer></script>
+  <link rel="stylesheet" href="slides.css?v=nticket-scene-flow">
+  <script src="slides.js?v=nticket-scene-flow" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -416,7 +416,7 @@
                 <colgroup><col class="gantt-label"><col><col><col><col><col><col><col><col><col><col><col><col class="gantt-december"></colgroup>
                 <thead><tr><th scope="col">工作線</th><th scope="col">1 月</th><th scope="col">2 月</th><th scope="col">3 月</th><th scope="col">4 月</th><th scope="col">5 月</th><th scope="col">6 月</th><th scope="col">7 月</th><th scope="col">8 月</th><th scope="col">9 月</th><th scope="col">10 月</th><th scope="col">11 月</th><th scope="col">12 月</th></tr></thead>
                 <tbody class="track-app" data-reveal-step="1" data-reveal-from="1" hidden aria-label="N-APP">
-                  <tr class="upgrade"><th scope="row">N-APP</th><td colspan="2"><span class="gantt-bar"><span class="sr-only">1 至 2 月，</span>登入整合</span></td><td colspan="4" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>雙平台驗證</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">9 至 10 月，</span>改版上架</span></td><td colspan="2" class="gantt-gap"></td></tr>
+                  <tr class="upgrade"><th scope="row">N-APP<span class="gantt-track-context">並行交付</span></th><td colspan="2"><span class="gantt-bar"><span class="sr-only">1 至 2 月，</span>登入整合</span></td><td colspan="4" class="gantt-gap"></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">7 至 8 月，</span>雙平台驗證</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">9 至 10 月，</span>改版上架</span></td><td colspan="2" class="gantt-gap"></td></tr>
                 </tbody>
                 <tbody class="track-ticket" data-reveal-step="2" data-reveal-from="2" hidden aria-label="N-Ticket">
                   <tr class="feature"><th scope="row">N-Ticket 功能</th><td class="gantt-gap"></td><td><span class="gantt-bar"><span class="sr-only">2 月，</span>啟動</span></td><td colspan="4"><span class="gantt-bar"><span class="sr-only">3 至 6 月，</span>動態欄位・電子簽章</span></td><td colspan="3"><span class="gantt-bar"><span class="sr-only">7 至 9 月，</span>API 擴充・資料保留</span></td><td colspan="2"><span class="gantt-bar"><span class="sr-only">10 至 11 月，</span>ISO／流程部署</span></td><td><span class="gantt-bar"><span class="sr-only">12 月，</span>上線前<br>優化部署<br>與測試</span></td></tr>
@@ -709,29 +709,42 @@
           <div class="product-overview">
             <div class="product-overview-inputs">
               <article class="product-overview-ticket reveal-detail" data-reveal-from="2" hidden>
-                <p>N-Ticket 的起點</p>
+                <p class="product-source-label">N-Ticket 的起點</p>
                 <h3>N-Cloud 告警派工</h3>
                 <p>接手 → 處理 → 驗收</p>
               </article>
               <article class="product-overview-iso reveal-detail" data-reveal-from="1" hidden>
-                <p>整合 ISO 的需求</p>
+                <p class="product-source-label">整合 ISO 的需求</p>
                 <h3>ISO 文件建檔</h3>
                 <p>建檔 → 簽核 → 留證</p>
               </article>
             </div>
-            <div class="product-overview-convergence reveal-detail" data-reveal-from="2" hidden>
-              <div class="product-overview-connector" aria-hidden="true"></div>
+            <div class="product-overview-convergence" data-reveal-from="2" hidden>
+              <svg class="product-overview-connector" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path class="product-flow-branch product-flow-cloud" pathLength="1" d="M0 0 C0 56 40 56 125 56 H500" />
+                <path class="product-flow-branch product-flow-iso" pathLength="1" d="M1000 0 C1000 56 960 56 875 56 H500" />
+                <path class="product-flow-stem" pathLength="1" d="M500 56 V100" />
+              </svg>
               <article class="product-overview-hub">
-                <h3>為整合 ISO，開發場景機制</h3>
-                <p>依場景設定角色、流程、表單</p>
+                <h3>N-Ticket 場景機制</h3>
+                <p>為整合 ISO，讓角色、流程和表單能依場景設定</p>
               </article>
             </div>
             <div class="product-overview-outcomes reveal-detail" data-reveal-from="3" hidden>
               <p><strong>35</strong> 項功能已完成開發</p>
               <ul class="product-overview-benefits">
-                <li><strong>一套工單，多種流程</strong><span>研發・測試・發版・維運</span></li>
-                <li><strong>文件版本與簽核可追蹤</strong><span>分階簽核・電子簽章</span></li>
-                <li><strong>稽核證據有來源</strong><span>執行紀錄・來源與版本</span></li>
+                <li>
+                  <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></svg></span>
+                  <strong>一套工單，多種流程</strong><span class="product-benefit-detail">研發・測試・發版・維運</span>
+                </li>
+                <li>
+                  <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6m-12 7 2 2 4-4"/></svg></span>
+                  <strong>文件版本與簽核可追蹤</strong><span class="product-benefit-detail">分階簽核・電子簽章</span>
+                </li>
+                <li>
+                  <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M8 10h4m-2-2v4"/></svg></span>
+                  <strong>稽核證據有來源</strong><span class="product-benefit-detail">執行紀錄・來源與版本</span>
+                </li>
               </ul>
             </div>
           </div>
@@ -740,12 +753,12 @@
           <p><strong>第一步・建檔</strong>　用一份 ISO 文件當例子。建檔之後要送給對的人簽核，執行後還要留證。這些是整合 ISO 時需要接進 N-Ticket 的工作。</p>
           <p><strong>第二步・場景機制</strong>　N-Ticket 原本是為了接住 N-Cloud 告警，讓有人接手、有流程驗收。導入 ISO 時，我發現文件、簽核和留證也有明確的分工，但角色、表單和處理步驟不同，所以開發場景機制，讓不同工作各自設定。</p>
           <p><strong>第三步・產品賣點</strong>　同一套工單可運用在研發、測試、發版和維運。ISO 文件能追蹤版本、簽核和簽章，稽核時也能依權限回查執行紀錄與來源。這些能力讓企業在日常工作中就能保留風險控制要用的證據。今年已完成開發 35 項功能，獨立版驗收列入 2027 Q1 計畫。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　從甘特圖接過來時，建檔例子已亮起。可用 1、2、3 跳到建檔、場景機制和產品賣點。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　從甘特圖接過來時，建檔例子已亮起。下一下讓告警與文件匯入場景機制，再下一下自動依序亮出三個賣點。可按 1、2、3 跳到指定步驟，再按同一個數字可重播。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">1:37–1:53</p>
           <p>為了把 ISO 的建檔、簽核和留證接進 N-Ticket，我開發了場景機制。告警派工和 ISO 文件可各自設定角色、流程和表單。研發、測試和維運也能共用這套工單，稽核時查得到簽核、版本和證據。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　建檔會在轉場後出現。再按右鍵展開場景機制和產品賣點，接著進 AI 隔離預演。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　建檔會在轉場後出現。按右鍵讓告警與文件匯流，再按一次依序亮出三個賣點，接著進 AI 隔離預演。</p>
         </template>
       </section>
 

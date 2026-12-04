@@ -862,26 +862,34 @@ h3 { font-size: 1.22rem; }
 .product-overview-controls .reveal-controls { margin: 0; }
 .product-overview-controls .reveal-controls button { padding: 4px 9px; }
 .product-overview {
-  --product-ticket: #57358c;
-  --product-iso: #155f68;
+  --product-cloud: #bc9cff;
+  --product-iso: #8ce8ed;
+  --product-input-gap: clamp(8px, 2vw, 30px);
   max-width: 1440px;
   margin: 0 auto;
+  padding: clamp(9px, 2vh, 24px) clamp(10px, 2.8vw, 40px);
+  border: 1px solid #39395f;
+  border-radius: 16px;
+  color: #f5f2ff;
   text-align: center;
+  background:
+    radial-gradient(circle, #bab9fb24 1px, transparent 1.5px) 0 0 / 22px 22px,
+    linear-gradient(123deg, #251c4e, #101932 58%, #123447);
 }
 .product-overview-inputs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(8px, 2vw, 30px);
+  gap: var(--product-input-gap);
 }
 .product-overview-inputs article {
-  padding: clamp(6px, 2.3vh, 27px) 8px;
-  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
-  border-top: 3px solid currentColor;
-  border-radius: 10px;
-  background: color-mix(in srgb, currentColor 7%, white);
+  padding: clamp(6px, 1.7vh, 20px) 8px;
+  border: 1px solid color-mix(in srgb, var(--source-color) 50%, transparent);
+  border-top: 3px solid var(--source-color);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--source-color) 14%, #121b36);
 }
-.product-overview-ticket { color: var(--product-ticket); }
-.product-overview-iso { color: var(--product-iso); grid-column: 2; }
+.product-overview-ticket { --source-color: var(--product-cloud); }
+.product-overview-iso { --source-color: var(--product-iso); grid-column: 2; }
 .product-overview-inputs:not(:has(.product-overview-ticket:not([hidden]))) .product-overview-iso {
   grid-column: 1 / -1;
   width: min(100%, 540px);
@@ -892,46 +900,47 @@ h3 { font-size: 1.22rem; }
   font-size: clamp(1.08rem, 2.25vw, 2.35rem);
   line-height: 1.2;
 }
-.product-overview article p { margin: 0; font-size: clamp(.86rem, 1.32vw, 1.38rem); }
-.product-overview-inputs p:first-child {
-  font-size: clamp(.78rem, 1.1vw, 1rem);
-  font-weight: 700;
+.product-overview article p { margin: 0; color: #e3e8fa; font-size: clamp(.86rem, 1.28vw, 1.34rem); }
+.product-overview article .product-source-label {
+  color: var(--source-color);
+  font-size: clamp(.84rem, 1.1vw, 1rem);
+  font-weight: 750;
 }
 .product-overview-connector {
-  position: relative;
-  width: calc(50% + clamp(4px, 1vw, 15px));
-  height: clamp(15px, 3.8vh, 45px);
+  display: block;
+  width: calc((100% + var(--product-input-gap)) / 2);
+  height: clamp(29px, 5vh, 57px);
   margin: 0 auto;
-  background:
-    linear-gradient(var(--product-ticket), var(--product-ticket)) left top / 2px 50% no-repeat,
-    linear-gradient(var(--product-iso), var(--product-iso)) right top / 2px 50% no-repeat,
-    linear-gradient(90deg, var(--product-ticket), var(--product-iso)) center / 100% 2px no-repeat;
+  overflow: visible;
 }
-.product-overview-connector::after {
-  position: absolute;
-  inset: 50% auto 0 50%;
-  width: 2px;
-  content: "";
-  background: var(--product-ticket);
+.product-overview-connector path {
+  fill: none;
+  stroke: var(--flow-color);
+  stroke-linecap: round;
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 4px var(--flow-color));
 }
+.product-flow-cloud { --flow-color: var(--product-cloud); }
+.product-flow-iso { --flow-color: var(--product-iso); }
+.product-flow-stem { --flow-color: #e2deff; }
 .product-overview-hub {
-  padding: clamp(6px, 2vh, 23px) 8px;
-  border-radius: 9px;
-  color: white;
-  background: linear-gradient(105deg, #362759, #194351);
+  padding: clamp(6px, 1.5vh, 18px) 8px;
+  border: 1px solid #a6afee;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #3d2d69, #20465f);
+  box-shadow: inset 0 0 20px #a5b4f21f;
 }
-.product-overview-hub p { color: #e8e5f9; }
-.product-overview-outcomes {
-  margin-top: clamp(6px, 2.8vh, 32px);
-}
+.product-overview-outcomes { margin-top: clamp(6px, 2.3vh, 27px); }
 .product-overview-outcomes > p {
-  margin: 0 0 clamp(5px, 1.4vh, 16px);
-  color: var(--product-ticket);
+  margin: 0 0 clamp(5px, 1.25vh, 14px);
+  color: #ddd4ff;
   font-size: clamp(.86rem, 1.5vw, 1.45rem);
   font-weight: 750;
 }
 .product-overview-outcomes > p strong {
-  font-size: clamp(1.45rem, 3.4vw, 3.45rem);
+  color: #f2eaff;
+  font-size: clamp(1.45rem, 3vw, 3.3rem);
   line-height: 1;
 }
 .product-overview-benefits {
@@ -943,27 +952,38 @@ h3 { font-size: 1.22rem; }
   padding: 0;
 }
 .product-overview-benefits li {
-  padding: clamp(5px, 2vh, 23px) 4px;
-  border: 1px solid #d9d9e8;
-  border-radius: 8px;
-  background: #fff;
-  font-size: clamp(.81rem, 1.55vw, 1.55rem);
+  --benefit-color: #c8acff;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1px;
+  padding: clamp(5px, 1.2vh, 14px) 4px;
+  border: 1px solid color-mix(in srgb, var(--benefit-color) 42%, #182645);
+  border-top: 3px solid var(--benefit-color);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--benefit-color) 12%, #111c39);
+  font-size: clamp(.82rem, 1.5vw, 1.48rem);
 }
-.product-overview-benefits span {
-  display: block;
-  color: var(--muted);
-  font-size: clamp(.75rem, 1.24vw, 1.25rem);
+.product-overview-benefits li:nth-child(2) { --benefit-color: #abc7ff; }
+.product-overview-benefits li:nth-child(3) { --benefit-color: #8ce8ed; }
+.product-overview-benefits .card-icon {
+  width: clamp(21px, 3vw, 38px);
+  height: clamp(21px, 3vw, 38px);
+  margin-bottom: 2px;
+  color: var(--benefit-color);
+  background: color-mix(in srgb, var(--benefit-color) 15%, transparent);
 }
+.product-benefit-detail { color: #dce6f9; font-size: clamp(.8rem, 1.18vw, 1.2rem); }
 @media (max-height: 800px) {
   #nticket-product-demo .slide-content { padding-block: 9px; }
   #nticket-product-demo h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
   .product-overview-controls { margin-block: 6px; }
-  .product-overview { line-height: 1.35; }
+  .product-overview { padding-block: 7px; line-height: 1.35; }
   .product-overview-inputs article, .product-overview-hub { padding-block: 8px; }
-  .product-overview-connector { height: 18px; }
+  .product-overview-connector { height: 28px; }
   .product-overview-outcomes { margin-top: 8px; }
   .product-overview-outcomes > p { margin-bottom: 6px; }
-  .product-overview-benefits li { padding-block: 8px; }
+  .product-overview-benefits li { padding-block: 5px; }
 }
 .product-launch-link { margin-top: 20px; }
 .product-launch-link a {
@@ -1806,6 +1826,22 @@ h3 { font-size: 1.22rem; }
   from { clip-path: inset(0 var(--scene-clip-right, 0%) 0 var(--scene-clip-left, 0%)); }
   to { clip-path: inset(0); }
 }
+@keyframes product-trace {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes product-hub-arrival {
+  from { opacity: 0; transform: translateY(-4px); }
+  45% { opacity: 1; box-shadow: 0 0 25px #b7b1ff8f, inset 0 0 20px #a5b4f249; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes product-benefit-arrival {
+  from { opacity: 0; transform: translateY(8px); }
+  60% { opacity: 1; box-shadow: inset 0 3px 0 var(--benefit-color); }
+  to { opacity: 1; transform: none; }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
   .story-transition:not([hidden]) .transition-year { animation: slide-enter 230ms ease-out both; }
   .story-transition:not([hidden]) .transition-summary { animation: slide-enter 260ms ease-out 110ms both; }
@@ -1845,15 +1881,20 @@ h3 { font-size: 1.22rem; }
   .product-scenes-actions:not([hidden]) > div:nth-child(2) { animation-delay: 690ms; }
   .product-scenes-actions:not([hidden]) > div:nth-child(3) { animation-delay: 900ms; }
 
-  .product-overview-convergence:not([hidden]) .product-overview-connector {
-    animation: chart-enter 270ms ease-out 75ms both;
+  .product-overview-convergence:not([hidden]) .product-flow-branch {
+    animation: product-trace 500ms cubic-bezier(.34,.08,.35,1) 340ms both;
+  }
+  .product-overview-convergence:not([hidden]) .product-flow-stem {
+    animation: product-trace 140ms ease-out 825ms both;
   }
   .product-overview-convergence:not([hidden]) .product-overview-hub {
-    animation: slide-enter 210ms ease-out 210ms both;
+    animation: product-hub-arrival 385ms ease-out 940ms both;
   }
-  .product-overview-outcomes:not([hidden]) li { animation: slide-enter 200ms ease-out 100ms both; }
-  .product-overview-outcomes:not([hidden]) li:nth-child(2) { animation-delay: 175ms; }
-  .product-overview-outcomes:not([hidden]) li:nth-child(3) { animation-delay: 250ms; }
+  .product-overview-outcomes:not([hidden]) li {
+    animation: product-benefit-arrival 330ms ease-out var(--benefit-delay, 140ms) both;
+  }
+  .product-overview-outcomes:not([hidden]) li:nth-child(2) { --benefit-delay: 405ms; }
+  .product-overview-outcomes:not([hidden]) li:nth-child(3) { --benefit-delay: 670ms; }
   .reveal-result .reveal-detail:not([hidden]) { animation-duration: 380ms; }
   .launch-package:not([hidden]) { animation: slide-enter 340ms ease-out both; }
   .launch-package:not([hidden]) li { animation: pack-in 430ms ease-out both; }
@@ -2190,6 +2231,7 @@ h3 { font-size: 1.22rem; }
   font-size: clamp(1.2rem, 2vw, 2rem);
   line-height: 1.2;
 }
+#annual-gantt { container-name: annual; }
 #annual-gantt .slide-content {
   display: flex;
   flex-direction: column;
@@ -2222,11 +2264,39 @@ h3 { font-size: 1.22rem; }
 .annual-gantt-controls .annual-track-name { font-size: clamp(.875rem, 1.15vw, 1.125rem); }
 .annual-gantt-controls .reveal-controls { gap: 6px; margin: 0; font-size: .875rem; }
 .annual-gantt-controls .reveal-controls button { padding: 5px 9px; }
-#annual-gantt .timeline-scroll { margin-top: 0; }
-#annual-gantt .gantt-table tbody th {
-  padding-left: 7px;
-  border-left: 5px solid var(--track-accent);
+#annual-gantt .timeline-scroll {
+  margin-top: 0;
+  border: 1px solid #d6deed;
+  border-radius: 10px;
+  background: white;
 }
+#annual-gantt .scroll-hint { display: none; }
+#annual-gantt .gantt-table thead th {
+  padding-block: clamp(6px, 1vh, 12px);
+  border-bottom: 0;
+  color: #f5f6ff;
+  background: #182549;
+  white-space: nowrap;
+}
+#annual-gantt .gantt-table thead th:first-child { padding-inline-start: 10px; }
+#annual-gantt .gantt-table thead th:is(:nth-child(n+5):nth-child(-n+7), :nth-child(n+11)) { background: #2c3563; }
+#annual-gantt .gantt-table thead th:is(:nth-child(2), :nth-child(5), :nth-child(8), :nth-child(11)) {
+  border-inline-start: 1px solid #7983a2;
+}
+#annual-gantt .gantt-table tbody th {
+  padding-inline-start: 9px;
+  border-left: 5px solid var(--track-accent);
+  color: #182549;
+  background: color-mix(in srgb, var(--track-accent) 8%, white);
+}
+#annual-gantt .gantt-track-context {
+  display: block;
+  color: var(--track-accent);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+#annual-gantt .gantt-table .gantt-gap { background: #f5f7fc; }
 #annual-gantt .gantt-table tbody + tbody tr:first-child > * {
   border-top: clamp(4px, .7vh, 8px) solid white;
 }
@@ -2237,11 +2307,12 @@ h3 { font-size: 1.22rem; }
 #annual-gantt .gantt-table tbody .gantt-bar {
   min-height: clamp(27px, 4.8vh, 62px);
   color: var(--track-accent);
-  background: color-mix(in srgb, var(--track-accent) 21%, white);
+  border: 1px solid color-mix(in srgb, var(--track-accent) 29%, white);
+  background: color-mix(in srgb, var(--track-accent) 12%, white);
   font-size: clamp(.875rem, 1.25vw, 1.35rem);
 }
 #annual-gantt .gantt-table tbody[aria-current="step"] .gantt-bar {
-  background: color-mix(in srgb, var(--track-accent) 28%, white);
+  background: color-mix(in srgb, var(--track-accent) 22%, white);
 }
 #annual-gantt[data-demo-transition] :is(.annual-track-results > button, .gantt-table tbody):not(.track-ticket) {
   opacity: .42;
@@ -2250,10 +2321,19 @@ h3 { font-size: 1.22rem; }
 #annual-gantt[data-demo-transition] .track-ticket .gantt-bar {
   background: color-mix(in srgb, var(--track-accent) 35%, white);
 }
+#annual-gantt .gantt-table .track-iso .gantt-continuation {
+  color: #fff;
+  border-color: #126543;
+  background: #126543;
+}
 #annual-gantt .gantt-continuation time { display: block; }
 #annual-gantt col.gantt-december { width: clamp(112px, 9.2vw, 150px); }
 #annual-gantt .gantt-table td:last-child .gantt-bar { font-size: clamp(.875rem, 1.15vw, 1.2rem); }
 #annual-gantt .track-iso td:last-child .gantt-bar { white-space: nowrap; }
+@container annual (max-width: 820px) {
+  #annual-gantt .gantt-table { min-width: 780px; }
+  #annual-gantt .scroll-hint { display: block; margin: 0 0 5px; }
+}
 @media (max-width: 680px) {
   .annual-gantt-controls .annual-track-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .annual-gantt-controls .track-app { grid-column: 1 / -1; margin-bottom: 3px; }
