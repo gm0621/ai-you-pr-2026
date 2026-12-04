@@ -80,11 +80,13 @@ button { font: inherit; cursor: pointer; }
 .transition-year { font-size: clamp(4rem, 15vw, 10rem); font-weight: 780; font-variant-numeric: tabular-nums; line-height: 1; margin: 6px 0 16px; }
 .transition-summary { color: #fff; font-size: clamp(1.05rem, 2.6vw, 1.85rem); font-weight: 650; }
 .story-transition[data-year-circle] {
+  --year-circle-center: #49347c;
   background:
     var(--template-light-trail) 8% 0 / 3px 27% no-repeat,
     var(--template-light-trail) 92% 6% / 4px 22% no-repeat,
-    radial-gradient(ellipse at 50% 46%, #49347c, #171b3f 60%, #0b102c);
+    radial-gradient(ellipse at 50% 46%, var(--year-circle-center), #171b3f 60%, #0b102c);
 }
+.story-transition[data-year-circle="2027"] { --year-circle-center: #225b66; }
 .story-transition[data-year-circle] .transition-year { animation: none; }
 .story-transition[data-year-circle] .transition-summary { animation: none; }
 #ai-opening[data-year-transition-source] { position: absolute; inset: 0; z-index: 2; }
@@ -381,18 +383,22 @@ button { font: inherit; cursor: pointer; }
 #ai-opening[data-year-return] .cover-years::before,
 #ai-opening[data-year-return] .cover-robot-face::before,
 #ai-opening[data-year-return] :is(.cover-years li, .cover-robot-face, .cover-robot-face i) { animation: none; }
-#ai-opening[data-year-return] .cover-years li:first-child {
-  box-shadow: 0 0 24px #c7acff80, inset 0 0 15px #c7acff35;
+#ai-opening[data-year-return="2026"] [data-year="2025"],
+#ai-opening[data-year-return="2027"] [data-year="2026"] {
+  box-shadow: 0 0 24px color-mix(in srgb, var(--year-accent) 50%, transparent),
+    inset 0 0 15px color-mix(in srgb, var(--year-accent) 21%, transparent);
 }
-#ai-opening[data-year-return] .cover-years li:nth-child(2) {
-  animation: opening-year-arrival 245ms ease-out 1010ms both;
+#ai-opening[data-year-return="2026"] [data-year="2026"],
+#ai-opening[data-year-return="2027"] [data-year="2027"] {
+  animation: opening-year-arrival 245ms ease-out 1040ms both;
 }
 @keyframes opening-year-arrival {
   to {
     color: #fff;
-    background: #2b4778;
+    background: color-mix(in srgb, var(--year-accent) 28%, #142043);
     transform: scale(1.08);
-    box-shadow: 0 0 28px #9dcbffc0, inset 0 0 16px #c4ddff70;
+    box-shadow: 0 0 28px color-mix(in srgb, var(--year-accent) 75%, transparent),
+      inset 0 0 16px color-mix(in srgb, var(--year-accent) 44%, transparent);
   }
 }
 h1,h2,h3,p,dl,dd { margin: 0; }
