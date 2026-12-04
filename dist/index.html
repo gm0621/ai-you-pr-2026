@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=annual-gantt-compact">
+  <link rel="stylesheet" href="slides.css?v=compact-sales-gantt">
   <script src="slides.js?v=annual-gantt-compact" defer></script>
 </head>
 <body>
@@ -1374,14 +1374,14 @@
 
       <section class="slide paper visual-slide gantt-slide" id="nticket-gantt" aria-labelledby="nticket-gantt-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">N-Ticket · 2026.12–2027.03</p>
+          <header class="sales-gantt-heading">
             <h2 id="nticket-gantt-title" tabindex="-1">N-Ticket 銷售計畫</h2>
+            <p>2026/12–2027/03</p>
           </header>
           <p class="scroll-hint">左右滑動查看完整時程</p>
           <div class="timeline-scroll product-gantt-scroll" role="region" aria-label="N-Ticket 銷售計畫時程，可水平捲動" tabindex="0">
             <table class="timeline gantt-table product-gantt">
-              <caption class="sr-only">七項工作按提案階段排列，含 Alan 確認點、交付目標及 3 月緩衝</caption>
+              <caption class="sr-only">七項首發工作、交付目標與 3 月緩衝</caption>
               <colgroup><col class="gantt-label"><col><col><col><col><col><col><col class="gantt-future"></colgroup>
               <thead>
                 <tr><th scope="col">工作</th><th scope="col">12/1–12/11</th><th scope="col">12/14–12/25</th><th scope="col">12/28–1/8</th><th scope="col">1/11–1/29</th><th scope="col">2 月上中旬</th><th scope="col">2 月下旬</th><th scope="col" class="gantt-future">3 月緩衝</th></tr>
@@ -1391,13 +1391,13 @@
                   <th scope="row">N-Cloud 納管</th><td><span class="gantt-bar">定註冊規格</span></td><td colspan="2"><span class="gantt-bar">串接與驗證</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">獨立運行</th><td><span class="gantt-bar alan-gate"><span class="sr-only">待 Alan 確認 N-Reporter </span>停用清單</span></td><td colspan="2"><span class="gantt-bar">調整並驗證服務</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                  <th scope="row">獨立運行</th><td><span class="gantt-bar">停用清單</span></td><td colspan="2"><span class="gantt-bar">調整並驗證服務</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
                   <th scope="row">登入入口</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">入口切換與測試</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">4 TB 磁區</th><td><span class="gantt-bar alan-gate"><span class="sr-only">待 Alan 確認無 NFS 時的 </span>Cassandra 方案</span></td><td colspan="2"><span class="gantt-bar">整合 NFS／磁區與 DB</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                  <th scope="row">4 TB 磁區</th><td><span class="gantt-bar">Cassandra 方案</span></td><td colspan="2"><span class="gantt-bar">整合 NFS／磁區與 DB</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
                   <th scope="row">管理設定</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">接入維運設定</span></td><td class="gantt-gap" colspan="2"></td><td class="gantt-future"></td>
@@ -1414,9 +1414,13 @@
               </tfoot>
             </table>
           </div>
-          <p class="slide-takeaway">同欄可並行，虛線待 Alan 確認。3 月預留修正與補驗。</p>
         </div>
-        <template class="speaker-script"><p>這張甘特圖把七項工作攤開。納管串接、登入與 PHP 8 盤點可以交錯推進。虛線兩項要先由 Alan 確認，才進入對應實作。候選版後，整機回歸和手冊校對可以並行，二月下旬完成驗收，三月預留補驗。</p></template>
+        <template class="speaker-script">
+          <p><strong>並行工作</strong>　N-Cloud 納管串接、登入入口切換與 PHP 8 盤點可並行。候選版交付後，整機回歸與手冊校對也可同步進行。</p>
+          <p><strong>Alan 待確認事項</strong>　目標在 12/11 前定案。請 Alan 確認獨立運行時可停用的 N-Reporter 服務，以及無 NFS 時圖像伺服器如何使用 Cassandra 磁區。兩項方案定案後，再進入對應實作。</p>
+          <p><strong>1 月底交候選版</strong>　前提是納管規格、新 kernel 測試映像、專責工程師與測試支援到位，並確認可沿用的管理設定。首發功能整合與自測通過後交版。</p>
+          <p><strong>2 月下旬完成開賣驗收</strong>　候選版須如期交付。整機回歸涵蓋既有 35 項與首發功能，另需通過升級回復、備份還原演練，並關閉阻擋開賣的缺陷、完成驗收簽核。若延後，3 月留給修正與補驗。</p>
+        </template>
       </section>
 
       <section class="slide paper visual-slide" id="launch-acceptance" aria-labelledby="launch-acceptance-title">
