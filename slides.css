@@ -385,7 +385,7 @@ button { font: inherit; cursor: pointer; }
 .cover-years:has(li[aria-current="step"]) li:not([aria-current="step"]) { opacity: .5; }
 #ai-opening[data-year-return] .cover-years::before,
 #ai-opening[data-year-return] .cover-robot-face::before,
-#ai-opening[data-year-return] :is(.cover-years li, .cover-robot-face, .cover-robot-face i) { animation: none; }
+#ai-opening[data-year-return] :where(.cover-years li, .cover-robot-face, .cover-robot-face i) { animation: none; }
 #ai-opening[data-year-return="2026"] [data-year="2025"],
 #ai-opening[data-year-return="2027"] [data-year="2026"] {
   box-shadow: 0 0 24px color-mix(in srgb, var(--year-accent) 50%, transparent),
@@ -397,7 +397,14 @@ button { font: inherit; cursor: pointer; }
 }
 #ai-opening[data-year-paused] .cover-brand { cursor: pointer; }
 #ai-opening[data-year-paused] .cover-robot { translate: calc(var(--year-size) + var(--year-gap)) 0; }
-#ai-opening[data-year-paused] [data-year="2027"] { animation: opening-year-arrival 0ms both; }
+#ai-opening[data-year-paused] [data-year="2027"] {
+  animation: none;
+  color: #fff;
+  background: color-mix(in srgb, var(--year-accent) 28%, #142043);
+  transform: scale(1.08);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--year-accent) 75%, transparent),
+    inset 0 0 16px color-mix(in srgb, var(--year-accent) 44%, transparent);
+}
 @keyframes opening-year-arrival {
   to {
     color: #fff;
