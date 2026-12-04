@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=okr-three-steps">
-  <script src="slides.js?v=okr-three-steps" defer></script>
+  <link rel="stylesheet" href="slides.css?v=okr-live-format">
+  <script src="slides.js?v=okr-live-format" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1185,20 +1185,17 @@
             </div>
             <div class="okr-demo reveal-detail" data-reveal-from="2" data-reveal-until="3" hidden>
               <p class="okr-panel-label"><strong>我的本機示範</strong> <span>pre-commit ＋ PHP CS Fixer</span></p>
-              <div class="okr-code-compare">
-                <figure>
-                  <figcaption>提交前</figcaption>
-                  <pre><code>function total($price,$quantity){return $price*$quantity;}</code></pre>
-                </figure>
-                <span class="okr-code-arrow" aria-hidden="true">→</span>
-                <figure class="okr-code-after">
-                  <figcaption>自動排版後</figcaption>
-                  <pre><code>function total($price, $quantity)
-{
-    return $price * $quantity;
-}</code></pre>
-                </figure>
-              </div>
+              <figure class="okr-code-editor">
+                <figcaption>PHP 提交前自動排版</figcaption>
+                <div class="okr-code-buffer">
+                  <pre class="okr-code-source" aria-hidden="true"><code>function total($price,$quantity){return $price*$quantity;}</code></pre>
+                  <pre class="okr-code-formatted"><code><span class="okr-code-line"><b>function</b> total($price, $quantity)</span>
+<span class="okr-code-line">{</span>
+<span class="okr-code-line">    <b>return</b> $price * $quantity;</span>
+<span class="okr-code-line">}</span></code></pre>
+                  <span class="okr-code-scan" aria-hidden="true"></span>
+                </div>
+              </figure>
               <div class="okr-ci">
                 <p class="okr-panel-label"><strong>GitLab MR 檢查</strong> <span>N-Cloud／N-Ticket</span></p>
                 <ul>
@@ -1245,13 +1242,13 @@
         </div>
         <template class="speaker-script">
           <p><strong>第一下・共用規範</strong>　我們先把排版、命名和工具安裝整理成共用指南，讓同事有一致的設定可以開始。</p>
-          <p><strong>第二下・PHP 自動排版</strong>　我把 PHP CS Fixer 接進本機 pre-commit。用一段計算金額的小函式示範。工具把逗號、運算子、縮排和大括號整理好，計算結果相同。GitLab 的 MR 另用 Laravel Pint 等工具檢查差異，並依條件執行 PHP 相容性、N-Ticket 測試與 N-Cloud OpenAPI 契約檢查。</p>
+          <p><strong>第二下・PHP 自動排版</strong>　我把 PHP CS Fixer 接進本機 pre-commit。先看這段擠在一行的金額函式。掃光往下時，函式宣告、大括號和縮排逐行出現，計算結果相同。排版完成後再帶到 GitLab。MR 用 Laravel Pint 等工具檢查差異，並依條件執行 PHP 相容性、N-Ticket 測試與 N-Cloud OpenAPI 契約檢查。</p>
           <p><strong>第三下・成效目標</strong>　我們要看審查時間能否縮短 20%，以及格式問題造成的退件重工能否減少 30%。兩項都還待實測。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">3:39–3:59</p>
           <p>小組先整理共用規範。我示範 PHP 提交前自動排版，GitLab 則在合併請求檢查排版與測試。審查縮短兩成、格式重工減少三成，還要實測。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　第一下亮規範，第二下等右側程式碼排版完成，再點一下顯示兩項目標。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　第一下亮規範。第二下先看原始程式碼，等掃光排完才帶到 GitLab。全螢幕按 2 可重播，再點下一步顯示兩項目標。</p>
         </template>
       </section>
 

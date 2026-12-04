@@ -916,42 +916,39 @@ h3 { font-size: 1.22rem; }
   font-size: clamp(.9rem, 1.45vw, 1.22rem);
 }
 .okr-panel-label span { color: var(--muted); font-size: .875rem; }
-.okr-code-compare {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: stretch;
-  gap: clamp(5px, 1.2vw, 16px);
-  margin-block: 5px clamp(6px, 1.55vh, 18px);
-}
-.okr-code-compare figure {
-  position: relative;
-  overflow: hidden;
-  margin: 0;
-  padding: clamp(6px, 1.3vh, 15px) clamp(7px, 1.3vw, 19px);
-  border: 1px solid #57618b;
+.okr-code-editor {
+  margin: 6px 0 clamp(7px, 1.6vh, 20px);
+  padding: clamp(7px, 1.5vh, 18px) clamp(12px, 3vw, 40px);
+  border: 1px solid #79d0d8;
   border-radius: 9px;
   color: #f0efff;
-  background: #172143;
+  background: linear-gradient(120deg, #22234c, #173d4f);
 }
-.okr-code-compare figcaption {
-  color: #c9b9fa;
+.okr-code-editor figcaption {
+  color: #9deef2;
   font-size: .875rem;
   font-weight: 750;
 }
-.okr-code-compare .okr-code-after {
-  border-color: #79d0d8;
-  background: linear-gradient(120deg, #22234c, #173d4f);
+.okr-code-buffer {
+  position: relative;
+  display: grid;
+  align-items: start;
+  overflow: hidden;
+  margin-top: 8px;
+  font-size: clamp(.9rem, min(1.65vw, 3vh), 1.7rem);
+  line-height: 1.5;
 }
-.okr-code-after figcaption { color: #9deef2; }
-.okr-code-compare pre {
+.okr-code-buffer pre {
+  grid-area: 1 / 1;
   min-width: 0;
-  margin: 5px 0 0;
-  font-size: clamp(.82rem, 1.28vw, 1.35rem);
-  line-height: 1.36;
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.okr-code-arrow { align-self: center; color: var(--purple); font-size: clamp(1rem, 2vw, 2.15rem); }
+.okr-code-line b { color: #cbb7ff; }
+.okr-code-source, .okr-code-scan { display: none; }
 .okr-ci ul, .okr-goal-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -987,21 +984,48 @@ h3 { font-size: 1.22rem; }
 }
 .okr-goal-grid h3 { font-size: clamp(1rem, 2.05vw, 2rem); }
 @keyframes okr-code-scan {
-  from { transform: translateX(-100%); opacity: 0; }
-  25% { opacity: 1; }
-  to { transform: translateX(100%); opacity: 0; }
+  from { transform: translateY(0); opacity: 1; }
+  85% { opacity: 1; }
+  to { transform: translateY(400%); opacity: 0; }
+}
+@keyframes okr-code-replace {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes okr-code-reveal {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .okr-demo:not([hidden]) .okr-code-after { animation: slide-enter 250ms ease-out 240ms both; }
-  .okr-demo:not([hidden]) .okr-code-after::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-    background: linear-gradient(90deg, transparent, #7be6ff40, transparent);
-    pointer-events: none;
-    animation: okr-code-scan 480ms ease-out 320ms both;
+  .okr-demo {
+    --scan-start: 650ms;
+    --scan-row: 215ms;
+    --scan-duration: calc(4 * var(--scan-row));
   }
-  .okr-demo:not([hidden]) .okr-ci { animation: slide-enter 240ms ease-out 650ms both; }
+  .okr-demo:not([hidden]) .okr-code-source {
+    display: block;
+    animation: okr-code-replace 70ms ease-out var(--scan-start) both;
+  }
+  .okr-demo:not([hidden]) .okr-code-scan {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1.5em;
+    border-top: 1px solid #9deef2;
+    background: linear-gradient(180deg, #7be6ff33, #7be6ff08);
+    pointer-events: none;
+    opacity: 0;
+    animation: okr-code-scan var(--scan-duration) linear var(--scan-start) forwards;
+  }
+  .okr-code-line:nth-child(2) { --row-index: 1; }
+  .okr-code-line:nth-child(3) { --row-index: 2; }
+  .okr-code-line:nth-child(4) { --row-index: 3; }
+  .okr-demo:not([hidden]) .okr-code-line {
+    animation: okr-code-reveal 140ms ease-out calc(var(--scan-start) + 60ms + var(--scan-row) * var(--row-index, 0)) both;
+  }
+  .okr-demo:not([hidden]) .okr-ci {
+    animation: okr-code-reveal 270ms ease-out calc(var(--scan-start) + var(--scan-duration)) both;
+  }
   .okr-goals:not([hidden]) article { animation: slide-enter 240ms ease-out 130ms both; }
   .okr-goals:not([hidden]) article + article { animation-delay: 330ms; }
 }

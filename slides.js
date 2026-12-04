@@ -131,6 +131,7 @@ const revealSequences = {
     done: '查看驗證明細'
   },
   okr: {
+    replay: replayOkrFormatting,
     steps: [
       ['亮起共用規範', '小組整理格式化規則、命名規範與安裝指南'],
       ['播放 PHP 排版示範', '本機 pre-commit 自動整理 PHP 格式，GitLab MR 另有排版、測試與 OpenAPI 契約檢查'],
@@ -611,6 +612,14 @@ function replaySceneMerge(slide, step) {
   const groups = Array.from(slide.querySelectorAll('.product-scenes-merge, .product-scenes-actions'));
   const animations = groups.flatMap(group => group.getAnimations({ subtree: true }));
   for (const animation of animations) {
+    animation.currentTime = 0;
+    animation.play();
+  }
+}
+
+function replayOkrFormatting(slide, step) {
+  if (step !== 2) return;
+  for (const animation of slide.querySelector('.okr-demo').getAnimations({ subtree: true })) {
     animation.currentTime = 0;
     animation.play();
   }
