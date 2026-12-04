@@ -202,6 +202,7 @@ button { font: inherit; cursor: pointer; }
 .cover-template-heading {
   /* The heading, subtitle and light trails occupy the top 312 px of the 1920 px artwork. */
   position: absolute;
+  z-index: 1;
   top: 0;
   left: 50%;
   width: var(--opening-art-width);
@@ -210,6 +211,7 @@ button { font: inherit; cursor: pointer; }
   background: url("assets/ai-you-cover.jpg") center top / 100% auto no-repeat;
   mask-image: linear-gradient(#000 89%, transparent), linear-gradient(90deg, transparent, #000 8% 92%, transparent);
   mask-composite: intersect;
+  pointer-events: none;
 }
 .cover-robot {
   --robot-size: clamp(50px, 43cqh, 212px);
@@ -235,20 +237,32 @@ button { font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   [data-cover-gathering] .cover-gather-artwork {
     display: block;
-    transform-origin: center 59%;
-    animation: cover-gather 870ms cubic-bezier(.53,.04,.29,1) both;
+    animation: cover-gather 820ms ease-in-out both;
   }
-  [data-cover-gathering] .cover-robot-shell { animation: cover-orb-arrive 870ms ease-out both; }
+  [data-cover-gathering] .cover-robot::before {
+    position: absolute;
+    inset: -3%;
+    border: 1px solid #b998ff;
+    border-radius: 50%;
+    box-shadow: 0 0 28px #a175ff99, inset 0 0 20px #a175ff70;
+    animation: cover-focus-ring 820ms ease-out both;
+    content: "";
+  }
+  [data-cover-gathering] .cover-robot-shell { animation: cover-orb-arrive 820ms ease-out both; }
   .cover[data-cover-gathering][data-active] .cover-caption { animation: none; }
 }
 @keyframes cover-gather {
-  0% { scale: 1; opacity: 1; }
-  62% { scale: .41 .62; opacity: .88; filter: saturate(1.16); }
-  100% { scale: .06 .1; opacity: 0; filter: saturate(.72) hue-rotate(25deg); }
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes cover-focus-ring {
+  0% { scale: 1.65; opacity: 0; }
+  36% { opacity: .65; }
+  100% { scale: .92; opacity: 0; }
 }
 @keyframes cover-orb-arrive {
-  0%, 47% { scale: .18; opacity: 0; }
-  80% { scale: 1.06; opacity: 1; }
+  0%, 40% { scale: .66; opacity: 0; }
+  82% { opacity: 1; }
   100% { scale: 1; opacity: 1; }
 }
 .cover-robot-shell::before {
