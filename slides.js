@@ -136,12 +136,13 @@ const revealSequences = {
   okr: {
     render: renderOkr,
     replay: replayOkr,
+    continueTo: openOkrSummary,
     steps: [
       ['亮起共用規範', '小組整理格式化規則、命名規範與安裝指南'],
       ['播放 PHP 排版示範', '本機 pre-commit 自動整理 PHP 格式，GitLab MR 另有排版、測試與 OpenAPI 契約檢查'],
       ['顯示兩項成效目標', '審查時間縮短 20%，格式退件重工減少 30%，兩項目標皆待實測']
     ],
-    done: '進入年度總結'
+    done: '看今年已交付的成果'
   },
   'nticket-business': {
     steps: [
@@ -164,6 +165,7 @@ let incidentTicketTravel;
 let annualHandoffTravel;
 let annualHandoffSource;
 let annualTrackHighlights = [];
+let okrSummaryExit;
 
 function cancelAnnualTrackHighlights() {
   for (const animation of annualTrackHighlights) animation.cancel();
@@ -344,6 +346,7 @@ function updateReviewNavigation() {
 }
 
 function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
+  cancelOkrSummaryExit();
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
   incidentGuideTravel?.cancel();
@@ -622,6 +625,7 @@ function replaySceneMerge(slide, step) {
 }
 
 function renderOkr(slide, step) {
+  cancelOkrSummaryExit();
   const checks = slide.querySelector('.okr-ci');
   checks.getAnimations().find(animation => animation.id === 'okr-checks-handoff')?.cancel();
   const fromFormatting = step === 3 && !slide.querySelector('.okr-demo').hidden && !reducedMotion.matches;
@@ -638,11 +642,45 @@ function renderOkr(slide, step) {
 
 function replayOkr(slide, step) {
   if (step !== 2 && step !== 3) return;
+  cancelOkrSummaryExit();
   const groups = slide.querySelectorAll(step === 2 ? '.okr-demo, .okr-ci' : '.okr-ci ul, .okr-goals');
   for (const animation of [...groups].flatMap(group => group.getAnimations({ subtree: true }))) {
     animation.currentTime = 0;
     animation.play();
   }
+}
+
+function cancelOkrSummaryExit() {
+  okrSummaryExit?.cancel();
+  okrSummaryExit = undefined;
+}
+
+async function openOkrSummary() {
+  if (okrSummaryExit) return;
+  const source = slides[current];
+  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const target = slides[destination];
+  const showCompletedGoals = target?.id === 'goal-review';
+  if (!target) return;
+  if (!reducedMotion.matches) {
+    const exit = source.querySelector('.okr-stage').animate([
+      { opacity: 1 },
+      { opacity: .16, transform: 'translateY(-6px)' }
+    ], { duration: 210, easing: 'ease-in', fill: 'forwards' });
+    okrSummaryExit = exit;
+    await exit.finished.catch(() => {});
+    if (okrSummaryExit !== exit) return;
+    if (speakerDialog.open) {
+      cancelOkrSummaryExit();
+      return;
+    }
+  }
+  await navigate(destination, true, showCompletedGoals ? 2 : 0);
+  if (reducedMotion.matches || slides[current] !== target) return;
+  target.querySelector('.slide-content').animate([
+    { opacity: 0, transform: 'translateY(6px)' },
+    { opacity: 1, transform: 'none' }
+  ], { duration: 330, easing: 'ease-out' });
 }
 
 function replayIncidentStep(slide, step) {
