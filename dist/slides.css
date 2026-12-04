@@ -626,6 +626,14 @@ h3 { font-size: 1.22rem; }
 .ai-work-table tbody tr:nth-child(odd) { background: #f2eff9; }
 .ai-work-table tbody th { width: 21%; color: var(--purple); }
 .ai-work-table td:nth-child(2) { width: 41%; }
+.effort-table td:nth-child(2) { width: 29%; }
+.effort-table td strong {
+  font-size: clamp(1.4rem, 3.2vw, 2.75rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.effort-table tbody :is(th, td) { vertical-align: middle; }
+
 
 .key-cards-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .key-cards-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
