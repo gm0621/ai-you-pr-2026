@@ -961,7 +961,7 @@
           <p><strong>第三下・揭曉結果</strong>　這一輪有 171 項腳本測試通過。這是隔離預演的驗證結果，2.86 正式切換仍待確認。</p>
         </template>
         <template class="speaker-main">
-          <p class="speaker-time">1:53–2:52</p>
+          <p class="speaker-time">1:53–2:27</p>
           <p>升級前，我要先知道主機、資料庫和附件有哪些相容性風險。我把唯讀範圍與交付要求交給 AI，先起草盤點腳本，再整理風險、驗收項目和交接清單。我選定 PostgreSQL 17、定義隔離範圍和驗收條件，自己執行盤點、核對輸出，完成隔離還原並留下結果。準備階段先有腳本和清單可審查，我就能把注意力放在驗證和例外處理。最後，這輪有 171 項腳本測試通過。</p>
           <p class="speaker-cue"><strong>播放提示</strong>　依序點亮 AI 起草、我執行、測試結果。在 171 項停一拍。</p>
         </template>
@@ -979,7 +979,7 @@
         </div>
         <template class="speaker-script"><p>這輪在隔離 PostgreSQL 17 還原了 422 張表、866 個索引和 64 個序列，171 項腳本測試通過。11/23 的驗收矩陣仍有 3 列只完成部分驗證，2.86 正式切換待確認。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">2:52–3:12</p>
+          <p class="speaker-time">2:27–2:47</p>
           <p>備份已還原到隔離的 PostgreSQL 17，171 項腳本測試通過。驗收矩陣仍有 3 列只做到部分驗證，2.86 正式切換待確認。這份結果可以交接，也清楚列出下一輪要補驗的地方。</p>
         </template>
       </section>
@@ -997,9 +997,50 @@
         </div>
         <template class="speaker-script"><p>同一份備份，首輪還原 400 秒，重跑 374 秒。兩輪各執行 43 支 migration，比對後結構差異為零，472 張表的筆數都一致。這裡量到的是資料庫程序執行時間，AI 節省多少人工時間仍待確認。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">3:12–3:33</p>
-          <p>同一份備份兩輪還原分別是 400 秒和 374 秒，量的是資料庫程序時間。10 月的 180 到 295 人日是另外九個模組的無 AI 情境估算，有獨立備查頁。AI 省了多少人工時間、完成度提升多少，目前都待確認。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　下一頁對照去年定下的兩個目標，確認今年的成果和還待驗收的項目。</p>
+          <p class="speaker-time">2:47–2:55</p>
+          <p>兩輪還原分別是 400 秒和 374 秒。接著看 11/24 的預檢實際少做了哪一項驗證。</p>
+        </template>
+      </section>
+
+      <section class="slide paper visual-slide" id="nticket-preflight-impact" aria-labelledby="nticket-preflight-impact-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">11/24 · N-Ticket 2.86 升級預檢</p>
+            <h2 id="nticket-preflight-impact-title" tabindex="-1">主機預檢少驗 1 項切換風險</h2>
+          </header>
+          <div class="key-cards key-cards-four key-numbers">
+            <article><p class="card-label">原本怎麼做</p><h3>逐項準備</h3><p>翻舊程式、寫查核指令、備測試資料。</p></article>
+            <article><p class="card-label">AI 幫哪一步</p><h3>2 個模組<br>4 處程式</h3><p>起草唯讀預檢，定位舊時間型別。</p></article>
+            <article><p class="card-label">我怎麼驗證</p><h3>9 項測試</h3><p>本機通過後到目標主機實跑。查詢 19/21 一致，另 2 個差異皆在終點後不到 1 秒。</p></article>
+            <article><p class="card-label">團隊少做了什麼</p><h3>少驗 1 項</h3><p>主機未啟用主備或複寫，免做這次主備切換驗證。</p></article>
+          </div>
+          <p class="slide-takeaway">採用查詢修正，正式升級暫緩。腳本、測試和上線清單可交接。</p>
+          <template class="speaker-reference"><p class="source"><a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">11/24 預檢、相容性驗證與上線判斷</a></p></template>
+        </div>
+        <template class="speaker-script"><p>原本要逐項翻程式、寫指令和準備測試。AI 幫我起草唯讀預檢、找出兩個模組共四處舊時間型別。我到主機實跑，確認未啟用主備或複寫，所以這次少驗一項切換風險。兩條查詢共 21 個情境，19 個一致，兩個差異都在終點後不到一秒。我接受查詢修正，整體升級仍暫緩。下一輪同事可以直接重跑腳本和測試，對照上線清單。</p></template>
+        <template class="speaker-main">
+          <p class="speaker-time">2:55–3:20</p>
+          <p>以前得逐項翻程式、寫指令。這次 AI 幫我起草預檢、定位四處舊程式。我到主機跑過，確認沒做主備，所以少驗一項切換。查詢的兩個差異都在終點後不到一秒，我接受修正，先暫緩整體上線。腳本、測試和清單留給下一輪。</p>
+        </template>
+      </section>
+
+      <section class="slide paper visual-slide" id="ai-delivery-time" aria-labelledby="ai-delivery-time-title">
+        <div class="slide-content">
+          <header class="slide-header">
+            <p class="eyebrow">11/24 · AI 協作成果</p>
+            <h2 id="ai-delivery-time-title" tabindex="-1">兩筆處理時間，兩項實際交付</h2>
+          </header>
+          <div class="key-cards key-cards-two key-numbers">
+            <article><p class="card-label">GitLab 文件盤點</p><h3>21 分鐘</h3><p><strong>24 個檔案 → 4 份主紀錄</strong><br>保留部署、回復與驗證附件。</p></article>
+            <article><p class="card-label">年度 PR 簡報 · 27 輪</p><h3>1 小時 15 分 13 秒</h3><p><strong>29 頁互動簡報</strong><br>已部署，另交付 1 份五分鐘講稿。</p></article>
+          </div>
+          <p class="slide-takeaway">Codex 各輪處理時間加總，扣除輪次間等待。簡報構思與審閱未另計。</p>
+          <template class="speaker-reference"><p class="source"><a href="https://app.notion.com/p/4229dd732cdf813f809eebbdb627f394">GitLab 工時明細</a> · <a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">年度簡報交付紀錄</a></p></template>
+        </div>
+        <template class="speaker-script"><p>Codex 用 21 分鐘把 24 個 GitLab 檔案整理成四份主紀錄。這份年度簡報首版交付 29 頁和一份五分鐘講稿，27 輪的 Codex 處理時間合計一小時十五分十三秒。我的構思和審閱未另行計時。</p></template>
+        <template class="speaker-main">
+          <p class="speaker-time">3:20–3:33</p>
+          <p>Codex 處理 GitLab 文件二十一分鐘，二十四個檔案整理成四份紀錄。年度簡報約一小時十五分，交付二十九頁和一份講稿。</p>
         </template>
       </section>
 
@@ -1496,6 +1537,8 @@
             <option value="workflow">N-Ticket 隔離預演</option>
             <option value="delivery">預演實測與交付</option>
             <option value="restore-timing">兩輪還原實測</option>
+            <option value="nticket-preflight-impact">N-Ticket 預檢與取捨</option>
+            <option value="ai-delivery-time">AI 處理時間與交付</option>
             <option value="ai-first-half">AI 案例｜電子簽章</option>
             <option value="ai-image">AI 案例｜圖片預覽</option>
             <option value="ai-second-half">AI 案例｜工單 API</option>
