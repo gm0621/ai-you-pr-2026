@@ -999,28 +999,31 @@
       <section class="slide paper visual-slide" id="impact" aria-labelledby="impact-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">10/13 無 AI 工期估算 · 涵蓋 6/29–10/12 的開發範圍</p>
+            <p class="eyebrow">6/29–10/12 開發範圍 · 無 AI 估算對照已查到的協作時段</p>
             <h2 id="impact-title" tabindex="-1">N-Ticket 與場景功能的工時比較</h2>
           </header>
           <table class="ai-work-table effort-table">
-            <thead><tr><th scope="col">開發範圍</th><th scope="col">一人開發（無 AI 估算）</th><th scope="col">AI 協作實際總工時</th><th scope="col">工時節省率</th></tr></thead>
+            <thead><tr><th scope="col">開發範圍</th><th scope="col">一人開發（無 AI 估算）</th><th scope="col">AI 協作期間 · 已核對時段</th><th scope="col">工時節省率</th></tr></thead>
             <tbody>
-              <tr><th scope="row">N-Ticket 九個模組</th><td><strong>180–295</strong> 人日</td><td>缺同範圍工時</td><td>待確認</td></tr>
-              <tr><th scope="row">其中兩個場景模組</th><td><strong>45–75</strong> 人日</td><td>缺同範圍工時</td><td>待確認</td></tr>
+              <tr><th scope="row">N-Ticket 九個模組</th><td><strong>180–295</strong> 人日</td><td><strong>38 小時 15 分</strong><br>39 段可歸屬紀錄</td><td>缺完整總工時</td></tr>
+              <tr><th scope="row">其中兩個場景模組</th><td><strong>45–75</strong> 人日</td><td><strong>13 小時 02 分</strong><br>其中 10 段場景紀錄</td><td>缺完整總工時</td></tr>
             </tbody>
           </table>
-          <p class="slide-takeaway">場景小計包含在九個模組內。AI 協作工時需含開發、審查、修正與驗收。</p>
+          <p class="slide-takeaway">回推時段只涵蓋有紀錄的部分工作，內含 10/7 事後重建時段。場景小計已包含在九個模組內。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>工期口徑與來源</summary><div class="slide-notes-body">
             <p>場景小計為「多場景與多組織平台基礎」25–40 人日，加「首頁場景、分類工作台與組織優先設定」20–35 人日。ISO 文件和共用測試、部署另列在九個模組中。</p>
             <p>無 AI 估算假設一位熟悉既有技術的工程師，依 10/13 報告範圍計入開發、測試、文件、部署與一輪返工。工時節省率＝（無 AI 工時－AI 協作總工時）÷ 無 AI 工時。兩側用相同範圍與驗收標準。</p>
+            <p>從 63 份每日工作日誌回查，收錄 15 天、39 段同日不重複計入的已記錄區間。場景子集為 5 天、10 段。未填時段、只有時間點、等待，及無法拆分的跨專案時段不納入。</p>
+            <p><strong>逐段已記錄</strong>　九模組 34 小時 34 分，場景 9 小時 35 分。<strong>10/7 事後重建</strong>　另有 3 小時 41 分，場景占 3 小時 27 分。這是可歸屬工作區間的加總，包含協作中的人工作業；未建立完整人時或 AI 運算時間。10/7 並行 ISO 批次未重複計入。</p>
+            <table class="estimate-table"><thead><tr><th scope="col">工作日誌</th><th scope="col">納入區間（＊場景）</th><th scope="col">合計分</th><th scope="col">場景分</th></tr></thead><tbody><tr><th scope="row"><a href="https://app.notion.com/p/3aa9dd732cdf81eaab46d51bff6e6a86">07/27</a></th><td>09:00–10:50、10:50–12:00</td><td>180</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3ab9dd732cdf8157b782ef4000d40d26">07/28</a></th><td>09:00–10:50、10:50–12:00、15:25–17:10</td><td>285</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3b59dd732cdf8140a00ccea2ab3cf9b1">08/07</a></th><td>15:30–17:30</td><td>120</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">08/31</a></th><td>09:30–10:32＊、10:40–11:06＊、11:10–11:45、12:40–12:50、13:25–13:45＊、14:01–14:08、14:47–15:00＊、15:00–17:50＊</td><td>343</td><td>291</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">09/02</a></th><td>09:00–11:10、11:10–14:05＊、14:05–15:10、15:10–16:10、16:10–16:50</td><td>470</td><td>175</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3d59dd732cdf8106a664fb5ea66b39ad">09/08</a></th><td>09:42–10:05</td><td>23</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3d89dd732cdf811d84d8d17ddd1408cb">09/11</a></th><td>08:40–09:17、16:21–17:23</td><td>99</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3db9dd732cdf811c8c5bd8f8687d5181">09/14</a></th><td>09:00–09:44＊、17:23–17:34</td><td>55</td><td>44</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3dd9dd732cdf814e8ba9fc85e88e03ab">09/16</a></th><td>09:36–11:04、11:40–12:52</td><td>160</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3e69dd732cdf81fab8bce751d3aabebb">09/25</a></th><td>15:59–16:22、16:28–16:54、17:03–17:23、17:23–17:30</td><td>76</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3ea9dd732cdf819ba746de4ab3f58538">09/29</a></th><td>08:00–10:30</td><td>150</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f19dd732cdf81218658e001fe1c4192">10/06</a></th><td>09:30–10:35＊</td><td>65</td><td>65</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f29dd732cdf81239e61e68272b88f84">10/07</a>（重建）</th><td>09:57–12:08＊、15:18–16:34＊、17:16–17:30</td><td>221</td><td>207</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f39dd732cdf81b68d2ee97635f87911">10/08</a></th><td>00:43–00:45、09:03–09:14、13:57–14:13</td><td>29</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f79dd732cdf81f99e1ce040472f72e6">10/12</a></th><td>08:29–08:48</td><td>19</td><td>0</td></tr></tbody></table>
             <p class="source"><a href="#no-ai-estimate">九個模組估算明細</a> · <a href="https://app.notion.com/p/3f89dd732cdf81cc8207f4c4f8c72d35">10/13 工作日誌</a></p>
           </div></details></template>
         </div>
-        <template class="speaker-script"><p>十月估算，N-Ticket 九個模組由一人開發要一百八十到二百九十五人日，其中兩個場景模組是四十五到七十五人日。AI 協作的同範圍總工時還沒盤出來，節省比例目前無法計算。</p></template>
+        <template class="speaker-script"><p>九個模組的無 AI 估算是一百八十到二百九十五人日。回查日誌，能加總的協作時段是三十八小時十五分，其中場景十三小時零二分。這些只涵蓋有紀錄的部分，暫不換算省時比例。</p></template>
         <template class="speaker-main">
           <p class="speaker-time">3:19–3:39</p>
-          <p>十月估算，N-Ticket 九個模組由一人開發要一百八十到二百九十五人日，其中兩個場景模組是四十五到七十五人日。AI 協作的同範圍總工時還沒盤出來，節省比例目前無法計算。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　強調兩筆都是無 AI 估算。場景小計包含在九個模組內。</p>
+          <p>九個模組的無 AI 估算是一百八十到二百九十五人日。回查日誌，能加總的協作時段是三十八小時十五分，其中場景十三小時零二分。這些只涵蓋有紀錄的部分，暫不換算省時比例。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　先說無 AI 估算，再說回查日誌的部分時段。兩欄的數字不直接相除。</p>
         </template>
       </section>
 
