@@ -85,6 +85,7 @@ const revealSequences = {
   },
   'annual-gantt': {
     replay: replayAnnualTrack,
+    continueTo: openNovemberTimeline,
     mainContinueTo: openAnnualProductOverview,
     pauseAtEnd: true,
     steps: [
@@ -546,6 +547,54 @@ async function openAnnualProductOverview() {
   if (slides[current] === source && revealed === activeReveal.steps.length) {
     const destination = slides.findIndex(slide => slide.id === 'nticket-product-demo');
     await navigate(destination, true, 1);
+  }
+}
+
+async function openNovemberTimeline() {
+  const source = slides[current];
+  const focus = source.querySelector('.gantt-month-focus');
+  if (!focus.hidden) return;
+  if (!reducedMotion.matches) {
+    const scroll = source.querySelector('.gantt-scroll');
+    const column = source.querySelector('.gantt-november');
+    const viewport = scroll.getBoundingClientRect();
+    const month = column.getBoundingClientRect();
+    const left = month.left - viewport.left - scroll.clientLeft + scroll.scrollLeft;
+    if (left < scroll.scrollLeft || left + month.width > scroll.scrollLeft + scroll.clientWidth) {
+      scroll.scrollLeft = left - (scroll.clientWidth - month.width) / 2;
+    }
+    Object.assign(focus.style, {
+      left: `${left}px`,
+      top: `${month.top - viewport.top - scroll.clientTop + scroll.scrollTop}px`,
+      width: `${month.width}px`,
+      height: `${column.closest('table').getBoundingClientRect().bottom - month.top}px`
+    });
+    cancelAnnualTrackHighlights();
+    focus.hidden = false;
+    const pulse = focus.animate([
+      { opacity: 0 },
+      { opacity: 1, offset: .25 },
+      { opacity: 1, offset: .82 },
+      { opacity: .5 }
+    ], { duration: 510, easing: 'ease-out' });
+    annualTrackHighlights = [pulse];
+    try {
+      await pulse.finished;
+    } catch (error) {
+      if (error.name !== 'AbortError') throw error;
+      return;
+    } finally {
+      focus.hidden = true;
+    }
+  }
+  if (slides[current] !== source || reviewRoute !== fullReview || revealed !== activeReveal.steps.length || speakerDialog.open) return;
+  const destination = slides.findIndex(slide => slide.id === 'timeline');
+  await navigate(destination, true);
+  if (!reducedMotion.matches) {
+    slides[destination].querySelector('.timeline-scroll').animate([
+      { opacity: .45, transform: 'translateY(7px)' },
+      { opacity: 1, transform: 'none' }
+    ], { duration: 300, easing: 'ease-out' });
   }
 }
 
