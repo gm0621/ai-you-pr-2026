@@ -46,7 +46,7 @@ const revealSequences = {
     nextSlide: 'past-2025'
   },
   'past-2025': {
-    steps: [['連起兩個重點', '讓 N-Ticket 串起告警處理與 ISO 管理，支援派工、簽核、留證和追蹤改善']],
+    steps: [['連起兩個重點', '用 N-Ticket 把產品流程和風險管控接起來，支援派工、驗收、留證和追蹤改善']],
     done: '查看目標對帳'
   },
   'nticket-alert-handoff': {
