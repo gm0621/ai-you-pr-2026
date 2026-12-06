@@ -2451,6 +2451,42 @@ h3 { font-size: 1.22rem; }
 .speaker-time { color: var(--purple); font-size: .95rem; font-weight: 750; font-variant-numeric: tabular-nums; }
 .speaker-cue { color: var(--muted); font-size: .95rem; }
 #speaker-dialog-content .slide-notes-body { overflow-x: auto; }
+#speaker-dialog:has(.feature-guide) { width: min(1000px, calc(100% - 32px)); }
+.feature-guide-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.feature-guide-nav button,
+#nticket-completed .reveal-controls .feature-guide-button {
+  padding: 5px 9px;
+  border: 1px solid #b6c9e0;
+  border-radius: 6px;
+  background: #f4f8fd;
+  color: #245488;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.feature-guide-nav button:hover,
+#nticket-completed .reveal-controls .feature-guide-button:hover { background: #e3eefb; }
+.feature-guide-nav button[aria-pressed="true"] { border-color: #245488; background: #245488; color: #fff; }
+.feature-guide-panel { margin-top: 14px; }
+.feature-guide-panel h3, .feature-inventory h3 { color: var(--navy); }
+.feature-guide-panel h3 > span, .feature-inventory h3 > span { color: var(--muted); font-size: .85em; }
+.feature-inventory { display: grid; gap: 14px; margin-bottom: 12px; }
+.feature-guide-list { display: grid; gap: 6px 10px; margin-top: 7px; font-size: .9rem; line-height: 1.35; }
+.feature-guide-panel .feature-guide-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.feature-guide-list > div { padding: 5px 9px; border: 1px solid #dce6f2; border-radius: 6px; background: #f7faff; }
+.feature-guide-list dt { color: var(--navy); font-weight: 750; }
+.feature-guide-list dd { margin-top: 2px; color: var(--muted); }
+.feature-guide-new {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #12554c;
+  background: #dff3e9;
+  font-size: .76rem;
+  vertical-align: 1px;
+}
+@media (max-width: 590px) {
+  .feature-guide-panel .feature-guide-list { grid-template-columns: minmax(0, 1fr); }
+}
 .slide-notes { margin-top: 17px; font-size: .875rem; color: var(--muted); }
 .slide-notes summary { width: fit-content; cursor: pointer; color: var(--purple); }
 .slide-notes-body { margin-top: 9px; padding: 6px 14px 14px; border-left: 2px solid var(--line); }
