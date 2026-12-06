@@ -106,7 +106,7 @@ const revealSequences = {
       ['匯入場景機制', 'N-Cloud 告警和 ISO 文件匯入同一場景機制，可依工作設定角色、流程與表單'],
       ['亮出產品賣點', '完成開發 35 項功能，支援多種工單流程、文件簽核與查找稽核證據']
     ],
-    done: '看 ISO 導入需求',
+    done: '看第一線需求',
     mainDone: '進入 AI 隔離預演'
   },
   'nticket-product-advantages': {
@@ -146,7 +146,7 @@ const revealSequences = {
   },
   'nticket-business': {
     steps: [
-      ['整合進 N-Ticket', '文件、簽核和執行證據已整合進 N-Ticket'],
+      ['整合進 N-Ticket', '用 N-Ticket 指派例行工作、追蹤期限並留存證據，支援監督稽核與續證'],
       ['展開 2027 Q1 首發時程', '1 月底交候選版，2 月下旬完成驗收，3 月預留修正、回歸測試與補驗']
     ],
     done: '查看首發計畫'
