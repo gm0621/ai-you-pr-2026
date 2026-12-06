@@ -36,6 +36,7 @@ const chapterProgress = document.querySelector('#chapter-progress');
 const fullscreen = document.querySelector('#fullscreen');
 const speakerButton = document.querySelector('#speaker-notes');
 const speakerDialog = document.querySelector('#speaker-dialog');
+const speakerDialogTitle = document.querySelector('#speaker-dialog-title');
 const speakerSlideTitle = document.querySelector('#speaker-slide-title');
 const speakerContent = document.querySelector('#speaker-dialog-content');
 const revealSequences = {
@@ -1191,6 +1192,43 @@ window.addEventListener('keydown', event => {
 
 const documentRoot = document.documentElement;
 
+function showSpeakerDialog(title, subtitle, ...content) {
+  speakerDialogTitle.textContent = title;
+  speakerSlideTitle.textContent = subtitle;
+  speakerContent.replaceChildren(...content);
+  speakerDialog.showModal();
+  speakerDialog.scrollTop = 0;
+}
+
+document.querySelector('#open-feature-guide').addEventListener('click', () => {
+  const slide = slides[current];
+  const inventory = slide.querySelector('.speaker-reference').content.querySelector('.feature-inventory');
+  const groups = [...inventory.children];
+  const guide = slide.querySelector('.feature-guide-layout').content.cloneNode(true);
+  const panel = guide.querySelector('.feature-guide-panel');
+  const buttons = groups.map(group => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = group.querySelector('h3').textContent.trim();
+    button.setAttribute('aria-controls', panel.id);
+    return button;
+  });
+
+  function selectGroup(index) {
+    panel.replaceChildren(groups[index].cloneNode(true));
+    for (const [position, button] of buttons.entries()) {
+      button.setAttribute('aria-pressed', String(position === index));
+    }
+  }
+
+  for (const [index, button] of buttons.entries()) {
+    button.addEventListener('click', () => selectGroup(index));
+  }
+  guide.querySelector('.feature-guide-nav').append(...buttons);
+  selectGroup(0);
+  showSpeakerDialog('42 項功能簡介', 'N-Ticket · 六個分類', guide);
+});
+
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
   cancelAiWorkHandoff();
@@ -1203,11 +1241,9 @@ speakerButton.addEventListener('click', () => {
     ? slide.querySelector(`.speaker-year-pause[data-year="${openingSlide.dataset.yearPaused}"]`)
     : slide.querySelector(reviewRoute === mainReview ? '.speaker-main' : '.speaker-script');
   const reference = slide.querySelector('.speaker-reference');
-  speakerSlideTitle.textContent = `${progress.textContent} · ${slide.querySelector('h1, h2').innerText}`;
-  speakerContent.replaceChildren(script.content.cloneNode(true));
-  if (reference) speakerContent.append(reference.content.cloneNode(true));
-  speakerDialog.showModal();
-  speakerDialog.scrollTop = 0;
+  const notes = script.content.cloneNode(true);
+  if (reference) notes.append(reference.content.cloneNode(true));
+  showSpeakerDialog('講者備忘錄', `${progress.textContent} · ${slide.querySelector('h1, h2').innerText}`, notes);
 });
 
 function updateFullscreenButton() {
