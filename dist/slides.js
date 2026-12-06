@@ -792,10 +792,65 @@ async function openWorkflowFromCard(destination, card, startingStep = 0) {
 
 async function returnToUpgradeCard() {
   const slide = upgradePreflightLink.closest('.slide');
+  const card = upgradePreflightLink.closest('.upgrade-preparation');
+  let flight;
+  let origin;
+  if (!reducedMotion.matches) {
+    const content = slides[current].querySelector('.slide-content');
+    const style = getComputedStyle(content);
+    origin = content.getBoundingClientRect();
+    flight = content.cloneNode(true);
+    flight.classList.add('workflow-return-flight');
+    flight.inert = true;
+    flight.setAttribute('aria-hidden', 'true');
+    for (const element of flight.querySelectorAll('[id]')) element.removeAttribute('id');
+    Object.assign(flight.style, {
+      top: `${origin.top}px`,
+      left: `${origin.left}px`,
+      width: `${origin.width}px`,
+      height: `${origin.height}px`,
+      padding: style.padding,
+      background: style.background
+    });
+    presentation.append(flight);
+    flight.scrollTop = content.scrollTop;
+  }
+
   await navigate(slides.indexOf(slide));
-  if (slides[current] !== slide) return;
+  if (slides[current] !== slide) {
+    flight?.remove();
+    return;
+  }
+  if (flight) {
+    const grid = card.parentElement.getBoundingClientRect();
+    // Measure the card's layout before its slide-entry animation finishes.
+    const x = grid.left + card.offsetLeft - origin.left;
+    const y = grid.top + card.offsetTop - origin.top;
+    const handoff = { flight, returning: true };
+    handoff.animation = flight.animate([
+      { transform: 'none', opacity: 1, borderRadius: '0' },
+      { opacity: 1, offset: .65 },
+      {
+        transform: `translate(${x}px, ${y}px) scale(${card.offsetWidth / origin.width}, ${card.offsetHeight / origin.height})`,
+        opacity: 0,
+        borderRadius: '12px'
+      }
+    ], { duration: 530, easing: 'cubic-bezier(.25,.7,.3,1)', fill: 'both' });
+    workflowCardHandoff = handoff;
+    await handoff.animation.finished.catch(() => {});
+    if (workflowCardHandoff !== handoff) return;
+    cancelWorkflowCardHandoff();
+  }
+
   slide.setAttribute('data-feature-upgrade-arrival', '');
   upgradePreflightLink.focus({ preventScroll: true });
+  if (flight) {
+    card.animate([
+      { boxShadow: '0 0 0 2px #9070ca' },
+      { boxShadow: '0 0 0 3px #8858da, 0 0 30px #a77bf3b0', offset: .4 },
+      { boxShadow: '0 0 0 2px #9070ca, 0 0 20px #9973d75c' }
+    ], { duration: 430, easing: 'ease-out' });
+  }
 }
 
 function cancelWorkflowResultExit() {
@@ -1137,6 +1192,7 @@ async function openAnnualTimeline() {
 }
 
 function move(direction, focusHeading = false) {
+  if (workflowCardHandoff?.returning) return;
   if (direction > 0 && (launchHandoff || featureUpgradeHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
