@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=nticket-scheduled-review">
-  <script src="slides.js?v=nticket-scheduled-review" defer></script>
+  <link rel="stylesheet" href="slides.css?v=calendar-ai-overview">
+  <script src="slides.js?v=calendar-ai-overview" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -865,6 +865,13 @@
                 <li data-reveal-step="6">留證與追蹤</li>
               </ol>
               <article class="renewal-ticket" aria-labelledby="renewal-ticket-title">
+                <div class="renewal-calendar" data-reveal-from="2" data-reveal-until="3" aria-hidden="true" hidden>
+                  <p class="renewal-calendar-label">每季首月 <strong>1 日</strong></p>
+                  <div class="renewal-calendar-dates">
+                    <strong>1</strong><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                    <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+                  </div>
+                </div>
                 <header>
                   <div>
                     <p>N-Ticket · 排程工單</p>
@@ -905,7 +912,7 @@
         </div>
         <template class="speaker-script">
           <p><strong>先帶出漏做的原因</strong>　導入時有顧問一步一步帶。取證後，每季權限複核還要做。如果每次靠同一個窗口記日期、開單、催進度，窗口一換人，就容易漏掉。</p>
-          <p><strong>到期開單</strong>　這裡示意我們規劃的排程開單。先設每季第一個月 1 日，到期就把季度權限複核轉成工單。日期和期限是組織依制度設定的例子。</p>
+          <p><strong>到期開單</strong>　這裡示意我們規劃的排程開單。月曆先點亮每季首月 1 日，日期卡接著展開成本季的權限複核工單。日期和期限是組織依制度設定的例子。全螢幕再按 2，可以重播這一段。</p>
           <p><strong>依序亮出工單欄位</strong>　各系統指定負責人接手，開單後 14 日內完成。執行時核對帳號、角色和權限，依既有流程處理已無需要或過度授權的項目。完成後把複核清單、處置結果和完成日期記在工作紀錄裡。</p>
           <p><strong>收束</strong>　先從一項定期工作開始。資安窗口可以少花時間記日期和重複開單，主管也能依工單追蹤進度，把注意力留給執行品質和異常。</p>
         </template>
@@ -917,17 +924,14 @@
             <p class="eyebrow">2026 · AI 協作</p>
             <h2 id="ai-work-overview-title" tabindex="-1">AI 幫我做了什麼</h2>
           </header>
-          <table class="ai-work-table">
-            <thead><tr><th scope="col">工作</th><th scope="col">AI 幫我做什麼</th><th scope="col">實際用在哪裡</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">會議紀錄整理</th><td>把討論整理成決議、待確認事項與待辦</td><td>會後核對重點、追蹤下一步</td></tr>
-              <tr><th scope="row">規劃與方案比較</th><td>拆解工作順序，整理版本差異與前置條件</td><td>N-Ticket 升級與驗收規劃</td></tr>
-              <tr><th scope="row">程式與升級預演</th><td>起草唯讀盤點、預檢和預演腳本</td><td>在正式切換前驗證升級風險</td></tr>
-              <tr><th scope="row">測試與結果比對</th><td>協助補回歸案例，列出查詢結果差異</td><td>確認 PostgreSQL 17 的時間邊界</td></tr>
-              <tr><th scope="row">文件與交接</th><td>依產品與工單整理版本、部署與驗證紀錄</td><td>GitLab 24 個檔案整理成 4 份主紀錄</td></tr>
-              <tr><th scope="row">簡報與講稿</th><td>整合年度素材、調整架構、製作互動頁面</td><td>交付年度 PR 互動簡報與五分鐘講稿</td></tr>
-            </tbody>
-          </table>
+          <div class="ai-work-cards">
+            <article><h3>會議紀錄整理</h3><p>從討論整理決議、待確認事項與待辦。</p><p class="ai-work-result">會後核對重點，追蹤下一步</p></article>
+            <article><h3>規劃與方案比較</h3><p>拆解工作順序，整理版本差異與前置條件。</p><p class="ai-work-result">規劃 N-Ticket 升級與驗收</p></article>
+            <article class="ai-work-main"><h3>程式與升級預演</h3><p>起草唯讀盤點、預檢與預演腳本。</p><p class="ai-work-result">隔離預演，驗證切換前的升級風險</p></article>
+            <article><h3>測試與結果比對</h3><p>補回歸案例，列出查詢結果差異。</p><p class="ai-work-result">確認 PostgreSQL 17 的時間邊界</p></article>
+            <article><h3>文件與交接</h3><p>依產品與工單整理版本、部署與驗證紀錄。</p><p class="ai-work-result">GitLab 24 個檔案整理成 4 份主紀錄</p></article>
+            <article><h3>簡報與講稿</h3><p>整合年度素材、調整架構並製作互動頁面。</p><p class="ai-work-result">交付 PR 互動簡報與 5 分鐘講稿</p></article>
+          </div>
           <template class="speaker-reference"><p class="source"><a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">N-Ticket 預演、GitLab 盤點與年度 PR 交付紀錄</a></p></template>
         </div>
         <template class="speaker-script"><p>今年 AI 幫我整理會議紀錄和待辦、拆規劃、寫預演腳本、補測試，也整理了交接文件和這份簡報。接下來用 N-Ticket 說明，AI 交出什麼，我怎麼實跑，又怎麼做判斷。</p></template>
