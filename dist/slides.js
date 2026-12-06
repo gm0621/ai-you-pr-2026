@@ -159,6 +159,7 @@ const revealSequences = {
     done: '看今年已交付的成果'
   },
   'nticket-business': {
+    continueTo: openLaunchGantt,
     pauseAtEnd: true,
     steps: [
       ['亮出銷售方向與指標', '依序展示既有客戶加購、獨立銷售、顧問合作，再帶出待實測的試點成效與待追蹤的商業指標']
@@ -182,6 +183,7 @@ let annualTrackHighlights = [];
 let okrSummaryExit;
 let aiWorkHandoff;
 let workflowResultExit;
+let launchHandoff;
 
 function cancelAnnualTrackHighlights() {
   for (const animation of annualTrackHighlights) animation.cancel();
@@ -362,9 +364,11 @@ function updateReviewNavigation() {
 }
 
 function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
+  slides[current].removeAttribute('data-launch-arrival');
   cancelAiWorkHandoff();
   cancelOkrSummaryExit();
   cancelWorkflowResultExit();
+  cancelLaunchHandoff();
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
   incidentGuideTravel?.cancel();
@@ -501,6 +505,7 @@ function expandPausedYear() {
 
 function setRevealStep(step, status, incidentOrigin) {
   cancelWorkflowResultExit();
+  cancelLaunchHandoff();
   revealed = step;
   renderReveal(incidentOrigin);
   slides[current].querySelector('.reveal-status').textContent = status;
@@ -810,6 +815,80 @@ async function openWorkflowDelivery() {
   ], { duration: 360, easing: 'ease-out' });
 }
 
+function cancelLaunchHandoff() {
+  launchHandoff?.animation.cancel();
+  launchHandoff?.beam?.remove();
+  launchHandoff = undefined;
+}
+
+function traceLaunchRoute(from, to, duration) {
+  const beam = document.createElement('span');
+  beam.className = 'launch-handoff-beam';
+  beam.setAttribute('aria-hidden', 'true');
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  beam.style.left = `${from.x}px`;
+  beam.style.top = `${from.y}px`;
+  beam.style.rotate = `${Math.atan2(dy, dx)}rad`;
+  presentation.append(beam);
+  const animation = beam.animate([
+    { width: '0px' },
+    { width: `${Math.hypot(dx, dy)}px` }
+  ], { duration, easing: 'cubic-bezier(.3,.15,.3,1)', fill: 'both' });
+  return { beam, animation };
+}
+
+async function openLaunchGantt() {
+  if (launchHandoff) return;
+  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const target = slides[destination];
+  if (target?.id !== 'nticket-gantt') {
+    await navigate(destination ?? -1, true);
+    return;
+  }
+
+  const trail = slides[current].querySelector('.launch-trial');
+  const center = box => ({ x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 });
+  const motionAllowed = !reducedMotion.matches;
+  let exitPoint;
+  if (motionAllowed) {
+    const pulse = { animation: trail.animate([
+      { boxShadow: '0 0 0 0 #41b08d00' },
+      { backgroundColor: '#c6f4e5', boxShadow: '0 0 0 3px #2d9c81aa, 0 0 18px #41b08d88', offset: .63 },
+      { backgroundColor: '#e6f4ee', boxShadow: '0 0 0 0 #41b08d00' }
+    ], { id: 'launch-trial-spotlight', duration: 330, easing: 'ease-out' }) };
+    launchHandoff = pulse;
+    await pulse.animation.finished.catch(() => {});
+    if (launchHandoff !== pulse) return;
+
+    const trial = trail.getBoundingClientRect();
+    const start = center(trial);
+    exitPoint = { x: trial.right + 12, y: start.y };
+    const departure = traceLaunchRoute(start, exitPoint, 240);
+    launchHandoff = departure;
+    await departure.animation.finished.catch(() => {});
+    if (launchHandoff !== departure) return;
+  }
+
+  await navigate(destination, true);
+  if (slides[current] !== target) return;
+  const candidate = target.querySelector('.launch-candidate');
+  const scrollArea = candidate.closest('.product-gantt-scroll');
+  const scrollBounds = scrollArea.getBoundingClientRect();
+  const candidateBox = candidate.getBoundingClientRect();
+  scrollArea.scrollLeft += Math.max(0, candidateBox.right + 6 - scrollBounds.right)
+    + Math.min(0, candidateBox.left - 6 - scrollBounds.left);
+
+  if (exitPoint && !reducedMotion.matches) {
+    const arrival = traceLaunchRoute(exitPoint, center(candidate.getBoundingClientRect()), 430);
+    launchHandoff = arrival;
+    await arrival.animation.finished.catch(() => {});
+    if (launchHandoff !== arrival) return;
+    cancelLaunchHandoff();
+  }
+  target.setAttribute('data-launch-arrival', '');
+}
+
 function replayIncidentStep(slide, step) {
   if (activeReveal.render && step > 0) {
     activeReveal.render(slide, step);
@@ -967,6 +1046,7 @@ async function openAnnualTimeline() {
 }
 
 function move(direction, focusHeading = false) {
+  if (direction > 0 && launchHandoff) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
     if (direction < 0) {
@@ -1111,6 +1191,7 @@ speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
   cancelAiWorkHandoff();
   cancelWorkflowResultExit();
+  cancelLaunchHandoff();
   if (slides[current] === openingSlide && !openingSlide.matches('[data-year-return], [data-year-paused]')) resetOpeningRobot();
   if (annualHandoff.hidden) endStoryTransition();
   const slide = slides[current];
