@@ -139,6 +139,7 @@ const revealSequences = {
     done: '進入 AI 協作'
   },
   workflow: {
+    continueTo: openWorkflowDelivery,
     steps: [
       ['看 AI 交出的腳本', 'AI 起草唯讀盤點腳本並整理待驗風險'],
       ['看我如何執行', '我選定 PostgreSQL 17，執行盤點、核對輸出並還原備份'],
@@ -180,6 +181,7 @@ let annualHandoffSource;
 let annualTrackHighlights = [];
 let okrSummaryExit;
 let aiWorkHandoff;
+let workflowResultExit;
 
 function cancelAnnualTrackHighlights() {
   for (const animation of annualTrackHighlights) animation.cancel();
@@ -362,6 +364,7 @@ function updateReviewNavigation() {
 function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
   cancelAiWorkHandoff();
   cancelOkrSummaryExit();
+  cancelWorkflowResultExit();
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
   incidentGuideTravel?.cancel();
@@ -497,6 +500,7 @@ function expandPausedYear() {
 }
 
 function setRevealStep(step, status, incidentOrigin) {
+  cancelWorkflowResultExit();
   revealed = step;
   renderReveal(incidentOrigin);
   slides[current].querySelector('.reveal-status').textContent = status;
@@ -763,6 +767,47 @@ async function openAiPreflight(destination) {
     { opacity: .4 },
     { opacity: 1 }
   ], { duration: 250, easing: 'ease-out' });
+}
+
+function cancelWorkflowResultExit() {
+  workflowResultExit?.cancel();
+  workflowResultExit = undefined;
+}
+
+async function openWorkflowDelivery() {
+  if (workflowResultExit) return;
+  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const target = slides[destination];
+  if (target?.id !== 'delivery' || reducedMotion.matches) {
+    await navigate(destination ?? -1, true);
+    return;
+  }
+
+  const result = slides[current].querySelector('.reveal-result');
+  const pulse = result.animate([
+    { boxShadow: '0 0 0 0 #38a77b00' },
+    { boxShadow: '0 0 0 3px #38a77bc2, 0 0 26px #38a77b6b', backgroundColor: '#cef2df', offset: .6 },
+    { boxShadow: '0 0 0 2px #38a77b80', backgroundColor: '#ddf5e8' }
+  ], { id: 'workflow-result-spotlight', duration: 430, easing: 'ease-out', fill: 'forwards' });
+  workflowResultExit = pulse;
+  await pulse.finished.catch(() => {});
+  if (workflowResultExit !== pulse) return;
+
+  const origin = result.querySelector('strong').getBoundingClientRect();
+  await navigate(destination, true);
+  if (slides[current] !== target || reducedMotion.matches) return;
+
+  const total = target.querySelector('.delivery-test-total');
+  const landing = total.getBoundingClientRect();
+  const scale = origin.height / landing.height;
+  total.animate([
+    { transform: `translate(${origin.left - landing.left}px, ${origin.top - landing.top}px) scale(${scale})`, color: '#176348' },
+    { transform: 'none' }
+  ], { id: 'workflow-result-landing', duration: 450, easing: 'cubic-bezier(.25,.75,.25,1)' });
+  target.querySelector('.slide-header').animate([
+    { opacity: .25, transform: 'translateY(5px)' },
+    { opacity: 1, transform: 'none' }
+  ], { duration: 360, easing: 'ease-out' });
 }
 
 function replayIncidentStep(slide, step) {
@@ -1065,6 +1110,7 @@ const documentRoot = document.documentElement;
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
   cancelAiWorkHandoff();
+  cancelWorkflowResultExit();
   if (slides[current] === openingSlide && !openingSlide.matches('[data-year-return], [data-year-paused]')) resetOpeningRobot();
   if (annualHandoff.hidden) endStoryTransition();
   const slide = slides[current];

@@ -521,6 +521,7 @@ h3 { font-size: 1.22rem; }
 .metrics .metric-accent { border-color: #7652ca; color: #332064; background: #eee7fb; }
 .metrics dd { font-weight: 770; font-variant-numeric: tabular-nums; font-size: clamp(2.1rem, 4.8vw, 4rem); line-height: 1.1; }
 .metrics dd small { font-size: 1rem; }
+.delivery-test-total { display: inline-block; transform-origin: top left; }
 .metrics dt { font-size: .875rem; margin-top: 6px; }
 .run-evidence { display: grid; gap: 6px; color: var(--muted); }
 .run-evidence strong { color: var(--ink); }
