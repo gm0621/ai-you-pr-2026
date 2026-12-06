@@ -39,6 +39,7 @@ const speakerDialog = document.querySelector('#speaker-dialog');
 const speakerDialogTitle = document.querySelector('#speaker-dialog-title');
 const speakerSlideTitle = document.querySelector('#speaker-slide-title');
 const speakerContent = document.querySelector('#speaker-dialog-content');
+const upgradePreflightLink = document.querySelector('.upgrade-preflight-link');
 const revealSequences = {
   'ai-opening': {
     steps: [
@@ -343,6 +344,10 @@ function nextSlideLabel() {
   return journey ? `前往 ${journey.to}` : '下一頁';
 }
 
+function isUpgradeRehearsalEntry() {
+  return slides[current].id === 'workflow' && history.state?.fromUpgradeCard === true;
+}
+
 function renderReveal(incidentOrigin) {
   cancelAnnualTrackHighlights();
   const { steps, done, mainDone = done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
@@ -352,6 +357,7 @@ function renderReveal(incidentOrigin) {
   slide.querySelector('.reveal-next')?.replaceChildren(steps[revealed]?.[0] ?? (reviewRoute === mainReview ? mainDone : done));
   next.textContent = revealed < steps.length ? '下一步' : nextSlideLabel();
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
+  if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
   previous.disabled = current === 0 && revealed === 0;
 }
 
@@ -369,7 +375,7 @@ function updateReviewNavigation() {
   }
 }
 
-function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
+function showSlide(focusHeading = false, startingStep, openingOrigin) {
   slides[current].removeAttribute('data-launch-arrival');
   slides[current].removeAttribute('data-feature-upgrade-arrival');
   cancelWorkflowCardHandoff();
@@ -420,7 +426,7 @@ function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
   const page = reviewRoute.indexOf(current);
   previous.disabled = page === 0;
   next.disabled = page === reviewRoute.length - 1;
-  revealed = startingStep;
+  revealed = startingStep ?? (isUpgradeRehearsalEntry() ? 1 : 0);
   activeReveal = revealSequences[slides[current].id];
   if (activeReveal) {
     slides[current].querySelector('.reveal-status').textContent = activeReveal.steps[revealed - 1]?.[1] ?? '';
@@ -435,7 +441,7 @@ function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
   if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
 }
 
-async function navigate(index, focusHeading = false, startingStep = 0) {
+async function navigate(index, focusHeading = false, startingStep = 0, entryState = null) {
   if (index < 0 || index >= slides.length || index === current) return;
   const destination = slides[index];
   if (slides[current] === openingSlide && getPausedYearCircle()?.querySelector('a').hash === '#' + destination.id) {
@@ -453,7 +459,7 @@ async function navigate(index, focusHeading = false, startingStep = 0) {
     setRevealStep(3, activeReveal.steps[2][1]);
     openingOrigin = getOpeningYearOrigin(openingSlide.querySelector('.cover-years [data-year="2025"]'));
   }
-  history.pushState(null, '', '#' + destination.id);
+  history.pushState(entryState, '', '#' + destination.id);
   showSlide(focusHeading, incidentOrigin ? 0 : startingStep, openingOrigin);
   if (incidentOrigin) setRevealStep(startingStep, activeReveal.steps[0][1], incidentOrigin);
   if (playCoverTransition) openingSlide.setAttribute('data-cover-gathering', '');
@@ -734,8 +740,9 @@ function cancelWorkflowCardHandoff() {
 
 async function openWorkflowFromCard(destination, card, startingStep = 0) {
   if (workflowCardHandoff) return;
+  const entryState = card.contains(upgradePreflightLink) ? { fromUpgradeCard: true } : null;
   if (reducedMotion.matches) {
-    await navigate(destination, true, startingStep);
+    await navigate(destination, true, startingStep, entryState);
     return;
   }
 
@@ -775,12 +782,20 @@ async function openWorkflowFromCard(destination, card, startingStep = 0) {
   ], { duration: 460, easing: 'cubic-bezier(.24,.76,.28,1)', fill: 'both' });
   await handoff.animation.finished.catch(() => {});
   if (workflowCardHandoff !== handoff) return;
-  await navigate(destination, true, startingStep);
+  await navigate(destination, true, startingStep, entryState);
   if (slides[current] !== slides[destination] || reducedMotion.matches) return;
   slides[destination].querySelector('.slide-content').animate([
     { opacity: .4 },
     { opacity: 1 }
   ], { duration: 250, easing: 'ease-out' });
+}
+
+async function returnToUpgradeCard() {
+  const slide = upgradePreflightLink.closest('.slide');
+  await navigate(slides.indexOf(slide));
+  if (slides[current] !== slide) return;
+  slide.setAttribute('data-feature-upgrade-arrival', '');
+  upgradePreflightLink.focus({ preventScroll: true });
 }
 
 function cancelWorkflowResultExit() {
@@ -1154,6 +1169,10 @@ function move(direction, focusHeading = false) {
   }
   endStoryTransition();
   if (activeReveal) {
+    if (direction < 0 && revealed === 1 && isUpgradeRehearsalEntry()) {
+      returnToUpgradeCard();
+      return;
+    }
     const { steps, nextSlide, continueTo, mainContinueTo = continueTo } = activeReveal;
     const continuePlayback = reviewRoute === mainReview ? mainContinueTo : continueTo;
     const step = revealed + direction;
@@ -1226,7 +1245,7 @@ for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda
     navigate(slides.findIndex(slide => '#' + slide.id === link.hash), true);
   });
 }
-document.querySelector('.upgrade-preflight-link').addEventListener('click', event => {
+upgradePreflightLink.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const link = event.currentTarget;
