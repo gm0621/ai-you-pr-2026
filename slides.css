@@ -673,7 +673,7 @@ h3 { font-size: 1.22rem; }
 }
 .ai-work-main h3 { color: #fff; }
 .ai-work-main .ai-work-result { background: #aec9ff26; color: #f1ecff; }
-.ai-work-cards .ai-work-flight {
+:is(.ai-work-cards, .key-cards) .workflow-card-flight {
   position: absolute;
   z-index: 2;
   min-height: 0;
@@ -3179,6 +3179,24 @@ h3 { font-size: 1.22rem; }
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -50%);
+}
+.upgrade-preflight-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #805ec8;
+  text-underline-offset: .16em;
+}
+.upgrade-preflight-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.upgrade-preflight-link:is(:hover, :focus-visible)::after {
+  box-shadow: inset 0 0 0 2px #805ec8;
+}
+#nticket-product-verification .upgrade-preparation.workflow-card-flight {
+  border-color: #805ec8;
+  background: #f0eafa;
 }
 #nticket-product-verification[data-feature-upgrade-arrival] .upgrade-preparation {
   border-color: #7550bf;

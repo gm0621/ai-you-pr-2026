@@ -186,7 +186,7 @@ let annualHandoffTravel;
 let annualHandoffSource;
 let annualTrackHighlights = [];
 let okrSummaryExit;
-let aiWorkHandoff;
+let workflowCardHandoff;
 let workflowResultExit;
 let launchHandoff;
 let featureUpgradeHandoff;
@@ -372,7 +372,7 @@ function updateReviewNavigation() {
 function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
   slides[current].removeAttribute('data-launch-arrival');
   slides[current].removeAttribute('data-feature-upgrade-arrival');
-  cancelAiWorkHandoff();
+  cancelWorkflowCardHandoff();
   cancelOkrSummaryExit();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
@@ -726,22 +726,21 @@ async function openOkrSummary() {
   ], { duration: 330, easing: 'ease-out' });
 }
 
-function cancelAiWorkHandoff() {
-  aiWorkHandoff?.animation.cancel();
-  aiWorkHandoff?.flight?.remove();
-  aiWorkHandoff = undefined;
+function cancelWorkflowCardHandoff() {
+  workflowCardHandoff?.animation.cancel();
+  workflowCardHandoff?.flight?.remove();
+  workflowCardHandoff = undefined;
 }
 
-async function openAiPreflight(destination) {
-  if (aiWorkHandoff) return;
+async function openWorkflowFromCard(destination, card, startingStep = 0) {
+  if (workflowCardHandoff) return;
   if (reducedMotion.matches) {
-    await navigate(destination, true);
+    await navigate(destination, true, startingStep);
     return;
   }
 
   const source = slides[current];
-  const grid = source.querySelector('.ai-work-cards');
-  const card = grid.querySelector('.ai-work-main');
+  const grid = card.parentElement;
   const handoff = {
     animation: card.animate([
       { filter: 'brightness(1)', boxShadow: '0 0 0 0 #ac91ff80' },
@@ -749,9 +748,9 @@ async function openAiPreflight(destination) {
       { filter: 'brightness(1.12)', boxShadow: '0 0 0 2px #ac91ffb0' }
     ], { duration: 350, easing: 'ease-out', fill: 'forwards' })
   };
-  aiWorkHandoff = handoff;
+  workflowCardHandoff = handoff;
   await handoff.animation.finished.catch(() => {});
-  if (aiWorkHandoff !== handoff) return;
+  if (workflowCardHandoff !== handoff) return;
 
   const gridBounds = grid.getBoundingClientRect();
   const keyframe = element => {
@@ -764,7 +763,8 @@ async function openAiPreflight(destination) {
     };
   };
   const flight = card.cloneNode(true);
-  flight.classList.add('ai-work-flight');
+  flight.classList.add('workflow-card-flight');
+  flight.inert = true;
   flight.setAttribute('aria-hidden', 'true');
   handoff.flight = flight;
   grid.append(flight);
@@ -774,8 +774,8 @@ async function openAiPreflight(destination) {
     { ...keyframe(source.querySelector('.slide-content')), borderRadius: '0', filter: 'brightness(1)' }
   ], { duration: 460, easing: 'cubic-bezier(.24,.76,.28,1)', fill: 'both' });
   await handoff.animation.finished.catch(() => {});
-  if (aiWorkHandoff !== handoff) return;
-  await navigate(destination, true);
+  if (workflowCardHandoff !== handoff) return;
+  await navigate(destination, true, startingStep);
   if (slides[current] !== slides[destination] || reducedMotion.matches) return;
   slides[destination].querySelector('.slide-content').animate([
     { opacity: .4 },
@@ -1178,7 +1178,7 @@ function move(direction, focusHeading = false) {
   const destination = reviewRoute[reviewRoute.indexOf(current) + direction];
   const target = slides[destination];
   if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'workflow') {
-    openAiPreflight(destination);
+    openWorkflowFromCard(destination, slides[current].querySelector('.ai-work-main'));
   } else if (direction > 0 && target && Object.hasOwn(chapterJourneys, target.id)) {
     openChapterJourney(chapterJourneys[target.id]);
   } else {
@@ -1226,6 +1226,13 @@ for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda
     navigate(slides.findIndex(slide => '#' + slide.id === link.hash), true);
   });
 }
+document.querySelector('.upgrade-preflight-link').addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const link = event.currentTarget;
+  cancelFeatureUpgrade();
+  openWorkflowFromCard(slides.findIndex(slide => '#' + slide.id === link.hash), link.closest('article'), 1);
+});
 slidePicker.addEventListener('change', () => {
   navigate(slides.findIndex(slide => slide.id === slidePicker.value), true);
 });
@@ -1318,7 +1325,7 @@ document.querySelector('#nticket-completed').addEventListener('click', event => 
 
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
-  cancelAiWorkHandoff();
+  cancelWorkflowCardHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
   cancelFeatureUpgrade();
