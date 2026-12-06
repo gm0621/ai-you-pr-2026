@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-preview-handoff">
-  <script src="slides.js?v=ai-preview-handoff" defer></script>
+  <link rel="stylesheet" href="slides.css?v=workflow-delivery-handoff">
+  <script src="slides.js?v=workflow-delivery-handoff" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -989,11 +989,14 @@
           </div>
           <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 11/17–11/18 工作日誌</a></p></div></details></template>
         </div>
-        <template class="speaker-script"><p>我先定唯讀範圍，AI 把主機、資料庫和附件的查核寫成腳本。我選定 PostgreSQL 十七，親自跑腳本、核對輸出，再把備份還原到隔離環境。</p></template>
+        <template class="speaker-script">
+          <p>我先定唯讀範圍，AI 把主機、資料庫和附件的查核寫成腳本。我選定 PostgreSQL 十七，親自跑腳本、核對輸出，再把備份還原到隔離環境。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　第三步亮出驗證結果後先停住。講完按一次「查看驗證明細」或右方向鍵，結果卡再亮一下，數字 171 會接到「預演實測與交付」。</p>
+        </template>
         <template class="speaker-main">
           <p class="speaker-time">1:48–2:08</p>
           <p>我先定唯讀範圍，AI 把主機、資料庫和附件的查核寫成腳本。我選定 PostgreSQL 十七，親自跑腳本、核對輸出，再把備份還原到隔離環境。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　依序亮出 AI 交付的腳本、我實際執行的步驟，再亮出測試結果。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　依序亮出 AI 交付的腳本、我實際執行的步驟，再停在驗證結果。講完按一次右方向鍵，結果卡會亮起，數字 171 接到下一頁。</p>
         </template>
       </section>
 
@@ -1003,7 +1006,7 @@
             <p class="eyebrow">11/18–11/19 · 隔離預演結果</p>
             <h2 id="delivery-title" tabindex="-1">171 項腳本測試通過</h2>
           </header>
-          <dl class="metrics"><div><dt>資料表</dt><dd>422</dd></div><div><dt>索引</dt><dd>866</dd></div><div><dt>序列</dt><dd>64</dd></div><div class="metric-accent"><dt>腳本測試通過</dt><dd>171</dd></div></dl><p class="slide-takeaway">備份已還原至隔離 PostgreSQL 17。2.86 正式切換待確認。</p>
+          <dl class="metrics"><div><dt>資料表</dt><dd>422</dd></div><div><dt>索引</dt><dd>866</dd></div><div><dt>序列</dt><dd>64</dd></div><div class="metric-accent"><dt>腳本測試通過</dt><dd><span class="delivery-test-total">171</span></dd></div></dl><p class="slide-takeaway">備份已還原至隔離 PostgreSQL 17。2.86 正式切換待確認。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="run-evidence"><p><strong>兩輪還原計時</strong>　同一份備份，首輪 <strong>400 秒</strong>，重跑 <strong>374 秒</strong>。這是資料庫程序執行時間。</p><p><strong>重跑驗證</strong>　兩輪各執行 43 支 migration，結構差異 0 行，472 張表的筆數全部一致。</p><p><strong>功能迴歸追蹤</strong>　11/23 整理 14 列驗收矩陣，其中 3 列僅部分驗證。2.86 正式切換待確認。</p></div>
           <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 11/18 工作日誌</a> · N-Ticket HANDOFF（11/18–11/23）</p></div></details></template>
         </div>
