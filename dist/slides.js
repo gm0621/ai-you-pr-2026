@@ -125,6 +125,19 @@ const revealSequences = {
     ],
     done: '查看功能交付與升級準備'
   },
+  'nticket-product-launch': {
+    replay: replayRenewalStep,
+    pauseAtEnd: true,
+    steps: [
+      ['看為什麼容易漏做', '取證後，季度帳號權限複核仍可能仰賴窗口記日期、開單與追進度，換人時容易漏做'],
+      ['示意到期自動開單', '排程規劃示意，每季第一個月 1 日開出季度帳號權限複核工單'],
+      ['亮出負責人', '由各系統指定負責人接手'],
+      ['亮出完成期限', '開單後 14 日內完成'],
+      ['亮出工作內容', '核對帳號、角色和權限，處理已無需要或過度授權的項目'],
+      ['亮出證據與追蹤', '留下權限複核清單、處置結果與完成日期，依工單追蹤進度']
+    ],
+    done: '進入 AI 協作'
+  },
   workflow: {
     steps: [
       ['看 AI 交出的腳本', 'AI 起草唯讀盤點腳本並整理待驗風險'],
@@ -621,6 +634,15 @@ function replaySceneMerge(slide, step) {
   for (const animation of animations) {
     animation.currentTime = 0;
     animation.play();
+  }
+}
+
+function replayRenewalStep(slide, step) {
+  for (const item of slide.querySelectorAll(`.renewal-stage [data-reveal-from="${step}"]`)) {
+    for (const animation of item.getAnimations()) {
+      animation.currentTime = 0;
+      animation.play();
+    }
   }
 }
 

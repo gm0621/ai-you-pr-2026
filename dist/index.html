@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=nticket-renewal">
-  <script src="slides.js?v=nticket-renewal" defer></script>
+  <link rel="stylesheet" href="slides.css?v=nticket-scheduled-review">
+  <script src="slides.js?v=nticket-scheduled-review" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -826,19 +826,88 @@
       <section class="slide paper visual-slide" id="nticket-product-launch" aria-labelledby="nticket-product-launch-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">2026 · N-Ticket 產品主線</p>
-            <h2 id="nticket-product-launch-title" tabindex="-1">商業切入點是取證後的維護與續證</h2>
+            <p class="eyebrow">N-Ticket × ISO 27001 · 排程開單規劃示意</p>
+            <h2 id="nticket-product-launch-title" tabindex="-1">取證後，讓例行工作到期自動開單</h2>
           </header>
-          <div class="key-cards visual-flow">
-            <article><p class="card-label">導入時</p><h3>顧問帶著建立制度</h3><p>有人指導建檔、簽核，協助準備取證。</p></article>
-            <article><p class="card-label">取證後</p><h3>日常工作容易漏做</h3><p>誰要做、何時做、做完留什麼，常要到稽核前才發現缺口。</p></article>
-            <article><p class="card-label">N-Ticket</p><h3>把例行工作接進工單</h3><p>明確指派、追蹤期限，平時留證，監督稽核和續證時都能回查。</p></article>
+          <div class="renewal-playback">
+            <ol class="reveal-step-list" aria-label="季度權限複核示意進度">
+              <li><button type="button" class="reveal-step-button" data-reveal-step="1" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>漏做原因</button></li>
+              <li><button type="button" class="reveal-step-button" data-reveal-step="2" aria-keyshortcuts="2"><kbd aria-hidden="true">2</kbd>排程開單</button></li>
+              <li><button type="button" class="reveal-step-button" data-reveal-step="3" aria-keyshortcuts="3"><kbd aria-hidden="true">3</kbd>負責人</button></li>
+              <li><button type="button" class="reveal-step-button" data-reveal-step="4" aria-keyshortcuts="4"><kbd aria-hidden="true">4</kbd>期限</button></li>
+              <li><button type="button" class="reveal-step-button" data-reveal-step="5" aria-keyshortcuts="5"><kbd aria-hidden="true">5</kbd>工作內容</button></li>
+              <li><button type="button" class="reveal-step-button" data-reveal-step="6" aria-keyshortcuts="6"><kbd aria-hidden="true">6</kbd>留證</button></li>
+            </ol>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">看為什麼容易漏做</button>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </div>
-          <p class="product-launch-link"><a href="#nticket-gantt">2027 Q1 首發目標｜查看 N-Ticket 銷售計畫</a></p>
+          <div class="renewal-stage">
+            <div class="renewal-prompt" data-reveal-until="1">
+              <h3>每季都要複核帳號權限</h3>
+              <p>公司已經取證。下一季，誰會記得啟動這件事？</p>
+            </div>
+            <div class="renewal-risks reveal-detail" data-reveal-from="1" data-reveal-until="2" hidden>
+              <h3>制度寫好了，工作還在等人想起來</h3>
+              <div class="key-cards">
+                <article><h4>開工靠記日期</h4><p>每季由資安窗口手動通知和開單。</p></article>
+                <article><h4>進度靠逐一追問</h4><p>工作分散在各部門，完成情況難掌握。</p></article>
+                <article><h4>換人就容易漏做</h4><p>分工、期限與追蹤方式沒跟著交接。</p></article>
+              </div>
+            </div>
+            <div class="renewal-workflow reveal-detail" data-reveal-from="2" hidden>
+              <ol class="renewal-path" aria-label="排程工單流程">
+                <li data-reveal-step="2">設定排程</li>
+                <li data-reveal-step="2">到期自動開單</li>
+                <li data-reveal-step="3" data-reveal-step-end="4">指派與定期限</li>
+                <li data-reveal-step="5">依流程執行</li>
+                <li data-reveal-step="6">留證與追蹤</li>
+              </ol>
+              <article class="renewal-ticket" aria-labelledby="renewal-ticket-title">
+                <header>
+                  <div>
+                    <p>N-Ticket · 排程工單</p>
+                    <h3 id="renewal-ticket-title">季度帳號權限複核</h3>
+                  </div>
+                  <p class="renewal-schedule">每季第一個月 1 日 · 情境示例</p>
+                </header>
+                <p class="renewal-created" data-reveal-from="2" data-reveal-until="3" hidden>排程到期，開出本季複核工單。</p>
+                <dl class="renewal-fields" data-reveal-from="3" hidden>
+                  <div data-reveal-from="3" data-reveal-step="3" hidden>
+                    <dt>誰負責</dt><dd>各系統指定負責人</dd>
+                  </div>
+                  <div data-reveal-from="4" data-reveal-step="4" hidden>
+                    <dt>何時完成</dt><dd>開單後 14 日內</dd>
+                  </div>
+                  <div data-reveal-from="5" data-reveal-step="5" hidden>
+                    <dt>要做什麼</dt><dd>核對帳號、角色和權限，處理已無需要或過度授權的項目。</dd>
+                  </div>
+                  <div data-reveal-from="6" data-reveal-step="6" hidden>
+                    <dt>做完留什麼</dt><dd>權限複核清單、處置結果與完成日期。</dd>
+                  </div>
+                </dl>
+              </article>
+              <div class="renewal-close" data-reveal-from="6" hidden>
+                <p>依工單追蹤各系統的完成進度，稽核前回查執行結果。</p>
+                <p class="product-launch-link"><a href="#nticket-gantt">查看 2027 Q1 首發計畫</a></p>
+              </div>
+            </div>
+          </div>
+          <template class="speaker-reference">
+            <details class="slide-notes"><summary>示例設定、功能範圍與衡量方式</summary><div class="slide-notes-body">
+              <p><strong>示例設定</strong>　每季第一個月 1 日開單，交給各系統指定負責人，開單後 14 日內完成。頻率、期限與分工由組織依風險與制度決定。</p>
+              <p><strong>其他定期工作</strong>　同樣的規劃方式可用於備份還原測試、供應商評估、資安教育訓練、內部稽核與管理審查準備，以及定期風險評鑑。離職等事件型工作需另外設計觸發或人工開單方式。</p>
+              <p><strong>功能狀態</strong>　流程與派工是目前的產品基礎。排程自動開單的正式上線狀態待確認。工單所列證據是工作交付示例，附件必填、結單條件、主管覆核、逾期提醒、稽核軌跡與匯出尚待確認。組織仍須判斷控制設計與實際成效。</p>
+              <p><strong>衡量方式</strong>　比較前後同類工作，沿用相同期間與定義。漏做率與逾期率都以同期到期工作為分母，分別看截至約定觀察日仍未執行，以及未在期限內完成的比例。人工追蹤工時含每月派工、提醒與追進度。有證據檢核能力時，再看缺少必要證據的已結工作比例。產品成效數據待實測。</p>
+            </div></details>
+          </template>
         </div>
         <template class="speaker-script">
-          <p>和顧問討論後，我認為最值得優先切入的是取證後的維護與續證。導入時有人一步一步帶。拿到證書後，大家容易以為任務完成。顧問提醒，進到第二年時要特別留意例行工作是否還有人持續做。等到監督稽核或要續證才發現，沒有明確的人、期限和紀錄，可能來不及補齊，甚至放棄續證或未通過驗證。</p>
-          <p>N-Ticket 要把這些工作接進日常工單。以定期檢查帳號權限為例，先訂誰核對清單、何時完成，做完把結果留在原工單。稽核時就找得到哪天做、誰做、結果如何。首發目標是 2027 年第一季，實際可減輕多少負擔還要經客戶試用驗證。</p>
+          <p><strong>先帶出漏做的原因</strong>　導入時有顧問一步一步帶。取證後，每季權限複核還要做。如果每次靠同一個窗口記日期、開單、催進度，窗口一換人，就容易漏掉。</p>
+          <p><strong>到期開單</strong>　這裡示意我們規劃的排程開單。先設每季第一個月 1 日，到期就把季度權限複核轉成工單。日期和期限是組織依制度設定的例子。</p>
+          <p><strong>依序亮出工單欄位</strong>　各系統指定負責人接手，開單後 14 日內完成。執行時核對帳號、角色和權限，依既有流程處理已無需要或過度授權的項目。完成後把複核清單、處置結果和完成日期記在工作紀錄裡。</p>
+          <p><strong>收束</strong>　先從一項定期工作開始。資安窗口可以少花時間記日期和重複開單，主管也能依工單追蹤進度，把注意力留給執行品質和異常。</p>
         </template>
       </section>
 
