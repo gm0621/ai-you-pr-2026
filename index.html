@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=nticket-feature-guide">
-  <script src="slides.js?v=nticket-feature-guide" defer></script>
+  <link rel="stylesheet" href="slides.css?v=feature-category-okr-demo">
+  <script src="slides.js?v=feature-category-okr-demo" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -767,12 +767,12 @@
           <div class="feature-reveal">
             <p class="feature-total reveal-detail" data-reveal-from="1" hidden><strong>42</strong> 項功能開發成果 <small>截至 2026/12/6</small></p>
             <dl class="feature-bars reveal-detail" aria-label="六類功能開發成果" data-reveal-from="2" hidden>
-              <div class="feature-iso"><dt>ISO 文件管理</dt><dd><span aria-hidden="true" style="--bar-size:100%"></span><b>10</b></dd></div>
-              <div class="feature-iso"><dt>ISO 執行紀錄</dt><dd><span aria-hidden="true" style="--bar-size:50%"></span><b>5</b></dd></div>
-              <div><dt>角色與權限</dt><dd><span aria-hidden="true" style="--bar-size:60%"></span><b>6</b></dd></div>
-              <div><dt>場景與工單操作</dt><dd><span aria-hidden="true" style="--bar-size:80%"></span><b>8</b></dd></div>
-              <div><dt>欄位與表單</dt><dd><span aria-hidden="true" style="--bar-size:70%"></span><b>7</b></dd></div>
-              <div><dt>流程與歷程</dt><dd><span aria-hidden="true" style="--bar-size:60%"></span><b>6</b></dd></div>
+              <div class="feature-iso"><dt><button type="button" data-feature-category="iso-documents" aria-haspopup="dialog" aria-controls="speaker-dialog">ISO 文件管理</button></dt><dd><span aria-hidden="true" style="--bar-size:100%"></span><b>10</b></dd></div>
+              <div class="feature-iso"><dt><button type="button" data-feature-category="iso-records" aria-haspopup="dialog" aria-controls="speaker-dialog">ISO 執行紀錄</button></dt><dd><span aria-hidden="true" style="--bar-size:50%"></span><b>5</b></dd></div>
+              <div><dt><button type="button" data-feature-category="access" aria-haspopup="dialog" aria-controls="speaker-dialog">角色與權限</button></dt><dd><span aria-hidden="true" style="--bar-size:60%"></span><b>6</b></dd></div>
+              <div><dt><button type="button" data-feature-category="ticket-operations" aria-haspopup="dialog" aria-controls="speaker-dialog">場景與工單操作</button></dt><dd><span aria-hidden="true" style="--bar-size:80%"></span><b>8</b></dd></div>
+              <div><dt><button type="button" data-feature-category="fields-and-forms" aria-haspopup="dialog" aria-controls="speaker-dialog">欄位與表單</button></dt><dd><span aria-hidden="true" style="--bar-size:70%"></span><b>7</b></dd></div>
+              <div><dt><button type="button" data-feature-category="workflow-history" aria-haspopup="dialog" aria-controls="speaker-dialog">流程與歷程</button></dt><dd><span aria-hidden="true" style="--bar-size:60%"></span><b>6</b></dd></div>
             </dl>
           </div>
           <section class="feature-additions reveal-detail" data-reveal-from="3" aria-labelledby="feature-additions-title" hidden>
@@ -810,7 +810,7 @@
           </template>
           <template class="speaker-reference"><details class="slide-notes"><summary>42 項功能簡介與盤點口徑</summary><div class="slide-notes-body">
           <div class="feature-inventory">
-            <article>
+            <article data-feature-group="iso-documents">
               <h3>ISO 文件管理 <span>10 項</span></h3>
               <dl class="feature-guide-list">
                 <div><dt>文件一覽與版本歷程</dt><dd>查閱現行文件與歷次改版紀錄。</dd></div>
@@ -825,7 +825,7 @@
                 <div><dt>ISO 文件 API</dt><dd>讓其他程式可以介接 ISO 文件功能。</dd></div>
               </dl>
             </article>
-            <article>
+            <article data-feature-group="iso-records">
               <h3>ISO 執行紀錄 <span>5 項</span></h3>
               <dl class="feature-guide-list">
                 <div><dt>多檔上傳與逐檔日期版本</dt><dd>一次上傳多個檔案，逐一設定日期與版本。</dd></div>
@@ -835,7 +835,7 @@
                 <div><dt>PPTX／掃描報告等格式支援</dt><dd>歸檔簡報、掃描報告等執行證據。</dd></div>
               </dl>
             </article>
-            <article>
+            <article data-feature-group="access">
               <h3>角色與權限 <span>6 項</span></h3>
               <dl class="feature-guide-list">
                 <div><dt>場景等級</dt><dd>依使用者在各場景的等級開放操作。</dd></div>
@@ -846,7 +846,7 @@
                 <div><dt>角色名單與人員設定跳轉</dt><dd>從角色名單直接前往對應人員的設定。</dd></div>
               </dl>
             </article>
-            <article>
+            <article data-feature-group="ticket-operations">
               <h3>場景與工單操作 <span>8 項</span></h3>
               <dl class="feature-guide-list">
                 <div><dt>場景／分類導覽</dt><dd>先選場景，再進入需要的工單分類。</dd></div>
@@ -859,7 +859,7 @@
                 <div><dt>工單批次修改 <span class="feature-guide-new">新增</span></dt><dd>一次更新多張工單共有的指定欄位。</dd></div>
               </dl>
             </article>
-            <article>
+            <article data-feature-group="fields-and-forms">
               <h3>欄位與表單 <span>7 項</span></h3>
               <dl class="feature-guide-list">
                 <div><dt>固定欄位總表與原值</dt><dd>集中查閱系統固定欄位與原有欄位值。</dd></div>
@@ -871,7 +871,7 @@
                 <div><dt>舊動態欄位預覽與匯入 <span class="feature-guide-new">新增</span></dt><dd>先預覽舊欄位，再將選定欄位匯入分類。</dd></div>
               </dl>
             </article>
-            <article>
+            <article data-feature-group="workflow-history">
               <h3>流程與歷程 <span>6 項</span></h3>
               <dl class="feature-guide-list">
                 <div><dt>流程中心與流程圖</dt><dd>集中找到流程，查看關卡及其連接方式。</dd></div>
@@ -889,7 +889,7 @@
         </div>
         <template class="speaker-script">
           <p><strong>第一下・42 項</strong>　截至 12/6，N-Ticket 盤點出 42 項功能開發成果。這些功能都會納入新 kernel 獨立版的回歸驗收。</p>
-          <p><strong>第二下・六類成果</strong>　展開六類後先停一下。先講 ISO 文件管理 10 項、執行紀錄 5 項，再帶過角色與權限、工單操作、欄位表單及流程歷程。想看細項時，點「查看 42 項功能」，可按類別查看每項用途。關閉後從原本的步驟繼續。</p>
+          <p><strong>第二下・六類成果</strong>　展開六類後先停一下。先講 ISO 文件管理 10 項、執行紀錄 5 項，再帶過角色與權限、工單操作、欄位表單及流程歷程。想看細項時，直接點分類，例如「欄位與表單」會打開那 7 項的簡介。關閉後留在六類成果，按右方向鍵繼續亮出新增項目。</p>
           <p><strong>第三下・新增 7 項</strong>　再點一次或按右方向鍵，依序亮出分類釘選與拖曳排序、工單關注人、工單批次修改、視覺化表單版面設計、舊動態欄位預覽與匯入、處置歷程依關卡查閱、工單編輯前後值比對。這 7 項已計入 42 項。亮完可挑一個例子講，再接到交付與升級準備。</p>
         </template>
       </section>

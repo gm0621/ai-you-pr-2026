@@ -1074,8 +1074,9 @@ h3 { font-size: 1.22rem; }
 }
 .okr-panel-label span { color: var(--muted); font-size: .875rem; }
 .okr-code-editor {
+  --okr-code-size: clamp(.95rem, min(1.8vw, 3.45vh), 1.7rem);
   margin: 6px 0 clamp(7px, 1.6vh, 20px);
-  padding: clamp(7px, 1.5vh, 18px) clamp(12px, 3vw, 40px);
+  padding: clamp(10px, 2.05vh, 24px) clamp(12px, 3vw, 40px);
   border: 1px solid #79d0d8;
   border-radius: 9px;
   color: #f0efff;
@@ -1107,7 +1108,7 @@ h3 { font-size: 1.22rem; }
 .okr-code-editor pre {
   min-width: 0;
   margin: 0;
-  font-size: clamp(.88rem, min(1.6vw, 3vh), 1.5rem);
+  font-size: var(--okr-code-size);
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -1236,9 +1237,10 @@ h3 { font-size: 1.22rem; }
     position: absolute;
     inset: 0 0 auto;
     height: 1.5em;
-    font-size: clamp(.88rem, min(1.6vw, 3vh), 1.5rem);
-    border-top: 1px solid #9deef2;
-    background: linear-gradient(180deg, #7be6ff33, #7be6ff08);
+    font-size: var(--okr-code-size);
+    border-top: 2px solid #aaf6fa;
+    background: linear-gradient(180deg, #7be6ff48, #7be6ff08);
+    box-shadow: 0 -3px 9px #8cfbff55;
     pointer-events: none;
     opacity: 0;
     animation: okr-code-scan var(--scan-duration) linear var(--scan-start) forwards;
@@ -3090,7 +3092,27 @@ h3 { font-size: 1.22rem; }
   margin: 0;
 }
 .feature-reveal .feature-bars[hidden] { display: none; }
-.feature-reveal .feature-bars > div { padding: 3px 8px; }
+.feature-reveal .feature-bars > div { position: relative; padding: 3px 8px; }
+.feature-reveal [data-feature-category] {
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: #7192b8;
+  text-underline-offset: 3px;
+}
+.feature-reveal [data-feature-category]::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  content: "";
+}
+.feature-reveal [data-feature-category]:is(:hover, :focus-visible)::after {
+  box-shadow: inset 0 0 0 1px #7192b8;
+}
 .feature-reveal .feature-bars .feature-iso {
   color: #12554c;
   background: #e5f5f0;
