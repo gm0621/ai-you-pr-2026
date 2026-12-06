@@ -638,11 +638,12 @@ function replaySceneMerge(slide, step) {
 }
 
 function replayRenewalStep(slide, step) {
-  for (const item of slide.querySelectorAll(`.renewal-stage [data-reveal-from="${step}"]`)) {
-    for (const animation of item.getAnimations()) {
-      animation.currentTime = 0;
-      animation.play();
-    }
+  const animations = step === 2
+    ? slide.querySelector('.renewal-workflow').getAnimations({ subtree: true })
+    : [...slide.querySelectorAll(`.renewal-stage [data-reveal-from="${step}"]`)].flatMap(item => item.getAnimations());
+  for (const animation of animations) {
+    animation.currentTime = 0;
+    animation.play();
   }
 }
 

@@ -605,7 +605,61 @@ h3 { font-size: 1.22rem; }
   gap: 12px;
   margin-top: clamp(18px, 3.3vw, 39px);
 }
-/* Match the deck's paper layout and keep six work examples on one slide. */
+#ai-work-overview .slide-content { padding: clamp(16px, 3vh, 42px) 4% 10px; }
+#ai-work-overview h2 { font-size: clamp(1.65rem, 3.4vw, 3.2rem); }
+.ai-work-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.3vw, 19px);
+  margin-top: clamp(12px, 2.7vh, 29px);
+}
+.ai-work-cards article {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(100px, 20vh, 195px);
+  gap: 6px;
+  padding: clamp(9px, 1.35vw, 21px);
+  border: 1px solid #d5def0;
+  border-top: 3px solid #a596ce;
+  border-radius: 10px;
+  background: #fbfcff;
+  color: var(--ink);
+}
+.ai-work-cards article > p { font-size: clamp(.9rem, 1.34vw, 1.17rem); line-height: 1.42; }
+.ai-work-cards h3 { color: var(--navy); font-size: clamp(1rem, 1.95vw, 1.75rem); }
+.ai-work-cards .ai-work-result {
+  margin-top: auto;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #eeebfa;
+  color: #4b3387;
+  font-weight: 700;
+}
+.ai-work-cards .ai-work-main {
+  border-color: #5c56a4;
+  border-top-color: #a893f0;
+  color: #eef1ff;
+  background: linear-gradient(135deg, #302451, #1d3c5b);
+}
+.ai-work-main h3 { color: #fff; }
+.ai-work-main .ai-work-result { background: #aec9ff26; color: #f1ecff; }
+@media (max-height: 650px) and (min-width: 931px) {
+  #ai-work-overview .slide-content { padding-block: 9px 7px; }
+  #ai-work-overview h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
+  .ai-work-cards { gap: 7px 12px; margin-top: 8px; }
+  .ai-work-cards article { min-height: 0; gap: 4px; padding: 6px 10px; }
+  .ai-work-cards h3 { font-size: 1.08rem; }
+  .ai-work-cards article > p { font-size: .91rem; }
+  .ai-work-cards .ai-work-result { padding: 4px 6px; }
+}
+@media (max-width: 930px) {
+  .ai-work-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-work-cards article { min-height: clamp(90px, 14vh, 143px); }
+}
+@media (max-width: 480px) {
+  .ai-work-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
 .ai-work-table {
   width: 100%;
   margin-block-start: clamp(14px, 2vw, 26px);
@@ -1374,6 +1428,7 @@ h3 { font-size: 1.22rem; }
 }
 .renewal-path [aria-current="step"] { border-color: #8871c5; background: #eee7f8; color: #4d2b89; }
 .renewal-ticket {
+  position: relative;
   overflow: hidden;
   min-height: clamp(206px, 33vh, 360px);
   border: 1px solid #a9b7d0;
@@ -1392,6 +1447,34 @@ h3 { font-size: 1.22rem; }
 }
 .renewal-ticket header p { color: #cddcf7; font-size: .85rem; font-weight: 700; }
 .renewal-ticket h3 { font-size: clamp(1.1rem, 2.35vw, 1.95rem); }
+.renewal-calendar { display: none; }
+.renewal-calendar-label {
+  color: #c9d4ef;
+  text-align: center;
+  font-size: clamp(1rem, 2vw, 1.55rem);
+  font-weight: 750;
+}
+.renewal-calendar-label strong { color: #fbe3aa; }
+.renewal-calendar-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(4px, .75vw, 9px);
+  width: min(78%, 20rem);
+}
+.renewal-calendar-dates > * {
+  display: grid;
+  min-height: clamp(22px, 4.2vh, 40px);
+  place-items: center;
+  border: 1px solid #879bc45c;
+  border-radius: 5px;
+  color: #c9d4ef;
+  font-variant-numeric: tabular-nums;
+}
+.renewal-calendar-dates strong {
+  border-color: #ffe3a2;
+  background: #ffe3a2;
+  color: #362441;
+}
 .renewal-created {
   margin: clamp(14px, 4vh, 42px) clamp(10px, 2vw, 24px);
   color: var(--purple);
@@ -1439,9 +1522,40 @@ h3 { font-size: 1.22rem; }
   .renewal-fields > div[hidden] { display: block; visibility: hidden; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
+  .renewal-ticket:has(.renewal-calendar:not([hidden])) {
+    animation: renewal-date-expand 1.7s cubic-bezier(.25,.73,.25,1) both;
+  }
+  .renewal-calendar:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 8px;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 92%, #42316c, #1a2446 78%);
+    animation: renewal-calendar-out 1.7s ease both;
+  }
+  .renewal-calendar:not([hidden]) strong {
+    animation: renewal-date-light 820ms ease-out both;
+  }
   .renewal-created:not([hidden]),
   .renewal-fields > div:not([hidden]),
   .renewal-close:not([hidden]) { animation: slide-enter 270ms ease-out both; }
+}
+@keyframes renewal-date-expand {
+  0%, 44% { clip-path: inset(3% max(0px, calc(50% - 13rem)) round 18px); }
+  86%, 100% { clip-path: inset(0 round 12px); }
+}
+@keyframes renewal-calendar-out {
+  0%, 47% { opacity: 1; }
+  80%, 100% { opacity: 0; visibility: hidden; }
+}
+@keyframes renewal-date-light {
+  0% { filter: brightness(.68); }
+  34% { filter: brightness(1.28) drop-shadow(0 0 10px #ffe3a2); }
+  100% { filter: brightness(1); }
 }
 @media (max-width: 550px) {
   .renewal-path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
