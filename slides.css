@@ -3045,6 +3045,7 @@ h3 { font-size: 1.22rem; }
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+.feature-total small { display: block; margin-top: 3px; color: var(--muted); font-size: .875rem; }
 .feature-reveal:not(:has(.feature-bars:not([hidden]))) .feature-total { grid-column: 1 / -1; }
 .feature-reveal .feature-bars {
   gap: clamp(3px, 1vh, 11px);
