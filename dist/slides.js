@@ -138,8 +138,8 @@ const revealSequences = {
     replay: replayOkr,
     continueTo: openOkrSummary,
     steps: [
-      ['亮起共用規範', '小組整理格式化規則、命名規範與安裝指南'],
-      ['播放 PHP 排版示範', '本機 pre-commit 自動整理 PHP 格式，GitLab MR 另有排版、測試與 OpenAPI 契約檢查'],
+      ['亮起規範與流程', '小組統一排版與命名以利維護。Pre-Commit 搭配 Lint 在本機提交前檢查，GitLab CI 在合併前檢查。VS Code 或以它為基底的編輯器皆可使用'],
+      ['播放 PHP 排版示範', '本機 Pre-Commit 呼叫 PHP CS Fixer 自動排版，GitLab MR 另有排版、測試與 OpenAPI 契約檢查'],
       ['顯示兩項成效目標', '審查時間縮短 20%，格式退件重工減少 30%，兩項目標皆待實測']
     ],
     done: '看今年已交付的成果'
