@@ -2056,7 +2056,7 @@ h3 { font-size: 1.22rem; }
   animation: none !important;
   transition: none !important;
 }
-.launch-packing { display: grid; place-items: center; min-height: clamp(127px, 22vh, 211px); margin-top: 16px; }
+.launch-packing { display: grid; place-items: center; min-height: clamp(116px, 20vh, 200px); margin-top: 9px; }
 .launch-inputs, .launch-package ul, .launch-q1 ol { margin: 0; padding: 0; list-style: none; }
 .launch-inputs:not([hidden]), .launch-package ul, .launch-q1 ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .launch-inputs, .launch-package { width: min(100%, 650px); text-align: center; }
