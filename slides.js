@@ -179,6 +179,7 @@ let annualHandoffTravel;
 let annualHandoffSource;
 let annualTrackHighlights = [];
 let okrSummaryExit;
+let aiWorkHandoff;
 
 function cancelAnnualTrackHighlights() {
   for (const animation of annualTrackHighlights) animation.cancel();
@@ -359,6 +360,7 @@ function updateReviewNavigation() {
 }
 
 function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
+  cancelAiWorkHandoff();
   cancelOkrSummaryExit();
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
@@ -706,6 +708,63 @@ async function openOkrSummary() {
   ], { duration: 330, easing: 'ease-out' });
 }
 
+function cancelAiWorkHandoff() {
+  aiWorkHandoff?.animation.cancel();
+  aiWorkHandoff?.flight?.remove();
+  aiWorkHandoff = undefined;
+}
+
+async function openAiPreflight(destination) {
+  if (aiWorkHandoff) return;
+  if (reducedMotion.matches) {
+    await navigate(destination, true);
+    return;
+  }
+
+  const source = slides[current];
+  const grid = source.querySelector('.ai-work-cards');
+  const card = grid.querySelector('.ai-work-main');
+  const handoff = {
+    animation: card.animate([
+      { filter: 'brightness(1)', boxShadow: '0 0 0 0 #ac91ff80' },
+      { filter: 'brightness(1.24)', boxShadow: '0 0 0 3px #ac91ffda, 0 0 24px #9576f9a0', offset: .65 },
+      { filter: 'brightness(1.12)', boxShadow: '0 0 0 2px #ac91ffb0' }
+    ], { duration: 350, easing: 'ease-out', fill: 'forwards' })
+  };
+  aiWorkHandoff = handoff;
+  await handoff.animation.finished.catch(() => {});
+  if (aiWorkHandoff !== handoff) return;
+
+  const gridBounds = grid.getBoundingClientRect();
+  const keyframe = element => {
+    const bounds = element.getBoundingClientRect();
+    return {
+      top: `${bounds.top - gridBounds.top}px`,
+      left: `${bounds.left - gridBounds.left}px`,
+      width: `${bounds.width}px`,
+      height: `${bounds.height}px`
+    };
+  };
+  const flight = card.cloneNode(true);
+  flight.classList.add('ai-work-flight');
+  flight.setAttribute('aria-hidden', 'true');
+  handoff.flight = flight;
+  grid.append(flight);
+  handoff.animation.cancel();
+  handoff.animation = flight.animate([
+    { ...keyframe(card), borderRadius: '10px', filter: 'brightness(1.12)' },
+    { ...keyframe(source.querySelector('.slide-content')), borderRadius: '0', filter: 'brightness(1)' }
+  ], { duration: 460, easing: 'cubic-bezier(.24,.76,.28,1)', fill: 'both' });
+  await handoff.animation.finished.catch(() => {});
+  if (aiWorkHandoff !== handoff) return;
+  await navigate(destination, true);
+  if (slides[current] !== slides[destination] || reducedMotion.matches) return;
+  slides[destination].querySelector('.slide-content').animate([
+    { opacity: .4 },
+    { opacity: 1 }
+  ], { duration: 250, easing: 'ease-out' });
+}
+
 function replayIncidentStep(slide, step) {
   if (activeReveal.render && step > 0) {
     activeReveal.render(slide, step);
@@ -917,7 +976,9 @@ function move(direction, focusHeading = false) {
   const startingStep = direction > 0 && activeReveal?.advanceWithFirstStep ? 1 : 0;
   const destination = reviewRoute[reviewRoute.indexOf(current) + direction];
   const target = slides[destination];
-  if (direction > 0 && target && Object.hasOwn(chapterJourneys, target.id)) {
+  if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'workflow') {
+    openAiPreflight(destination);
+  } else if (direction > 0 && target && Object.hasOwn(chapterJourneys, target.id)) {
     openChapterJourney(chapterJourneys[target.id]);
   } else {
     navigate(destination ?? -1, focusHeading, startingStep);
@@ -1003,6 +1064,7 @@ const documentRoot = document.documentElement;
 
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
+  cancelAiWorkHandoff();
   if (slides[current] === openingSlide && !openingSlide.matches('[data-year-return], [data-year-paused]')) resetOpeningRobot();
   if (annualHandoff.hidden) endStoryTransition();
   const slide = slides[current];

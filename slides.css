@@ -608,6 +608,7 @@ h3 { font-size: 1.22rem; }
 #ai-work-overview .slide-content { padding: clamp(16px, 3vh, 42px) 4% 10px; }
 #ai-work-overview h2 { font-size: clamp(1.65rem, 3.4vw, 3.2rem); }
 .ai-work-cards {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(8px, 1.3vw, 19px);
@@ -643,6 +644,13 @@ h3 { font-size: 1.22rem; }
 }
 .ai-work-main h3 { color: #fff; }
 .ai-work-main .ai-work-result { background: #aec9ff26; color: #f1ecff; }
+.ai-work-cards .ai-work-flight {
+  position: absolute;
+  z-index: 2;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
 @media (max-height: 650px) and (min-width: 931px) {
   #ai-work-overview .slide-content { padding-block: 9px 7px; }
   #ai-work-overview h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
