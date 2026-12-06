@@ -119,9 +119,12 @@ const revealSequences = {
     done: '查看已交付功能'
   },
   'nticket-completed': {
+    pauseAtStep: 2,
+    pauseAtEnd: true,
     steps: [
       ['揭曉開發成果', '截至 2026 年 12 月 6 日，盤點 42 項功能開發成果'],
-      ['展開六類功能', 'ISO 文件管理 10 項、ISO 執行紀錄 5 項、角色與權限 6 項、場景與工單操作 8 項、欄位與表單 7 項、流程與歷程 6 項']
+      ['展開六類功能', 'ISO 文件管理 10 項、ISO 執行紀錄 5 項、角色與權限 6 項、場景與工單操作 8 項、欄位與表單 7 項、流程與歷程 6 項'],
+      ['亮出新增 7 項', '42 項中的 7 項新增功能已展開，依工單操作、欄位與表單、流程與歷程排列']
     ],
     done: '查看功能交付與升級準備'
   },
@@ -1177,6 +1180,7 @@ window.addEventListener('keydown', event => {
     event.preventDefault();
     if (event.repeat && slides[current] === openingSlide && revealed === 0) return;
     if (event.repeat && openingSlide.hasAttribute('data-year-paused')) return;
+    if (event.repeat && activeReveal?.pauseAtStep === revealed) return;
     if (event.repeat && (activeReveal?.continueTo || activeReveal?.pauseAtEnd) && revealed === activeReveal.steps.length) return;
     move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1, true);
   } else if (event.key === 'Home' || event.key === 'End') {
