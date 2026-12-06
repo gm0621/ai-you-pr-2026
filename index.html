@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=okr-goal-handoff">
-  <script src="slides.js?v=okr-summary-handoff" defer></script>
+  <link rel="stylesheet" href="slides.css?v=okr-git-flow">
+  <script src="slides.js?v=okr-git-flow" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1226,27 +1226,41 @@
         <div class="slide-content">
           <header class="slide-header">
             <p class="eyebrow">2026 · 開發品質 OKR</p>
-            <h2 id="okr-title" tabindex="-1">把程式碼品質檢查接到提交前</h2>
+            <h2 id="okr-title" tabindex="-1">Coding Style &amp; Code IDE</h2>
           </header>
           <div class="okr-playback">
             <ol class="reveal-step-list" aria-label="OKR 介紹進度">
-              <li><button type="button" class="reveal-step-button" data-reveal-step="1" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>共用規範</button></li>
+              <li><button type="button" class="reveal-step-button" data-reveal-step="1" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>規範與流程</button></li>
               <li><button type="button" class="reveal-step-button" data-reveal-step="2" aria-keyshortcuts="2"><kbd aria-hidden="true">2</kbd>PHP 排版</button></li>
               <li><button type="button" class="reveal-step-button" data-reveal-step="3" aria-keyshortcuts="3"><kbd aria-hidden="true">3</kbd>成效目標</button></li>
             </ol>
             <div class="reveal-controls">
-              <button type="button" class="reveal-next">亮起共用規範</button>
+              <button type="button" class="reveal-next">亮起規範與流程</button>
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </div>
           <div class="okr-stage">
-            <div class="okr-standards key-cards visual-flow reveal-detail" data-reveal-from="1" data-reveal-until="2" hidden>
-              <article><h3>格式化規則</h3><p>PHP、JavaScript 等語言的排版設定</p></article>
-              <article><h3>命名規範</h3><p>讓變數、函式與類別名稱一致</p></article>
-              <article><h3>安裝指南</h3><p>共用 IDE 設定與 pre-commit 操作</p></article>
+            <div class="okr-standards reveal-detail" data-reveal-from="1" data-reveal-until="2" hidden>
+              <p class="okr-purpose">統一寫法，讓程式碼更容易接手與維護</p>
+              <div class="okr-git-flow">
+                <h3>Git Flow 的檢查位置</h3>
+                <ol aria-label="從開發分支到合併的檢查流程">
+                  <li>開發分支</li>
+                  <li class="okr-flow-local"><small>本機 · 提交前</small><strong>Pre-Commit ＋ Lint</strong></li>
+                  <li>Commit</li>
+                  <li>Push</li>
+                  <li class="okr-flow-ci"><small>GitLab · 合併前</small><strong>MR／CI</strong></li>
+                  <li>合併至 develop</li>
+                </ol>
+                <p>格式問題先在本機處理，減少為小問題反覆跑 CI 的負擔。</p>
+              </div>
+              <div class="key-cards key-cards-two okr-policy-grid">
+                <article><h3>Coding Style</h3><p>統一排版與命名規則，搭配可執行的檢查。</p></article>
+                <article><h3>Code IDE</h3><p>保留既有習慣。VS Code 及以它為基底的編輯器皆可使用。</p></article>
+              </div>
             </div>
             <div class="okr-demo reveal-detail" data-reveal-from="2" data-reveal-until="3" hidden>
-              <p class="okr-panel-label"><strong>我的本機示範</strong> <span>pre-commit ＋ PHP CS Fixer</span></p>
+              <p class="okr-panel-label"><strong>我的本機示範</strong> <span>Pre-Commit 呼叫 PHP CS Fixer 自動排版</span></p>
               <figure class="okr-code-editor">
                 <figcaption class="sr-only">PHP 提交前自動排版</figcaption>
                 <div class="okr-code-comparison">
@@ -1272,7 +1286,7 @@
               </figure>
             </div>
             <div class="okr-ci" data-reveal-from="2" hidden>
-              <p class="okr-panel-label"><strong>GitLab MR 檢查</strong> <span>N-Cloud／N-Ticket</span></p>
+              <p class="okr-panel-label"><strong>GitLab MR 檢查</strong> <span>合併前 · N-Cloud／N-Ticket</span></p>
               <ul>
                 <li><strong>排版與 Lint</strong><span>Laravel Pint・ESLint<br>clang-format・Perl 檢查</span></li>
                 <li><strong>相容性與測試</strong><span>多版本 PHP・PHPStan<br>N-Ticket PHP／JavaScript 測試</span></li>
@@ -1300,12 +1314,14 @@
             <article>
               <p class="stage-tag">小組產出 · O1、O2</p>
               <h3>整理格式化、命名與安裝指南</h3>
+              <p>Coding Style &amp; Code IDE 小組希望讓團隊採用一致的排版與命名方式，降低交接與維護成本。IDE 研究後選擇讓成員保留既有習慣，VS Code 或以 VS Code 為基底的編輯器都可以使用。</p>
               <p>Notion 已將 PHP／JavaScript 格式化及 PHP 命名規範標為完工，並留有 pre-commit 安裝與示範。N-Cloud／N-Ticket 原始碼儲存庫已有 pre-commit 設定。個人 hook 安裝率、全團隊採用率與提交前攔截成功率待確認。</p>
               <p class="source"><a href="https://app.notion.com/p/3309dd732cdf80788533df0105a392e2">格式化規範</a> · <a href="https://app.notion.com/p/3359dd732cdf802880cad9a58e4dbded">命名規範</a> · <a href="https://app.notion.com/p/3679dd732cdf80fea0e1f5b580b2afd1">安裝指南</a></p>
             </article>
             <article>
               <p class="stage-tag">GitLab · N-Cloud／N-Ticket</p>
               <h3>合併請求有排版、測試與契約檢查</h3>
+              <p>安裝 hook 後，開發分支上的變更會先經過本機的 Pre-Commit。它在 Commit 前呼叫 Lint 或格式化工具，及早找出問題。Push 之後，GitLab 在 MR 階段依條件跑 CI。將格式回饋提前，可以減少修正小問題時反覆觸發 CI 的機會，伺服器負載變化仍需量測。</p>
               <p>核對 12/4 的 develop。符合目標分支與檔案變更條件的 MR 會跑 check-coding-style。PHP 用 Laravel Pint，JavaScript 用 ESLint，C/C++ 用 clang-format，Perl 用 perltidy／Perl::Critic。排版後若讓 CI 工作區產生差異，該工作會失敗，開發者須在本機修正後再提交。</p>
               <p>另配置多版本 PHP 的語法與連結檢查、PHPStan、N-Ticket PHP／JavaScript 測試及 N-Cloud OpenAPI 契約檢查。各次流水線結果、合併阻擋設定與成效比率待查。</p>
             </article>
@@ -1318,15 +1334,15 @@
           </div></div></details></template>
         </div>
         <template class="speaker-script">
-          <p><strong>第一下・共用規範</strong>　我們先把排版、命名和工具安裝整理成共用指南，讓同事有一致的設定可以開始。</p>
-          <p><strong>第二下・PHP 自動排版</strong>　我把 PHP CS Fixer 接進本機 pre-commit。左邊橘色標出原始碼裡不一致的空格、括號和縮排。掃光往下時，右邊逐行整理參數空格、括號位置、縮排和乘號兩側的空格，算出來的金額一樣。排完再帶到 GitLab 的 MR 檢查。</p>
+          <p><strong>第一下・規範與流程</strong>　我們是 Coding Style &amp; Code IDE 小組，希望大家用一致的寫法，讓別人接手時更好讀、更好維護。規範訂好之後，還要決定誰來檢查。如果每次格式修正都等到 GitLab CI 才驗，就容易反覆跑流水線，增加伺服器負擔。所以我們把 Pre-Commit 放在 Commit 前，用 Lint 先在本機找問題。Push 後，GitLab 會在 MR 階段做合併前檢查。IDE 則維持最小變動，VS Code 和以它為基底的編輯器都可以。</p>
+          <p><strong>第二下・PHP 自動排版</strong>　這裡是我把 PHP CS Fixer 接進 Pre-Commit 的本機示範。左邊標出空格、括號和縮排的問題，右邊自動整理，計算結果相同。排完再帶到 GitLab 的合併前檢查。</p>
           <p><strong>第三下・成效目標</strong>　GitLab 已把檢查接上。接著要量兩件事。先看從開發完成到審查通過，能不能縮短 20%。再看格式問題造成的退件重工，能不能減少 30%。兩項都還待實測。</p>
           <p><strong>轉場</strong>　等兩張卡亮完，停一拍。可以說「這兩項成效接下來要實測。先看今年已經交付了什麼。」再點一下或按右方向鍵，成果會直接出現。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">3:39–3:59</p>
-          <p>小組先整理共用規範。我示範 PHP 提交前自動排版，GitLab 則在合併請求檢查排版與測試。審查縮短兩成、格式重工減少三成，還要實測。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　共用規範 → PHP 排版與 GitLab 檢查 → 兩項待實測目標。等兩張卡亮完，停一拍，再點一下或按右方向鍵，直接亮出 N-Ticket 的功能交付與 ISO 取證。全螢幕按 2、3 可重播各段。</p>
+          <p>小組訂共用寫法，讓接手更好維護。Pre-Commit 搭配 Lint，提交前先在本機查格式，減少 GitLab CI 重跑的機會。IDE 沿用 VS Code 或同系編輯器。審查和重工的改善待實測。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　先指 Git Flow 上紫色的 Pre-Commit 和藍色的 GitLab MR／CI，再播 PHP 排版示範與兩項待實測目標。等兩張卡亮完，停一拍，再點一下或按右方向鍵，直接亮出 N-Ticket 功能交付與 ISO 取證。全螢幕按 2、3 可重播各段。</p>
         </template>
       </section>
 
