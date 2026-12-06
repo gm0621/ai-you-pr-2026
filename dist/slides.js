@@ -1201,7 +1201,7 @@ function showSpeakerDialog(title, subtitle, ...content) {
 }
 
 document.querySelector('#nticket-completed').addEventListener('click', event => {
-  const opener = event.target.closest('#open-feature-guide, button[data-feature-category]');
+  const opener = event.target.closest('#open-feature-guide, button[data-feature-category], button[data-feature-item]');
   if (!opener) return;
 
   const slide = event.currentTarget;
@@ -1228,8 +1228,20 @@ document.querySelector('#nticket-completed').addEventListener('click', event => 
     button.addEventListener('click', () => selectGroup(index));
   }
   guide.querySelector('.feature-guide-nav').append(...buttons);
-  selectGroup(Math.max(0, groups.findIndex(group => group.dataset.featureGroup === opener.dataset.featureCategory)));
+  const itemSelector = opener.hasAttribute('data-feature-item')
+    ? `[data-feature-item="${CSS.escape(opener.dataset.featureItem)}"]`
+    : null;
+  const groupIndex = groups.findIndex(group => itemSelector
+    ? group.querySelector(itemSelector)
+    : group.dataset.featureGroup === opener.dataset.featureCategory);
+  selectGroup(Math.max(0, groupIndex));
+  const item = itemSelector ? panel.querySelector(itemSelector) : null;
+  if (item) {
+    item.classList.add('feature-guide-target');
+    item.tabIndex = -1;
+  }
   showSpeakerDialog('42 項功能簡介', 'N-Ticket · 六個分類', guide);
+  item?.focus();
 });
 
 speakerButton.hidden = false;

@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=feature-category-okr-demo">
-  <script src="slides.js?v=feature-category-okr-demo" defer></script>
+  <link rel="stylesheet" href="slides.css?v=feature-item-links">
+  <script src="slides.js?v=feature-item-links" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -781,23 +781,23 @@
               <div>
                 <h4>場景與工單操作</h4>
                 <ul>
-                  <li style="--reveal-index:0">分類釘選與拖曳排序</li>
-                  <li style="--reveal-index:1">工單關注人</li>
-                  <li style="--reveal-index:2">工單批次修改</li>
+                  <li style="--reveal-index:0"><button type="button" data-feature-item="category-pinning" aria-haspopup="dialog" aria-controls="speaker-dialog">分類釘選與拖曳排序</button></li>
+                  <li style="--reveal-index:1"><button type="button" data-feature-item="ticket-followers" aria-haspopup="dialog" aria-controls="speaker-dialog">工單關注人</button></li>
+                  <li style="--reveal-index:2"><button type="button" data-feature-item="bulk-ticket-edit" aria-haspopup="dialog" aria-controls="speaker-dialog">工單批次修改</button></li>
                 </ul>
               </div>
               <div>
                 <h4>欄位與表單</h4>
                 <ul>
-                  <li style="--reveal-index:3">視覺化表單版面設計</li>
-                  <li style="--reveal-index:4">舊動態欄位預覽與匯入</li>
+                  <li style="--reveal-index:3"><button type="button" data-feature-item="form-layout" aria-haspopup="dialog" aria-controls="speaker-dialog">視覺化表單版面設計</button></li>
+                  <li style="--reveal-index:4"><button type="button" data-feature-item="legacy-field-import" aria-haspopup="dialog" aria-controls="speaker-dialog">舊動態欄位預覽與匯入</button></li>
                 </ul>
               </div>
               <div>
                 <h4>流程與歷程</h4>
                 <ul>
-                  <li style="--reveal-index:5">處置歷程依關卡查閱</li>
-                  <li style="--reveal-index:6">工單編輯前後值比對</li>
+                  <li style="--reveal-index:5"><button type="button" data-feature-item="stage-history" aria-haspopup="dialog" aria-controls="speaker-dialog">處置歷程依關卡查閱</button></li>
+                  <li style="--reveal-index:6"><button type="button" data-feature-item="ticket-value-diff" aria-haspopup="dialog" aria-controls="speaker-dialog">工單編輯前後值比對</button></li>
                 </ul>
               </div>
             </div>
@@ -854,9 +854,9 @@
                 <div><dt>我的待辦</dt><dd>集中查看待處理、待簽署及即將到期的工單。</dd></div>
                 <div><dt>個人列表欄位</dt><dd>依個人習慣選擇顯示欄位及排序。</dd></div>
                 <div><dt>複製為新工單</dt><dd>沿用既有工單內容建立新單。</dd></div>
-                <div><dt>分類釘選與拖曳排序 <span class="feature-guide-new">新增</span></dt><dd>將常用分類釘起來，拖曳調整順序。</dd></div>
-                <div><dt>工單關注人 <span class="feature-guide-new">新增</span></dt><dd>讓共事者能在待辦找到需要追蹤的工單。</dd></div>
-                <div><dt>工單批次修改 <span class="feature-guide-new">新增</span></dt><dd>一次更新多張工單共有的指定欄位。</dd></div>
+                <div data-feature-item="category-pinning"><dt>分類釘選與拖曳排序 <span class="feature-guide-new">新增</span></dt><dd>將常用分類釘起來，拖曳調整順序。</dd></div>
+                <div data-feature-item="ticket-followers"><dt>工單關注人 <span class="feature-guide-new">新增</span></dt><dd>讓共事者能在待辦找到需要追蹤的工單。</dd></div>
+                <div data-feature-item="bulk-ticket-edit"><dt>工單批次修改 <span class="feature-guide-new">新增</span></dt><dd>一次更新多張工單共有的指定欄位。</dd></div>
               </dl>
             </article>
             <article data-feature-group="fields-and-forms">
@@ -867,8 +867,8 @@
                 <div><dt>分類欄位</dt><dd>為特定工單分類設定專用欄位。</dd></div>
                 <div><dt>依場景授權欄位維護</dt><dd>指定可在各場景維護欄位的人員。</dd></div>
                 <div><dt>新舊工單表單版本隔離（含 ISO）</dt><dd>保留舊單的原表單版本，新單可用新版。</dd></div>
-                <div><dt>視覺化表單版面設計 <span class="feature-guide-new">新增</span></dt><dd>用拖曳安排表單區塊、欄位順序及寬度。</dd></div>
-                <div><dt>舊動態欄位預覽與匯入 <span class="feature-guide-new">新增</span></dt><dd>先預覽舊欄位，再將選定欄位匯入分類。</dd></div>
+                <div data-feature-item="form-layout"><dt>視覺化表單版面設計 <span class="feature-guide-new">新增</span></dt><dd>用拖曳安排表單區塊、欄位順序及寬度。</dd></div>
+                <div data-feature-item="legacy-field-import"><dt>舊動態欄位預覽與匯入 <span class="feature-guide-new">新增</span></dt><dd>先預覽舊欄位，再將選定欄位匯入分類。</dd></div>
               </dl>
             </article>
             <article data-feature-group="workflow-history">
@@ -878,8 +878,8 @@
                 <div><dt>表格直接選處理人</dt><dd>從流程表格直接指定處理人員。</dd></div>
                 <div><dt>流程版本草稿／啟用</dt><dd>先保存調整草稿，確認後啟用新版。</dd></div>
                 <div><dt>版本比較與檢查</dt><dd>比對兩版流程的設定差異。</dd></div>
-                <div><dt>處置歷程依關卡查閱 <span class="feature-guide-new">新增</span></dt><dd>選取關卡，快速查到當時的處置紀錄。</dd></div>
-                <div><dt>工單編輯前後值比對 <span class="feature-guide-new">新增</span></dt><dd>看出誰改了哪些欄位，以及修改前後的值。</dd></div>
+                <div data-feature-item="stage-history"><dt>處置歷程依關卡查閱 <span class="feature-guide-new">新增</span></dt><dd>選取關卡，快速查到當時的處置紀錄。</dd></div>
+                <div data-feature-item="ticket-value-diff"><dt>工單編輯前後值比對 <span class="feature-guide-new">新增</span></dt><dd>看出誰改了哪些欄位，以及修改前後的值。</dd></div>
               </dl>
             </article>
           </div>
@@ -890,7 +890,7 @@
         <template class="speaker-script">
           <p><strong>第一下・42 項</strong>　截至 12/6，N-Ticket 盤點出 42 項功能開發成果。這些功能都會納入新 kernel 獨立版的回歸驗收。</p>
           <p><strong>第二下・六類成果</strong>　展開六類後先停一下。先講 ISO 文件管理 10 項、執行紀錄 5 項，再帶過角色與權限、工單操作、欄位表單及流程歷程。想看細項時，直接點分類，例如「欄位與表單」會打開那 7 項的簡介。關閉後留在六類成果，按右方向鍵繼續亮出新增項目。</p>
-          <p><strong>第三下・新增 7 項</strong>　再點一次或按右方向鍵，依序亮出分類釘選與拖曳排序、工單關注人、工單批次修改、視覺化表單版面設計、舊動態欄位預覽與匯入、處置歷程依關卡查閱、工單編輯前後值比對。這 7 項已計入 42 項。亮完可挑一個例子講，再接到交付與升級準備。</p>
+          <p><strong>第三下・新增 7 項</strong>　再點一次或按右方向鍵，依序亮出分類釘選與拖曳排序、工單關注人、工單批次修改、視覺化表單版面設計、舊動態欄位預覽與匯入、處置歷程依關卡查閱、工單編輯前後值比對。這 7 項已計入 42 項。亮完可點一項開啟對應分類，簡介會標亮該項。關閉後停在第三步，按右方向鍵接到功能交付與升級準備。</p>
         </template>
       </section>
 
