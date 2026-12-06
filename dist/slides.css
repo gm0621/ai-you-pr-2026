@@ -3167,6 +3167,29 @@ h3 { font-size: 1.22rem; }
   65% { opacity: 1; background-color: #d4e8ff; }
   to { opacity: 1; transform: none; }
 }
+.feature-upgrade-light {
+  position: fixed;
+  z-index: 8;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #8055d2;
+  border-radius: 50%;
+  background: #faf6ff;
+  box-shadow: 0 0 12px 5px #a880edb0, 0 0 28px 10px #9160e353;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+#nticket-product-verification[data-feature-upgrade-arrival] .upgrade-preparation {
+  border-color: #7550bf;
+  background: #e9dffa;
+  box-shadow: 0 0 0 2px #9070ca, 0 0 20px #9973d75c;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #nticket-product-verification .upgrade-preparation {
+    transition: background-color 240ms ease-out, box-shadow 240ms ease-out;
+  }
+}
 @media (max-height: 650px) and (min-width: 681px) {
   #nticket-completed .slide-content { padding-block: 10px; }
   #nticket-completed h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }

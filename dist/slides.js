@@ -120,6 +120,7 @@ const revealSequences = {
     done: '查看已交付功能'
   },
   'nticket-completed': {
+    continueTo: openFeatureUpgrade,
     pauseAtStep: 2,
     pauseAtEnd: true,
     steps: [
@@ -188,6 +189,7 @@ let okrSummaryExit;
 let aiWorkHandoff;
 let workflowResultExit;
 let launchHandoff;
+let featureUpgradeHandoff;
 
 function cancelAnnualTrackHighlights() {
   for (const animation of annualTrackHighlights) animation.cancel();
@@ -369,10 +371,12 @@ function updateReviewNavigation() {
 
 function showSlide(focusHeading = false, startingStep = 0, openingOrigin) {
   slides[current].removeAttribute('data-launch-arrival');
+  slides[current].removeAttribute('data-feature-upgrade-arrival');
   cancelAiWorkHandoff();
   cancelOkrSummaryExit();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
+  cancelFeatureUpgrade();
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
   incidentGuideTravel?.cancel();
@@ -510,6 +514,7 @@ function expandPausedYear() {
 function setRevealStep(step, status, incidentOrigin) {
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
+  cancelFeatureUpgrade();
   revealed = step;
   renderReveal(incidentOrigin);
   slides[current].querySelector('.reveal-status').textContent = status;
@@ -825,6 +830,73 @@ function cancelLaunchHandoff() {
   launchHandoff = undefined;
 }
 
+function cancelFeatureUpgrade() {
+  if (!featureUpgradeHandoff) return;
+  for (const animation of featureUpgradeHandoff.animations) animation.cancel();
+  featureUpgradeHandoff.light.remove();
+  featureUpgradeHandoff = undefined;
+}
+
+async function openFeatureUpgrade() {
+  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const target = slides[destination];
+  if (target?.id !== 'nticket-product-verification') {
+    await navigate(destination ?? -1, true);
+    return;
+  }
+  if (reducedMotion.matches) {
+    await navigate(destination, true);
+    target.setAttribute('data-feature-upgrade-arrival', '');
+    return;
+  }
+
+  const grid = slides[current].querySelector('.feature-additions-grid');
+  const center = element => {
+    const { left, top, width, height } = element.getBoundingClientRect();
+    return { x: left + width / 2, y: top + height / 2 };
+  };
+  const hub = center(grid);
+  const light = document.createElement('span');
+  light.className = 'feature-upgrade-light';
+  light.setAttribute('aria-hidden', 'true');
+  light.style.left = `${hub.x}px`;
+  light.style.top = `${hub.y}px`;
+  presentation.append(light);
+  const cards = [...grid.querySelectorAll('li')];
+  const animations = cards.map((card, index) => {
+    const start = center(card);
+    return card.animate([
+      { transform: 'none', opacity: 1 },
+      { opacity: .85, backgroundColor: '#ded0fc', offset: .55 },
+      { transform: `translate(${hub.x - start.x}px, ${hub.y - start.y}px) scale(.08)`, opacity: 0 }
+    ], { duration: 470, delay: 35 * index, easing: 'cubic-bezier(.35,.05,.42,1)', fill: 'both' });
+  });
+  animations.push(light.animate([
+    { opacity: 0, scale: .55 },
+    { opacity: 1, scale: 1.18, offset: .7 },
+    { opacity: 1, scale: 1 }
+  ], { delay: 350, duration: 350, fill: 'both' }));
+  const departure = { light, animations };
+  featureUpgradeHandoff = departure;
+  await Promise.allSettled(animations.map(animation => animation.finished));
+  if (featureUpgradeHandoff !== departure) return;
+
+  await navigate(destination, true);
+  if (slides[current] !== target) return;
+  const landing = center(target.querySelector('.upgrade-preparation'));
+  presentation.append(light);
+  const flight = light.animate([
+    { transform: 'translate(-50%, -50%)', opacity: 1 },
+    { transform: `translate(-50%, -50%) translate(${landing.x - hub.x}px, ${landing.y - hub.y}px) scale(.6)`, opacity: .8 }
+  ], { duration: 370, easing: 'cubic-bezier(.22,.7,.23,1)', fill: 'both' });
+  const arrival = { light, animations: [flight] };
+  featureUpgradeHandoff = arrival;
+  await flight.finished.catch(() => {});
+  if (featureUpgradeHandoff !== arrival) return;
+  cancelFeatureUpgrade();
+  target.setAttribute('data-feature-upgrade-arrival', '');
+}
+
 function traceLaunchRoute(from, to, duration) {
   const beam = document.createElement('span');
   beam.className = 'launch-handoff-beam';
@@ -1050,7 +1122,7 @@ async function openAnnualTimeline() {
 }
 
 function move(direction, focusHeading = false) {
-  if (direction > 0 && launchHandoff) return;
+  if (direction > 0 && (launchHandoff || featureUpgradeHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
     if (direction < 0) {
@@ -1202,7 +1274,7 @@ function showSpeakerDialog(title, subtitle, ...content) {
 
 document.querySelector('#nticket-completed').addEventListener('click', event => {
   const opener = event.target.closest('#open-feature-guide, button[data-feature-category], button[data-feature-item]');
-  if (!opener) return;
+  if (!opener || featureUpgradeHandoff) return;
 
   const slide = event.currentTarget;
   const inventory = slide.querySelector('.speaker-reference').content.querySelector('.feature-inventory');
@@ -1249,6 +1321,7 @@ speakerButton.addEventListener('click', () => {
   cancelAiWorkHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
+  cancelFeatureUpgrade();
   if (slides[current] === openingSlide && !openingSlide.matches('[data-year-return], [data-year-paused]')) resetOpeningRobot();
   if (annualHandoff.hidden) endStoryTransition();
   const slide = slides[current];
