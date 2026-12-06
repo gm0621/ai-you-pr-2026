@@ -3198,6 +3198,14 @@ h3 { font-size: 1.22rem; }
   border-color: #805ec8;
   background: #f0eafa;
 }
+.workflow-return-flight {
+  position: fixed;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: top left;
+}
+.workflow-return-flight .reveal-detail { animation: none; }
 #nticket-product-verification[data-feature-upgrade-arrival] .upgrade-preparation {
   border-color: #7550bf;
   background: #e9dffa;
