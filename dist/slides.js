@@ -957,7 +957,7 @@ function cancelWorkflowCardHandoff() {
   workflowCardHandoff = undefined;
 }
 
-async function openWorkflowFromCard(destination, card, startingStep = 0) {
+async function openSlideFromCard(destination, card, startingStep = 0) {
   if (workflowCardHandoff) return;
   const entryState = card.contains(upgradePreflightLink) ? { fromUpgradeCard: true } : null;
   if (reducedMotion.matches) {
@@ -1400,8 +1400,8 @@ function move(direction, focusHeading = false) {
   const returnQuestion = direction < 0 && slides[current].id === 'ai-work-overview'
     ? target?.querySelector('.market-ai-question')
     : null;
-  if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'workflow') {
-    openWorkflowFromCard(destination, slides[current].querySelector('.ai-work-main'));
+  if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
+    openSlideFromCard(destination, slides[current].querySelector('.ai-work-development'));
   } else if (returnQuestion) {
     transferMarketSubtitle(destination, returnQuestion, slides[current].querySelector('.ai-work-bridge'), true);
   } else if (direction > 0 && target && Object.hasOwn(chapterJourneys, target.id)) {
@@ -1444,7 +1444,7 @@ for (const button of document.querySelectorAll('button[data-overview-step]')) {
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
-for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .future-plans-link, .cover-start, .cover-years a, .incident-restart')) {
+for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .future-plans-link, .ai-development-next, .cover-start, .cover-years a, .incident-restart')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -1456,7 +1456,7 @@ upgradePreflightLink.addEventListener('click', event => {
   event.preventDefault();
   const link = event.currentTarget;
   cancelFeatureUpgrade();
-  openWorkflowFromCard(slides.findIndex(slide => '#' + slide.id === link.hash), link.closest('article'), 1);
+  openSlideFromCard(slides.findIndex(slide => '#' + slide.id === link.hash), link.closest('article'), 1);
 });
 slidePicker.addEventListener('change', () => {
   navigate(slides.findIndex(slide => slide.id === slidePicker.value), true);
