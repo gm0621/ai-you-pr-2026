@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=nticket-market-perspective">
-  <script src="slides.js?v=nticket-market-perspective" defer></script>
+  <link rel="stylesheet" href="slides.css?v=market-perspective-reveals">
+  <script src="slides.js?v=market-perspective-reveals" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1008,34 +1008,45 @@
 
       <section class="slide paper visual-slide" id="nticket-market-perspective" aria-labelledby="nticket-market-perspective-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2026 · N-Ticket 商業視角</p>
-            <h2 id="nticket-market-perspective-title" tabindex="-1">功能做完了，誰真的需要？</h2>
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">2026 · N-Ticket 商業視角</p>
+              <h2 id="nticket-market-perspective-title" tabindex="-1">功能做完了，誰真的需要？</h2>
+              <p class="market-thesis">先找真的有需求的人，再決定產品往哪裡做。</p>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">看市場需求</button>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
-          <div class="key-cards key-cards-two market-audiences" aria-label="優先接觸的客戶與夥伴">
+          <div class="market-audiences" role="group" aria-label="優先接觸的客戶與夥伴">
             <article>
-              <h3>N-Cloud 既有客戶</h3>
-              <p class="market-entry-point">從告警接上人與流程</p>
-              <p>先找跨部門維運、已導入或正準備導入 ISO 27001 的客戶，把告警接到派工、驗收與留證。</p>
+              <p class="market-entry-point">N-Cloud 既有客戶</p>
+              <h3>告警之後，誰接手？</h3>
+              <p>先找跨部門維運、已導入或正在評估 ISO 27001 的客戶，從派工、驗收與留證切入。</p>
             </article>
             <article>
-              <h3>ISO 27001 顧問公司</h3>
-              <p class="market-entry-point">從取證後維護與續證切入</p>
-              <p>依訪談建議，先問企業取證後哪些例行工作易漏做，再與顧問一起評估引介或採購。</p>
+              <p class="market-entry-point">ISO 27001 顧問公司</p>
+              <h3>取證之後，誰追例行工作？</h3>
+              <p>依顧問訪談，從取證後維護與續證切入。先問平時誰負責、到期怎麼追、紀錄在哪裡。</p>
             </article>
           </div>
-          <section class="market-signals" aria-labelledby="market-signals-title">
-            <h3 id="market-signals-title">哪些條件會帶出 ISO 27001 需求？</h3>
+          <section class="market-signals reveal-detail" data-reveal-from="1" aria-labelledby="market-signals-title" hidden>
+            <h3 id="market-signals-title">什麼會讓客戶現在就要處理？</h3>
             <dl>
-              <div><dt>資安法納管機關</dt><dd>核心系統有 ISMS 驗證要求，依責任等級與附表確認。</dd></div>
-              <div><dt>政府資訊服務供應商</dt><dd>部分標案要求有效證書，驗證範圍須涵蓋相關服務。</dd></div>
-              <div><dt>上市櫃、雲端與 SaaS</dt><dd>上市櫃依指引評估，供應商依客戶採購條件確認。</dd></div>
+              <div><dt>資安法納管機關</dt><dd>核心系統依分級確認 ISMS 驗證。</dd></div>
+              <div><dt>政府資訊服務標案</dt><dd>部分標案要求涵蓋服務的有效證書。</dd></div>
+              <div><dt>上市櫃、雲端與 SaaS</dt><dd>依上市櫃指引與客戶採購條件評估。</dd></div>
             </dl>
           </section>
-          <div class="market-validation">
-            <h3>與 N-Partner 業務驗證市場</h3>
-            <p>訪談誰用、誰付費 → 小規模試點 → 衡量工時、漏做與逾期，依回饋調整產品</p>
-          </div>
+          <section class="market-validation reveal-detail" data-reveal-from="2" aria-labelledby="market-validation-title" hidden>
+            <h3 id="market-validation-title">和 N-Partner 業務一起驗證</h3>
+            <ol>
+              <li><strong>訪談</strong><span>確認誰使用、誰決策、誰付費</span></li>
+              <li><strong>試點</strong><span>先做季度帳號權限複核</span></li>
+              <li><strong>調整</strong><span>量工時、漏做與逾期，收回饋</span></li>
+            </ol>
+          </section>
           <template class="speaker-reference">
             <details class="slide-notes"><summary>市場需求依據與訪談重點</summary><div class="slide-notes-body">
               <p><strong>資安法納管機關</strong>　C 級以上納管機關依分級附表適用核心資通系統的 ISMS 導入及公正第三方驗證要求。適用範圍、期限及 CNS 27001、ISO 27001 或同等方案依規定認定。 <a href="https://law.moda.gov.tw/LawContent.aspx?id=FL089966">責任等級分級辦法</a> · <a href="https://moda.gov.tw/ACS/laws/faq/04/652">資安署說明</a></p>
@@ -1050,11 +1061,13 @@
           <p><strong>先找誰有需求</strong>　功能講完，我想換到客戶的位置。產品做得再完整，也要交到真的遇到這個問題的人手上。我會先從兩個管道找人。</p>
           <p><strong>N-Cloud 既有客戶</strong>　找已有跨部門維運流程、正在評估或已導入 ISO 27001 的客戶。N-Cloud 讓人看見告警，N-Ticket 接手誰負責、怎麼驗收、結果留下在哪裡。大型客戶是否有這些需求，還要由業務用實際客戶資料核對。</p>
           <p><strong>顧問訪談帶出的切入時機</strong>　第一年有顧問協助建立制度，到了第二、第三年，企業仍要靠自己維持例行工作。責任和時程一旦沒接好，可能到監督稽核或續證前才發現紀錄缺漏。顧問訪談建議先從取證後的維護切入。導入初期多一筆工具費會不會影響採購，以及顧問會採購、引介還是共同導入，都要實際問。</p>
-          <p><strong>把制度需求變成訪談線索</strong>　納管機關的分級要求、資訊服務標案的證書條件，以及上市櫃和供應鏈的採購要求，都可能讓需求變得急迫。與 N-Partner 業務一起確認誰使用、誰有預算，找願意試點的客戶量工時、漏做與逾期，再把第一線回饋帶回產品。接下來看我用 AI 準備了哪些工作，又怎麼做技術驗證。</p>
+          <p><strong>點一次・什麼時候會有需求</strong>　納管機關的分級要求、標案截止日與證書條件，以及上市櫃與供應鏈的採購要求，都能幫業務找到有時程壓力的客戶。</p>
+          <p><strong>再點一次・跟業務驗證</strong>　與 N-Partner 業務一起確認誰使用、誰決策、誰付費。先用季度帳號權限複核試點，把工時、漏做與逾期和客戶回饋帶回來調整產品。講完按右方向鍵，接到我已做過的 AI 協作與技術驗證。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">1:29–1:51</p>
-          <p>功能做完，誰真的需要？先找 N-Cloud 客戶，把告警接到派工和驗收。再透過 ISO 顧問，找取證後還得靠人工追進度的企業。法規和標案能幫我們找對象，接下來由業務帶我們訪談和試點，再依客戶回饋調整。</p>
+          <p>先找真的有需求的人。N-Cloud 客戶需要有人接手告警，ISO 顧問能幫我們找到取證後還要追進度的企業。［點］用分級、標案和採購條件找線索。［再點］跟業務訪談、試做權限複核，再依客戶回饋調整。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　進頁先講兩個客群。按一次亮出三個需求線索，再按一次帶出業務如何驗證。講完按右方向鍵進入 AI 協作。</p>
         </template>
       </section>
 

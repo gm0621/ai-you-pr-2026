@@ -144,6 +144,15 @@ const revealSequences = {
     ],
     done: '看客戶與市場需求'
   },
+  'nticket-market-perspective': {
+    pauseAtStep: 0,
+    pauseAtEnd: true,
+    steps: [
+      ['看市場需求', '依序亮出納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
+      ['看業務如何驗證', '和 N-Partner 業務訪談使用者與決策者，以季度帳號權限複核試點，依結果和第一線回饋調整產品']
+    ],
+    done: '進入 AI 協作'
+  },
   workflow: {
     continueTo: openWorkflowDelivery,
     steps: [
