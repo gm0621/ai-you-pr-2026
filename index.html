@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-development-and-upgrade">
-  <script src="slides.js?v=ai-development-and-upgrade" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-development-effort-reveal">
+  <script src="slides.js?v=ai-development-effort-reveal" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1227,7 +1227,10 @@
               <p class="eyebrow">2026 · AI 協作 · 程式開發</p>
               <h2 id="nticket-feature-comparison-title" tabindex="-1">AI 怎麼幫我開發 N-Ticket</h2>
             </div>
-            <p class="ai-development-action"><a href="#workflow" class="ai-development-next">看 2.86 隔離預演</a></p>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">亮出工時比較</button>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
           <div class="ai-development-grid">
             <section class="ai-development-cases" aria-labelledby="ai-development-cases-title">
@@ -1239,16 +1242,16 @@
                 <div><dt>工單 API</dt><dd>協助修正局部更新並補回歸測試，已合併與部署</dd></div>
               </dl>
             </section>
-            <section class="ai-development-time" aria-labelledby="ai-development-time-title">
+            <section class="ai-development-time reveal-detail" data-reveal-from="1" aria-labelledby="ai-development-time-title" hidden>
               <h3 id="ai-development-time-title">分類設定工作台（P72）</h3>
               <dl>
-                <div><dt>AI 協作日誌區間</dt><dd>2 小時 55 分</dd></div>
-                <div><dt>同範圍純人工估算</dt><dd>3 小時 30 分–6 小時 30 分</dd></div>
+                <div class="ai-development-record"><dt>AI 協作 · 日誌實際記錄</dt><dd>2 小時 55 分</dd></div>
+                <div class="ai-development-estimate"><dt>純人工 · 同範圍事後估算</dt><dd>3 小時 30 分–6 小時 30 分</dd></div>
                 <div class="ai-development-saving"><dt>推估少用的時間</dt><dd><strong>35 分–3 小時 35 分</strong><span>工時約縮短 17–55%</span></dd></div>
               </dl>
             </section>
           </div>
-          <p class="ai-development-scope">P72 對照涵蓋實作、聚焦測試與部署查核。整體開發省時、效率及完成度提升待確認。</p>
+          <p class="ai-development-scope reveal-detail" data-reveal-from="1" hidden>P72 對照涵蓋實作、聚焦測試與部署查核。整體開發省時、效率及完成度提升待確認。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>開發案例、工時口徑與證據</summary><div class="slide-notes-body">
             <p><strong>可核對的開發案例</strong>　電子簽章與待簽篩選有本機提交及 4 項語法檢查；圖片預覽有上傳驗證，單張樣本預覽檔縮小 6.4%，載入時間待確認；工單 API 修正已合併並部署到 2.86，冒煙測試通過，正式整合驗收待確認。 <a href="#ai-first-half">電子簽章</a> · <a href="#ai-image">圖片預覽</a> · <a href="#ai-second-half">工單 API</a></p>
             <p><strong>估算假設</strong>　由一位熟悉既有 N-Ticket 的工程師，在相同程式基線、可部署環境和既有元件上進行。低值為改動順利、高值含一輪小幅修正與複驗。未將日誌時窗拆成各階段分鐘數。兩案均不含 DB migration、完整回歸套件或登入後瀏覽器驗收。</p>
@@ -1260,13 +1263,14 @@
           </div></details></template>
         </div>
         <template class="speaker-script">
-          <p><strong>AI 實際幫我做了什麼</strong>　我定需求和驗收條件，再請 AI 協助追前後端、起草改動和補回歸測試。分類工作台把既有 API、欄位和版面元件接起來，補上摘要、五項導覽與樣板載入。電子簽章的待簽條件、圖片預覽的讀取流程、工單 API 的局部更新，也各有可核對的提交或驗證結果。</p>
-          <p><strong>省時怎麼算</strong>　工作台在日誌記了 2 小時 55 分，含實作、聚焦測試與部署查核，也含我在過程中的操作。相同範圍由工程師純人工完成，事後估算約 3 小時 30 分至 6 小時 30 分，所以推估少 35 分鐘至 3 小時 35 分鐘，約少 17% 到 55% 的工時。登入後瀏覽器驗收及完整回歸另計，整體開發的效率及完成度提升待確認。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　接下來用 2.86 隔離預演，說明 AI 怎麼協助準備升級查核。</p>
+          <p><strong>進頁・先講四個開發案例</strong>　我定需求和驗收條件，再請 AI 協助追前後端、起草改動和補回歸測試。分類工作台把既有 API、欄位和版面元件接起來，補上摘要、五項導覽與樣板載入。電子簽章的待簽條件、圖片預覽的讀取流程、工單 API 的局部更新，也各有可核對的提交或驗證結果。</p>
+          <p><strong>點一次・亮出分類設定工作台工時</strong>　工作台在日誌記了 2 小時 55 分，含實作、聚焦測試與部署查核，也含我在過程中的操作。相同範圍由工程師純人工完成，事後估算約 3 小時 30 分至 6 小時 30 分，所以推估少 35 分鐘至 3 小時 35 分鐘，約少 17% 到 55% 的工時。登入後瀏覽器驗收及完整回歸另計，整體開發的效率及完成度提升待確認。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　工時比較講完，再按一次右方向鍵進入 2.86 隔離預演，說明 AI 怎麼協助準備升級查核。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">2:09–2:29</p>
-          <p>AI 幫我改程式、補測試，用在分類工作台、電子簽章、圖片預覽和工單 API。分類工作台協作記了 2 小時 55 分，對照同範圍的純人工估算，推估少 35 分到 3 小時 35 分，約省 17% 到 55% 工時。這是單一案例的估算。</p>
+          <p>AI 幫我改程式、補測試，用在分類工作台、電子簽章、圖片預覽和工單 API。［點］分類工作台日誌記了 2 小時 55 分，同範圍純人工事後估算約 3 小時 30 分到 6 小時 30 分，推估少用 35 分到 3 小時 35 分。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　先講完四個案例，再按一次亮工時。比較講完，再按右方向鍵接 2.86 隔離預演。</p>
         </template>
       </section>
 
