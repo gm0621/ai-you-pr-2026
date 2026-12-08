@@ -149,8 +149,8 @@ const revealSequences = {
     pauseAtStep: 0,
     pauseAtEnd: true,
     steps: [
-      ['看市場需求', '依序亮出納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
-      ['看業務如何驗證', '和 N-Partner 業務訪談使用者與決策者，以季度帳號權限複核試點，依結果和第一線回饋調整產品']
+      ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
+      ['看業務如何驗證', '和 N-Partner 業務訪談，找一家客戶用 N-Ticket 做季度權限複查，再比較催辦時間與漏做，修正卡住的步驟']
     ],
     done: '進入 AI 協作'
   },
@@ -813,6 +813,15 @@ async function transferMarketSubtitle(destination, question, subtitle, returning
       { opacity: 1, offset: .3 },
       { opacity: 0 }
     ], { duration: 430, easing: 'ease-out', fill: 'both' });
+    await arrival.animation.finished.catch(() => {});
+    if (marketAiHandoff !== arrival) return;
+    arrival.animation.cancel();
+    question.hidden = true;
+    arrival.animation = question.parentElement.animate([
+      { boxShadow: '0 0 0 0 #318f7600' },
+      { boxShadow: '0 0 0 2px #318f7675, 0 0 14px #50b59848', backgroundColor: '#dcf3e9', offset: .4 },
+      { boxShadow: '0 0 0 0 #318f7600' }
+    ], { id: 'market-validation-return', duration: 520, easing: 'ease-in-out' });
     await arrival.animation.finished.catch(() => {});
   }
   if (marketAiHandoff === arrival) cancelMarketAiHandoff();
