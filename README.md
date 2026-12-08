@@ -1,6 +1,6 @@
 # AI × YOU｜2026 Personal Review
 
-Gimmy 的年度自評網頁簡報。簡報包含 5 分鐘主講、完整版、講者備忘錄，以及全螢幕播放與數字快捷鍵。
+Gimmy 的年度自評網頁簡報。簡報包含講者備忘錄、全螢幕播放與數字快捷鍵。
 
 ## 換電腦繼續開發
 
@@ -24,22 +24,22 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 | `dist/assets/` | 封面、品牌素材和操作截圖 |
 | `.openai/hosting.json` | 既有 Sites 專案識別及靜態目錄設定 |
 
-- 投影片使用 `section.slide[id]`。網址的 `#id` 和頁面選單用同一個 ID。完整版依頁面順序播放，5 分鐘主講只走有 `.speaker-main` 的頁面。
+- 投影片使用 `section.slide[id]`。網址的 `#id` 和頁面選單用同一個 ID。簡報依頁面順序播放。
 - `revealSequences` 定義每頁的步驟和下一個按鈕文字。內容透過 `data-reveal-from`、`data-reveal-until` 控制，`button[data-reveal-step]` 支援直接跳步。重按目前的數字會呼叫該頁的 `replay`，有設定的動畫可從頭重播。
-- `.speaker-script` 是完整版講稿，`.speaker-main` 是 5 分鐘版本，`.speaker-reference` 放細節及來源。各段講稿可直接修改 HTML 中對應的 `template`。
+- `.speaker-script` 是講稿，`.speaker-reference` 放細節及來源。各段講稿可直接修改 HTML 中對應的 `template`。
 - 新增投影片時，確認網址錨點、頁面選單、章節入口和講稿一起對應。若修改 CSS 或 JavaScript，更新 HTML 中資源網址的 `?v=`，讓已開啟簡報的瀏覽器載入新版。
 
 ## OKR 的排版、目標與轉場
 
 1. 第一段亮共用規範。第二段左側顯示原始 PHP，右側由同一份原始碼開始逐行換成整理後的程式碼。GitLab 檢查在掃光結束後出現。全螢幕按 `2` 可重播。
 2. 第三段沿用同一組 GitLab 檢查，先亮審查時間縮短 20%，再亮格式退件重工減少 30%。兩張卡各自標示待實測，亮完會停住。全螢幕按 `3` 可重播。
-3. 點「看今年已交付的成果」或按右方向鍵，會跑 `openOkrSummary()`。5 分鐘版直接亮出 N-Ticket 功能交付及 ISO 取證，下一次操作帶出產品方案。完整版接到三張成果總結卡。從頁面選單直接進年度目標對帳時，由第一步手動開始。
+3. 點「看今年已交付的成果」或按右方向鍵，會跑 `openOkrSummary()`。接到三張成果總結卡。從頁面選單直接進年度目標對帳時，由第一步手動開始。
 
 年度總結沿用既有成果和各自的驗收狀態。OKR 的 20%、30% 屬於待實測目標，AI 省時與完成度提升也保留待確認。
 
 ## 驗證與發布
 
-- 提交前執行 `node --check dist/slides.js` 和 `git diff --check`。以 1280 × 720 全螢幕播放確認頁尾、投影片高度、快捷鍵、兩種簡報路線和講者備忘錄。
+- 提交前執行 `node --check dist/slides.js` 和 `git diff --check`。以 1280 × 720 全螢幕播放確認頁尾、投影片高度、快捷鍵、簡報路線和講者備忘錄。
 - 將修改提交後推到 GitHub 的 `main`，供換電腦同步。要更新公開簡報時，在支援 Sites 的 Codex 環境開啟既有專案，使用 `.openai/hosting.json` 裡的專案識別。先合併 Sites 上其他提交，再用 Sites 的原始碼、版本和部署流程發布相同內容。
 - 公開的 [GitHub Pages 簡報](https://gm0621.github.io/ai-you-pr-2026/) 使用 `gh-pages` 分支。提交 `dist/` 的更新後，以 `git subtree push --prefix dist origin gh-pages` 發佈。分享知識庫的 NP → 年度回顧連到這個網址。
 - Sites 播放網址是 [AI × YOU｜2026 Personal Review](https://ai-you-pr-2026-gimmy.n-partner-ai-9701.chatgpt.site)。Sites 憑證由原站取得並限當次操作使用。
