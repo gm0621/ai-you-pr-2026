@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=market-then-business-2027-goals">
-  <script src="slides.js?v=market-then-business-2027-goals" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-development-and-upgrade">
+  <script src="slides.js?v=ai-development-and-upgrade" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1200,9 +1200,9 @@
             <p class="ai-work-bridge">市場需求要靠客戶驗證，那今年我怎麼用 AI 做技術驗證？</p>
           </header>
           <div class="ai-work-cards">
-            <article><h3>會議紀錄整理</h3><p>從討論整理決議、待確認事項與待辦。</p><p class="ai-work-result">會後核對重點，追蹤下一步</p></article>
-            <article><h3>規劃與方案比較</h3><p>拆解工作順序，整理版本差異與前置條件。</p><p class="ai-work-result">規劃 N-Ticket 升級與驗收</p></article>
-            <article class="ai-work-main"><h3>程式與升級預演</h3><p>起草唯讀盤點、預檢與預演腳本。</p><p class="ai-work-result">隔離預演，驗證切換前的升級風險</p></article>
+            <article class="ai-work-main ai-work-development"><h3>程式開發</h3><p>追查程式、協助實作、補回歸測試。</p><p class="ai-work-result">分類工作台・電子簽章・圖片預覽・工單 API</p></article>
+            <article class="ai-work-main"><h3>2.86 升級預演</h3><p>起草唯讀盤點、預檢與預演腳本。</p><p class="ai-work-result">在隔離環境驗證切換前的升級風險</p></article>
+            <article><h3>會議與方案規劃</h3><p>整理決議、待辦、版本差異與前置條件。</p><p class="ai-work-result">追蹤下一步，安排升級與驗收</p></article>
             <article><h3>測試與結果比對</h3><p>補回歸案例，列出查詢結果差異。</p><p class="ai-work-result">確認 PostgreSQL 17 的時間邊界</p></article>
             <article><h3>文件與交接</h3><p>依產品與工單整理版本、部署與驗證紀錄。</p><p class="ai-work-result">GitLab 24 個檔案整理成 4 份主紀錄</p></article>
             <article><h3>簡報與講稿</h3><p>整合年度素材、調整架構並製作互動頁面。</p><p class="ai-work-result">交付 PR 互動簡報與 5 分鐘講稿</p></article>
@@ -1210,13 +1210,63 @@
           <template class="speaker-reference"><p class="source"><a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">N-Ticket 預演、GitLab 盤點與年度 PR 交付紀錄</a></p></template>
         </div>
         <template class="speaker-script">
-          <p>年度續評的需求要用客戶試用來驗證。接下來回到今年做過的技術驗證，用 N-Ticket 隔離預演說明，AI 怎麼幫我拆規劃、準備腳本，我又怎麼實跑和驗證。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　按右鍵會亮起「程式與升級預演」，接到隔離預演。按左鍵則讓副標滑回「商業切入視角」的成效區。</p>
+          <p>年度續評的需求要用客戶試用來驗證。今年我用 AI 做了兩類技術工作。開發時，讓它協助追程式、寫功能和補測試；升級時，讓它起草盤點和預演腳本，再由我實跑和核對。先看開發案例與工時。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　按右鍵會亮起「程式開發」，接到實際開發案例和工時。按左鍵則讓副標滑回「商業切入視角」的成效區。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">2:00–2:09</p>
-          <p>接下來看今年做過的技術驗證。以隔離預演為例，AI 幫我準備腳本，我負責實跑、核對結果。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　快速掃過六類工作，說到 N-Ticket 時按右鍵接隔離預演。按左鍵則讓副標滑回「商業切入視角」的成效區。</p>
+          <p>今年我用 AI 協助兩類工作，開發 N-Ticket 功能，以及 2.86 升級預演。先看功能開發和工時。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　按右鍵先接程式開發，再到 2.86 升級預演。按左鍵則讓副標滑回「商業切入視角」的成效區。</p>
+        </template>
+      </section>
+
+      <section class="slide paper visual-slide" id="nticket-feature-comparison" aria-labelledby="nticket-feature-comparison-title">
+        <div class="slide-content">
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">2026 · AI 協作 · 程式開發</p>
+              <h2 id="nticket-feature-comparison-title" tabindex="-1">AI 怎麼幫我開發 N-Ticket</h2>
+            </div>
+            <p class="ai-development-action"><a href="#workflow" class="ai-development-next">看 2.86 隔離預演</a></p>
+          </header>
+          <div class="ai-development-grid">
+            <section class="ai-development-cases" aria-labelledby="ai-development-cases-title">
+              <h3 id="ai-development-cases-title">四個有紀錄的開發案例</h3>
+              <dl>
+                <div><dt>分類設定工作台</dt><dd>接入摘要、五項導覽及樣板載入，完成 6.69 部署查核</dd></div>
+                <div><dt>電子簽章</dt><dd>協助修正待簽條件與單次簽署，已提交至本機</dd></div>
+                <div><dt>圖片預覽</dt><dd>協助拆開預覽與原圖讀取，上傳樣本已驗證</dd></div>
+                <div><dt>工單 API</dt><dd>協助修正局部更新並補回歸測試，已合併與部署</dd></div>
+              </dl>
+            </section>
+            <section class="ai-development-time" aria-labelledby="ai-development-time-title">
+              <h3 id="ai-development-time-title">分類設定工作台（P72）</h3>
+              <dl>
+                <div><dt>AI 協作日誌區間</dt><dd>2 小時 55 分</dd></div>
+                <div><dt>同範圍純人工估算</dt><dd>3 小時 30 分–6 小時 30 分</dd></div>
+                <div class="ai-development-saving"><dt>推估少用的時間</dt><dd><strong>35 分–3 小時 35 分</strong><span>工時約縮短 17–55%</span></dd></div>
+              </dl>
+            </section>
+          </div>
+          <p class="ai-development-scope">P72 對照涵蓋實作、聚焦測試與部署查核。整體開發省時、效率及完成度提升待確認。</p>
+          <template class="speaker-reference"><details class="slide-notes"><summary>開發案例、工時口徑與證據</summary><div class="slide-notes-body">
+            <p><strong>可核對的開發案例</strong>　電子簽章與待簽篩選有本機提交及 4 項語法檢查；圖片預覽有上傳驗證，單張樣本預覽檔縮小 6.4%，載入時間待確認；工單 API 修正已合併並部署到 2.86，冒煙測試通過，正式整合驗收待確認。 <a href="#ai-first-half">電子簽章</a> · <a href="#ai-image">圖片預覽</a> · <a href="#ai-second-half">工單 API</a></p>
+            <p><strong>估算假設</strong>　由一位熟悉既有 N-Ticket 的工程師，在相同程式基線、可部署環境和既有元件上進行。低值為改動順利、高值含一輪小幅修正與複驗。未將日誌時窗拆成各階段分鐘數。兩案均不含 DB migration、完整回歸套件或登入後瀏覽器驗收。</p>
+            <p><strong>P44｜8/31 14:47–15:00（13 分）</strong>　從 P35–P43 後的基線出發，沿用既有工單列表路徑。工單管理先按權限列場景，再列分類；管理者設定保持原入口。日誌在該段記載實作，改版紀錄的部署備份時間為 14:57:49，落在區間內。改版紀錄另證實 RED／GREEN、聚焦回歸、語法檢查、部署標記、雜湊及登入頁連通，未標出各驗證的結束時間。僅靠 13 分的日誌區間，無法確認涵蓋完整技術驗收。</p>
+            <p><strong>P44 純人工推估</strong>　實作 75–135 分（定位與沿用既有入口 15–30；場景、分類及狀態 45–75；權限與舊路徑核對 15–30）。測試 30–60 分（聚焦回歸和語法）。技術驗收 15–30 分（備份、部署、標記、雜湊與入口）。</p>
+            <p><strong>P72｜9/2 11:10–14:05（175 分）</strong>　從 P68–P71 已有的入口／樣板定位出發，新增工作台摘要和五項導覽，沿用既有 API／欄位／Layout 元件。改版紀錄列出既有樣板、無樣板、首張樣板建立後的狀態，以及通過的聚焦驗證；日誌同段記載 6.69 部署與權限、雜湊、HTTP 核對，備份時間 14:03:44。P73 起的 Sticky Tabs 與欄位庫改動屬後續時窗。</p>
+            <p><strong>P72 純人工推估</strong>　實作 150–270 分（入口與摘要 30–60；五項導覽與舊元件接線 60–105；樣板狀態與非同步載入 60–105）。測試 45–90 分（工作台與樣板行為的聚焦檢查）。技術驗收 15–30 分（備份、部署、雜湊、權限與 HTTP）。以同範圍的人工估算 210–390 分，減日誌時窗 175 分，得 35–215 分；除以各端的人工估算，約 17–55%。這是估算差額，日誌時窗包含 AI 協作期間的人工操作與程序等待。</p>
+            <p class="source"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">8/31 工作日誌</a> · <a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">9/2 工作日誌</a> · P44、P72 改版／部署與驗證紀錄</p>
+          </div></details></template>
+        </div>
+        <template class="speaker-script">
+          <p><strong>AI 實際幫我做了什麼</strong>　我定需求和驗收條件，再請 AI 協助追前後端、起草改動和補回歸測試。分類工作台把既有 API、欄位和版面元件接起來，補上摘要、五項導覽與樣板載入。電子簽章的待簽條件、圖片預覽的讀取流程、工單 API 的局部更新，也各有可核對的提交或驗證結果。</p>
+          <p><strong>省時怎麼算</strong>　工作台在日誌記了 2 小時 55 分，含實作、聚焦測試與部署查核，也含我在過程中的操作。相同範圍由工程師純人工完成，事後估算約 3 小時 30 分至 6 小時 30 分，所以推估少 35 分鐘至 3 小時 35 分鐘，約少 17% 到 55% 的工時。登入後瀏覽器驗收及完整回歸另計，整體開發的效率及完成度提升待確認。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　接下來用 2.86 隔離預演，說明 AI 怎麼協助準備升級查核。</p>
+        </template>
+        <template class="speaker-main">
+          <p class="speaker-time">2:09–2:29</p>
+          <p>AI 幫我改程式、補測試，用在分類工作台、電子簽章、圖片預覽和工單 API。分類工作台協作記了 2 小時 55 分，對照同範圍的純人工估算，推估少 35 分到 3 小時 35 分，約省 17% 到 55% 工時。這是單一案例的估算。</p>
         </template>
       </section>
 
@@ -1269,7 +1319,7 @@
           <p class="speaker-cue"><strong>播放提示</strong>　第三步亮出驗證結果後先停住。講完按一次「查看驗證明細」或右方向鍵，結果卡再亮一下，數字 171 會接到「預演實測與交付」。</p>
         </template>
         <template class="speaker-main">
-          <p class="speaker-time">2:09–2:27</p>
+          <p class="speaker-time">2:29–2:47</p>
           <p>我先定唯讀範圍，AI 把主機、資料庫和附件的查核寫成腳本。我選定 PostgreSQL 十七，親自跑腳本、核對輸出，再把備份還原到隔離環境。</p>
           <p class="speaker-cue"><strong>播放提示</strong>　依序亮出 AI 交付的腳本、我實際執行的步驟，再停在驗證結果。講完按一次右方向鍵，結果卡會亮起，數字 171 接到下一頁。</p>
         </template>
@@ -1287,7 +1337,7 @@
         </div>
         <template class="speaker-script"><p>備份已在隔離環境還原，一百七十一項腳本測試通過，驗收矩陣還有三列待補驗。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">2:27–2:37</p>
+          <p class="speaker-time">2:47–2:57</p>
           <p>備份已在隔離環境還原，一百七十一項腳本測試通過，驗收矩陣還有三列待補驗。</p>
         </template>
       </section>
@@ -1305,7 +1355,7 @@
         </div>
         <template class="speaker-script"><p>兩輪還原各跑四百秒和三百七十四秒。十一月二十四日，我再到目標主機跑預檢，看哪些風險適用。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">2:37–2:49</p>
+          <p class="speaker-time">2:57–3:09</p>
           <p>兩輪還原各跑四百秒和三百七十四秒。十一月二十四日，我再到目標主機跑預檢，看哪些風險適用。</p>
         </template>
       </section>
@@ -1327,7 +1377,7 @@
         </div>
         <template class="speaker-script"><p>AI 幫我起草唯讀預檢，定位兩個模組、四處舊程式。九項本機測試通過後，我到目標主機確認沒有主備或複寫，所以這次少驗一項主備切換。查詢我另外測了二十一個情境。十九個一致，兩個差異都在終點後不到一秒。我接受修正，整體升級先暫緩，等 ISO 和上線條件確認。下次同事可直接重跑腳本、測試，接著查上線清單。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">2:49–3:15</p>
+          <p class="speaker-time">3:09–3:35</p>
           <p>AI 起草唯讀預檢，我到目標主機確認沒有主備或複寫，因此少驗一項切換風險。查詢二十一個情境有十九個一致，兩個差在終點後不到一秒。我採用查詢修正，正式切換等上線條件確認。腳本和測試都可交接。</p>
         </template>
       </section>
@@ -1347,7 +1397,7 @@
         </div>
         <template class="speaker-script"><p>GitLab 用二十一分鐘整理成四份主紀錄。年度簡報的 Codex 處理時間是一小時十五分十三秒，交付二十九頁和講稿。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">3:15–3:28</p>
+          <p class="speaker-time">3:35–3:48</p>
           <p>GitLab 用二十一分鐘整理成四份主紀錄。年度簡報的 Codex 處理時間是一小時十五分十三秒，交付二十九頁和講稿。</p>
         </template>
       </section>
@@ -1378,40 +1428,6 @@
           </div></details></template>
         </div>
         <template class="speaker-script"><p>場景拆開看，首頁和工作台可獨立歸屬八小時五十六分。另有四小時零六分橫跨兩個場景模組，平台基礎沒有單獨計時。人工估算涵蓋整個模組，目前還不能算子功能省了多少。</p></template>
-      </section>
-
-      <section class="slide paper visual-slide" id="nticket-feature-comparison" aria-labelledby="nticket-feature-comparison-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">同範圍對照 · 純人工為事後估算</p>
-            <h2 id="nticket-feature-comparison-title" tabindex="-1">P44 與 P72 的人工工時估算</h2>
-          </header>
-          <table class="ai-work-table feature-effort-table">
-            <thead><tr><th scope="col">工作階段</th><th scope="col">P44 · 場景 → 分類 → 工單</th><th scope="col">P72 · 分類設定工作台</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">實作</th><td>75–135 分｜場景／分類入口與權限</td><td>150–270 分｜摘要、導覽與樣板載入</td></tr>
-              <tr><th scope="row">測試</th><td>30–60 分｜聚焦回歸與語法檢查</td><td>45–90 分｜工作台與樣板行為的聚焦檢查</td></tr>
-              <tr><th scope="row">技術驗收</th><td>15–30 分｜備份、部署、雜湊與入口</td><td>15–30 分｜備份、部署、雜湊與回應</td></tr>
-              <tr><th scope="row">純人工估算</th><td><strong>2 小時–3 小時 45 分</strong></td><td><strong>3 小時 30 分–6 小時 30 分</strong></td></tr>
-              <tr><th scope="row">協作日誌時窗</th><td>13 分｜查核何時完成未記錄</td><td><strong>2 小時 55 分</strong>｜涵蓋實作、聚焦測試及技術驗收</td></tr>
-              <tr><th scope="row">推估省時</th><td>時窗範圍未對齊</td><td><strong>35 分–3 小時 35 分</strong>（約 <strong>17–55%</strong>）</td></tr>
-            </tbody>
-          </table>
-          <p class="slide-takeaway">兩項都以 6.69 的技術驗收為界，登入後瀏覽器驗收另計。</p>
-          <template class="speaker-reference"><details class="slide-notes"><summary>步驟、估算假設與證據</summary><div class="slide-notes-body">
-            <p><strong>估算假設</strong>　由一位熟悉既有 N-Ticket 的工程師，在相同程式基線、可部署環境和既有元件上進行。低值為改動順利、高值含一輪小幅修正與複驗。未將日誌時窗拆成各階段分鐘數。兩案均不含 DB migration、完整回歸套件或登入後瀏覽器驗收。</p>
-            <p><strong>P44｜8/31 14:47–15:00（13 分）</strong>　從 P35–P43 後的基線出發，沿用既有工單列表路徑。工單管理先按權限列場景，再列分類；管理者設定保持原入口。日誌在該段記載實作，改版紀錄的部署備份時間為 14:57:49，落在區間內。改版紀錄另證實 RED／GREEN、聚焦回歸、語法檢查、部署標記、雜湊及登入頁連通，未標出各驗證的結束時間。僅靠 13 分的日誌區間，無法確認涵蓋完整技術驗收。</p>
-            <p><strong>P44 純人工推估</strong>　實作 75–135 分（定位與沿用既有入口 15–30；場景、分類及狀態 45–75；權限與舊路徑核對 15–30）。測試 30–60 分（聚焦回歸和語法）。技術驗收 15–30 分（備份、部署、標記、雜湊與入口）。</p>
-            <p><strong>P72｜9/2 11:10–14:05（175 分）</strong>　從 P68–P71 已有的入口／樣板定位出發，新增工作台摘要和五項導覽，沿用既有 API／欄位／Layout 元件。改版紀錄列出既有樣板、無樣板、首張樣板建立後的狀態，以及通過的聚焦驗證；日誌同段記載 6.69 部署與權限、雜湊、HTTP 核對，備份時間 14:03:44。P73 起的 Sticky Tabs 與欄位庫改動屬後續時窗。</p>
-            <p><strong>P72 純人工推估</strong>　實作 150–270 分（入口與摘要 30–60；五項導覽與舊元件接線 60–105；樣板狀態與非同步載入 60–105）。測試 45–90 分（工作台與樣板行為的聚焦檢查）。技術驗收 15–30 分（備份、部署、雜湊、權限與 HTTP）。以同範圍的人工估算 210–390 分，減日誌時窗 175 分，得 35–215 分；除以各端的人工估算，約 17–55%。這是估算差額，日誌時窗包含 AI 協作期間的人工操作與程序等待。</p>
-            <p class="source"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">8/31 工作日誌</a> · <a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">9/2 工作日誌</a> · P44、P72 改版／部署與驗證紀錄</p>
-          </div></details></template>
-        </div>
-        <template class="speaker-script"><p>P四十四有十三分鐘日誌，但驗收何時完成沒有紀錄。P七十二從實作、測試到部署查核，記了兩小時五十五分。對照純人工估算，推估少三十五分鐘到三小時三十五分。</p></template>
-        <template class="speaker-main">
-          <p class="speaker-time">3:28–3:48</p>
-          <p>P四十四有十三分鐘日誌，但驗收何時完成沒有紀錄。P七十二從實作、測試到部署查核，記了兩小時五十五分。對照純人工估算，推估少三十五分鐘到三小時三十五分。</p>
-        </template>
       </section>
 
       <section class="slide paper visual-slide" id="nticket-module-audit" aria-labelledby="nticket-module-audit-title">
@@ -1898,13 +1914,13 @@
           </optgroup>
           <optgroup label="2026 現在｜AI 與驗證">
             <option value="ai-work-overview">AI 協作總覽</option>
+            <option value="nticket-feature-comparison">AI 程式開發與工時</option>
             <option value="workflow">N-Ticket 隔離預演</option>
             <option value="delivery">預演實測與交付</option>
             <option value="restore-timing">兩輪還原實測</option>
             <option value="nticket-preflight-impact">N-Ticket 預檢與取捨</option>
             <option value="ai-delivery-time">AI 處理時間與交付</option>
             <option value="impact">N-Ticket 與場景功能工時</option>
-            <option value="nticket-feature-comparison">P44 與 P72 同範圍估算</option>
             <option value="nticket-module-audit">39 段開發工時歸屬</option>
             <option value="ai-first-half">AI 案例｜電子簽章</option>
             <option value="ai-image">AI 案例｜圖片預覽</option>
