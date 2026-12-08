@@ -108,8 +108,7 @@ const revealSequences = {
       ['匯入場景機制', 'N-Cloud 告警和 ISO 文件匯入同一場景機制，可依工作設定角色、流程與表單'],
       ['亮出產品賣點', '盤點 42 項功能開發成果，涵蓋多種工單流程、文件簽核與查找稽核證據']
     ],
-    done: '看第一線需求',
-    mainDone: '看客戶與市場需求'
+    done: '看客戶與市場需求'
   },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
@@ -145,14 +144,14 @@ const revealSequences = {
     done: '看 ISO 文件與首波試用'
   },
   'nticket-market-perspective': {
-    continueTo: openAiFromMarket,
     pauseAtStep: 0,
     pauseAtEnd: true,
     steps: [
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
       ['看我怎麼用回饋改產品', '從 NP 業務帶回的案例找出卡點，評估設定或改版，再照客戶原本的做法試一次']
     ],
-    done: '進入 AI 協作'
+    done: '看產品規劃',
+    mainDone: '看年度續評切入點'
   },
   workflow: {
     continueTo: openWorkflowDelivery,
@@ -175,13 +174,14 @@ const revealSequences = {
     done: '看今年已交付的成果'
   },
   'nticket-business': {
+    continueTo: openAiFromMarket,
     pauseAtStep: 1,
     pauseAtEnd: true,
     steps: [
       ['上傳兩份原檔', '兩份文件各自保留原有名稱和分類，上傳至 N-Ticket 後進入同一套送審、審核與留存流程'],
       ['看年度續評切入點', '從年度續評切入，以季度帳號權限複查試用，再帶出既有客戶加購、獨立銷售、顧問合作與待驗證成效']
     ],
-    done: '看客戶與市場需求'
+    done: '進入 AI 協作'
   }
 };
 let current = 0;
@@ -738,8 +738,8 @@ async function openAiFromMarket() {
     return;
   }
 
-  const validation = slides[current].querySelector('.market-validation');
-  const question = validation.querySelector('.market-ai-question');
+  const question = slides[current].querySelector('.market-ai-question');
+  const validation = question.parentElement;
   const line = question.querySelector('span');
   const subtitle = target.querySelector('.ai-work-bridge');
   const handoff = { question, animation: validation.animate([
@@ -1378,7 +1378,7 @@ function move(direction, focusHeading = false) {
   const target = slides[destination];
   if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'workflow') {
     openWorkflowFromCard(destination, slides[current].querySelector('.ai-work-main'));
-  } else if (direction < 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-market-perspective') {
+  } else if (direction < 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-business') {
     transferMarketSubtitle(destination, target.querySelector('.market-ai-question'), slides[current].querySelector('.ai-work-bridge'), true);
   } else if (direction > 0 && target && Object.hasOwn(chapterJourneys, target.id)) {
     openChapterJourney(chapterJourneys[target.id]);
