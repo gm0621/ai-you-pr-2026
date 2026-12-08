@@ -8,12 +8,15 @@ const storyStarts = storyLinks.map(link => slides.findIndex(slide => '#' + slide
 const storyChapters = [
   { name: 'past', year: '2025', label: '過去', summary: '回顧與承接：N-Ticket 與 ISO 27001' },
   { name: 'present', year: '2026', label: '現在', summary: '先說工作構思，再沿時間軸看交付' },
-  { name: 'future', year: '2027', label: '未來', summary: '把 ISO 經驗轉成 N-Ticket 的首發計畫' }
+  { name: 'future', year: '2027', label: '未來', summary: '產品化、AI 架構重構與 N-Cloud 8 技術研究' }
 ];
 const chapterJourneys = {
   'nticket-alert-handoff': { from: '2025', to: '2026', label: '工作構思' },
-  'nticket-gantt': { from: '2026', to: '2027', label: '首發計畫' }
+  'future-plans': { from: '2026', to: '2027', label: '未來規劃' }
 };
+const formerFuturePlanHashes = new Set([
+  '#nticket-gantt', '#nticket-scope', '#launch-dependencies', '#product-roadmap', '#launch-acceptance', '#personal-growth'
+]);
 const presentation = document.querySelector('.presentation');
 const storyTransition = document.querySelector('.story-transition');
 const annualHandoff = document.querySelector('.annual-handoff');
@@ -58,7 +61,7 @@ const revealSequences = {
     steps: [
       ['亮起 N-Ticket', 'N-Ticket 截至 12 月 6 日盤點 42 項功能開發成果，獨立版待驗收'],
       ['亮起 ISO 27001', '公司於 11 月 11 日取得 ISO 27001 證書'],
-      ['匯成產品方案', '提出 N-Ticket 與 ISO 產品方案，接續 2027 年第一季首發計畫']
+      ['匯成產品方案', '提出 N-Ticket 與 ISO 產品方案，接續 2027 年的產品化目標']
     ],
     done: '前往 2027'
   },
@@ -132,7 +135,6 @@ const revealSequences = {
   },
   'nticket-product-launch': {
     replay: replayRenewalStep,
-    continueTo: openAiFromMarket,
     pauseAtEnd: true,
     steps: [
       ['看為什麼容易漏做', '取證後，季度帳號權限複核仍可能仰賴窗口記日期、開單與追進度，換人時容易漏做'],
@@ -142,18 +144,17 @@ const revealSequences = {
       ['亮出工作內容', '核對帳號、角色和權限，處理已無需要或過度授權的項目'],
       ['亮出證據與追蹤', '留下權限複核清單、處置結果與完成日期。試點要驗證能否減少催辦，形成可銷售的場景']
     ],
-    done: '進入 AI 協作'
+    done: '看商業切入視角'
   },
   'nticket-market-perspective': {
-    mainContinueTo: openAiFromMarket,
+    continueTo: openAiFromMarket,
     pauseAtStep: 0,
     pauseAtEnd: true,
     steps: [
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
       ['看我怎麼用回饋改產品', '從 NP 業務帶回的案例找出卡點，評估設定或改版，再照客戶原本的做法試一次']
     ],
-    done: '看產品規劃',
-    mainDone: '進入 AI 協作'
+    done: '進入 AI 協作'
   },
   workflow: {
     continueTo: openWorkflowDelivery,
@@ -175,15 +176,18 @@ const revealSequences = {
     ],
     done: '看今年已交付的成果'
   },
-  'nticket-business': {
-    render: renderLaunchOverview,
-    continueTo: openMarketFromBusiness,
-    pauseAtStep: 1,
+  'nticket-isms-fit': {
     pauseAtEnd: true,
     steps: [
-      ['上傳兩份原檔', '兩家公司各自上傳自己的三階文件，在同一套 N-Ticket 裡依原有 ISMS 做法設定欄位與流程'],
-      ['看年度續評切入點', '從年度續評切入，以季度帳號權限複查試用，再帶出既有客戶加購、獨立銷售、顧問合作與待驗證成效']
+      ['上傳兩份原檔', '兩家公司各自上傳自己的三階文件，在同一套 N-Ticket 裡依原有 ISMS 做法設定欄位與流程']
     ],
+    done: '看產品規劃',
+    mainDone: '看商業切入視角'
+  },
+  'nticket-business': {
+    continueTo: openMarketFromBusiness,
+    pauseAtEnd: true,
+    steps: [],
     done: '看客戶與市場需求'
   }
 };
@@ -205,7 +209,6 @@ let marketAiHandoff;
 let audienceHandoff;
 let workflowCardHandoff;
 let workflowResultExit;
-let launchHandoff;
 let featureUpgradeHandoff;
 
 function cancelAnnualTrackHighlights() {
@@ -392,7 +395,6 @@ function updateReviewNavigation() {
 }
 
 function showSlide(focusHeading = false, startingStep, openingOrigin) {
-  slides[current].removeAttribute('data-launch-arrival');
   slides[current].removeAttribute('data-audience-arrival');
   slides[current].removeAttribute('data-feature-upgrade-arrival');
   cancelWorkflowCardHandoff();
@@ -400,7 +402,6 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   cancelMarketAiHandoff();
   cancelAudienceHandoff();
   cancelWorkflowResultExit();
-  cancelLaunchHandoff();
   cancelFeatureUpgrade();
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
@@ -409,6 +410,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   if (!openingOrigin) resetOpeningRobot();
   if (speakerDialog.open) speakerDialog.close();
   if (location.hash === '#annual-gantt-details') history.replaceState(history.state, '', '#annual-gantt');
+  if (formerFuturePlanHashes.has(location.hash)) history.replaceState(history.state, '', '#future-plans');
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
   if (!reviewRoute.includes(current)) reviewRoute = fullReview;
@@ -540,7 +542,6 @@ function setRevealStep(step, status, incidentOrigin) {
   cancelMarketAiHandoff();
   cancelAudienceHandoff();
   cancelWorkflowResultExit();
-  cancelLaunchHandoff();
   cancelFeatureUpgrade();
   revealed = step;
   renderReveal(incidentOrigin);
@@ -582,14 +583,6 @@ function replayProductOverview(slide, step) {
     animation.currentTime = 0;
     animation.play();
   }
-}
-
-function renderLaunchOverview(slide, step) {
-  renderRevealItems(slide, step);
-  const heading = slide.querySelector('h2');
-  heading.textContent = slide.querySelector('.iso-file-demo').hidden
-    ? '商業切入視角'
-    : '讓 N-Ticket 相容不同的 ISMS 做法';
 }
 
 function cancelAudienceHandoff() {
@@ -1111,12 +1104,6 @@ async function openWorkflowDelivery() {
   ], { duration: 360, easing: 'ease-out' });
 }
 
-function cancelLaunchHandoff() {
-  launchHandoff?.animation.cancel();
-  launchHandoff?.beam?.remove();
-  launchHandoff = undefined;
-}
-
 function cancelFeatureUpgrade() {
   if (!featureUpgradeHandoff) return;
   for (const animation of featureUpgradeHandoff.animations) animation.cancel();
@@ -1182,69 +1169,6 @@ async function openFeatureUpgrade() {
   if (featureUpgradeHandoff !== arrival) return;
   cancelFeatureUpgrade();
   target.setAttribute('data-feature-upgrade-arrival', '');
-}
-
-function traceLaunchRoute(from, to, duration) {
-  const beam = document.createElement('span');
-  beam.className = 'launch-handoff-beam';
-  beam.setAttribute('aria-hidden', 'true');
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  beam.style.left = `${from.x}px`;
-  beam.style.top = `${from.y}px`;
-  beam.style.rotate = `${Math.atan2(dy, dx)}rad`;
-  presentation.append(beam);
-  const animation = beam.animate([
-    { width: '0px' },
-    { width: `${Math.hypot(dx, dy)}px` }
-  ], { duration, easing: 'cubic-bezier(.3,.15,.3,1)', fill: 'both' });
-  return { beam, animation };
-}
-
-async function openLaunchGantt(destination) {
-  if (launchHandoff) return;
-  const target = slides[destination];
-
-  const trail = slides[current].querySelector('.launch-trial');
-  const center = box => ({ x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 });
-  const motionAllowed = !reducedMotion.matches;
-  let exitPoint;
-  if (motionAllowed) {
-    const pulse = { animation: trail.animate([
-      { boxShadow: '0 0 0 0 #41b08d00' },
-      { backgroundColor: '#c6f4e5', boxShadow: '0 0 0 3px #2d9c81aa, 0 0 18px #41b08d88', offset: .63 },
-      { backgroundColor: '#e6f4ee', boxShadow: '0 0 0 0 #41b08d00' }
-    ], { id: 'launch-trial-spotlight', duration: 330, easing: 'ease-out' }) };
-    launchHandoff = pulse;
-    await pulse.animation.finished.catch(() => {});
-    if (launchHandoff !== pulse) return;
-
-    const trial = trail.getBoundingClientRect();
-    const start = center(trial);
-    exitPoint = { x: trial.right + 12, y: start.y };
-    const departure = traceLaunchRoute(start, exitPoint, 240);
-    launchHandoff = departure;
-    await departure.animation.finished.catch(() => {});
-    if (launchHandoff !== departure) return;
-  }
-
-  await navigate(destination, true);
-  if (slides[current] !== target) return;
-  const candidate = target.querySelector('.launch-candidate');
-  const scrollArea = candidate.closest('.product-gantt-scroll');
-  const scrollBounds = scrollArea.getBoundingClientRect();
-  const candidateBox = candidate.getBoundingClientRect();
-  scrollArea.scrollLeft += Math.max(0, candidateBox.right + 6 - scrollBounds.right)
-    + Math.min(0, candidateBox.left - 6 - scrollBounds.left);
-
-  if (exitPoint && !reducedMotion.matches) {
-    const arrival = traceLaunchRoute(exitPoint, center(candidate.getBoundingClientRect()), 430);
-    launchHandoff = arrival;
-    await arrival.animation.finished.catch(() => {});
-    if (launchHandoff !== arrival) return;
-    cancelLaunchHandoff();
-  }
-  target.setAttribute('data-launch-arrival', '');
 }
 
 function replayIncidentStep(slide, step) {
@@ -1405,7 +1329,7 @@ async function openAnnualTimeline() {
 
 function move(direction, focusHeading = false) {
   if (workflowCardHandoff?.returning || marketAiHandoff?.returning) return;
-  if (direction > 0 && (launchHandoff || featureUpgradeHandoff || marketAiHandoff || audienceHandoff)) return;
+  if (direction > 0 && (featureUpgradeHandoff || marketAiHandoff || audienceHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
     if (direction < 0) {
@@ -1511,7 +1435,7 @@ for (const button of document.querySelectorAll('button[data-overview-step]')) {
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
-for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .cover-start, .cover-years a, .incident-restart')) {
+for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .future-plans-link, .cover-start, .cover-years a, .incident-restart')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -1524,11 +1448,6 @@ upgradePreflightLink.addEventListener('click', event => {
   const link = event.currentTarget;
   cancelFeatureUpgrade();
   openWorkflowFromCard(slides.findIndex(slide => '#' + slide.id === link.hash), link.closest('article'), 1);
-});
-document.querySelector('.launch-gantt-link').addEventListener('click', event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  openLaunchGantt(slides.findIndex(slide => '#' + slide.id === event.currentTarget.hash));
 });
 slidePicker.addEventListener('change', () => {
   navigate(slides.findIndex(slide => slide.id === slidePicker.value), true);
@@ -1626,7 +1545,6 @@ speakerButton.addEventListener('click', () => {
   cancelMarketAiHandoff();
   cancelAudienceHandoff();
   cancelWorkflowResultExit();
-  cancelLaunchHandoff();
   cancelFeatureUpgrade();
   if (slides[current] === openingSlide && !openingSlide.matches('[data-year-return], [data-year-paused]')) resetOpeningRobot();
   if (annualHandoff.hidden) endStoryTransition();
