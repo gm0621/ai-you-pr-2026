@@ -156,6 +156,13 @@ const revealSequences = {
     ],
     done: '看商業切入視角'
   },
+  'nticket-feature-comparison': {
+    pauseAtEnd: true,
+    steps: [
+      ['亮出工時比較', '分類設定工作台。日誌實際記錄 2 小時 55 分，純人工事後估算 3 小時 30 分至 6 小時 30 分，推估少用 35 分至 3 小時 35 分']
+    ],
+    done: '看 2.86 隔離預演'
+  },
   workflow: {
     continueTo: openWorkflowDelivery,
     steps: [
@@ -1444,7 +1451,7 @@ for (const button of document.querySelectorAll('button[data-overview-step]')) {
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
-for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .future-plans-link, .ai-development-next, .cover-start, .cover-years a, .incident-restart')) {
+for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .future-plans-link, .cover-start, .cover-years a, .incident-restart')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

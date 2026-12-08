@@ -680,17 +680,6 @@ h3 { font-size: 1.22rem; }
 .effort-table tbody :is(th, td) { vertical-align: middle; }
 #nticket-feature-comparison .slide-content { padding: clamp(12px, 3vh, 38px) 4% 10px; }
 #nticket-feature-comparison h2 { font-size: clamp(1.55rem, 3.3vw, 3rem); }
-.ai-development-next {
-  display: inline-block;
-  padding: 6px 10px;
-  border: 1px solid #c4b5e4;
-  border-radius: 6px;
-  color: var(--purple);
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.ai-development-next:hover { background: #efebf8; }
 .ai-development-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
@@ -723,7 +712,19 @@ h3 { font-size: 1.22rem; }
 }
 .ai-development-time dl { margin-top: clamp(5px, 1.3vh, 12px); }
 .ai-development-time dl > div { padding-block: clamp(3px, .9vh, 10px); }
+.ai-development-time :is(.ai-development-record, .ai-development-estimate) {
+  margin-top: 4px;
+  padding-inline: 10px;
+  border-inline-start: 3px solid #8ed6c3;
+  border-radius: 5px;
+  background: #a4e2d914;
+}
+.ai-development-time .ai-development-estimate {
+  border-color: #b8acf1;
+  background: #c9bdff17;
+}
 .ai-development-time dt { color: #c8e9e3; font-size: clamp(.88rem, 1.15vw, 1rem); }
+.ai-development-time .ai-development-estimate dt { color: #e3dcff; }
 .ai-development-time dd {
   margin: 1px 0 0;
   font-size: clamp(1.01rem, 1.65vw, 1.4rem);
@@ -749,6 +750,18 @@ h3 { font-size: 1.22rem; }
   margin-top: clamp(7px, 1.8vh, 18px);
   color: var(--muted);
   font-size: clamp(.84rem, 1.12vw, 1rem);
+}
+@media screen and (min-width: 721px) {
+  .ai-development-grid:has(.ai-development-time[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .ai-development-grid:has(.ai-development-time[hidden]) .ai-development-cases dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(16px, 3vw, 40px);
+    margin-top: 9px;
+  }
+  .ai-development-grid:has(.ai-development-time[hidden]) .ai-development-cases dl > div {
+    border-top: 1px solid #dbe7e6;
+  }
 }
 @media (max-height: 650px) and (min-width: 721px) {
   #nticket-feature-comparison .slide-content { padding-block: 9px 7px; }
