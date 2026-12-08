@@ -103,13 +103,12 @@ const revealSequences = {
   'nticket-product-demo': {
     render: renderProductOverview,
     replay: replayProductOverview,
-    continueTo: openMarketFromProduct,
     steps: [
       ['看建檔', 'ISO 文件建檔、簽核與留證'],
       ['匯入場景機制', 'N-Cloud 告警和 ISO 文件匯入同一場景機制，可依工作設定角色、流程與表單'],
       ['亮出產品賣點', '盤點 42 項功能開發成果，涵蓋多種工單流程、文件簽核與查找稽核證據']
     ],
-    done: '看客戶與市場需求'
+    done: '看 ISMS 相容性'
   },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
@@ -133,6 +132,7 @@ const revealSequences = {
   },
   'nticket-product-launch': {
     replay: replayRenewalStep,
+    continueTo: openAiFromMarket,
     pauseAtEnd: true,
     steps: [
       ['看為什麼容易漏做', '取證後，季度帳號權限複核仍可能仰賴窗口記日期、開單與追進度，換人時容易漏做'],
@@ -142,9 +142,10 @@ const revealSequences = {
       ['亮出工作內容', '核對帳號、角色和權限，處理已無需要或過度授權的項目'],
       ['亮出證據與追蹤', '留下權限複核清單、處置結果與完成日期。試點要驗證能否減少催辦，形成可銷售的場景']
     ],
-    done: '看 ISO 文件與首波試用'
+    done: '進入 AI 協作'
   },
   'nticket-market-perspective': {
+    mainContinueTo: openAiFromMarket,
     pauseAtStep: 0,
     pauseAtEnd: true,
     steps: [
@@ -152,7 +153,7 @@ const revealSequences = {
       ['看我怎麼用回饋改產品', '從 NP 業務帶回的案例找出卡點，評估設定或改版，再照客戶原本的做法試一次']
     ],
     done: '看產品規劃',
-    mainDone: '看年度續評切入點'
+    mainDone: '進入 AI 協作'
   },
   workflow: {
     continueTo: openWorkflowDelivery,
@@ -176,14 +177,14 @@ const revealSequences = {
   },
   'nticket-business': {
     render: renderLaunchOverview,
-    continueTo: openAiFromMarket,
+    continueTo: openMarketFromBusiness,
     pauseAtStep: 1,
     pauseAtEnd: true,
     steps: [
       ['上傳兩份原檔', '兩家公司各自上傳自己的三階文件，在同一套 N-Ticket 裡依原有 ISMS 做法設定欄位與流程'],
       ['看年度續評切入點', '從年度續評切入，以季度帳號權限複查試用，再帶出既有客戶加購、獨立銷售、顧問合作與待驗證成效']
     ],
-    done: '進入 AI 協作'
+    done: '看客戶與市場需求'
   }
 };
 let current = 0;
@@ -597,7 +598,7 @@ function cancelAudienceHandoff() {
   audienceHandoff = undefined;
 }
 
-async function openMarketFromProduct() {
+async function openMarketFromBusiness() {
   if (audienceHandoff) return;
   const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
   const target = slides[destination];
@@ -607,49 +608,37 @@ async function openMarketFromProduct() {
   }
 
   const source = slides[current];
-  const routes = [
-    ['.product-overview-ticket', '.product-flow-cloud', 'cloud'],
-    ['.product-overview-iso', '.product-flow-iso', 'iso']
-  ].map(([card, branch, audience]) => ({
-    card: source.querySelector(card),
-    branch: source.querySelector(branch),
-    customer: target.querySelector(`[data-product-audience="${audience}"]`)
-  }));
-  const pulse = { flights: [], animations: routes.flatMap(({ card, branch }) => {
-    const color = getComputedStyle(card).getPropertyValue('--source-color').trim();
-    const timing = { duration: 390, easing: 'ease-out', fill: 'forwards' };
-    return [
-      card.animate([
-        { boxShadow: '0 0 0 transparent' },
-        { boxShadow: `0 0 0 2px ${color}, 0 0 18px ${color}`, offset: .65 },
-        { boxShadow: `0 0 0 1px ${color}` }
-      ], timing),
-      branch.animate([
-        { strokeWidth: '2.5px' },
-        { strokeWidth: '6px', offset: .65 },
-        { strokeWidth: '4px' }
-      ], timing)
-    ];
-  }) };
+  const routes = [...source.querySelectorAll('[data-market-route]')].map(card => {
+    const customer = target.querySelector(`[data-product-audience="${card.dataset.marketRoute}"]`);
+    const color = getComputedStyle(customer).getPropertyValue('--market-accent').trim();
+    return { card, customer, color };
+  });
+  const pulse = {
+    flights: [],
+    animations: routes.map(({ card, color }) => card.animate([
+      { boxShadow: '0 0 0 transparent' },
+      { boxShadow: `0 0 0 2px ${color}, 0 0 18px ${color}`, offset: .65 },
+      { boxShadow: `0 0 0 1px ${color}` }
+    ], { duration: 390, easing: 'ease-out', fill: 'forwards' }))
+  };
   audienceHandoff = pulse;
   await Promise.allSettled(pulse.animations.map(animation => animation.finished));
   if (audienceHandoff !== pulse) return;
 
-  const origins = routes.map(({ card }) => card.querySelector('h3').getBoundingClientRect());
+  const origins = routes.map(({ card }) => card.querySelector('strong').getBoundingClientRect());
   await navigate(destination, true);
   if (slides[current] !== target) return;
 
   target.setAttribute('data-audience-arrival', '');
   const arrival = { animations: [], flights: [] };
   audienceHandoff = arrival;
-  routes.forEach(({ card, customer }, index) => {
+  routes.forEach(({ card, customer, color }, index) => {
     const origin = origins[index];
     const destination = customer.querySelector('.market-entry-point').getBoundingClientRect();
     const flight = document.createElement('span');
     flight.className = 'product-audience-flight';
     flight.setAttribute('aria-hidden', 'true');
-    flight.textContent = card.querySelector('h3').textContent;
-    const color = getComputedStyle(customer).getPropertyValue('--market-accent').trim();
+    flight.textContent = card.querySelector('strong').textContent;
     const left = origin.left + origin.width / 2;
     const top = origin.top + origin.height / 2;
     const dx = destination.left + destination.width / 2 - left;
@@ -1475,10 +1464,13 @@ function move(direction, focusHeading = false) {
   const startingStep = direction > 0 && activeReveal?.advanceWithFirstStep ? 1 : 0;
   const destination = reviewRoute[reviewRoute.indexOf(current) + direction];
   const target = slides[destination];
+  const returnQuestion = direction < 0 && slides[current].id === 'ai-work-overview'
+    ? target?.querySelector('.market-ai-question')
+    : null;
   if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'workflow') {
     openWorkflowFromCard(destination, slides[current].querySelector('.ai-work-main'));
-  } else if (direction < 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-business') {
-    transferMarketSubtitle(destination, target.querySelector('.market-ai-question'), slides[current].querySelector('.ai-work-bridge'), true);
+  } else if (returnQuestion) {
+    transferMarketSubtitle(destination, returnQuestion, slides[current].querySelector('.ai-work-bridge'), true);
   } else if (direction > 0 && target && Object.hasOwn(chapterJourneys, target.id)) {
     openChapterJourney(chapterJourneys[target.id]);
   } else {
