@@ -12,7 +12,7 @@ const storyChapters = [
 ];
 const chapterJourneys = {
   'nticket-alert-handoff': { from: '2025', to: '2026', label: '工作構思' },
-  'nticket-business': { from: '2026', to: '2027', label: '首發計畫' }
+  'nticket-gantt': { from: '2026', to: '2027', label: '首發計畫' }
 };
 const presentation = document.querySelector('.presentation');
 const storyTransition = document.querySelector('.story-transition');
@@ -142,7 +142,7 @@ const revealSequences = {
       ['亮出工作內容', '核對帳號、角色和權限，處理已無需要或過度授權的項目'],
       ['亮出證據與追蹤', '留下權限複核清單、處置結果與完成日期。試點要驗證能否減少催辦，形成可銷售的場景']
     ],
-    done: '看客戶與市場需求'
+    done: '看 ISO 文件與首波試用'
   },
   'nticket-market-perspective': {
     continueTo: openAiFromMarket,
@@ -150,7 +150,7 @@ const revealSequences = {
     pauseAtEnd: true,
     steps: [
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
-      ['看我怎麼用回饋改產品', '從 NP 業務帶回的案例釐清客戶卡點，評估設定或改版，再用季度權限複查驗證']
+      ['看我怎麼用回饋改產品', '從 NP 業務帶回的案例找出卡點，評估設定或改版，再照客戶原本的做法試一次']
     ],
     done: '進入 AI 協作'
   },
@@ -175,12 +175,11 @@ const revealSequences = {
     done: '看今年已交付的成果'
   },
   'nticket-business': {
-    continueTo: openLaunchGantt,
     pauseAtEnd: true,
     steps: [
       ['亮出銷售方向與指標', '依序展示既有客戶加購、獨立銷售、顧問合作，再帶出待實測的試點成效與待追蹤的商業指標']
     ],
-    done: '查看首發交付時程'
+    done: '看客戶與市場需求'
   }
 };
 let current = 0;
@@ -1112,14 +1111,9 @@ function traceLaunchRoute(from, to, duration) {
   return { beam, animation };
 }
 
-async function openLaunchGantt() {
+async function openLaunchGantt(destination) {
   if (launchHandoff) return;
-  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
   const target = slides[destination];
-  if (target?.id !== 'nticket-gantt') {
-    await navigate(destination ?? -1, true);
-    return;
-  }
 
   const trail = slides[current].querySelector('.launch-trial');
   const center = box => ({ x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 });
@@ -1437,6 +1431,11 @@ upgradePreflightLink.addEventListener('click', event => {
   const link = event.currentTarget;
   cancelFeatureUpgrade();
   openWorkflowFromCard(slides.findIndex(slide => '#' + slide.id === link.hash), link.closest('article'), 1);
+});
+document.querySelector('.launch-gantt-link').addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openLaunchGantt(slides.findIndex(slide => '#' + slide.id === event.currentTarget.hash));
 });
 slidePicker.addEventListener('change', () => {
   navigate(slides.findIndex(slide => slide.id === slidePicker.value), true);
