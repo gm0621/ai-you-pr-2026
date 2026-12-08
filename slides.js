@@ -172,6 +172,16 @@ const revealSequences = {
     ],
     done: '查看驗證明細'
   },
+  'nticket-preflight-impact': {
+    pauseAtEnd: true,
+    steps: [
+      ['看 AI 怎麼起草預檢', 'AI 把主機查核寫成唯讀腳本，定位可能影響查詢的舊時間型別'],
+      ['看我怎麼到主機實跑', '我到目標主機實跑，確認沒有啟用主備或複寫，並另外核對查詢結果'],
+      ['亮出上線判斷', '先採用查詢修正，正式升級暫緩，待 ISO 和上線條件確認']
+    ],
+    done: '看 AI 交付紀錄',
+    mainDone: '前往 OKR'
+  },
   okr: {
     render: renderOkr,
     replay: replayOkr,

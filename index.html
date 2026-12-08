@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=preflight-decision">
-  <script src="slides.js?v=ai-workflow-case-restore-checks" defer></script>
+  <link rel="stylesheet" href="slides.css?v=preflight-reveal">
+  <script src="slides.js?v=preflight-reveal" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1383,26 +1383,38 @@
 
       <section class="slide paper visual-slide" id="nticket-preflight-impact" aria-labelledby="nticket-preflight-impact-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">11/24 · N-Ticket 2.86 主機預檢</p>
-            <h2 id="nticket-preflight-impact-title" tabindex="-1">2.86 升級前，我怎麼判斷能不能上線？</h2>
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">11/24 · N-Ticket 2.86 主機預檢</p>
+              <h2 id="nticket-preflight-impact-title" tabindex="-1">2.86 升級前，我怎麼判斷能不能上線？</h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">看 AI 怎麼起草預檢</button>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
           <p class="preflight-restore">隔離環境還原兩次，資料庫結構與 472 張表的資料筆數一致。</p>
           <div class="key-cards preflight-cards">
             <article>
               <p class="card-label">AI 協助</p>
-              <h3>起草唯讀預檢</h3>
-              <p>把主機查核寫成腳本，找出可能影響查詢的舊時間型別。</p>
+              <div class="reveal-detail" data-reveal-from="1" hidden>
+                <h3>起草唯讀預檢</h3>
+                <p>把主機查核寫成腳本，找出可能影響查詢的舊時間型別。</p>
+              </div>
             </article>
             <article>
               <p class="card-label">我實際驗證</p>
-              <h3>到目標主機實跑</h3>
-              <p>確認沒有啟用主備或複寫，這次可略過主備切換測試。另核對查詢結果。</p>
+              <div class="reveal-detail" data-reveal-from="2" hidden>
+                <h3>到目標主機實跑</h3>
+                <p>確認沒有啟用主備或複寫，這次可略過主備切換測試。另核對查詢結果。</p>
+              </div>
             </article>
             <article class="preflight-decision">
               <p class="card-label">我的判斷</p>
-              <h3>正式升級暫緩</h3>
-              <p>先採用查詢修正，等 ISO 與正式上線條件確認。</p>
+              <div class="reveal-detail" data-reveal-from="3" hidden>
+                <h3>先採用查詢修正，<br>正式升級暫緩</h3>
+                <p>等 ISO 與正式上線條件確認。</p>
+              </div>
             </article>
           </div>
           <template class="speaker-reference"><details class="slide-notes"><summary>預檢細節與交接</summary><div class="slide-notes-body">
@@ -1412,12 +1424,19 @@
           </div></details></template>
         </div>
         <template class="speaker-script">
-          <p>隔離環境還原兩次，資料庫結構與四百七十二張表的筆數一致。接著，我請 AI 起草唯讀預檢、定位舊程式，自己到目標主機實跑。確認這台主機沒有啟用主備或複寫，所以這次可以略過主備切換測試。我另外核對了查詢結果，決定先採用查詢修正，正式升級等 ISO 與上線條件確認。查核腳本、測試和清單可以交給同事重跑。</p>
+          <p><strong>進頁</strong>　同一份備份在隔離環境還原兩次，資料庫結構和四百七十二張表的筆數都一致。</p>
+          <p><strong>第一下</strong>　我請 AI 把主機查核整理成唯讀腳本，也找出可能影響查詢的舊時間型別。</p>
+          <p><strong>第二下</strong>　我自己到目標主機實跑，確認沒有啟用主備或複寫，所以這次可以略過主備切換測試。我也另外核對了查詢結果。</p>
+          <p><strong>第三下</strong>　先採用查詢修正，正式升級先暫緩，等 ISO 和上線條件確認。腳本、測試和清單可以交給同事重跑。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　判斷卡亮起後先停住，講完再按右方向鍵看 AI 的交付紀錄。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">2:57–3:35</p>
-          <p>同一份備份還原兩次，結構和四百七十二張表的筆數一致。接著我請 AI 起草唯讀預檢，自己到目標主機跑。確認沒有啟用主備或複寫，這次就可以略過主備切換測試。我另外核對了查詢結果，先採用查詢修正。正式升級先暫緩，等 ISO 和上線條件確認。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　講完上線判斷，按右方向鍵接到 OKR。</p>
+          <p><strong>進頁</strong>　備份還原兩次，資料庫結構和四百七十二張表的筆數一致。</p>
+          <p><strong>第一下</strong>　我請 AI 起草唯讀預檢，先把該查的項目寫成腳本。</p>
+          <p><strong>第二下</strong>　我到目標主機實跑，確認沒啟用主備或複寫，所以略過這次的主備切換測試。查詢結果我另外核對。</p>
+          <p><strong>第三下</strong>　我先採用查詢修正。正式升級暫緩，等 ISO 和上線條件確認。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　判斷卡亮起後先停住，講完再按一次右方向鍵進 OKR。</p>
         </template>
       </section>
 
