@@ -15,7 +15,7 @@ const chapterJourneys = {
   'future-plans': { from: '2026', to: '2027', label: '未來規劃' }
 };
 const formerFuturePlanHashes = new Set([
-  '#nticket-gantt', '#nticket-scope', '#launch-dependencies', '#product-roadmap', '#launch-acceptance', '#personal-growth'
+  '#nticket-scope', '#launch-dependencies', '#product-roadmap', '#launch-acceptance', '#personal-growth'
 ]);
 const presentation = document.querySelector('.presentation');
 const storyTransition = document.querySelector('.story-transition');
@@ -214,7 +214,7 @@ const revealSequences = {
       ['亮出全 AI 架構重構', '以全 AI 架構重構 N-Ticket，先確認重構範圍和驗證方式'],
       ['亮出 N-Cloud 8 技術研究', '研究 N-Cloud 8 所需技術，盤點需求與驗證可行性']
     ],
-    done: '前往公司支持'
+    done: '看 N-Ticket 首發時程'
   }
 };
 let current = 0;
