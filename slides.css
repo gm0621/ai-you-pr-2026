@@ -2406,6 +2406,19 @@ h3 { font-size: 1.22rem; }
   border-bottom-color: #59457d;
   background: linear-gradient(135deg, #403166, #241d3c);
 }
+.product-audience-flight {
+  position: fixed;
+  z-index: 8;
+  padding: 5px 10px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: #172743;
+  box-shadow: 0 0 12px currentColor;
+  font-size: clamp(.9rem, 1.6vw, 1.3rem);
+  font-weight: 750;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .market-audiences h3 {
   margin: clamp(4px, .8vh, 9px) 0;
   color: #fff;
@@ -2485,7 +2498,7 @@ h3 { font-size: 1.22rem; }
 }
 .market-ai-subtitle-waiting { visibility: hidden; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  #nticket-market-perspective[data-active] .market-audiences article,
+  #nticket-market-perspective[data-active]:not([data-audience-arrival]) .market-audiences article,
   .market-signals:not([hidden]) dl > div, .market-validation:not([hidden]) li {
     animation: slide-enter 300ms ease-out var(--market-reveal-delay, 0ms) both;
   }
@@ -2562,41 +2575,33 @@ h3 { font-size: 1.22rem; }
   font-size: clamp(1rem, 2vw, 1.55rem);
   overflow-wrap: anywhere;
 }
+.iso-file-example .iso-file-definition {
+  margin-top: 5px;
+  color: var(--ink);
+  font-weight: 500;
+}
 .iso-file-lane {
   --iso-lane-tone: #775cc1;
-  --iso-lane-origin: left;
-  --iso-lane-join: calc(100% + var(--iso-file-gap) / 2);
   --iso-lane-delay: 0ms;
   position: relative;
   display: grid;
-  height: clamp(50px, 13vh, 110px);
+  height: clamp(36px, 9vh, 80px);
   place-items: center;
   color: #56408a;
 }
 .iso-file-lane:nth-child(2) {
   --iso-lane-tone: #308777;
-  --iso-lane-origin: right;
-  --iso-lane-join: calc(var(--iso-file-gap) / -2);
   --iso-lane-delay: 130ms;
   color: #155d52;
 }
-.iso-file-lane::before, .iso-file-lane::after, .iso-file-approval::before {
+.iso-file-lane::before {
   position: absolute;
   background: var(--iso-lane-tone, #308777);
   content: "";
-}
-.iso-file-lane::before {
   inset: 0 auto 0 50%;
   width: 2px;
   transform-origin: top;
 }
-.iso-file-lane::after {
-  inset: auto calc(var(--iso-file-gap) / -2) 0 auto;
-  width: calc(50% + var(--iso-file-gap) / 2);
-  height: 2px;
-  transform-origin: var(--iso-lane-origin);
-}
-.iso-file-lane:nth-child(2)::after { left: calc(var(--iso-file-gap) / -2); right: auto; }
 .iso-file-label {
   z-index: 1;
   padding: 3px 8px;
@@ -2618,48 +2623,55 @@ h3 { font-size: 1.22rem; }
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.iso-file-approval {
-  position: relative;
-  display: grid;
-  grid-template-columns: max-content auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(8px, 1.7vw, 20px);
-  width: fit-content;
-  max-width: 100%;
-  margin: 9px auto 0;
-  padding: clamp(8px, 1.6vh, 15px) clamp(10px, 2vw, 24px);
+.iso-file-platform {
+  overflow: hidden;
   border-radius: 9px;
   background: #153b38;
   color: #fff;
 }
-.iso-file-approval::before { inset: -9px auto auto 50%; width: 2px; height: 9px; }
-.iso-file-approval > strong { font-size: clamp(1.05rem, 2vw, 1.45rem); }
-.iso-file-approval > span, .iso-file-approval p { color: #c3efdf; }
+.iso-file-org {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  padding: clamp(6px, 1.4vh, 14px) 8px;
+  border-top: 2px solid #bda5f2;
+  background: #25404a;
+  text-align: center;
+}
+.iso-file-org:nth-child(2) {
+  border-top-color: #88d7c5;
+  background: #214d47;
+}
+.iso-file-org span, .iso-file-platform > p span { color: #d1eee6; }
+.iso-file-platform > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 14px;
+  padding: clamp(6px, 1.4vh, 14px) 8px;
+  text-align: center;
+}
+.iso-file-platform > p strong { font-size: clamp(1.02rem, 1.7vw, 1.38rem); }
 @media screen and (prefers-reduced-motion: no-preference) {
   .iso-file-handoff:not([hidden]) .iso-file-lane::before {
     animation: iso-file-trace-down 475ms ease-out var(--iso-lane-delay) both;
-  }
-  .iso-file-handoff:not([hidden]) .iso-file-lane::after {
-    animation: iso-file-trace-across 260ms ease-out calc(435ms + var(--iso-lane-delay)) both;
   }
   .iso-file-handoff:not([hidden]) .iso-file-label {
     animation: iso-file-upload 520ms ease-in-out var(--iso-lane-delay) both;
   }
   .iso-file-handoff:not([hidden]) .iso-file-packet {
-    animation: iso-file-transit 700ms linear var(--iso-lane-delay) both;
+    animation: iso-file-transit 475ms linear var(--iso-lane-delay) both;
   }
-  .iso-file-handoff:not([hidden]) .iso-file-approval {
-    animation: launch-focus 410ms ease-out 820ms both;
+  .iso-file-handoff:not([hidden]) .iso-file-platform {
+    animation: launch-focus 410ms ease-out 605ms both;
   }
 }
 @keyframes iso-file-trace-down { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes iso-file-trace-across { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes iso-file-transit {
   0% { top: 0; left: 50%; opacity: 0; }
-  10% { opacity: 1; }
-  64% { top: 100%; left: 50%; }
-  91% { opacity: 1; }
-  100% { top: 100%; left: var(--iso-lane-join); opacity: 0; }
+  12%, 90% { opacity: 1; }
+  100% { top: 100%; left: 50%; opacity: 0; }
 }
 @keyframes iso-file-upload {
   from { opacity: 0; transform: translateY(-70%); }

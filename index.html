@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=market-after-product">
-  <script src="slides.js?v=market-after-product" defer></script>
+  <link rel="stylesheet" href="slides.css?v=product-audience-handoff">
+  <script src="slides.js?v=product-audience-handoff" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -679,12 +679,12 @@
           <p><strong>第一步・建檔</strong>　我們自己導入 ISO 27001，就是第一線使用者。拿一份 ISO 文件當例子，建檔後要找對人簽核，執行後還要留證。我們從這些實際工作規劃功能，希望讓同仁更快上手、少做重複的事。</p>
           <p><strong>第二步・場景機制</strong>　N-Ticket 原本是為了接住 N-Cloud 告警，讓有人接手、有流程驗收。導入 ISO 時，我發現文件、簽核和留證也有明確的分工，但角色、表單和處理步驟不同，所以開發場景機制，讓不同工作各自設定。</p>
           <p><strong>第三步・產品賣點</strong>　同一套工單可運用在研發、測試、發版和維運。ISO 文件能追蹤版本、簽核和簽章，稽核時也能依權限回查執行紀錄與來源。這些能力讓企業在日常工作中就能保留風險控制要用的證據。截至 12/6 共盤點 42 項功能開發成果，獨立版驗收列入 2027 Q1 計畫。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　從甘特圖接過來時，建檔例子已亮起。下一下讓告警與文件匯入場景機制，再下一下自動依序亮出三個賣點。可按 1、2、3 跳到指定步驟，再按同一個數字可重播。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　從甘特圖接過來時，建檔例子已亮起。下一下讓告警與文件匯入場景機制，再下一下自動依序亮出三個賣點。賣點講完按一次右鍵，告警與 ISO 文件會各自接到對應的客群卡。可按 1、2、3 跳到指定步驟，再按同一個數字可重播。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">1:15–1:29</p>
           <p>我們自己導入 ISO，也和顧問核對痛點。把告警派工和 ISO 文件接進 N-Ticket，各自設定角色、流程和表單。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　建檔會在轉場後出現。按右鍵讓告警與文件匯流，再按一次依序亮出三個賣點，接著從客戶角度看誰有需求。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　建檔會在轉場後出現。按右鍵讓告警與文件匯流，再按一次依序亮出三個賣點。講完按右鍵，兩條線分別接到既有客戶和 ISO 顧問。</p>
         </template>
       </section>
 
@@ -702,12 +702,12 @@
             </div>
           </header>
           <div class="market-audiences" role="group" aria-label="優先接觸的客戶與夥伴">
-            <article>
+            <article data-product-audience="cloud">
               <p class="market-entry-point">N-Cloud 既有客戶</p>
               <h3>告警派工，怎麼接上 ISO 留證？</h3>
               <p>先找跨部門維運、已導入或正在評估 ISO 27001 的客戶，從派工、驗收與留證切入。</p>
             </article>
-            <article>
+            <article data-product-audience="iso">
               <p class="market-entry-point">ISO 27001 顧問公司</p>
               <h3>取證之後，誰追例行工作？</h3>
               <p>依顧問訪談，從取證後維護與續證切入。先問平時誰負責、到期怎麼追、紀錄在哪裡。</p>
@@ -1084,7 +1084,7 @@
           <header class="slide-header gantt-reveal-header">
             <div>
               <p class="eyebrow">N-Ticket × ISO 27001</p>
-              <h2 id="nticket-business-title" tabindex="-1">商業切入視角</h2>
+              <h2 id="nticket-business-title" tabindex="-1">讓 N-Ticket 相容不同的 ISMS 做法</h2>
             </div>
             <div class="reveal-controls launch-controls">
               <a href="#nticket-gantt" class="launch-gantt-link" data-reveal-from="2" hidden>首發時程</a>
@@ -1093,20 +1093,20 @@
             </div>
           </header>
           <section class="iso-file-demo" data-reveal-until="2" aria-labelledby="iso-file-demo-title">
-            <h3 id="iso-file-demo-title">四階文件示例 · 同一主題，各有命名與分類</h3>
+            <h3 id="iso-file-demo-title">三階文件示例 · 季度帳號權限複查</h3>
             <div class="iso-file-grid">
               <article class="iso-file-example">
                 <span class="iso-file-icon" aria-hidden="true"></span>
                 <div>
-                  <p>顧問 A <span>二階 · 程序書</span></p>
-                  <strong>帳號權限管理程序.docx</strong>
+                  <p>A 公司 × A 顧問 <span>三階 · 作業指引</span></p>
+                  <strong>帳號權限複查作業指引.docx</strong><p class="iso-file-definition">按系統複查，由系統負責人確認</p>
                 </div>
               </article>
               <article class="iso-file-example">
                 <span class="iso-file-icon" aria-hidden="true"></span>
                 <div>
-                  <p>顧問 B <span>三階 · 作業指引</span></p>
-                  <strong>使用者存取控管指引.docx</strong>
+                  <p>B 公司 × B 顧問 <span>三階 · 操作手冊</span></p>
+                  <strong>使用者權限盤點操作手冊.docx</strong><p class="iso-file-definition">按部門盤點，由部門主管確認</p>
                 </div>
               </article>
             </div>
@@ -1115,10 +1115,12 @@
                 <span class="iso-file-lane"><span class="iso-file-packet"></span><span class="iso-file-label">上傳原檔</span></span>
                 <span class="iso-file-lane"><span class="iso-file-packet"></span><span class="iso-file-label">上傳原檔</span></span>
               </div>
-              <div class="iso-file-approval">
-                <strong>N-Ticket</strong>
-                <span aria-hidden="true">→</span>
-                <div><strong>共用簽核流程</strong><p>送審 → 審核 → 留存結果</p></div>
+              <div class="iso-file-platform">
+                <div class="iso-file-grid">
+                  <div class="iso-file-org"><strong>A 公司設定</strong><span>沿用系統別複查與權限清冊</span></div>
+                  <div class="iso-file-org"><strong>B 公司設定</strong><span>沿用部門別盤點與盤點紀錄</span></div>
+                </div>
+                <p><strong>N-Ticket</strong><span>產品方向 · 讓文件、欄位和流程貼合各家的 ISMS</span></p>
               </div>
             </div>
           </section>
@@ -1148,7 +1150,7 @@
           </div>
           <template class="speaker-reference">
             <details class="slide-notes"><summary>四階文件、年度續評與試用細節</summary><div class="slide-notes-body">
-              <p><strong>保留各家文件做法</strong>　目前採文件上傳，企業可以沿用既有資料。各家顧問對四階文件的名稱、分類和模板可能有不同做法。我會根據業務帶回的實例確認哪些分類或欄位要能調整，以及上傳後怎麼接到客戶既有的簽核及留證流程。</p>
+              <p><strong>保留各家文件做法</strong>　目前採文件上傳，企業可以沿用既有資料。以季度帳號權限複查為例，兩家都用三階文件，A 公司按系統複查，B 公司按部門盤點，負責角色和留存紀錄也不同。我會根據業務帶回的案例，確認文件分類、欄位與流程需要哪些設定彈性，讓客戶沿用原有的 ISMS 做法。</p>
               <p><strong>年度續評（追查稽核）</strong>　企業取證後，驗證機構會按驗證週期安排追查，確認管理系統持續運作。證書到期前另有重新驗證。日常可先從客戶既有的帳號權限複查、內部稽核或改善追蹤開始，工作頻率和分工依客戶制度。 <a href="https://www.tuv-nord.com/fileadmin/Demo_Content/PDFs_Files_Downloads/Description_of_the_certification_procedure_-_MS_-_ISO_27001__MS_-_ISO_22....pdf#page=4">TÜV NORD 驗證流程</a></p>
               <p><strong>從導入經驗到首波商業驗證</strong>　把公司導入 ISO 27001 的經驗整理成可重複的工作，先找仍靠試算表或郵件催辦的企業試用。從季度權限複查驗證產品效益，再評估客戶付費意願和是否適合擴大銷售。</p>
               <p><strong>首波試用與衡量</strong>　依客戶制度設定複查的負責人、期限與需交付的紀錄。比較同類工作的派工追蹤工時、漏做與逾期，再觀察導入成本、持續使用情況及付費意願。排程自動開單為規劃示意。控制成效由組織評估，稽核與續證結果由驗證單位判定。</p>
@@ -1156,13 +1158,13 @@
           </template>
         </div>
         <template class="speaker-script">
-          <p>同樣是講帳號權限，顧問 A 的示例放在二階程序書，顧問 B 的示例放在三階作業指引。這是兩種文件做法的例子。［點］兩份文件各自用原檔上傳，沿用原本的名稱與分類，再走同一套送審、審核和留存結果的流程。</p>
+          <p>A 公司請 A 顧問，按系統複查帳號權限。B 公司請 B 顧問，按部門盤點。同樣是季度權限複查，兩家都用三階文件，但文件寫法、負責人和留存紀錄各有規則。［點］兩家用同一套 N-Ticket，各自上傳原檔，按自己的制度設定欄位和流程，讓導入時能沿用現有做法。</p>
           <p>取證後還要準備年度續評。我想從這個需求切入，讓客戶平時就能分派工作、追進度和留紀錄。先用季度帳號權限複查做一次試用，看看能不能減少催辦。三個銷售方向和成效都要靠客戶驗證。講完按一次右鍵，問句會升成 AI 協作的副標。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">1:40–1:51</p>
-          <p>各家四階文件做法不同。［點］兩份原檔各自上傳，走同一套簽核。［再點］取證後從年度續評切入，幫客戶平時追工作、留紀錄。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　先展示兩份文件，再按一次播上傳與簽核。等動畫播完，下一步亮出年度續評與三個銷售方向，講完按一次右鍵，問句會升成 AI 協作的副標。</p>
+          <p>同樣做權限複查，A 用系統分工，B 用部門分工。［點］同一套 N-Ticket，兩家各自沿用原檔和 ISMS 做法。［再點］取證後從年度續評切入，幫客戶平時追工作、留紀錄。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　先比較兩家做法，再按一次播放各自上傳與設定。等動畫播完，下一步亮出年度續評與三個銷售方向，講完按一次右鍵，問句會升成 AI 協作的副標。</p>
         </template>
       </section>
 
