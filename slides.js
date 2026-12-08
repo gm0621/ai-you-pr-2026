@@ -144,17 +144,17 @@ const revealSequences = {
       ['亮出工作內容', '核對帳號、角色和權限，處理已無需要或過度授權的項目'],
       ['亮出證據與追蹤', '留下權限複核清單、處置結果與完成日期。試點要驗證能否減少催辦，形成可銷售的場景']
     ],
-    done: '看商業切入視角'
+    done: '看客戶與市場需求'
   },
   'nticket-market-perspective': {
-    continueTo: openAiFromMarket,
+    continueTo: openBusinessFromMarket,
     pauseAtStep: 0,
     pauseAtEnd: true,
     steps: [
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
       ['看我怎麼用回饋改產品', '從 NP 業務帶回的案例找出卡點，評估設定或改版，再照客戶原本的做法試一次']
     ],
-    done: '進入 AI 協作'
+    done: '看商業切入視角'
   },
   workflow: {
     continueTo: openWorkflowDelivery,
@@ -182,13 +182,22 @@ const revealSequences = {
       ['上傳兩份原檔', '兩家公司各自上傳自己的三階文件，在同一套 N-Ticket 裡依原有 ISMS 做法設定欄位與流程']
     ],
     done: '看產品規劃',
-    mainDone: '看商業切入視角'
+    mainDone: '看客戶與市場需求'
   },
   'nticket-business': {
-    continueTo: openMarketFromBusiness,
+    continueTo: openAiFromMarket,
     pauseAtEnd: true,
     steps: [],
-    done: '看客戶與市場需求'
+    done: '進入 AI 協作'
+  },
+  'future-plans': {
+    pauseAtStep: 1,
+    pauseAtEnd: true,
+    steps: [
+      ['亮出全 AI 架構重構', '以全 AI 架構重構 N-Ticket，先確認重構範圍和驗證方式'],
+      ['亮出 N-Cloud 8 技術研究', '研究 N-Cloud 8 所需技術，盤點需求與驗證可行性']
+    ],
+    done: '前往公司支持'
   }
 };
 let current = 0;
@@ -591,20 +600,20 @@ function cancelAudienceHandoff() {
   audienceHandoff = undefined;
 }
 
-async function openMarketFromBusiness() {
+async function openBusinessFromMarket() {
   if (audienceHandoff) return;
   const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
   const target = slides[destination];
-  if (target?.id !== 'nticket-market-perspective' || reducedMotion.matches) {
+  if (target?.id !== 'nticket-business' || reducedMotion.matches) {
     await navigate(destination ?? -1, true);
     return;
   }
 
   const source = slides[current];
-  const routes = [...source.querySelectorAll('[data-market-route]')].map(card => {
-    const customer = target.querySelector(`[data-product-audience="${card.dataset.marketRoute}"]`);
-    const color = getComputedStyle(customer).getPropertyValue('--market-accent').trim();
-    return { card, customer, color };
+  const routes = [...source.querySelectorAll('[data-product-audience]')].map(card => {
+    const salesRoute = target.querySelector(`[data-market-route="${card.dataset.productAudience}"]`);
+    const color = getComputedStyle(card).getPropertyValue('--market-accent').trim();
+    return { card, salesRoute, color };
   });
   const pulse = {
     flights: [],
@@ -618,20 +627,20 @@ async function openMarketFromBusiness() {
   await Promise.allSettled(pulse.animations.map(animation => animation.finished));
   if (audienceHandoff !== pulse) return;
 
-  const origins = routes.map(({ card }) => card.querySelector('strong').getBoundingClientRect());
+  const origins = routes.map(({ card }) => card.querySelector('.market-entry-point').getBoundingClientRect());
   await navigate(destination, true);
   if (slides[current] !== target) return;
 
   target.setAttribute('data-audience-arrival', '');
   const arrival = { animations: [], flights: [] };
   audienceHandoff = arrival;
-  routes.forEach(({ card, customer, color }, index) => {
+  routes.forEach(({ card, salesRoute, color }, index) => {
     const origin = origins[index];
-    const destination = customer.querySelector('.market-entry-point').getBoundingClientRect();
+    const destination = salesRoute.querySelector('strong').getBoundingClientRect();
     const flight = document.createElement('span');
     flight.className = 'product-audience-flight';
     flight.setAttribute('aria-hidden', 'true');
-    flight.textContent = card.querySelector('strong').textContent;
+    flight.textContent = card.querySelector('.market-entry-point').textContent;
     const left = origin.left + origin.width / 2;
     const top = origin.top + origin.height / 2;
     const dx = destination.left + destination.width / 2 - left;
@@ -646,11 +655,11 @@ async function openMarketFromBusiness() {
         { opacity: 1, offset: .72 },
         { transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(.86)`, opacity: 0 }
       ], { duration: 540, delay, easing: 'cubic-bezier(.22,.68,.25,1)', fill: 'both' }),
-      customer.animate([
+      salesRoute.animate([
         { opacity: .22, boxShadow: '0 0 0 transparent' },
         { opacity: .22, boxShadow: '0 0 0 transparent', offset: .44 },
         { opacity: 1, boxShadow: `0 0 0 2px ${color}, 0 0 15px ${color}85`, offset: .78 },
-        { opacity: 1, boxShadow: '0 8px 20px #1e345023' }
+        { opacity: 1, boxShadow: 'none' }
       ], { duration: 750, delay, easing: 'ease-out', fill: 'both' })
     );
   });
