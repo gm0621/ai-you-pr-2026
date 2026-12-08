@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-development-effort-reveal">
-  <script src="slides.js?v=ai-development-effort-reveal" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-workflow-case-restore-layout">
+  <script src="slides.js?v=ai-workflow-case-restore-checks" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1200,7 +1200,7 @@
             <p class="ai-work-bridge">市場需求要靠客戶驗證，那今年我怎麼用 AI 做技術驗證？</p>
           </header>
           <div class="ai-work-cards">
-            <article class="ai-work-main ai-work-development"><h3>程式開發</h3><p>追查程式、協助實作、補回歸測試。</p><p class="ai-work-result">分類工作台・電子簽章・圖片預覽・工單 API</p></article>
+            <article class="ai-work-main ai-work-development"><h3>程式開發</h3><p>追查程式、協助實作、補回歸測試。</p><p class="ai-work-result">流程與表單・工單分類設定頁・電子簽章・工單 API</p></article>
             <article class="ai-work-main"><h3>2.86 升級預演</h3><p>起草唯讀盤點、預檢與預演腳本。</p><p class="ai-work-result">在隔離環境驗證切換前的升級風險</p></article>
             <article><h3>會議與方案規劃</h3><p>整理決議、待辦、版本差異與前置條件。</p><p class="ai-work-result">追蹤下一步，安排升級與驗收</p></article>
             <article><h3>測試與結果比對</h3><p>補回歸案例，列出查詢結果差異。</p><p class="ai-work-result">確認 PostgreSQL 17 的時間邊界</p></article>
@@ -1236,40 +1236,43 @@
             <section class="ai-development-cases" aria-labelledby="ai-development-cases-title">
               <h3 id="ai-development-cases-title">四個有紀錄的開發案例</h3>
               <dl>
-                <div><dt>分類設定工作台</dt><dd>接入摘要、五項導覽及樣板載入，完成 6.69 部署查核</dd></div>
-                <div><dt>電子簽章</dt><dd>協助修正待簽條件與單次簽署，已提交至本機</dd></div>
-                <div><dt>圖片預覽</dt><dd>協助拆開預覽與原圖讀取，上傳樣本已驗證</dd></div>
-                <div><dt>工單 API</dt><dd>協助修正局部更新並補回歸測試，已合併與部署</dd></div>
+                <div class="ai-development-featured"><dt>場景、流程與表單串接</dt><dd>先設流程再管多張表單，跨頁編輯後回到原分類。</dd></div>
+                <div><dt>工單分類設定頁</dt><dd>整合摘要、五項導覽及樣板載入，完成 6.69 部署查核。</dd></div>
+                <div><dt>電子簽章</dt><dd>協助修正待簽條件與單次簽署，已提交至本機。</dd></div>
+                <div><dt>工單 API</dt><dd>協助修正局部更新並補回歸測試，已合併與部署。</dd></div>
               </dl>
             </section>
             <section class="ai-development-time reveal-detail" data-reveal-from="1" aria-labelledby="ai-development-time-title" hidden>
-              <h3 id="ai-development-time-title">分類設定工作台（P72）</h3>
+              <h3 id="ai-development-time-title">AI 怎麼解開流程與表單的卡點</h3>
+              <p class="ai-development-role">拆成六步設定、列出流程版本、保留返回位置。</p>
               <dl>
-                <div class="ai-development-record"><dt>AI 協作 · 日誌實際記錄</dt><dd>2 小時 55 分</dd></div>
-                <div class="ai-development-estimate"><dt>純人工 · 同範圍事後估算</dt><dd>3 小時 30 分–6 小時 30 分</dd></div>
-                <div class="ai-development-saving"><dt>推估少用的時間</dt><dd><strong>35 分–3 小時 35 分</strong><span>工時約縮短 17–55%</span></dd></div>
+                <div class="ai-development-record"><dt>AI 協作 · 日誌實際記錄</dt><dd>2 小時 50 分</dd></div>
+                <div class="ai-development-estimate"><dt>純人工 · 同範圍事後估算</dt><dd>4 小時 30 分–7 小時</dd></div>
+                <div class="ai-development-saving"><dt>這個案例推估省下</dt><dd><strong>1 小時 40 分–4 小時 10 分</strong></dd></div>
               </dl>
             </section>
           </div>
-          <p class="ai-development-scope reveal-detail" data-reveal-from="1" hidden>P72 對照涵蓋實作、聚焦測試與部署查核。整體開發省時、效率及完成度提升待確認。</p>
+          <p class="ai-development-scope reveal-detail" data-reveal-from="1" hidden>工時只比較 8/31 這段實作。42 項功能的整體省時、效率與完成度提升待確認。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>開發案例、工時口徑與證據</summary><div class="slide-notes-body">
             <p><strong>可核對的開發案例</strong>　電子簽章與待簽篩選有本機提交及 4 項語法檢查；圖片預覽有上傳驗證，單張樣本預覽檔縮小 6.4%，載入時間待確認；工單 API 修正已合併並部署到 2.86，冒煙測試通過，正式整合驗收待確認。 <a href="#ai-first-half">電子簽章</a> · <a href="#ai-image">圖片預覽</a> · <a href="#ai-second-half">工單 API</a></p>
-            <p><strong>估算假設</strong>　由一位熟悉既有 N-Ticket 的工程師，在相同程式基線、可部署環境和既有元件上進行。低值為改動順利、高值含一輪小幅修正與複驗。未將日誌時窗拆成各階段分鐘數。兩案均不含 DB migration、完整回歸套件或登入後瀏覽器驗收。</p>
+            <p><strong>估算假設</strong>　假設由一位熟悉 N-Ticket 的工程師，沿用同一版程式及既有元件。低值為改動順利，高值含一輪局部修正與複驗。日誌記的是協作時段，包含我在過程中的操作，未細分各階段時間。</p>
+            <p><strong>P45–P51｜8/31 15:00–17:50（170 分）</strong>　從 P44 基線延伸。AI 協助把場景設定拆成六步、整理分類的流程狀態和目前版本、先設流程再管理多張表單樣板，並讓流程編輯頁返回原場景、原分類和原設定區塊，避免跨頁編輯跑錯位置。</p>
+            <p><strong>P45–P51 純人工估算</strong>　釐清既有入口、流程版本及設定順序 45–75 分；改六步設定、流程總覽與多表單樣板管理 120–180 分；接上場景及分類限制、保留返回位置並核對 105–165 分。合計 270–420 分，減去日誌記錄的 170 分，推估省 100–250 分。只比較當段實作，正式部署與完整驗收另計。</p>
             <p><strong>P44｜8/31 14:47–15:00（13 分）</strong>　從 P35–P43 後的基線出發，沿用既有工單列表路徑。工單管理先按權限列場景，再列分類；管理者設定保持原入口。日誌在該段記載實作，改版紀錄的部署備份時間為 14:57:49，落在區間內。改版紀錄另證實 RED／GREEN、聚焦回歸、語法檢查、部署標記、雜湊及登入頁連通，未標出各驗證的結束時間。僅靠 13 分的日誌區間，無法確認涵蓋完整技術驗收。</p>
             <p><strong>P44 純人工推估</strong>　實作 75–135 分（定位與沿用既有入口 15–30；場景、分類及狀態 45–75；權限與舊路徑核對 15–30）。測試 30–60 分（聚焦回歸和語法）。技術驗收 15–30 分（備份、部署、標記、雜湊與入口）。</p>
-            <p><strong>P72｜9/2 11:10–14:05（175 分）</strong>　從 P68–P71 已有的入口／樣板定位出發，新增工作台摘要和五項導覽，沿用既有 API／欄位／Layout 元件。改版紀錄列出既有樣板、無樣板、首張樣板建立後的狀態，以及通過的聚焦驗證；日誌同段記載 6.69 部署與權限、雜湊、HTTP 核對，備份時間 14:03:44。P73 起的 Sticky Tabs 與欄位庫改動屬後續時窗。</p>
-            <p><strong>P72 純人工推估</strong>　實作 150–270 分（入口與摘要 30–60；五項導覽與舊元件接線 60–105；樣板狀態與非同步載入 60–105）。測試 45–90 分（工作台與樣板行為的聚焦檢查）。技術驗收 15–30 分（備份、部署、雜湊、權限與 HTTP）。以同範圍的人工估算 210–390 分，減日誌時窗 175 分，得 35–215 分；除以各端的人工估算，約 17–55%。這是估算差額，日誌時窗包含 AI 協作期間的人工操作與程序等待。</p>
+            <p><strong>P72｜9/2 11:10–14:05（175 分）</strong>　從 P68–P71 已有的入口／樣板定位出發，新增工單分類設定頁摘要和五項導覽，沿用既有 API／欄位／Layout 元件。改版紀錄列出既有樣板、無樣板、首張樣板建立後的狀態，以及通過的聚焦驗證；日誌同段記載 6.69 部署與權限、雜湊、HTTP 核對，備份時間 14:03:44。P73 起的 Sticky Tabs 與欄位庫改動屬後續時窗。</p>
+            <p><strong>P72 純人工推估</strong>　實作 150–270 分（入口與摘要 30–60；五項導覽與舊元件接線 60–105；樣板狀態與非同步載入 60–105）。測試 45–90 分（設定頁與樣板行為的聚焦檢查）。技術驗收 15–30 分（備份、部署、雜湊、權限與 HTTP）。以同範圍的人工估算 210–390 分，減日誌時窗 175 分，得 35–215 分；除以各端的人工估算，約 17–55%。這是估算差額，日誌時窗包含 AI 協作期間的人工操作與程序等待。</p>
             <p class="source"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">8/31 工作日誌</a> · <a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">9/2 工作日誌</a> · P44、P72 改版／部署與驗證紀錄</p>
           </div></details></template>
         </div>
         <template class="speaker-script">
-          <p><strong>進頁・先講四個開發案例</strong>　我定需求和驗收條件，再請 AI 協助追前後端、起草改動和補回歸測試。分類工作台把既有 API、欄位和版面元件接起來，補上摘要、五項導覽與樣板載入。電子簽章的待簽條件、圖片預覽的讀取流程、工單 API 的局部更新，也各有可核對的提交或驗證結果。</p>
-          <p><strong>點一次・亮出分類設定工作台工時</strong>　工作台在日誌記了 2 小時 55 分，含實作、聚焦測試與部署查核，也含我在過程中的操作。相同範圍由工程師純人工完成，事後估算約 3 小時 30 分至 6 小時 30 分，所以推估少 35 分鐘至 3 小時 35 分鐘，約少 17% 到 55% 的工時。登入後瀏覽器驗收及完整回歸另計，整體開發的效率及完成度提升待確認。</p>
+          <p><strong>進頁・先講四個開發案例</strong>　四十二項功能裡，我挑幾個有協作紀錄的例子。最難的是把場景、分類、流程和表單接起來。你在同一分類要先設定流程，再管理多張表單樣板。去別頁改流程，回來還要留在剛剛的分類。其他像工單分類設定頁、電子簽章和工單 API，也各有可核對的開發紀錄。</p>
+          <p><strong>點一次・亮出工時比較</strong>　我先定操作順序和怎麼才算做對，AI 幫我把設定拆成六步、整理目前流程版本，並把跨頁的分類和返回位置接起來。八月三十一日這段協作，日誌記的是兩小時五十分。同樣範圍由熟悉系統的工程師純人工做，事後估四個半到七小時，推估省一小時四十分到四小時十分。完整驗收和四十二項合計的工時另外算。</p>
           <p class="speaker-cue"><strong>轉場</strong>　工時比較講完，再按一次右方向鍵進入 2.86 隔離預演，說明 AI 怎麼協助準備升級查核。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">2:09–2:29</p>
-          <p>AI 幫我改程式、補測試，用在分類工作台、電子簽章、圖片預覽和工單 API。［點］分類工作台日誌記了 2 小時 55 分，同範圍純人工事後估算約 3 小時 30 分到 6 小時 30 分，推估少用 35 分到 3 小時 35 分。</p>
+          <p>四十二項成果裡，我挑一個跨頁串接的例子。AI 幫我把流程、表單和返回位置接起來。［點］日誌記兩小時五十分，純人工估四個半到七小時，這個案例推估省一小時四十分到四小時十分。</p>
           <p class="speaker-cue"><strong>播放提示</strong>　先講完四個案例，再按一次亮工時。比較講完，再按右方向鍵接 2.86 隔離預演。</p>
         </template>
       </section>
@@ -1349,18 +1352,36 @@
       <section class="slide paper visual-slide" id="restore-timing" aria-labelledby="restore-timing-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">11/18–11/19 · 資料庫程序</p>
-            <h2 id="restore-timing-title" tabindex="-1">同一份備份的兩輪實測</h2>
+            <p class="eyebrow">11/18–11/19 · N-Ticket 2.86 隔離預演</p>
+            <h2 id="restore-timing-title" tabindex="-1">同一份備份，還原兩次結果一致嗎？</h2>
+            <p class="restore-purpose">在隔離環境跑兩次還原程序，確認能重複得到一致的結果。</p>
           </header>
-          <dl class="feature-bars duration-bars" aria-label="資料庫還原執行時間">
-            <div><dt>首輪</dt><dd><span aria-hidden="true" style="--bar-size:100%"></span><b>400 秒</b></dd></div>
-            <div><dt>重跑</dt><dd><span aria-hidden="true" style="--bar-size:93.5%"></span><b>374 秒</b></dd></div>
-          </dl><p class="slide-takeaway">0 行結構差異 · 472 張表筆數一致</p><p class="slide-takeaway">資料庫程序實測 · AI 省時與完成度提升待確認</p>
+          <div class="restore-summary">
+            <section class="restore-checks" aria-labelledby="restore-checks-title">
+              <h3 id="restore-checks-title">兩輪還原核對一致</h3>
+              <dl class="restore-results">
+                <div><dt>資料庫結構差異</dt><dd>0 行</dd></div>
+                <div><dt>還原後資料筆數一致</dt><dd>472 張表</dd></div>
+              </dl>
+            </section>
+            <section class="restore-runtimes" aria-labelledby="restore-runtimes-title">
+              <h3 id="restore-runtimes-title">資料庫程序耗時</h3>
+              <dl>
+                <div><dt>第一次還原</dt><dd>400 秒</dd></div>
+                <div><dt>第二次還原</dt><dd>374 秒</dd></div>
+              </dl>
+            </section>
+          </div>
+          <template class="speaker-reference"><div class="run-evidence">
+            <p>兩輪皆使用同一份備份，並各執行 43 支資料庫遷移腳本。兩輪對照結構差異為 0 行，472 張表的筆數一致。此頁核對結構和筆數，功能回歸另見「預演實測與交付」。</p>
+            <p>400 秒與 374 秒是隔離環境的資料庫程序耗時。AI 協作的省時另看實作記錄與人工估算，正式切換窗口另行評估。</p>
+          </div>
+          <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 11/18 工作日誌</a> · N-Ticket HANDOFF（11/18–11/23）</p></template>
         </div>
-        <template class="speaker-script"><p>兩輪還原各跑四百秒和三百七十四秒。十一月二十四日，我再到目標主機跑預檢，看哪些風險適用。</p></template>
+        <template class="speaker-script"><p>我想確認，同一份備份再跑一次，會不會得到同樣的結果。兩輪核對後，資料庫結構沒有差異，四百七十二張表的筆數也一致。右邊兩個秒數是程序跑了多久。隔離環境驗證完，下一步到目標主機做預檢。</p></template>
         <template class="speaker-main">
           <p class="speaker-time">2:57–3:09</p>
-          <p>兩輪還原各跑四百秒和三百七十四秒。十一月二十四日，我再到目標主機跑預檢，看哪些風險適用。</p>
+          <p>同一份備份還原兩次，結構沒差，四百七十二張表的筆數一致。這確認了程序重跑的結果，下一步到目標主機做預檢。</p>
         </template>
       </section>
 
