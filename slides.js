@@ -109,7 +109,7 @@ const revealSequences = {
       ['亮出產品賣點', '盤點 42 項功能開發成果，涵蓋多種工單流程、文件簽核與查找稽核證據']
     ],
     done: '看第一線需求',
-    mainDone: '進入 AI 隔離預演'
+    mainDone: '看客戶與市場需求'
   },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
@@ -142,7 +142,7 @@ const revealSequences = {
       ['亮出工作內容', '核對帳號、角色和權限，處理已無需要或過度授權的項目'],
       ['亮出證據與追蹤', '留下權限複核清單、處置結果與完成日期。試點要驗證能否減少催辦，形成可銷售的場景']
     ],
-    done: '進入 AI 協作'
+    done: '看客戶與市場需求'
   },
   workflow: {
     continueTo: openWorkflowDelivery,
