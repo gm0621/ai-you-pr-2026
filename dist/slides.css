@@ -2470,6 +2470,13 @@ h3 { font-size: 1.22rem; }
   text-align: center;
   text-wrap: balance;
 }
+.market-ai-question-flight {
+  position: fixed;
+  z-index: 8;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.market-ai-subtitle-waiting { visibility: hidden; }
 @media screen and (prefers-reduced-motion: no-preference) {
   #nticket-market-perspective[data-active] .market-audiences article,
   .market-signals:not([hidden]) dl > div, .market-validation:not([hidden]) li {

@@ -714,9 +714,18 @@ function replayOkr(slide, step) {
 
 function cancelMarketToAiHandoff() {
   if (!marketToAiHandoff) return;
-  marketToAiHandoff.animation.cancel();
-  marketToAiHandoff.question.hidden = true;
+  const { animation, question, flight, subtitle } = marketToAiHandoff;
+  animation.cancel();
+  if (question) question.hidden = true;
+  flight?.remove();
+  subtitle?.classList.remove('market-ai-subtitle-waiting');
   marketToAiHandoff = undefined;
+}
+
+function marketSubtitleFrame(element) {
+  const { left, top, width } = element.getBoundingClientRect();
+  const { fontSize, fontWeight, lineHeight, color, textAlign } = getComputedStyle(element);
+  return { left: `${left}px`, top: `${top}px`, width: `${width}px`, fontSize, fontWeight, lineHeight, color, textAlign };
 }
 
 async function openAiFromMarket() {
@@ -730,6 +739,8 @@ async function openAiFromMarket() {
 
   const validation = slides[current].querySelector('.market-validation');
   const question = validation.querySelector('.market-ai-question');
+  const line = question.querySelector('span');
+  const subtitle = target.querySelector('.ai-work-bridge');
   const handoff = { question, animation: validation.animate([
     { boxShadow: '0 0 0 0 #318f7600' },
     { boxShadow: '0 0 0 3px #318f768c, 0 0 22px #50b59870', backgroundColor: '#cbf0e1', offset: .58 },
@@ -741,14 +752,41 @@ async function openAiFromMarket() {
 
   handoff.animation.cancel();
   question.hidden = false;
-  question.textContent = target.querySelector('.ai-work-bridge').textContent;
+  line.textContent = subtitle.textContent;
   handoff.animation = question.animate([
     { opacity: 0 },
-    { opacity: 1, offset: .2 },
+    { opacity: 1, offset: .26 },
     { opacity: 1 }
-  ], { duration: 1450, easing: 'linear', fill: 'both' });
+  ], { duration: 1000, easing: 'linear', fill: 'both' });
   await handoff.animation.finished.catch(() => {});
-  if (marketToAiHandoff === handoff) await navigate(destination, true);
+  if (marketToAiHandoff !== handoff) return;
+
+  const origin = marketSubtitleFrame(line);
+  const flight = line.cloneNode(true);
+  flight.className = 'market-ai-question-flight';
+  flight.setAttribute('aria-hidden', 'true');
+  Object.assign(flight.style, origin);
+  presentation.append(flight);
+  subtitle.classList.add('market-ai-subtitle-waiting');
+  await navigate(destination, true);
+  if (slides[current] !== target) {
+    flight.remove();
+    subtitle.classList.remove('market-ai-subtitle-waiting');
+    return;
+  }
+
+  const landing = marketSubtitleFrame(subtitle);
+  // The header's entrance can still be translating when its subtitle is measured.
+  const transform = getComputedStyle(subtitle.parentElement).transform;
+  if (transform !== 'none') landing.top = `${parseFloat(landing.top) - new DOMMatrixReadOnly(transform).m42}px`;
+  const arrival = { flight, subtitle, animation: flight.animate([
+    { ...origin, backgroundColor: '#302953', boxShadow: '0 0 0 7px #302953' },
+    { color: landing.color, backgroundColor: '#f4f7fc', boxShadow: '0 0 0 4px #f4f7fc', offset: .54 },
+    { ...landing, backgroundColor: 'transparent', boxShadow: '0 0 0 0 #f4f7fc00' }
+  ], { duration: 700, easing: 'cubic-bezier(.24,.72,.24,1)', fill: 'both' }) };
+  marketToAiHandoff = arrival;
+  await arrival.animation.finished.catch(() => {});
+  if (marketToAiHandoff === arrival) cancelMarketToAiHandoff();
 }
 
 function cancelOkrSummaryExit() {
