@@ -797,6 +797,25 @@ h3 { font-size: 1.22rem; }
 
 
 
+#nticket-preflight-impact h2 { font-size: clamp(1.6rem, 3.5vw, 3.2rem); }
+.preflight-restore {
+  margin-top: clamp(8px, 2vh, 20px);
+  padding: 8px 12px;
+  border-inline-start: 3px solid #628bb5;
+  border-radius: 4px;
+  background: #e8f0f8;
+  color: #23456a;
+}
+.preflight-cards { margin-top: clamp(10px, 3vh, 30px); }
+.preflight-cards article { border-radius: 10px; }
+.preflight-cards article.preflight-decision { color: #f8fcff; background: #17374f; border-color: #75accc; }
+.preflight-cards .preflight-decision :is(.card-label, p) { color: #e1effa; }
+@media (max-height: 650px) and (min-width: 721px) {
+  :is(#nticket-preflight-impact, #ai-delivery-time) .slide-content { padding-block: 10px 7px; }
+  .preflight-cards article { padding: 10px 12px; }
+  .preflight-cards h3 { margin-block: 4px; }
+}
+
 .key-cards-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .key-cards-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .key-cards article {
