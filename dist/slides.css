@@ -580,6 +580,7 @@ h3 { font-size: 1.22rem; }
 }
 .sales-gantt-heading h2 { font-size: clamp(1.2rem, 2.3vw, 2rem); }
 .sales-gantt-heading p { color: var(--muted); font-size: .875rem; font-weight: 650; }
+.sales-gantt-heading .reveal-controls { margin: 0; }
 .product-gantt-scroll { margin-top: clamp(8px, 1.4vh, 15px); }
 .product-gantt { min-width: 700px; }
 .product-gantt .gantt-label { width: 118px; }
@@ -588,10 +589,28 @@ h3 { font-size: 1.22rem; }
 .product-gantt td .gantt-bar { font-size: clamp(.88rem, 1.15vw, 1.1rem); }
 .product-gantt tfoot td .gantt-bar { font-weight: 750; }
 .product-gantt td .gantt-buffer { color: #3d3162; background: #e8e1f5; }
+.product-gantt th[data-launch-active] {
+  background: #d2eee5;
+  color: #104e40;
+  box-shadow: inset 0 -3px #2c816a;
+}
+.product-gantt th small { color: inherit; }
+.product-gantt td .gantt-bar[data-launch-active] {
+  background: #17634f;
+  color: #fff;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #nticket-gantt[data-active] .gantt-bar[data-launch-active] {
+    animation: launch-focus 420ms ease-out both;
+  }
+}
 @media (max-height: 650px) {
+  .sales-gantt-heading .reveal-next { padding-block: 4px; }
+  .product-gantt-scroll { margin-top: 5px; }
   .product-gantt :is(th, td) { padding-block: 2px; }
-  .product-gantt thead th { padding-bottom: 5px; }
-  .product-gantt td .gantt-bar { min-height: 26px; }
+  .product-gantt thead th { padding-bottom: 4px; }
+  .product-gantt th small { font-size: .8rem; }
+  .product-gantt td .gantt-bar { min-height: 24px; }
 }
 @media (max-width: 760px) {
   #nticket-gantt .scroll-hint { display: block; margin: 8px 0 0; color: var(--muted); font-size: .875rem; }

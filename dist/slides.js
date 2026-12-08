@@ -207,6 +207,16 @@ const revealSequences = {
     steps: [],
     done: '進入 AI 協作'
   },
+  'nticket-gantt': {
+    render: renderLaunchMilestone,
+    pauseAtEnd: true,
+    steps: [
+      ['亮出 1 月底候選版', '1 月底交候選版，完成首發功能整合與自測後交版'],
+      ['亮出 2 月下旬驗收', '2 月下旬完成驗收，先做整機回歸與還原演練'],
+      ['亮出 3 月修正與補驗', '3 月預留修正、回歸測試與補驗']
+    ],
+    done: '前往公司支持'
+  },
   'future-plans': {
     pauseAtStep: 1,
     pauseAtEnd: true,
@@ -380,6 +390,12 @@ function renderRevealItems(slide, position) {
     const end = Number(step.dataset.revealStepEnd ?? start);
     if (position >= start && position <= end) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
+  }
+}
+
+function renderLaunchMilestone(slide, position) {
+  for (const milestone of slide.querySelectorAll('[data-launch-milestone]')) {
+    milestone.toggleAttribute('data-launch-active', Number(milestone.dataset.launchMilestone) === position);
   }
 }
 

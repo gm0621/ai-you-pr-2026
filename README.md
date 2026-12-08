@@ -41,4 +41,5 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 - 提交前執行 `node --check dist/slides.js` 和 `git diff --check`。以 1280 × 720 全螢幕播放確認頁尾、投影片高度、快捷鍵、兩種簡報路線和講者備忘錄。
 - 將修改提交後推到 GitHub 的 `main`，供換電腦同步。要更新公開簡報時，在支援 Sites 的 Codex 環境開啟既有專案，使用 `.openai/hosting.json` 裡的專案識別。先合併 Sites 上其他提交，再用 Sites 的原始碼、版本和部署流程發布相同內容。
-- GitHub 儲存庫用來同步開發。正式播放網址是 [AI × YOU｜2026 Personal Review](https://ai-you-pr-2026-gimmy.n-partner-ai-9701.chatgpt.site)。Sites 憑證由原站取得並限當次操作使用。
+- 公開的 [GitHub Pages 簡報](https://gm0621.github.io/ai-you-pr-2026/) 使用 `gh-pages` 分支。提交 `dist/` 的更新後，以 `git subtree push --prefix dist origin gh-pages` 發佈。分享知識庫的 NP → 年度回顧連到這個網址。
+- Sites 播放網址是 [AI × YOU｜2026 Personal Review](https://ai-you-pr-2026-gimmy.n-partner-ai-9701.chatgpt.site)。Sites 憑證由原站取得並限當次操作使用。
