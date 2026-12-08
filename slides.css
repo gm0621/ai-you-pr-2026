@@ -2433,6 +2433,7 @@ h3 { font-size: 1.22rem; }
 .market-signals dt { color: var(--navy); font-weight: 750; }
 .market-signals dd { margin-top: 2px; color: var(--muted); }
 .market-validation {
+  position: relative;
   padding: clamp(7px, 1.3vh, 15px) clamp(10px, 1.45vw, 22px);
   border: 1px solid #a8cabd;
   border-radius: 8px;
@@ -2452,6 +2453,23 @@ h3 { font-size: 1.22rem; }
   gap: 0 8px;
 }
 .market-validation li strong { color: #175e50; }
+.market-ai-question:not([hidden]) {
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 7px clamp(11px, 2vw, 24px);
+  border: 1px solid #a893f0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, #233750, #362457);
+  color: #f6f2ff;
+  font-size: clamp(1rem, min(2.15vw, 3.65vh), 1.7rem);
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
 @media screen and (prefers-reduced-motion: no-preference) {
   #nticket-market-perspective[data-active] .market-audiences article,
   .market-signals:not([hidden]) dl > div, .market-validation:not([hidden]) li {
