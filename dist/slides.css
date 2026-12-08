@@ -570,6 +570,7 @@ h3 { font-size: 1.22rem; }
 .gantt-slide h2 { font-size: clamp(1.8rem, 3.4vw, 2.75rem); }
 .gantt-slide .slide-header > p:last-child { margin-top: 4px; }
 .gantt-slide .slide-takeaway { margin-top: 9px; }
+#future-plans h3 span { white-space: nowrap; }
 .key-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
