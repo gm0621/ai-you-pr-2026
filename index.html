@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=preflight-reveal">
-  <script src="slides.js?v=preflight-reveal" defer></script>
+  <link rel="stylesheet" href="slides.css?v=launch-gantt">
+  <script src="slides.js?v=launch-gantt" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1902,12 +1902,68 @@
           <p><strong>進頁・N-Ticket 產品化</strong>　2027 年第一個目標是全力完成並支援 N-Ticket 產品化，把首發交付、測試和驗收推進。</p>
           <p><strong>按一次・全 AI 架構重構</strong>　第二個目標是以全 AI 架構重構 N-Ticket，先確認重構範圍和驗證方法。</p>
           <p><strong>再按一次・N-Cloud 8 技術研究</strong>　第三個目標是盤點 N-Cloud 8 所需的技術，再逐項驗證可行性。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　第三項亮起後停在這頁。講完按一次右方向鍵，接到公司支持與建議。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　第三項亮起後停在這頁。講完按一次右方向鍵，接 N-Ticket 首發交付時程。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">4:08–4:33</p>
           <p>2027 年有三個目標。先推進 N-Ticket 產品化，完成交付、測試和驗收。［點］以全 AI 架構重構 N-Ticket，先定範圍和驗證方式。［再點］研究 N-Cloud 8 所需技術，驗證可行性。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　進頁先講產品化，每按一次亮一項。第三項講完，再按右方向鍵接公司支持。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　進頁先講產品化，每按一次亮一項。第三項講完，再按右方向鍵看首發交付時程。</p>
+        </template>
+      </section>
+
+      <section class="slide paper visual-slide gantt-slide" id="nticket-gantt" aria-labelledby="nticket-gantt-title">
+        <div class="slide-content">
+          <header class="sales-gantt-heading">
+            <h2 id="nticket-gantt-title" tabindex="-1">N-Ticket 首發交付時程</h2>
+            <p>2026/12–2027/03 · 目標時程</p>
+          </header>
+          <p class="scroll-hint">左右滑動查看完整時程</p>
+          <div class="timeline-scroll product-gantt-scroll" role="region" aria-label="N-Ticket 首發交付時程，可水平捲動" tabindex="0">
+            <table class="timeline gantt-table product-gantt">
+              <caption class="sr-only">七項首發工作、交付目標與 3 月緩衝</caption>
+              <colgroup><col class="gantt-label"><col><col><col><col><col><col><col class="gantt-future"></colgroup>
+              <thead>
+                <tr><th scope="col">工作</th><th scope="col">12/1–12/11</th><th scope="col">12/14–12/25</th><th scope="col">12/28–1/8</th><th scope="col">1/11–1/29</th><th scope="col">2 月上中旬</th><th scope="col">2 月下旬</th><th scope="col" class="gantt-future">3 月緩衝</th></tr>
+              </thead>
+              <tbody>
+                <tr class="feature">
+                  <th scope="row">N-Cloud 納管</th><td><span class="gantt-bar">定註冊規格</span></td><td colspan="2"><span class="gantt-bar">串接與驗證</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                </tr>
+                <tr class="feature">
+                  <th scope="row">獨立運行</th><td><span class="gantt-bar">停用清單</span></td><td colspan="2"><span class="gantt-bar">調整並驗證服務</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                </tr>
+                <tr class="feature">
+                  <th scope="row">登入入口</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">入口切換與測試</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                </tr>
+                <tr class="feature">
+                  <th scope="row">4 TB 磁區</th><td><span class="gantt-bar">Cassandra 方案</span></td><td colspan="2"><span class="gantt-bar">整合 NFS／磁區與 DB</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                </tr>
+                <tr class="feature">
+                  <th scope="row">管理設定</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">接入維運設定</span></td><td class="gantt-gap" colspan="2"></td><td class="gantt-future"></td>
+                </tr>
+                <tr class="upgrade">
+                  <th scope="row">PHP 8</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">相容性盤點</span></td><td><span class="gantt-bar">修正與自測</span></td><td><span class="gantt-bar">新映像回歸</span></td><td class="gantt-gap"></td><td class="gantt-future"></td>
+                </tr>
+                <tr class="upgrade">
+                  <th scope="row">使用者手冊</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">同步撰寫</span></td><td><span class="gantt-bar">校對手冊</span></td><td><span class="gantt-bar">交付手冊</span></td><td class="gantt-future"></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="audit"><th scope="row">驗收里程碑</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar launch-candidate"><b aria-hidden="true">◆ </b>1 月底交候選版</span></td><td><span class="gantt-bar">回歸／還原</span></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>完成驗收</span></td><td class="gantt-future"><span class="gantt-bar gantt-buffer">修正、回歸測試<br>與補驗</span></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+        <template class="speaker-script">
+          <p><strong>並行工作</strong>　N-Cloud 納管串接、登入入口切換與 PHP 8 盤點可並行。候選版交付後，整機回歸與手冊校對也可同步進行。</p>
+          <p><strong>Alan 待確認事項</strong>　目標在 12/11 前定案。請 Alan 確認獨立運行時可停用的 N-Reporter 服務，以及無 NFS 時圖像伺服器如何使用 Cassandra 磁區。兩項方案定案後，再進入對應實作。</p>
+          <p><strong>1 月底交候選版</strong>　前提是納管規格、新 kernel 測試映像、專責工程師與測試支援到位，並確認可沿用的管理設定。首發功能整合與自測通過後交版。</p>
+          <p><strong>2 月下旬完成開賣驗收</strong>　候選版須如期交付。整機回歸涵蓋已盤點的 42 項與首發功能，另需通過升級回復、備份還原演練，並關閉阻擋開賣的缺陷、完成驗收簽核。若延後，3 月預留修正、回歸測試與補驗。</p>
+        </template>
+        <template class="speaker-main">
+          <p class="speaker-time">4:33–4:45</p>
+          <p>產品化的時程是，一月底交候選版、二月下旬完成驗收。三月留給修正、回歸測試和補驗。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完 3 月的緩衝，按右方向鍵接公司支持與建議。</p>
         </template>
       </section>
 
@@ -1924,7 +1980,7 @@
         </div>
         <template class="speaker-script"><p>為了守住候選版和驗收目標，我希望先確認專責工程師、測試支援和新 kernel 映像，請 Alan 優先確認服務停用清單及無 NFS 儲存方案。另外建議從一個產品小組試行共用清單，每次發版都留下版本、測試證據、回復方式和負責人。</p></template>
         <template class="speaker-main">
-          <p class="speaker-time">4:33–4:44</p>
+          <p class="speaker-time">4:45–4:56</p>
           <p>希望公司先確認首發資源，再由小組試行共用驗收清單，讓同事從已驗證的地方接手。謝謝大家。</p>
         </template>
       </section>
@@ -1991,13 +2047,14 @@
           </optgroup>
           <optgroup label="2027 未來規劃">
             <option value="future-plans">2027 未來規劃</option>
+            <option value="nticket-gantt">N-Ticket 首發交付時程</option>
           </optgroup>
           <optgroup label="2027 未來｜公司支持">
             <option value="company-support">公司支持與建議</option>
           </optgroup>
         </select>
         <span id="chapter-progress" class="chapter-progress" aria-hidden="true"></span>
-        <output id="progress" aria-live="polite">1 / 41</output>
+        <output id="progress" aria-live="polite">1 / 42</output>
       </div>
       <button type="button" id="next">下一頁</button>
     </nav>

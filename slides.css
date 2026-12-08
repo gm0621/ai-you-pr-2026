@@ -570,6 +570,32 @@ h3 { font-size: 1.22rem; }
 .gantt-slide h2 { font-size: clamp(1.8rem, 3.4vw, 2.75rem); }
 .gantt-slide .slide-header > p:last-child { margin-top: 4px; }
 .gantt-slide .slide-takeaway { margin-top: 9px; }
+#nticket-gantt .slide-content { padding-block: clamp(8px, 1.5vh, 18px); }
+.sales-gantt-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.sales-gantt-heading h2 { font-size: clamp(1.2rem, 2.3vw, 2rem); }
+.sales-gantt-heading p { color: var(--muted); font-size: .875rem; font-weight: 650; }
+.product-gantt-scroll { margin-top: clamp(8px, 1.4vh, 15px); }
+.product-gantt { min-width: 700px; }
+.product-gantt .gantt-label { width: 118px; }
+.product-gantt thead th, .product-gantt tbody th { font-size: clamp(.88rem, 1.15vw, 1.05rem); }
+.product-gantt tbody tr { height: clamp(30px, 5.25vh, 58px); }
+.product-gantt td .gantt-bar { font-size: clamp(.88rem, 1.15vw, 1.1rem); }
+.product-gantt tfoot td .gantt-bar { font-weight: 750; }
+.product-gantt td .gantt-buffer { color: #3d3162; background: #e8e1f5; }
+@media (max-height: 650px) {
+  .product-gantt :is(th, td) { padding-block: 2px; }
+  .product-gantt thead th { padding-bottom: 5px; }
+  .product-gantt td .gantt-bar { min-height: 26px; }
+}
+@media (max-width: 760px) {
+  #nticket-gantt .scroll-hint { display: block; margin: 8px 0 0; color: var(--muted); font-size: .875rem; }
+}
 #future-plans h3 span { white-space: nowrap; }
 @media screen and (prefers-reduced-motion: no-preference) {
   #future-plans[data-active] .key-cards > article:not([hidden]) {
