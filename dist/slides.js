@@ -175,8 +175,10 @@ const revealSequences = {
     done: '看今年已交付的成果'
   },
   'nticket-business': {
+    pauseAtStep: 1,
     pauseAtEnd: true,
     steps: [
+      ['上傳兩份原檔', '兩份文件各自保留原有名稱和分類，上傳至 N-Ticket 後進入同一套送審、審核與留存流程'],
       ['亮出銷售方向與指標', '依序展示既有客戶加購、獨立銷售、顧問合作，再帶出待實測的試點成效與待追蹤的商業指標']
     ],
     done: '看客戶與市場需求'
