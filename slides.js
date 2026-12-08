@@ -1,6 +1,4 @@
 const slides = [...document.querySelectorAll('.slide')];
-const fullReview = slides.map((_, index) => index);
-const mainReview = fullReview.filter(index => slides[index].querySelector('.speaker-main'));
 const chapterLinks = [...document.querySelectorAll('.chapters a')];
 const chapterStarts = chapterLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
 const storyLinks = [...document.querySelectorAll('.storyline a')];
@@ -31,7 +29,6 @@ document.querySelector('.okr-code-source').replaceChildren(
   document.querySelector('.okr-code-before code').cloneNode(true)
 );
 const slidePicker = document.querySelector('#slide-picker');
-const reviewMode = document.querySelector('#review-mode');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
 const progress = document.querySelector('#progress');
@@ -94,7 +91,6 @@ const revealSequences = {
   'annual-gantt': {
     replay: replayAnnualTrack,
     continueTo: openNovemberTimeline,
-    mainContinueTo: openAnnualProductOverview,
     pauseAtEnd: true,
     steps: [
       ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
@@ -179,8 +175,7 @@ const revealSequences = {
       ['看我怎麼到主機實跑', '我到目標主機實跑，確認沒有啟用主備或複寫，並另外核對查詢結果'],
       ['亮出上線判斷', '先採用查詢修正，正式升級暫緩，待 ISO 和上線條件確認']
     ],
-    done: '看 AI 交付紀錄',
-    mainDone: '前往 OKR'
+    done: '看 AI 交付紀錄'
   },
   okr: {
     render: renderOkr,
@@ -198,8 +193,7 @@ const revealSequences = {
     steps: [
       ['上傳兩份原檔', '兩家公司各自上傳自己的三階文件，在同一套 N-Ticket 裡依原有 ISMS 做法設定欄位與流程']
     ],
-    done: '看產品規劃',
-    mainDone: '看客戶與市場需求'
+    done: '看產品規劃'
   },
   'nticket-business': {
     continueTo: openAiFromMarket,
@@ -228,7 +222,6 @@ const revealSequences = {
   }
 };
 let current = 0;
-let reviewRoute = mainReview;
 let revealed = 0;
 let activeReveal;
 let storyAnimation;
@@ -400,7 +393,7 @@ function renderLaunchMilestone(slide, position) {
 }
 
 function nextSlideLabel() {
-  const nextSlide = slides[reviewRoute[reviewRoute.indexOf(current) + 1]];
+  const nextSlide = slides[current + 1];
   const journey = nextSlide && Object.hasOwn(chapterJourneys, nextSlide.id) ? chapterJourneys[nextSlide.id] : null;
   return journey ? `前往 ${journey.to}` : '下一頁';
 }
@@ -411,29 +404,15 @@ function isUpgradeRehearsalEntry() {
 
 function renderReveal(incidentOrigin) {
   cancelAnnualTrackHighlights();
-  const { steps, done, mainDone = done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
+  const { steps, done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
   const slide = slides[current];
   render(slide, revealed, incidentOrigin);
   slide.querySelector('.reveal-count')?.replaceChildren(`${revealed + stepOffset} / ${sequenceLength}`);
-  slide.querySelector('.reveal-next')?.replaceChildren(steps[revealed]?.[0] ?? (reviewRoute === mainReview ? mainDone : done));
+  slide.querySelector('.reveal-next')?.replaceChildren(steps[revealed]?.[0] ?? done);
   next.textContent = revealed < steps.length ? '下一步' : nextSlideLabel();
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
   if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
   previous.disabled = current === 0 && revealed === 0;
-}
-
-function updateReviewNavigation() {
-  const inMainReview = reviewRoute === mainReview;
-  reviewMode.textContent = inMainReview ? '5 分鐘主講' : '完整簡報';
-  reviewMode.setAttribute('aria-pressed', String(inMainReview));
-  reviewMode.title = inMainReview ? '切換到完整簡報' : '切換到 5 分鐘主講';
-  for (const group of slidePicker.querySelectorAll('optgroup')) {
-    for (const option of group.children) {
-      const index = slides.findIndex(slide => slide.id === option.value);
-      option.hidden = !reviewRoute.includes(index);
-    }
-    group.hidden = [...group.children].every(option => option.hidden);
-  }
 }
 
 function showSlide(focusHeading = false, startingStep, openingOrigin) {
@@ -455,8 +434,6 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   if (formerFuturePlanHashes.has(location.hash)) history.replaceState(history.state, '', '#future-plans');
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
-  if (!reviewRoute.includes(current)) reviewRoute = fullReview;
-  updateReviewNavigation();
   slides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== current;
     slide.toggleAttribute('data-active', slideIndex === current);
@@ -470,14 +447,9 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   });
   const chapterStart = chapter === 0 ? 0 : chapterStarts[chapter];
   const chapterEnd = chapterStarts[chapter + 1] ?? slides.length;
-  const chapterPages = reviewRoute.filter(index => index >= chapterStart && index < chapterEnd);
-  const chapterTotal = chapterPages.length;
-  const chapterPage = chapterPages.indexOf(current) + 1;
+  const chapterTotal = chapterEnd - chapterStart;
+  const chapterPage = current - chapterStart + 1;
   chapterLinks.forEach((link, linkIndex) => {
-    const chapterTarget = reviewRoute.find(index => index >= chapterStarts[linkIndex]
-      && index < (chapterStarts[linkIndex + 1] ?? slides.length));
-    link.parentElement.hidden = chapterTarget === undefined;
-    if (chapterTarget !== undefined) link.hash = slides[chapterTarget].id;
     if (linkIndex === chapter) {
       link.setAttribute('aria-current', 'location');
       link.style.setProperty('--chapter-progress', `${chapterPage / chapterTotal * 100}%`);
@@ -486,9 +458,8 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
     }
   });
   slidePicker.value = slides[current].id;
-  const page = reviewRoute.indexOf(current);
-  previous.disabled = page === 0;
-  next.disabled = page === reviewRoute.length - 1;
+  previous.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
   revealed = startingStep ?? (isUpgradeRehearsalEntry() ? 1 : 0);
   activeReveal = revealSequences[slides[current].id];
   if (activeReveal) {
@@ -498,8 +469,8 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
     previous.textContent = '上一頁';
     next.textContent = nextSlideLabel();
   }
-  progress.textContent = (page + 1) + ' / ' + reviewRoute.length;
-  progress.setAttribute('aria-label', `${chapterLinks[chapter].textContent}，本章第 ${chapterPage} 頁，共 ${chapterTotal} 頁。${reviewMode.textContent}第 ${page + 1} 頁，共 ${reviewRoute.length} 頁。`);
+  progress.textContent = `${current + 1} / ${slides.length}`;
+  progress.setAttribute('aria-label', `${chapterLinks[chapter].textContent}，本章第 ${chapterPage} 頁，共 ${chapterTotal} 頁。簡報第 ${current + 1} 頁，共 ${slides.length} 頁。`);
   chapterProgress.textContent = `本章 ${chapterPage} / ${chapterTotal}`;
   if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
 }
@@ -635,10 +606,10 @@ function cancelAudienceHandoff() {
 
 async function openBusinessFromMarket() {
   if (audienceHandoff) return;
-  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const destination = current + 1;
   const target = slides[destination];
   if (target?.id !== 'nticket-business' || reducedMotion.matches) {
-    await navigate(destination ?? -1, true);
+    await navigate(destination, true);
     return;
   }
 
@@ -720,28 +691,6 @@ function highlightAnnualElements(elements) {
   return annualTrackHighlights;
 }
 
-async function openAnnualProductOverview() {
-  const source = slides[current];
-  if (source.hasAttribute('data-demo-transition')) return;
-  if (!reducedMotion.matches) {
-    source.setAttribute('data-demo-transition', '');
-    try {
-      const ticket = source.querySelector('.annual-track-results .track-ticket');
-      const [highlight] = replayAnnualTrack(source, Number(ticket.dataset.revealStep));
-      await highlight.finished;
-    } catch (error) {
-      if (error.name !== 'AbortError') throw error;
-      return;
-    } finally {
-      source.removeAttribute('data-demo-transition');
-    }
-  }
-  if (slides[current] === source && revealed === activeReveal.steps.length) {
-    const destination = slides.findIndex(slide => slide.id === 'nticket-product-demo');
-    await navigate(destination, true, 1);
-  }
-}
-
 async function openNovemberTimeline() {
   const source = slides[current];
   const focus = source.querySelector('.gantt-month-focus');
@@ -779,7 +728,7 @@ async function openNovemberTimeline() {
       focus.hidden = true;
     }
   }
-  if (slides[current] !== source || reviewRoute !== fullReview || revealed !== activeReveal.steps.length || speakerDialog.open) return;
+  if (slides[current] !== source || revealed !== activeReveal.steps.length || speakerDialog.open) return;
   const destination = slides.findIndex(slide => slide.id === 'timeline');
   await navigate(destination, true);
   if (!reducedMotion.matches) {
@@ -854,10 +803,10 @@ function marketSubtitleFrame(element) {
 
 async function openAiFromMarket() {
   if (marketAiHandoff) return;
-  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const destination = current + 1;
   const target = slides[destination];
   if (target?.id !== 'ai-work-overview' || reducedMotion.matches) {
-    await navigate(destination ?? -1, true);
+    await navigate(destination, true);
     return;
   }
 
@@ -959,9 +908,8 @@ function cancelOkrSummaryExit() {
 async function openOkrSummary() {
   if (okrSummaryExit) return;
   const source = slides[current];
-  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const destination = current + 1;
   const target = slides[destination];
-  const showCompletedGoals = target?.id === 'goal-review';
   if (!target) return;
   if (!reducedMotion.matches) {
     const exit = source.querySelector('.okr-stage').animate([
@@ -976,7 +924,7 @@ async function openOkrSummary() {
       return;
     }
   }
-  await navigate(destination, true, showCompletedGoals ? 2 : 0);
+  await navigate(destination, true);
   if (reducedMotion.matches || slides[current] !== target) return;
   target.querySelector('.slide-content').animate([
     { opacity: 0, transform: 'translateY(6px)' },
@@ -1112,10 +1060,10 @@ function cancelWorkflowResultExit() {
 
 async function openWorkflowDelivery() {
   if (workflowResultExit) return;
-  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const destination = current + 1;
   const target = slides[destination];
   if (target?.id !== 'delivery' || reducedMotion.matches) {
-    await navigate(destination ?? -1, true);
+    await navigate(destination, true);
     return;
   }
 
@@ -1154,10 +1102,10 @@ function cancelFeatureUpgrade() {
 }
 
 async function openFeatureUpgrade() {
-  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const destination = current + 1;
   const target = slides[destination];
   if (target?.id !== 'nticket-product-verification') {
-    await navigate(destination ?? -1, true);
+    await navigate(destination, true);
     return;
   }
   if (reducedMotion.matches) {
@@ -1407,8 +1355,7 @@ function move(direction, focusHeading = false) {
       returnToUpgradeCard();
       return;
     }
-    const { steps, nextSlide, continueTo, mainContinueTo = continueTo } = activeReveal;
-    const continuePlayback = reviewRoute === mainReview ? mainContinueTo : continueTo;
+    const { steps, nextSlide, continueTo } = activeReveal;
     const step = revealed + direction;
     if (step >= 0 && step <= steps.length) {
       if (nextSlide && step === steps.length) {
@@ -1422,13 +1369,13 @@ function move(direction, focusHeading = false) {
       navigate(slides.findIndex(slide => slide.id === nextSlide), true);
       return;
     }
-    if (continuePlayback && direction > 0) {
-      continuePlayback();
+    if (continueTo && direction > 0) {
+      continueTo();
       return;
     }
   }
   const startingStep = direction > 0 && activeReveal?.advanceWithFirstStep ? 1 : 0;
-  const destination = reviewRoute[reviewRoute.indexOf(current) + direction];
+  const destination = current + direction;
   const target = slides[destination];
   const returnQuestion = direction < 0 && slides[current].id === 'ai-work-overview'
     ? target?.querySelector('.market-ai-question')
@@ -1440,19 +1387,9 @@ function move(direction, focusHeading = false) {
   } else if (direction > 0 && target && Object.hasOwn(chapterJourneys, target.id)) {
     openChapterJourney(chapterJourneys[target.id]);
   } else {
-    navigate(destination ?? -1, focusHeading, startingStep);
+    navigate(destination, focusHeading, startingStep);
   }
 }
-
-reviewMode.hidden = false;
-reviewMode.addEventListener('click', () => {
-  reviewRoute = reviewRoute === mainReview ? fullReview : mainReview;
-  if (reviewRoute.includes(current)) {
-    showSlide(false, revealed);
-  } else {
-    navigate(reviewRoute.findLast(index => index < current), true);
-  }
-});
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
@@ -1477,7 +1414,7 @@ for (const button of document.querySelectorAll('button[data-overview-step]')) {
 for (const button of document.querySelectorAll('.reveal-next')) {
   button.addEventListener('click', () => move(1, true));
 }
-for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .future-plans-link, .cover-start, .cover-years a, .incident-restart')) {
+for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .cover-start, .cover-years a, .incident-restart')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -1523,7 +1460,7 @@ window.addEventListener('keydown', event => {
     move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1, true);
   } else if (event.key === 'Home' || event.key === 'End') {
     event.preventDefault();
-    navigate(event.key === 'Home' ? reviewRoute[0] : reviewRoute.at(-1), true);
+    navigate(event.key === 'Home' ? 0 : slides.length - 1, true);
   }
 });
 
@@ -1593,7 +1530,7 @@ speakerButton.addEventListener('click', () => {
   const slide = slides[current];
   const script = slide === openingSlide && openingSlide.hasAttribute('data-year-paused')
     ? slide.querySelector(`.speaker-year-pause[data-year="${openingSlide.dataset.yearPaused}"]`)
-    : slide.querySelector(reviewRoute === mainReview ? '.speaker-main' : '.speaker-script');
+    : slide.querySelector('.speaker-script');
   const reference = slide.querySelector('.speaker-reference');
   const notes = script.content.cloneNode(true);
   if (reference) notes.append(reference.content.cloneNode(true));
