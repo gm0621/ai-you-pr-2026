@@ -145,6 +145,7 @@ const revealSequences = {
     done: '看客戶與市場需求'
   },
   'nticket-market-perspective': {
+    continueTo: openAiFromMarket,
     pauseAtStep: 0,
     pauseAtEnd: true,
     steps: [
@@ -196,6 +197,7 @@ let annualHandoffTravel;
 let annualHandoffSource;
 let annualTrackHighlights = [];
 let okrSummaryExit;
+let marketToAiHandoff;
 let workflowCardHandoff;
 let workflowResultExit;
 let launchHandoff;
@@ -389,6 +391,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   slides[current].removeAttribute('data-feature-upgrade-arrival');
   cancelWorkflowCardHandoff();
   cancelOkrSummaryExit();
+  cancelMarketToAiHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
   cancelFeatureUpgrade();
@@ -527,6 +530,7 @@ function expandPausedYear() {
 }
 
 function setRevealStep(step, status, incidentOrigin) {
+  cancelMarketToAiHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
   cancelFeatureUpgrade();
@@ -706,6 +710,45 @@ function replayOkr(slide, step) {
     animation.currentTime = 0;
     animation.play();
   }
+}
+
+function cancelMarketToAiHandoff() {
+  if (!marketToAiHandoff) return;
+  marketToAiHandoff.animation.cancel();
+  marketToAiHandoff.question.hidden = true;
+  marketToAiHandoff = undefined;
+}
+
+async function openAiFromMarket() {
+  if (marketToAiHandoff) return;
+  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const target = slides[destination];
+  if (target?.id !== 'ai-work-overview' || reducedMotion.matches) {
+    await navigate(destination ?? -1, true);
+    return;
+  }
+
+  const validation = slides[current].querySelector('.market-validation');
+  const question = validation.querySelector('.market-ai-question');
+  const handoff = { question, animation: validation.animate([
+    { boxShadow: '0 0 0 0 #318f7600' },
+    { boxShadow: '0 0 0 3px #318f768c, 0 0 22px #50b59870', backgroundColor: '#cbf0e1', offset: .58 },
+    { boxShadow: '0 0 0 2px #318f766b', backgroundColor: '#def5eb' }
+  ], { duration: 400, easing: 'ease-out', fill: 'forwards' }) };
+  marketToAiHandoff = handoff;
+  await handoff.animation.finished.catch(() => {});
+  if (marketToAiHandoff !== handoff) return;
+
+  handoff.animation.cancel();
+  question.hidden = false;
+  question.textContent = target.querySelector('.ai-work-bridge').textContent;
+  handoff.animation = question.animate([
+    { opacity: 0 },
+    { opacity: 1, offset: .2 },
+    { opacity: 1 }
+  ], { duration: 1450, easing: 'linear', fill: 'both' });
+  await handoff.animation.finished.catch(() => {});
+  if (marketToAiHandoff === handoff) await navigate(destination, true);
 }
 
 function cancelOkrSummaryExit() {
@@ -1202,7 +1245,7 @@ async function openAnnualTimeline() {
 
 function move(direction, focusHeading = false) {
   if (workflowCardHandoff?.returning) return;
-  if (direction > 0 && (launchHandoff || featureUpgradeHandoff)) return;
+  if (direction > 0 && (launchHandoff || featureUpgradeHandoff || marketToAiHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
     if (direction < 0) {
@@ -1410,6 +1453,7 @@ document.querySelector('#nticket-completed').addEventListener('click', event => 
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
   cancelWorkflowCardHandoff();
+  cancelMarketToAiHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
   cancelFeatureUpgrade();
