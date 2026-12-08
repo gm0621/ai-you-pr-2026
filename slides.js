@@ -197,7 +197,7 @@ let annualHandoffTravel;
 let annualHandoffSource;
 let annualTrackHighlights = [];
 let okrSummaryExit;
-let marketToAiHandoff;
+let marketAiHandoff;
 let workflowCardHandoff;
 let workflowResultExit;
 let launchHandoff;
@@ -391,7 +391,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   slides[current].removeAttribute('data-feature-upgrade-arrival');
   cancelWorkflowCardHandoff();
   cancelOkrSummaryExit();
-  cancelMarketToAiHandoff();
+  cancelMarketAiHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
   cancelFeatureUpgrade();
@@ -530,7 +530,7 @@ function expandPausedYear() {
 }
 
 function setRevealStep(step, status, incidentOrigin) {
-  cancelMarketToAiHandoff();
+  cancelMarketAiHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
   cancelFeatureUpgrade();
@@ -712,14 +712,14 @@ function replayOkr(slide, step) {
   }
 }
 
-function cancelMarketToAiHandoff() {
-  if (!marketToAiHandoff) return;
-  const { animation, question, flight, subtitle } = marketToAiHandoff;
+function cancelMarketAiHandoff() {
+  if (!marketAiHandoff) return;
+  const { animation, question, flight, landingElement } = marketAiHandoff;
   animation.cancel();
   if (question) question.hidden = true;
   flight?.remove();
-  subtitle?.classList.remove('market-ai-subtitle-waiting');
-  marketToAiHandoff = undefined;
+  landingElement?.classList.remove('market-ai-subtitle-waiting');
+  marketAiHandoff = undefined;
 }
 
 function marketSubtitleFrame(element) {
@@ -729,7 +729,7 @@ function marketSubtitleFrame(element) {
 }
 
 async function openAiFromMarket() {
-  if (marketToAiHandoff) return;
+  if (marketAiHandoff) return;
   const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
   const target = slides[destination];
   if (target?.id !== 'ai-work-overview' || reducedMotion.matches) {
@@ -746,9 +746,9 @@ async function openAiFromMarket() {
     { boxShadow: '0 0 0 3px #318f768c, 0 0 22px #50b59870', backgroundColor: '#cbf0e1', offset: .58 },
     { boxShadow: '0 0 0 2px #318f766b', backgroundColor: '#def5eb' }
   ], { duration: 400, easing: 'ease-out', fill: 'forwards' }) };
-  marketToAiHandoff = handoff;
+  marketAiHandoff = handoff;
   await handoff.animation.finished.catch(() => {});
-  if (marketToAiHandoff !== handoff) return;
+  if (marketAiHandoff !== handoff) return;
 
   handoff.animation.cancel();
   question.hidden = false;
@@ -759,34 +759,63 @@ async function openAiFromMarket() {
     { opacity: 1 }
   ], { duration: 1000, easing: 'linear', fill: 'both' });
   await handoff.animation.finished.catch(() => {});
-  if (marketToAiHandoff !== handoff) return;
+  if (marketAiHandoff === handoff) await transferMarketSubtitle(destination, question, subtitle);
+}
 
-  const origin = marketSubtitleFrame(line);
-  const flight = line.cloneNode(true);
+async function transferMarketSubtitle(destination, question, subtitle, returning = false) {
+  const target = slides[destination];
+  const startingStep = returning ? revealSequences[target.id].steps.length : 0;
+  if (reducedMotion.matches) {
+    await navigate(destination, true, startingStep);
+    return;
+  }
+
+  const line = question.querySelector('span');
+  const origin = marketSubtitleFrame(returning ? subtitle : line);
+  const flight = document.createElement('span');
+  flight.textContent = subtitle.textContent;
   flight.className = 'market-ai-question-flight';
   flight.setAttribute('aria-hidden', 'true');
   Object.assign(flight.style, origin);
   presentation.append(flight);
-  subtitle.classList.add('market-ai-subtitle-waiting');
-  await navigate(destination, true);
+  await navigate(destination, true, startingStep);
   if (slides[current] !== target) {
     flight.remove();
-    subtitle.classList.remove('market-ai-subtitle-waiting');
     return;
   }
 
-  const landing = marketSubtitleFrame(subtitle);
-  // The header's entrance can still be translating when its subtitle is measured.
-  const transform = getComputedStyle(subtitle.parentElement).transform;
+  const landingElement = returning ? question : subtitle;
+  landingElement.classList.add('market-ai-subtitle-waiting');
+  if (returning) {
+    line.textContent = subtitle.textContent;
+    question.hidden = false;
+  }
+  const landing = marketSubtitleFrame(returning ? line : subtitle);
+  // Measure the final position without the containing element's entrance offset.
+  const transform = getComputedStyle(landingElement.parentElement).transform;
   if (transform !== 'none') landing.top = `${parseFloat(landing.top) - new DOMMatrixReadOnly(transform).m42}px`;
-  const arrival = { flight, subtitle, animation: flight.animate([
-    { ...origin, backgroundColor: '#302953', boxShadow: '0 0 0 7px #302953' },
-    { color: landing.color, backgroundColor: '#f4f7fc', boxShadow: '0 0 0 4px #f4f7fc', offset: .54 },
-    { ...landing, backgroundColor: 'transparent', boxShadow: '0 0 0 0 #f4f7fc00' }
-  ], { duration: 700, easing: 'cubic-bezier(.24,.72,.24,1)', fill: 'both' }) };
-  marketToAiHandoff = arrival;
+  const market = returning ? landing : origin;
+  const ai = returning ? origin : landing;
+  const arrival = { flight, question, landingElement, returning, animation: flight.animate([
+    { ...market, backgroundColor: '#302953', boxShadow: '0 0 0 7px #302953' },
+    { color: ai.color, backgroundColor: '#f4f7fc', boxShadow: '0 0 0 4px #f4f7fc', offset: .54 },
+    { ...ai, backgroundColor: 'transparent', boxShadow: '0 0 0 0 #f4f7fc00' }
+  ], { duration: 700, direction: returning ? 'reverse' : 'normal', easing: 'cubic-bezier(.24,.72,.24,1)', fill: 'both' }) };
+  marketAiHandoff = arrival;
   await arrival.animation.finished.catch(() => {});
-  if (marketToAiHandoff === arrival) cancelMarketToAiHandoff();
+  if (marketAiHandoff !== arrival) return;
+  if (returning) {
+    arrival.animation.cancel();
+    flight.remove();
+    question.classList.remove('market-ai-subtitle-waiting');
+    arrival.animation = question.animate([
+      { opacity: 1 },
+      { opacity: 1, offset: .3 },
+      { opacity: 0 }
+    ], { duration: 430, easing: 'ease-out', fill: 'both' });
+    await arrival.animation.finished.catch(() => {});
+  }
+  if (marketAiHandoff === arrival) cancelMarketAiHandoff();
 }
 
 function cancelOkrSummaryExit() {
@@ -1282,8 +1311,8 @@ async function openAnnualTimeline() {
 }
 
 function move(direction, focusHeading = false) {
-  if (workflowCardHandoff?.returning) return;
-  if (direction > 0 && (launchHandoff || featureUpgradeHandoff || marketToAiHandoff)) return;
+  if (workflowCardHandoff?.returning || marketAiHandoff?.returning) return;
+  if (direction > 0 && (launchHandoff || featureUpgradeHandoff || marketAiHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
     if (direction < 0) {
@@ -1344,6 +1373,8 @@ function move(direction, focusHeading = false) {
   const target = slides[destination];
   if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'workflow') {
     openWorkflowFromCard(destination, slides[current].querySelector('.ai-work-main'));
+  } else if (direction < 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-market-perspective') {
+    transferMarketSubtitle(destination, target.querySelector('.market-ai-question'), slides[current].querySelector('.ai-work-bridge'), true);
   } else if (direction > 0 && target && Object.hasOwn(chapterJourneys, target.id)) {
     openChapterJourney(chapterJourneys[target.id]);
   } else {
@@ -1491,7 +1522,7 @@ document.querySelector('#nticket-completed').addEventListener('click', event => 
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
   cancelWorkflowCardHandoff();
-  cancelMarketToAiHandoff();
+  cancelMarketAiHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
   cancelFeatureUpgrade();
