@@ -2106,13 +2106,13 @@ h3 { font-size: 1.22rem; }
 .incident-proof-grid .incident-proof-verdict:has(.incident-improvement:not([hidden])) {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   align-items: center;
-  row-gap: clamp(5px, 1.5vh, 22px);
+  row-gap: clamp(4px, .8vh, 13px);
   border-color: #ad744c;
   background: #fffcf8;
   color: #142943;
-  padding-block: clamp(7px, 2vh, 30px);
+  padding-block: clamp(6px, 1vh, 17px);
   overflow: clip;
 }
 .incident-proof-verdict:has(.incident-improvement:not([hidden])) > .incident-proof-result {
@@ -2125,8 +2125,8 @@ h3 { font-size: 1.22rem; }
   align-self: stretch;
   grid-column: 1 / -1;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: clamp(6px, 2.2vh, 34px);
+  grid-template-rows: auto 1fr;
+  gap: clamp(5px, 1vh, 18px);
 }
 .incident-improvement > h4 { font-size: clamp(1.1rem, 1.9vw, 1.8rem); }
 .incident-improvement .incident-proof-grid { gap: clamp(12px, 2.5vw, 48px); }
@@ -2134,8 +2134,8 @@ h3 { font-size: 1.22rem; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(5px, 2vh, 26px);
-  padding-block: clamp(8px, 2.5vh, 34px);
+  gap: clamp(4px, .65vh, 12px);
+  padding-block: clamp(6px, 1.05vh, 18px);
 }
 .incident-improvement .incident-proof-grid h4 {
   display: flex;
@@ -2148,8 +2148,8 @@ h3 { font-size: 1.22rem; }
   text-shadow: 0 0 8px #a98be480;
 }
 .incident-improvement .incident-proof-result {
-  margin-block: 3px 4px;
-  font-size: clamp(1.25rem, 2.42vw, 2.65rem);
+  margin-block: 0;
+  font-size: clamp(1.25rem, min(2.42vw, 3.85vh), 2.65rem);
   line-height: 1.12;
 }
 .incident-improvement-owner > p:last-child {
@@ -2160,17 +2160,32 @@ h3 { font-size: 1.22rem; }
 .incident-proof-grid .incident-improvement-verify { border-color: #478b75; background: #edf8f3; }
 .incident-improvement-verify .incident-proof-result { color: #12543e; }
 @media (min-width: 681px) {
-  .incident-stage:has(.incident-improvement:not([hidden])) .incident-evidence-ticket {
-    inset-block-end: clamp(9px, 2.5vh, 32px);
+  /* Let the work order set the stage's minimum height instead of clipping its cards. */
+  .incident-stage:has(.incident-improvement:not([hidden])) {
+    display: grid;
+    flex-basis: auto;
+    padding: clamp(7px, 1.15vh, 18px) 4%;
   }
-  .incident-stage:has(.incident-improvement:not([hidden])) .incident-evidence-detail,
-  .incident-log:has(.incident-improvement:not([hidden])) { height: 100%; }
-  .incident-stage:has(.incident-improvement:not([hidden])) .incident-evidence-detail { margin-top: 0; }
-  .incident-log:has(.incident-improvement:not([hidden])) { display: flex; flex-direction: column; }
+  .incident-stage:has(.incident-improvement:not([hidden])) .incident-evidence-ticket {
+    position: static;
+    display: grid;
+    width: 100%;
+  }
+  .incident-stage:has(.incident-improvement:not([hidden])) .incident-evidence-detail {
+    display: grid;
+    min-width: 0;
+    margin-top: 0;
+  }
+  .incident-log:has(.incident-improvement:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+  }
+  .incident-stage .incident-log:has(.incident-improvement:not([hidden])) h3 {
+    margin-bottom: clamp(5px, .8vh, 12px);
+    font-size: clamp(1.4rem, min(2.8vw, 4.6vh), 3rem);
+  }
   .incident-proof-pair:has(.incident-improvement:not([hidden])) {
     flex: 1;
-    min-height: 0;
-    margin-top: clamp(4px, 1vh, 18px);
   }
 }
 @media (min-width: 761px) {
@@ -2194,6 +2209,14 @@ h3 { font-size: 1.22rem; }
   line-height: 1.3;
 }
 .incident-conclusion[hidden] { visibility: hidden; }
+@media (min-width: 681px) and (max-height: 760px) {
+  .incident-evidence .slide-content:has(.incident-improvement:not([hidden])) {
+    padding-block: 8px 6px;
+  }
+  .incident-evidence .slide-content:has(.incident-improvement:not([hidden])) :is(.incident-shortcuts, .incident-stage, .incident-conclusion) {
+    margin-top: 6px;
+  }
+}
 @media (min-width: 681px) and (max-height: 700px) {
   .incident-slide .slide-content { padding-block: 8px 6px; }
   .incident-slide .slide-header h2 { font-size: clamp(1.65rem, 3.15vw, 2.55rem); }
