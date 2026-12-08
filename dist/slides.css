@@ -2442,17 +2442,24 @@ h3 { font-size: 1.22rem; }
 }
 .market-validation h3 { color: #144c3f; }
 .market-validation ol {
-  margin: 4px 0 0;
+  margin: 5px 0 0;
   padding: 0;
   list-style: none;
 }
 .market-validation li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 8px;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
 }
 .market-validation li strong { color: #175e50; }
+.market-validation li span { font-size: .94em; line-height: 1.3; }
+@media (min-width: 681px) {
+  .market-validation li + li {
+    padding-inline-start: clamp(8px, 1vw, 17px);
+    border-inline-start: 1px solid #afcfc3;
+  }
+}
 .market-ai-question:not([hidden]) {
   position: absolute;
   inset: -1px;
@@ -2485,16 +2492,18 @@ h3 { font-size: 1.22rem; }
   :is(.market-audiences article, .market-signals dl > div, .market-validation li):nth-child(2) { --market-reveal-delay: 130ms; }
   :is(.market-signals dl > div, .market-validation li):nth-child(3) { --market-reveal-delay: 260ms; }
 }
-@media (max-height: 760px) and (min-width: 761px) {
+@media (max-height: 840px) and (min-width: 761px) {
   #nticket-market-perspective .slide-content {
-    --market-gap: 10px;
-    --market-card-padding: 10px 16px;
-    padding-block: 9px;
+    --market-gap: 8px;
+    --market-card-padding: 9px 16px;
+    padding-block: 8px;
   }
   #nticket-market-perspective h2 { font-size: clamp(1.55rem, 5.6vh, 2.5rem); }
   .market-thesis { font-size: clamp(1.05rem, 2.8vh, 1.22rem); }
-  .market-audiences { margin-top: 12px; }
+  .market-audiences { margin-top: 10px; }
   .market-signals dl { margin-top: 6px; }
+  .market-validation { margin-top: 7px; padding-block: 7px; }
+  .market-validation ol { margin-top: 3px; }
 }
 @media (max-width: 680px) {
   #nticket-market-perspective .slide-header { align-items: flex-start; }
