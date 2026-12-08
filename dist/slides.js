@@ -103,6 +103,7 @@ const revealSequences = {
   'nticket-product-demo': {
     render: renderProductOverview,
     replay: replayProductOverview,
+    continueTo: openMarketFromProduct,
     steps: [
       ['看建檔', 'ISO 文件建檔、簽核與留證'],
       ['匯入場景機制', 'N-Cloud 告警和 ISO 文件匯入同一場景機制，可依工作設定角色、流程與表單'],
@@ -174,11 +175,12 @@ const revealSequences = {
     done: '看今年已交付的成果'
   },
   'nticket-business': {
+    render: renderLaunchOverview,
     continueTo: openAiFromMarket,
     pauseAtStep: 1,
     pauseAtEnd: true,
     steps: [
-      ['上傳兩份原檔', '兩份文件各自保留原有名稱和分類，上傳至 N-Ticket 後進入同一套送審、審核與留存流程'],
+      ['上傳兩份原檔', '兩家公司各自上傳自己的三階文件，在同一套 N-Ticket 裡依原有 ISMS 做法設定欄位與流程'],
       ['看年度續評切入點', '從年度續評切入，以季度帳號權限複查試用，再帶出既有客戶加購、獨立銷售、顧問合作與待驗證成效']
     ],
     done: '進入 AI 協作'
@@ -199,6 +201,7 @@ let annualHandoffSource;
 let annualTrackHighlights = [];
 let okrSummaryExit;
 let marketAiHandoff;
+let audienceHandoff;
 let workflowCardHandoff;
 let workflowResultExit;
 let launchHandoff;
@@ -389,10 +392,12 @@ function updateReviewNavigation() {
 
 function showSlide(focusHeading = false, startingStep, openingOrigin) {
   slides[current].removeAttribute('data-launch-arrival');
+  slides[current].removeAttribute('data-audience-arrival');
   slides[current].removeAttribute('data-feature-upgrade-arrival');
   cancelWorkflowCardHandoff();
   cancelOkrSummaryExit();
   cancelMarketAiHandoff();
+  cancelAudienceHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
   cancelFeatureUpgrade();
@@ -532,6 +537,7 @@ function expandPausedYear() {
 
 function setRevealStep(step, status, incidentOrigin) {
   cancelMarketAiHandoff();
+  cancelAudienceHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
   cancelFeatureUpgrade();
@@ -575,6 +581,99 @@ function replayProductOverview(slide, step) {
     animation.currentTime = 0;
     animation.play();
   }
+}
+
+function renderLaunchOverview(slide, step) {
+  renderRevealItems(slide, step);
+  const heading = slide.querySelector('h2');
+  heading.textContent = slide.querySelector('.iso-file-demo').hidden
+    ? '商業切入視角'
+    : '讓 N-Ticket 相容不同的 ISMS 做法';
+}
+
+function cancelAudienceHandoff() {
+  audienceHandoff?.animations.forEach(animation => animation.cancel());
+  audienceHandoff?.flights.forEach(flight => flight.remove());
+  audienceHandoff = undefined;
+}
+
+async function openMarketFromProduct() {
+  if (audienceHandoff) return;
+  const destination = reviewRoute[reviewRoute.indexOf(current) + 1];
+  const target = slides[destination];
+  if (target?.id !== 'nticket-market-perspective' || reducedMotion.matches) {
+    await navigate(destination ?? -1, true);
+    return;
+  }
+
+  const source = slides[current];
+  const routes = [
+    ['.product-overview-ticket', '.product-flow-cloud', 'cloud'],
+    ['.product-overview-iso', '.product-flow-iso', 'iso']
+  ].map(([card, branch, audience]) => ({
+    card: source.querySelector(card),
+    branch: source.querySelector(branch),
+    customer: target.querySelector(`[data-product-audience="${audience}"]`)
+  }));
+  const pulse = { flights: [], animations: routes.flatMap(({ card, branch }) => {
+    const color = getComputedStyle(card).getPropertyValue('--source-color').trim();
+    const timing = { duration: 390, easing: 'ease-out', fill: 'forwards' };
+    return [
+      card.animate([
+        { boxShadow: '0 0 0 transparent' },
+        { boxShadow: `0 0 0 2px ${color}, 0 0 18px ${color}`, offset: .65 },
+        { boxShadow: `0 0 0 1px ${color}` }
+      ], timing),
+      branch.animate([
+        { strokeWidth: '2.5px' },
+        { strokeWidth: '6px', offset: .65 },
+        { strokeWidth: '4px' }
+      ], timing)
+    ];
+  }) };
+  audienceHandoff = pulse;
+  await Promise.allSettled(pulse.animations.map(animation => animation.finished));
+  if (audienceHandoff !== pulse) return;
+
+  const origins = routes.map(({ card }) => card.querySelector('h3').getBoundingClientRect());
+  await navigate(destination, true);
+  if (slides[current] !== target) return;
+
+  target.setAttribute('data-audience-arrival', '');
+  const arrival = { animations: [], flights: [] };
+  audienceHandoff = arrival;
+  routes.forEach(({ card, customer }, index) => {
+    const origin = origins[index];
+    const destination = customer.querySelector('.market-entry-point').getBoundingClientRect();
+    const flight = document.createElement('span');
+    flight.className = 'product-audience-flight';
+    flight.setAttribute('aria-hidden', 'true');
+    flight.textContent = card.querySelector('h3').textContent;
+    const color = getComputedStyle(customer).getPropertyValue('--market-accent').trim();
+    const left = origin.left + origin.width / 2;
+    const top = origin.top + origin.height / 2;
+    const dx = destination.left + destination.width / 2 - left;
+    const dy = destination.top + destination.height / 2 - top;
+    Object.assign(flight.style, { left: `${left}px`, top: `${top}px`, color });
+    presentation.append(flight);
+    arrival.flights.push(flight);
+    const delay = index * 90;
+    arrival.animations.push(
+      flight.animate([
+        { transform: 'translate(-50%, -50%)', opacity: 1 },
+        { opacity: 1, offset: .72 },
+        { transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(.86)`, opacity: 0 }
+      ], { duration: 540, delay, easing: 'cubic-bezier(.22,.68,.25,1)', fill: 'both' }),
+      customer.animate([
+        { opacity: .22, boxShadow: '0 0 0 transparent' },
+        { opacity: .22, boxShadow: '0 0 0 transparent', offset: .44 },
+        { opacity: 1, boxShadow: `0 0 0 2px ${color}, 0 0 15px ${color}85`, offset: .78 },
+        { opacity: 1, boxShadow: '0 8px 20px #1e345023' }
+      ], { duration: 750, delay, easing: 'ease-out', fill: 'both' })
+    );
+  });
+  await Promise.allSettled(arrival.animations.map(animation => animation.finished));
+  if (audienceHandoff === arrival) cancelAudienceHandoff();
 }
 
 function replayAnnualTrack(slide, step) {
@@ -1317,7 +1416,7 @@ async function openAnnualTimeline() {
 
 function move(direction, focusHeading = false) {
   if (workflowCardHandoff?.returning || marketAiHandoff?.returning) return;
-  if (direction > 0 && (launchHandoff || featureUpgradeHandoff || marketAiHandoff)) return;
+  if (direction > 0 && (launchHandoff || featureUpgradeHandoff || marketAiHandoff || audienceHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
     if (direction < 0) {
@@ -1533,6 +1632,7 @@ speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
   cancelWorkflowCardHandoff();
   cancelMarketAiHandoff();
+  cancelAudienceHandoff();
   cancelWorkflowResultExit();
   cancelLaunchHandoff();
   cancelFeatureUpgrade();
