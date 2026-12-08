@@ -1885,14 +1885,14 @@
           </ol>
             </div></details>
             <details class="slide-notes"><summary>N-Ticket 產品化｜時程與驗收前提</summary><div class="slide-notes-body">
-              <p>資源到位後，目標為 1 月底交候選版、2 月下旬完成開賣驗收，3 月預留修正、回歸測試與補驗。定案前須確認納管規格、新 kernel 測試映像、專責工程師與測試支援，以及 Alan 待確認的服務停用與無 NFS 儲存方案。</p>
+              <p>12/14 啟動首發準備。資源到位後，目標為 1 月底交候選版、2 月下旬完成開賣驗收，3 月預留修正、回歸測試與補驗。定案前須確認納管規格、新 kernel 測試映像、專責工程師與測試支援，以及 Alan 待確認的服務停用與無 NFS 儲存方案。</p>
               <ol class="product-phases">
-            <li><span class="phase-date">12/1–12/11</span><div><h3>定案與盤點</h3><p>確認新 kernel 版本與測試映像、N-Cloud 納管規格、停用清單和 4 TB 磁區設計。用樣機驗證有／無 NFS 的路徑。</p></div></li>
-            <li><span class="phase-date">12/14–1/8</span><div><h3>整合獨立版</h3><p>接通 N-Cloud 註冊、切換登入入口、調整保留服務並整合儲存。同步盤點 PHP 8 相容性。</p></div></li>
+            <li><span class="phase-date">12/14–12/18</span><div><h3>定案與盤點</h3><p>確認新 kernel 版本與測試映像、N-Cloud 納管規格、停用清單和 4 TB 磁區設計。用樣機驗證有／無 NFS 的路徑。</p></div></li>
+            <li><span class="phase-date">12/21–1/8</span><div><h3>整合獨立版</h3><p>接通 N-Cloud 註冊、切換登入入口、調整保留服務並整合儲存。同步盤點 PHP 8 相容性，先處理可獨立進行的項目。</p></div></li>
             <li><span class="phase-date">1/11–1/29</span><div><h3>完成功能與候選版</h3><p>完成管理設定與 PHP 8 修正，通過功能自測並交付測試映像。同步撰寫使用者手冊。</p></div></li>
             <li><span class="phase-date">2027 年 2 月</span><div><h3>整機驗收與上市準備</h3><p>驗收已盤點的 42 項功能與首發範圍，演練安裝、升級回復及 DB 備份還原，交付正式映像及手冊。阻擋開賣的缺陷關閉且驗收簽核後，即可獨立開賣。</p></div></li>
           </ol>
-              <p class="product-note">先在 12/11 確認人力、測試環境與技術方案，再更新日期。若規格延後或既有維運占用開發人力，需重估交付日。<a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">11/24 升級預演紀錄</a></p>
+              <p class="product-note">12/14 啟動，目標在 12/18 前確認人力、測試環境與技術方案，以便下一階段展開整合。若規格延後或既有維運占用開發人力，需重估交付日。<a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">11/24 升級預演紀錄</a></p>
             </div></details>
             <details class="slide-notes"><summary>AI 協作的衡量方式</summary><div class="slide-notes-body">
             <p>記錄準備、審查、修正和驗收的人工時間，再用相同驗收條件比較同類任務的工時、一次通過情況與返工。可沿用隔離預演的腳本、檢查清單和交接紀錄。</p>
@@ -1915,54 +1915,54 @@
         <div class="slide-content">
           <header class="sales-gantt-heading">
             <h2 id="nticket-gantt-title" tabindex="-1">N-Ticket 首發交付時程</h2>
-            <p>2026/12–2027/03 · 目標時程</p>
+            <p>2026/12/14–2027/03 · 目標時程</p>
           </header>
           <p class="scroll-hint">左右滑動查看完整時程</p>
           <div class="timeline-scroll product-gantt-scroll" role="region" aria-label="N-Ticket 首發交付時程，可水平捲動" tabindex="0">
             <table class="timeline gantt-table product-gantt">
               <caption class="sr-only">七項首發工作、交付目標與 3 月緩衝</caption>
-              <colgroup><col class="gantt-label"><col><col><col><col><col><col><col class="gantt-future"></colgroup>
+              <colgroup><col class="gantt-label"><col><col><col><col><col><col class="gantt-future"></colgroup>
               <thead>
-                <tr><th scope="col">工作</th><th scope="col">12/1–12/11</th><th scope="col">12/14–12/25</th><th scope="col">12/28–1/8</th><th scope="col">1/11–1/29</th><th scope="col">2 月上中旬</th><th scope="col">2 月下旬</th><th scope="col" class="gantt-future">3 月緩衝</th></tr>
+                <tr><th scope="col">工作</th><th scope="col">12/14–12/18</th><th scope="col">12/21–1/8</th><th scope="col">1/11–1/29</th><th scope="col">2 月上中旬</th><th scope="col">2 月下旬</th><th scope="col" class="gantt-future">3 月緩衝</th></tr>
               </thead>
               <tbody>
                 <tr class="feature">
-                  <th scope="row">N-Cloud 納管</th><td><span class="gantt-bar">定註冊規格</span></td><td colspan="2"><span class="gantt-bar">串接與驗證</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                  <th scope="row">N-Cloud 納管</th><td><span class="gantt-bar">定註冊規格</span></td><td><span class="gantt-bar">串接與驗證</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">獨立運行</th><td><span class="gantt-bar">停用清單</span></td><td colspan="2"><span class="gantt-bar">調整並驗證服務</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                  <th scope="row">獨立運行</th><td><span class="gantt-bar">停用清單</span></td><td><span class="gantt-bar">調整並驗證服務</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">登入入口</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">入口切換與測試</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                  <th scope="row">登入入口</th><td class="gantt-gap"></td><td><span class="gantt-bar">入口切換與測試</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">4 TB 磁區</th><td><span class="gantt-bar">Cassandra 方案</span></td><td colspan="2"><span class="gantt-bar">整合 NFS／磁區與 DB</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
+                  <th scope="row">4 TB 磁區</th><td><span class="gantt-bar">Cassandra 方案</span></td><td><span class="gantt-bar">整合 NFS／磁區與 DB</span></td><td class="gantt-gap" colspan="3"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="feature">
-                  <th scope="row">管理設定</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">接入維運設定</span></td><td class="gantt-gap" colspan="2"></td><td class="gantt-future"></td>
+                  <th scope="row">管理設定</th><td class="gantt-gap" colspan="2"></td><td><span class="gantt-bar">接入維運設定</span></td><td class="gantt-gap" colspan="2"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="upgrade">
-                  <th scope="row">PHP 8</th><td class="gantt-gap"></td><td colspan="2"><span class="gantt-bar">相容性盤點</span></td><td><span class="gantt-bar">修正與自測</span></td><td><span class="gantt-bar">新映像回歸</span></td><td class="gantt-gap"></td><td class="gantt-future"></td>
+                  <th scope="row">PHP 8</th><td colspan="2"><span class="gantt-bar">相容性盤點</span></td><td><span class="gantt-bar">修正與自測</span></td><td><span class="gantt-bar">新映像回歸</span></td><td class="gantt-gap"></td><td class="gantt-future"></td>
                 </tr>
                 <tr class="upgrade">
-                  <th scope="row">使用者手冊</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar">同步撰寫</span></td><td><span class="gantt-bar">校對手冊</span></td><td><span class="gantt-bar">交付手冊</span></td><td class="gantt-future"></td>
+                  <th scope="row">使用者手冊</th><td class="gantt-gap" colspan="2"></td><td><span class="gantt-bar">同步撰寫</span></td><td><span class="gantt-bar">校對手冊</span></td><td><span class="gantt-bar">交付手冊</span></td><td class="gantt-future"></td>
                 </tr>
               </tbody>
               <tfoot>
-                <tr class="audit"><th scope="row">驗收里程碑</th><td class="gantt-gap" colspan="3"></td><td><span class="gantt-bar launch-candidate"><b aria-hidden="true">◆ </b>1 月底交候選版</span></td><td><span class="gantt-bar">回歸／還原</span></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>完成驗收</span></td><td class="gantt-future"><span class="gantt-bar gantt-buffer">修正、回歸測試<br>與補驗</span></td></tr>
+                <tr class="audit"><th scope="row">驗收里程碑</th><td class="gantt-gap" colspan="2"></td><td><span class="gantt-bar launch-candidate"><b aria-hidden="true">◆ </b>1 月底交候選版</span></td><td><span class="gantt-bar">回歸／還原</span></td><td><span class="gantt-bar"><b aria-hidden="true">◆ </b>完成驗收</span></td><td class="gantt-future"><span class="gantt-bar gantt-buffer">修正、回歸測試<br>與補驗</span></td></tr>
               </tfoot>
             </table>
           </div>
         </div>
         <template class="speaker-script">
-          <p><strong>並行工作</strong>　N-Cloud 納管串接、登入入口切換與 PHP 8 盤點可並行。候選版交付後，整機回歸與手冊校對也可同步進行。</p>
-          <p><strong>Alan 待確認事項</strong>　目標在 12/11 前定案。請 Alan 確認獨立運行時可停用的 N-Reporter 服務，以及無 NFS 時圖像伺服器如何使用 Cassandra 磁區。兩項方案定案後，再進入對應實作。</p>
+          <p><strong>並行工作</strong>　12/14 起先確認規格、資源與技術方案，可同步盤點 PHP 8。12/21 起並行處理 N-Cloud 納管串接、登入入口切換、保留服務調整與儲存整合。候選版交付後，整機回歸與手冊校對也可同步進行。</p>
+          <p><strong>Alan 待確認事項</strong>　12/14 啟動後，目標在 12/18 前定案。請 Alan 確認獨立運行時可停用的 N-Reporter 服務，以及無 NFS 時圖像伺服器如何使用 Cassandra 磁區。兩項方案定案後，再進入對應實作。</p>
           <p><strong>1 月底交候選版</strong>　前提是納管規格、新 kernel 測試映像、專責工程師與測試支援到位，並確認可沿用的管理設定。首發功能整合與自測通過後交版。</p>
           <p><strong>2 月下旬完成開賣驗收</strong>　候選版須如期交付。整機回歸涵蓋已盤點的 42 項與首發功能，另需通過升級回復、備份還原演練，並關閉阻擋開賣的缺陷、完成驗收簽核。若延後，3 月預留修正、回歸測試與補驗。</p>
         </template>
         <template class="speaker-main">
           <p class="speaker-time">4:33–4:45</p>
-          <p>產品化的時程是，一月底交候選版、二月下旬完成驗收。三月留給修正、回歸測試和補驗。</p>
+          <p>十二月十四日啟動，一月底交候選版，二月下旬完成驗收。三月預留修正、回歸測試和補驗。</p>
           <p class="speaker-cue"><strong>轉場</strong>　講完 3 月的緩衝，按右方向鍵接公司支持與建議。</p>
         </template>
       </section>
