@@ -1293,6 +1293,24 @@ h3 { font-size: 1.22rem; }
 }
 .okr-git-flow .okr-flow-local { border-color: #9273d1; background: #eee7fa; color: #4d2a92; }
 .okr-git-flow .okr-flow-ci { border-color: #85aace; background: #eaf2fb; color: #234e78; }
+@media (prefers-reduced-motion: no-preference) {
+  #okr[data-okr-checkpoint-arrival] .okr-flow-local {
+    --okr-check-accent: #8055cd;
+    animation: okr-checkpoint-pulse 470ms ease-in-out 310ms;
+  }
+  #okr[data-okr-checkpoint-arrival] .okr-flow-ci {
+    --okr-check-accent: #367cbb;
+    animation: okr-checkpoint-pulse 470ms ease-in-out 850ms;
+  }
+}
+@keyframes okr-checkpoint-pulse {
+  38%, 62% {
+    border-color: var(--okr-check-accent);
+    background-color: color-mix(in srgb, var(--okr-check-accent) 25%, white);
+    box-shadow: 0 0 0 2px var(--okr-check-accent),
+      0 0 16px color-mix(in srgb, var(--okr-check-accent) 42%, transparent);
+  }
+}
 .okr-git-flow li small { display: block; margin-bottom: 2px; font-size: .8em; }
 .okr-git-flow p { margin-top: 7px; color: var(--muted); }
 .okr-standards .okr-policy-grid { margin-top: clamp(12px, 2.8vh, 26px); }
