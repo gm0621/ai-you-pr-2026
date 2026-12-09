@@ -178,6 +178,8 @@ const revealSequences = {
     done: '看 AI 交付紀錄'
   },
   'ai-collaboration-checks': {
+    render: renderAiCollaborationChecks,
+    continueTo: openOkrFromAiChecks,
     pauseAtEnd: true,
     steps: [
       ['看開發卡點', '找出反覆出現的 Bug 為什麼重現，再走完整段工單流程'],
@@ -190,6 +192,7 @@ const revealSequences = {
     render: renderOkr,
     replay: replayOkr,
     continueTo: openOkrSummary,
+    pauseAtStep: 1,
     steps: [
       ['亮起規範與流程', '小組統一排版與命名以利維護。Pre-Commit 搭配 Lint 在本機提交前檢查，GitLab CI 在合併前檢查。VS Code 或以它為基底的編輯器皆可使用'],
       ['播放 PHP 排版示範', '本機 Pre-Commit 呼叫 PHP CS Fixer 自動排版，GitLab MR 另有排版、測試與 OpenAPI 契約檢查'],
@@ -242,6 +245,7 @@ let incidentTicketTravel;
 let annualHandoffTravel;
 let annualHandoffSource;
 let annualTrackHighlights = [];
+let aiOkrHandoff;
 let okrSummaryExit;
 let marketAiHandoff;
 let audienceHandoff;
@@ -428,6 +432,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   slides[current].removeAttribute('data-audience-arrival');
   slides[current].removeAttribute('data-feature-upgrade-arrival');
   cancelWorkflowCardHandoff();
+  cancelAiOkrHandoff();
   cancelOkrSummaryExit();
   cancelMarketAiHandoff();
   cancelAudienceHandoff();
@@ -561,6 +566,7 @@ function expandPausedYear() {
 }
 
 function setRevealStep(step, status, incidentOrigin) {
+  cancelAiOkrHandoff();
   cancelMarketAiHandoff();
   cancelAudienceHandoff();
   cancelWorkflowResultExit();
@@ -766,6 +772,49 @@ function replayRenewalStep(slide, step) {
     animation.currentTime = 0;
     animation.play();
   }
+}
+
+function renderAiCollaborationChecks(slide, step) {
+  renderRevealItems(slide, step);
+  for (const pair of slide.querySelectorAll('.ai-check-pair')) {
+    pair.toggleAttribute('data-ai-current', Number(pair.dataset.revealFrom) === step);
+  }
+}
+
+function cancelAiOkrHandoff() {
+  if (!aiOkrHandoff) return;
+  aiOkrHandoff.source.removeAttribute('data-okr-handoff');
+  aiOkrHandoff.pulse.cancel();
+  aiOkrHandoff = undefined;
+}
+
+async function openOkrFromAiChecks() {
+  const source = slides[current];
+  const destination = current + 1;
+  const target = slides[destination];
+  if (target?.id !== 'okr') return;
+  if (reducedMotion.matches) {
+    await navigate(destination, true, 1);
+    return;
+  }
+
+  const takeaway = source.querySelector('.ai-quality-takeaway');
+  source.setAttribute('data-okr-handoff', '');
+  const pulse = takeaway.animate([
+    { backgroundColor: '#292042', boxShadow: '0 0 0 0 #a281ec00' },
+    { backgroundColor: '#4d2e80', boxShadow: '0 0 0 2px #ac8ff0, 0 0 18px #a281ec70', offset: .45 },
+    { backgroundColor: '#41296a', boxShadow: '0 0 0 1px #ac8ff0, 0 0 8px #a281ec40' }
+  ], { duration: 620, easing: 'ease-out', fill: 'forwards' });
+  aiOkrHandoff = { source, pulse };
+  await pulse.finished.catch(() => {});
+  if (aiOkrHandoff?.pulse !== pulse) return;
+
+  await navigate(destination, true, 1);
+  if (slides[current] !== target) return;
+  target.querySelector('.okr-standards').animate([
+    { opacity: .35, transform: 'translateY(7px)' },
+    { opacity: 1, transform: 'none' }
+  ], { duration: 370, easing: 'ease-out' });
 }
 
 function renderOkr(slide, step) {
@@ -1328,7 +1377,7 @@ async function openAnnualTimeline() {
 
 function move(direction, focusHeading = false) {
   if (workflowCardHandoff?.returning || marketAiHandoff?.returning) return;
-  if (direction > 0 && (featureUpgradeHandoff || marketAiHandoff || audienceHandoff)) return;
+  if (direction > 0 && (featureUpgradeHandoff || marketAiHandoff || audienceHandoff || aiOkrHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
     if (direction < 0) {
@@ -1530,6 +1579,7 @@ document.querySelector('#nticket-completed').addEventListener('click', event => 
 speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
   cancelWorkflowCardHandoff();
+  cancelAiOkrHandoff();
   cancelMarketAiHandoff();
   cancelAudienceHandoff();
   cancelWorkflowResultExit();
