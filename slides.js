@@ -415,6 +415,10 @@ function isUpgradeRehearsalEntry() {
   return slides[current].id === 'workflow' && history.state?.fromUpgradeCard === true;
 }
 
+function isOkrEntryFromAiChecks() {
+  return slides[current].id === 'okr' && history.state?.fromAiChecks === true;
+}
+
 function renderReveal(incidentOrigin) {
   cancelAnnualTrackHighlights();
   const { steps, done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
@@ -425,6 +429,7 @@ function renderReveal(incidentOrigin) {
   next.textContent = revealed < steps.length ? '下一步' : nextSlideLabel();
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
   if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
+  if (revealed === 1 && isOkrEntryFromAiChecks()) previous.textContent = '回到 AI 協作';
   previous.disabled = current === 0 && revealed === 0;
 }
 
@@ -448,6 +453,8 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   if (formerFuturePlanHashes.has(location.hash)) history.replaceState(history.state, '', '#future-plans');
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
+  const returnedFromOkr = slides[current].id === 'ai-collaboration-checks' && history.state?.fromOkr === true;
+  slides[current].toggleAttribute('data-okr-return', returnedFromOkr);
   slides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== current;
     slide.toggleAttribute('data-active', slideIndex === current);
@@ -474,8 +481,9 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   slidePicker.value = slides[current].id;
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
-  revealed = startingStep ?? (isUpgradeRehearsalEntry() ? 1 : 0);
   activeReveal = revealSequences[slides[current].id];
+  if (startingStep === undefined && returnedFromOkr) startingStep = activeReveal.steps.length;
+  revealed = startingStep ?? (isUpgradeRehearsalEntry() || isOkrEntryFromAiChecks() ? 1 : 0);
   if (activeReveal) {
     slides[current].querySelector('.reveal-status').textContent = activeReveal.steps[revealed - 1]?.[1] ?? '';
     renderReveal();
@@ -567,6 +575,7 @@ function expandPausedYear() {
 
 function setRevealStep(step, status, incidentOrigin) {
   cancelAiOkrHandoff();
+  slides[current].removeAttribute('data-okr-return');
   cancelMarketAiHandoff();
   cancelAudienceHandoff();
   cancelWorkflowResultExit();
@@ -784,37 +793,63 @@ function renderAiCollaborationChecks(slide, step) {
 function cancelAiOkrHandoff() {
   if (!aiOkrHandoff) return;
   aiOkrHandoff.source.removeAttribute('data-okr-handoff');
-  aiOkrHandoff.pulse.cancel();
+  aiOkrHandoff.animation.cancel();
   aiOkrHandoff = undefined;
 }
+
+const okrQualityArrival = [
+  { opacity: .35, transform: 'translateY(7px)' },
+  { opacity: 1, transform: 'none' }
+];
 
 async function openOkrFromAiChecks() {
   const source = slides[current];
   const destination = current + 1;
   const target = slides[destination];
   if (target?.id !== 'okr') return;
+  const entry = { fromAiChecks: true };
   if (reducedMotion.matches) {
-    await navigate(destination, true, 1);
+    await navigate(destination, true, 1, entry);
     return;
   }
 
   const takeaway = source.querySelector('.ai-quality-takeaway');
   source.setAttribute('data-okr-handoff', '');
-  const pulse = takeaway.animate([
+  const animation = takeaway.animate([
     { backgroundColor: '#292042', boxShadow: '0 0 0 0 #a281ec00' },
     { backgroundColor: '#4d2e80', boxShadow: '0 0 0 2px #ac8ff0, 0 0 18px #a281ec70', offset: .45 },
     { backgroundColor: '#41296a', boxShadow: '0 0 0 1px #ac8ff0, 0 0 8px #a281ec40' }
   ], { duration: 620, easing: 'ease-out', fill: 'forwards' });
-  aiOkrHandoff = { source, pulse };
-  await pulse.finished.catch(() => {});
-  if (aiOkrHandoff?.pulse !== pulse) return;
+  aiOkrHandoff = { source, animation };
+  await animation.finished.catch(() => {});
+  if (aiOkrHandoff?.animation !== animation) return;
 
-  await navigate(destination, true, 1);
+  await navigate(destination, true, 1, entry);
   if (slides[current] !== target) return;
-  target.querySelector('.okr-standards').animate([
-    { opacity: .35, transform: 'translateY(7px)' },
-    { opacity: 1, transform: 'none' }
-  ], { duration: 370, easing: 'ease-out' });
+  target.querySelector('.okr-standards').animate(okrQualityArrival, { duration: 370, easing: 'ease-out' });
+}
+
+async function returnToAiChecksFromOkr() {
+  const source = slides[current];
+  const destination = current - 1;
+  const target = slides[destination];
+  const finalStep = revealSequences[target.id].steps.length;
+  if (!reducedMotion.matches) {
+    const animation = source.querySelector('.okr-standards').animate(okrQualityArrival, {
+      duration: 250, direction: 'reverse', easing: 'ease-in', fill: 'forwards'
+    });
+    aiOkrHandoff = { source, animation, returning: true };
+    await animation.finished.catch(() => {});
+    if (aiOkrHandoff?.animation !== animation) return;
+  }
+
+  await navigate(destination, true, finalStep, { fromOkr: true });
+  if (reducedMotion.matches || slides[current] !== target) return;
+  target.querySelector('.ai-quality-takeaway').animate([
+    { backgroundColor: '#292042', boxShadow: '0 0 0 0 #a281ec00' },
+    { backgroundColor: '#41306a', boxShadow: '0 0 0 2px #b89cf78c, 0 0 15px #a281ec59', offset: .4 },
+    { backgroundColor: '#292042', boxShadow: '0 0 0 0 #a281ec00' }
+  ], { id: 'ai-quality-return', duration: 560, easing: 'ease-in-out' });
 }
 
 function renderOkr(slide, step) {
@@ -1376,7 +1411,7 @@ async function openAnnualTimeline() {
 }
 
 function move(direction, focusHeading = false) {
-  if (workflowCardHandoff?.returning || marketAiHandoff?.returning) return;
+  if (workflowCardHandoff?.returning || marketAiHandoff?.returning || aiOkrHandoff?.returning) return;
   if (direction > 0 && (featureUpgradeHandoff || marketAiHandoff || audienceHandoff || aiOkrHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
@@ -1411,6 +1446,10 @@ function move(direction, focusHeading = false) {
   if (activeReveal) {
     if (direction < 0 && revealed === 1 && isUpgradeRehearsalEntry()) {
       returnToUpgradeCard();
+      return;
+    }
+    if (direction < 0 && revealed === 1 && isOkrEntryFromAiChecks()) {
+      returnToAiChecksFromOkr();
       return;
     }
     const { steps, nextSlide, continueTo } = activeReveal;
