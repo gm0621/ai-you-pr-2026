@@ -96,7 +96,7 @@ const revealSequences = {
       ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
       ['亮起 N-Ticket', '2 月啟動 N-Ticket。截至 12 月 6 日盤點 42 項功能開發成果，12 月持續推進部署與測試'],
       ['亮起 ISO 27001', '4 月 22 日啟動，11 月 11 日取證，12 月持續維護 N-Ticket，辦理 ISO 文件簽核與留證'],
-      ['亮起 OKR／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練']
+      ['亮起組織轉型／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練']
     ]
   },
   'nticket-product-demo': {
@@ -186,7 +186,7 @@ const revealSequences = {
       ['看完成度與需求', '實際驗收功能是否做完，確認客戶真正想解決的問題'],
       ['看維護與 UX', '由工程師規劃長期維護，再確認使用者操作時是否順手']
     ],
-    done: '前往 OKR'
+    done: '前往組織轉型'
   },
   okr: {
     render: renderOkr,
@@ -436,6 +436,7 @@ function renderReveal(incidentOrigin) {
 function showSlide(focusHeading = false, startingStep, openingOrigin) {
   slides[current].removeAttribute('data-audience-arrival');
   slides[current].removeAttribute('data-feature-upgrade-arrival');
+  slides[current].removeAttribute('data-okr-checkpoint-arrival');
   cancelWorkflowCardHandoff();
   cancelAiOkrHandoff();
   cancelOkrSummaryExit();
@@ -827,6 +828,7 @@ async function openOkrFromAiChecks() {
   await navigate(destination, true, 1, entry);
   if (slides[current] !== target) return;
   target.querySelector('.okr-standards').animate(okrQualityArrival, { duration: 370, easing: 'ease-out' });
+  target.setAttribute('data-okr-checkpoint-arrival', '');
 }
 
 async function returnToAiChecksFromOkr() {
@@ -834,6 +836,7 @@ async function returnToAiChecksFromOkr() {
   const destination = current - 1;
   const target = slides[destination];
   const finalStep = revealSequences[target.id].steps.length;
+  source.removeAttribute('data-okr-checkpoint-arrival');
   if (!reducedMotion.matches) {
     const animation = source.querySelector('.okr-standards').animate(okrQualityArrival, {
       duration: 250, direction: 'reverse', easing: 'ease-in', fill: 'forwards'
@@ -854,6 +857,7 @@ async function returnToAiChecksFromOkr() {
 
 function renderOkr(slide, step) {
   cancelOkrSummaryExit();
+  slide.removeAttribute('data-okr-checkpoint-arrival');
   const checks = slide.querySelector('.okr-ci');
   checks.getAnimations().find(animation => animation.id === 'okr-checks-handoff')?.cancel();
   const fromFormatting = step === 3 && !slide.querySelector('.okr-demo').hidden && !reducedMotion.matches;
