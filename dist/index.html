@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=okr-ci-goals">
-  <script src="slides.js?v=okr-ci-goals" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-precision">
+  <script src="slides.js?v=ai-precision" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1161,8 +1161,58 @@
           <template class="speaker-reference"><p class="source"><a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">N-Ticket 預演、GitLab 盤點與年度 PR 交付紀錄</a></p></template>
         </div>
         <template class="speaker-script">
-          <p>年度續評的需求要用客戶試用來驗證。今年我用 AI 做了兩類技術工作。開發時，讓它協助追程式、寫功能和補測試；升級時，讓它起草盤點和預演腳本，再由我實跑和核對。先看開發案例與工時。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　按右鍵會亮起「程式開發」，接到實際開發案例和工時。按左鍵則讓副標滑回「商業切入視角」的成效區。</p>
+          <p>年度續評的需求要用客戶試用來驗證。今年我用 AI 做了兩類技術工作。開發時，讓它協助追程式、寫功能和補測試。升級時，讓它起草盤點和預演腳本，再由我實跑和核對。接下來先看我怎麼把一個開發問題交代清楚，讓 AI 改得更精準。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　按右鍵會亮起「程式開發」，接到精準協作流程。按左鍵則讓副標滑回「商業切入視角」的成效區。</p>
+        </template>
+      </section>
+
+      <section class="slide paper visual-slide" id="ai-precision" aria-labelledby="ai-precision-title">
+        <div class="slide-content">
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">2026 · AI 協作</p>
+              <h2 id="ai-precision-title" tabindex="-1">怎麼讓 AI 協作更精準？</h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">看怎麼修與怎麼驗</button>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
+          </header>
+          <p class="ai-precision-case"><span>N-Ticket 工單 API</span><strong>只更新一個欄位，其他欄位卻被清空。</strong></p>
+          <div class="ai-precision-flow">
+            <ol aria-label="讓 AI 協作更精準的流程">
+              <li>
+                <span>我</span>
+                <h3>給一個能重現的案例</h3>
+                <p>找一張已有資料的工單，只更新其中一個欄位。</p>
+              </li>
+              <li>
+                <span>我</span>
+                <h3>說清楚什麼才算改對</h3>
+                <p>指定欄位要更新，其他欄位的資料要保留。</p>
+              </li>
+              <li class="reveal-detail ai-precision-assist" data-reveal-from="1" hidden>
+                <span>AI 協助</span>
+                <h3>先查原因，再修正</h3>
+                <p>追查資料是在哪一步被清空，修正後補資料保留測試。</p>
+              </li>
+              <li class="reveal-detail" data-reveal-from="1" hidden>
+                <span>我驗證</span>
+                <h3>用同一個案例重跑</h3>
+                <p>比對更新前後，確認其他欄位的值都還在。</p>
+              </li>
+            </ol>
+            <div class="ai-precision-loop reveal-detail" data-reveal-from="2" hidden>
+              <p>有差異就把實際結果交回 AI，再修、再驗。</p>
+            </div>
+          </div>
+          <p class="ai-precision-result reveal-detail" data-reveal-from="2" hidden><strong>這次的驗證結果</strong>　部署至 2.86，資料保留測試通過。</p>
+          <template class="speaker-reference"><p class="source"><a href="#ai-second-half">工單 API 修正與驗證紀錄</a></p></template>
+        </div>
+        <template class="speaker-script">
+          <p><strong>進頁・先把問題交代清楚</strong>　我會先給 AI 一個可以重現的例子，再說清楚什麼才算修好。像這次只改一個工單欄位，其他欄位卻一起被清空。我要的結果很明確，只有我指定的欄位應該改變，原來的資料要留著。</p>
+          <p><strong>按一下・請 AI 查原因，我驗結果</strong>　我請 AI 先追資料在哪一步被清空，再修正和補回歸測試。我用原本的案例重跑一次，比對更新前後的欄位，確認修到的是我定義的問題。</p>
+          <p><strong>再按一下・有差異就把結果交回去</strong>　如果還有問題，我會指出哪個欄位出錯、預期和實際差在哪裡，再請 AI 修。這次修正部署到 2.86，資料保留的冒煙測試通過，正式整合驗收待確認。接下來看這個做法用在哪些開發工作。</p>
         </template>
       </section>
 
@@ -2003,6 +2053,7 @@
           </optgroup>
           <optgroup label="2026 現在｜AI 與驗證">
             <option value="ai-work-overview">AI 協作總覽</option>
+            <option value="ai-precision">怎麼讓 AI 協作更精準？</option>
             <option value="nticket-feature-comparison">AI 程式開發與工時</option>
             <option value="workflow">N-Ticket 隔離預演</option>
             <option value="delivery">預演實測與交付</option>
