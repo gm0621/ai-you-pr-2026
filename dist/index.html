@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=okr-checkpoints">
-  <script src="slides.js?v=okr-checkpoints" defer></script>
+  <link rel="stylesheet" href="slides.css?v=okr-php-handoff">
+  <script src="slides.js?v=okr-php-handoff" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1758,6 +1758,7 @@
         <template class="speaker-script">
           <p><strong>第一下・規範與流程</strong>　我們是 Coding Style &amp; Code IDE 小組，希望大家用一致的寫法，讓別人接手時更好讀、更好維護。規範訂好之後，還要決定誰來檢查。如果每次格式修正都等到 GitLab CI 才驗，就容易反覆跑流水線，增加伺服器負擔。所以我們把 Pre-Commit 放在 Commit 前，用 Lint 先在本機找問題。Push 後，GitLab 會在 MR 階段做合併前檢查。IDE 則維持最小變動，VS Code 和以它為基底的編輯器都可以。</p>
           <p class="speaker-cue"><strong>檢查點講法</strong>　「反覆確認就放在這兩個地方。第一次是 Commit 前，我在本機用 Pre-Commit 搭配 Lint 先找問題。第二次是合併前，GitLab 再依 MR 條件跑 CI。」</p>
+          <p class="speaker-cue"><strong>接到示範</strong>　兩個檢查點亮完會停在第一步。講完按一次右方向鍵，本機 Pre-Commit 會再亮一下，接著自動播放 PHP 排版。這時可以說「接下來看提交前，本機是怎麼幫我整理 PHP 格式的。」</p>
           <p class="speaker-cue"><strong>返回提示</strong>　從 AI 協作進到第一步時，按一次左方向鍵可回到六項都已展開的畫面，品質結語會再亮一下。</p>
           <p><strong>第二下・PHP 自動排版</strong>　這裡是我把 PHP CS Fixer 接進 Pre-Commit 的本機示範。左邊標出空格、括號和縮排的問題，右邊自動整理，計算結果相同。排完再帶到 GitLab 的合併前檢查。</p>
           <p><strong>第三下・成效目標</strong>　GitLab 已把檢查接上。接著要量兩件事。先看從開發完成到審查通過，能不能縮短 20%。再看格式問題造成的退件重工，能不能減少 30%。兩項都還待實測。</p>
