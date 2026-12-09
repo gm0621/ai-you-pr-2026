@@ -792,7 +792,7 @@ h3 { font-size: 1.22rem; }
 #ai-precision .ai-precision-result h3 { margin: 0; font-size: clamp(1rem, 1.6vw, 1.35rem); }
 .ai-precision-result p { line-height: 1.36; font-size: clamp(.875rem, 1.22vw, 1.06rem); }
 .ai-precision-result strong { display: block; margin-bottom: 2px; }
-@media (max-height: 680px) and (min-width: 761px) {
+@media (max-height: 760px) and (min-width: 761px) {
   #ai-precision .slide-content { padding-block: 9px 6px; }
   .ai-precision-lead { margin-block: 7px 9px; padding-block: 6px; }
   .ai-precision-flow li { padding-block: 7px; }
