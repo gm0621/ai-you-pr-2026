@@ -46,6 +46,7 @@ const moduleAuditDemoAction = moduleAuditDemo.querySelector('.module-audit-demo-
 const moduleAuditDemoIntro = moduleAuditDemo.querySelector('.module-audit-demo-intro');
 const moduleAuditDemoView = moduleAuditDemo.querySelector('.module-audit-demo-view');
 const moduleAuditDemoField = moduleAuditDemoView.querySelector('.module-audit-demo-field');
+const moduleAuditDemoResult = { page: '表單設定', status: '繼續編輯', showField: true };
 const revealSequences = {
   'ai-opening': {
     steps: [
@@ -440,6 +441,10 @@ function isOkrEntryFromAiChecks() {
   return slides[current].id === 'okr' && history.state?.fromAiChecks === true;
 }
 
+function isMarkdownEntryFromModuleAudit() {
+  return slides[current].id === 'ai-precision' && history.state?.fromModuleAudit === true;
+}
+
 function renderReveal(incidentOrigin) {
   cancelAnnualTrackHighlights();
   const { steps, done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
@@ -451,6 +456,7 @@ function renderReveal(incidentOrigin) {
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
   if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
   if (revealed === 1 && isOkrEntryFromAiChecks()) previous.textContent = '回到 AI 協作';
+  if (revealed === 1 && isMarkdownEntryFromModuleAudit()) previous.textContent = '回到開發工時';
   previous.disabled = current === 0 && revealed === 0;
 }
 
@@ -480,7 +486,10 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
   const returnedFromOkr = slides[current].id === 'ai-collaboration-checks' && history.state?.fromOkr === true;
+  const returnedFromMarkdown = slides[current].id === 'nticket-module-audit' && history.state?.fromMarkdown === true;
   slides[current].toggleAttribute('data-okr-return', returnedFromOkr);
+  slides[current].toggleAttribute('data-markdown-return', returnedFromMarkdown);
+  if (returnedFromMarkdown) finishModuleAuditDemo();
   slides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== current;
     slide.toggleAttribute('data-active', slideIndex === current);
@@ -509,7 +518,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   next.disabled = current === slides.length - 1;
   activeReveal = revealSequences[slides[current].id];
   if (startingStep === undefined && returnedFromOkr) startingStep = activeReveal.steps.length;
-  revealed = startingStep ?? (isUpgradeRehearsalEntry() || isOkrEntryFromAiChecks() ? 1 : 0);
+  revealed = startingStep ?? (isUpgradeRehearsalEntry() || isOkrEntryFromAiChecks() || isMarkdownEntryFromModuleAudit() ? 1 : 0);
   if (activeReveal) {
     slides[current].querySelector('.reveal-status').textContent = activeReveal.steps[revealed - 1]?.[1] ?? '';
     renderReveal();
@@ -826,12 +835,7 @@ async function advanceAiPrecisionStep(step, lastItemSelector) {
 async function openMarkdownFromModuleAudit(destination) {
   if (moduleAuditPulse) return;
   if (!reducedMotion.matches) {
-    const saving = slides[current].querySelector('.module-audit-saving');
-    const pulse = saving.animate([
-      { backgroundColor: '#e6f3ed', outline: '0 solid #57a88b00' },
-      { backgroundColor: '#c5f1df', outline: '3px solid #57a88b', offset: .4 },
-      { backgroundColor: '#d6f5e8', outline: '2px solid #57a88baa' }
-    ], { duration: 570, easing: 'ease-out', fill: 'forwards' });
+    const pulse = pulseModuleAuditSaving();
     moduleAuditPulse = pulse;
     await Promise.allSettled([pulse.finished]);
     if (moduleAuditPulse !== pulse) return;
@@ -839,7 +843,22 @@ async function openMarkdownFromModuleAudit(destination) {
     pulse.cancel();
     if (speakerDialog.open) return;
   }
-  await navigate(destination, true, 1);
+  await navigate(destination, true, 1, { fromModuleAudit: true });
+}
+
+function pulseModuleAuditSaving(delay = 0) {
+  return slides[current].querySelector('.module-audit-saving').animate([
+    { backgroundColor: '#e6f3ed', outline: '0 solid #57a88b00' },
+    { backgroundColor: '#c5f1df', outline: '3px solid #57a88b', offset: .4 },
+    { backgroundColor: '#e6f3ed', outline: '0 solid #57a88b00' }
+  ], { duration: 570, delay, easing: 'ease-out' });
+}
+
+async function returnToModuleAuditFromMarkdown() {
+  const destination = current - 1;
+  const target = slides[destination];
+  await navigate(destination, true, 0, { fromMarkdown: true });
+  if (!reducedMotion.matches && slides[current] === target) pulseModuleAuditSaving(150);
 }
 
 function resetModuleAuditDemo() {
@@ -852,6 +871,21 @@ function resetModuleAuditDemo() {
   moduleAuditDemoAction.textContent = '播放示範';
 }
 
+function renderModuleAuditDemoScreen({ page, status, showField }) {
+  moduleAuditDemoView.querySelector('strong').textContent = page;
+  moduleAuditDemoView.querySelector('.module-audit-demo-status').textContent = status;
+  moduleAuditDemoField.hidden = !showField;
+  moduleAuditDemoView.hidden = false;
+}
+
+function finishModuleAuditDemo() {
+  moduleAuditDemoIntro.hidden = true;
+  renderModuleAuditDemoScreen(moduleAuditDemoResult);
+  moduleAuditDemoField.setAttribute('data-returned', '');
+  moduleAuditDemoButton.removeAttribute('aria-disabled');
+  moduleAuditDemoAction.textContent = '重播';
+}
+
 async function playModuleAuditDemo() {
   if (moduleAuditDemoAnimation) return;
 
@@ -859,20 +893,16 @@ async function playModuleAuditDemo() {
     { page: '表單設定', status: '編輯中', showField: true, offset: 0, duration: 700 },
     { page: '簽核流程', status: '修改中', offset: 14, duration: 740 },
     { page: '簽核流程', status: '已儲存', offset: 0, duration: 560 },
-    { page: '表單設定', status: '繼續編輯', showField: true, offset: -14, duration: 370 }
+    { ...moduleAuditDemoResult, offset: -14, duration: 370 }
   ];
-  const pageName = moduleAuditDemoView.querySelector('strong');
-  const statusText = moduleAuditDemoView.querySelector('.module-audit-demo-status');
   moduleAuditDemoField.removeAttribute('data-returned');
   moduleAuditDemoButton.setAttribute('aria-disabled', 'true');
   moduleAuditDemoAction.textContent = '播放中';
   moduleAuditDemoIntro.hidden = true;
 
-  for (const { page, status, showField, offset, duration } of screens) {
-    pageName.textContent = page;
-    statusText.textContent = status;
-    moduleAuditDemoField.hidden = !showField;
-    moduleAuditDemoView.hidden = false;
+  for (const screen of screens) {
+    const { offset, duration } = screen;
+    renderModuleAuditDemoScreen(screen);
     const frames = reducedMotion.matches
       ? [{ opacity: 1 }, { opacity: 1 }]
       : [
@@ -887,9 +917,7 @@ async function playModuleAuditDemo() {
   }
 
   moduleAuditDemoAnimation = undefined;
-  moduleAuditDemoField.setAttribute('data-returned', '');
-  moduleAuditDemoButton.removeAttribute('aria-disabled');
-  moduleAuditDemoAction.textContent = '重播';
+  finishModuleAuditDemo();
 }
 
 function renderAiCollaborationChecks(slide, step) {
@@ -1598,6 +1626,10 @@ function move(direction, focusHeading = false) {
     }
     if (direction < 0 && revealed === 1 && isOkrEntryFromAiChecks()) {
       returnToAiChecksFromOkr();
+      return;
+    }
+    if (direction < 0 && revealed === 1 && isMarkdownEntryFromModuleAudit()) {
+      returnToModuleAuditFromMarkdown();
       return;
     }
     if (direction > 0 && (revealed === 1 || revealed === 2) && slides[current].id === 'okr') {

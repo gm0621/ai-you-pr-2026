@@ -1200,7 +1200,9 @@ h3 { font-size: 1.22rem; }
   box-shadow: inset 0 0 0 1px #438e78;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #nticket-module-audit[data-active] .module-audit-saving { animation: module-audit-saving-enter 680ms ease-out 200ms both; }
+  #nticket-module-audit[data-active]:not([data-markdown-return]) .module-audit-saving {
+    animation: module-audit-saving-enter 680ms ease-out 200ms both;
+  }
   .module-audit-demo-field[data-returned] { animation: module-audit-field-focus 720ms ease-out; }
 }
 @keyframes module-audit-saving-enter {
