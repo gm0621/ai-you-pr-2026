@@ -488,6 +488,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   const returnedFromOkr = slides[current].id === 'ai-collaboration-checks' && history.state?.fromOkr === true;
   const returnedFromMarkdown = slides[current].id === 'nticket-module-audit' && history.state?.fromMarkdown === true;
   slides[current].toggleAttribute('data-okr-return', returnedFromOkr);
+  slides[current].toggleAttribute('data-markdown-return', returnedFromMarkdown);
   if (returnedFromMarkdown) finishModuleAuditDemo();
   slides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== current;
