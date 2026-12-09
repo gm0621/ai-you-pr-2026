@@ -152,6 +152,14 @@ const revealSequences = {
     ],
     done: '看商業切入視角'
   },
+  'ai-precision': {
+    pauseAtEnd: true,
+    steps: [
+      ['看怎麼修與怎麼驗', 'AI 先找出資料在哪一步被清空，再修正並補回歸測試。我用原本的案例重跑，比對工單欄位'],
+      ['看回修與實測結果', '有差異就把實際結果交回 AI 再修。這次部署至 2.86，資料保留測試通過']
+    ],
+    done: '看 N-Ticket 開發案例'
+  },
   'nticket-feature-comparison': {
     pauseAtEnd: true,
     steps: [
@@ -1522,7 +1530,7 @@ function move(direction, focusHeading = false) {
   const returnQuestion = direction < 0 && slides[current].id === 'ai-work-overview'
     ? target?.querySelector('.market-ai-question')
     : null;
-  if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
+  if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'ai-precision') {
     openSlideFromCard(destination, slides[current].querySelector('.ai-work-development'));
   } else if (returnQuestion) {
     transferMarketSubtitle(destination, returnQuestion, slides[current].querySelector('.ai-work-bridge'), true);
