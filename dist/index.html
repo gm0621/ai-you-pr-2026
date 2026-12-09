@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-collaboration-six">
-  <script src="slides.js?v=full-deck" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-collaboration-pairs">
+  <script src="slides.js?v=ai-collaboration-pairs" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1574,37 +1574,43 @@
 
       <section class="slide paper visual-slide" id="ai-collaboration-checks" aria-labelledby="ai-collaboration-checks-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2026 · AI 與驗證</p>
-            <h2 id="ai-collaboration-checks-title" tabindex="-1">AI 協作在哪些地方會卡住？</h2>
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">2026 · AI 與驗證</p>
+              <h2 id="ai-collaboration-checks-title" tabindex="-1">AI 協作在哪些地方會卡住？</h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">看開發卡點</button>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
           <div class="key-cards ai-checks">
-            <article>
+            <article class="reveal-detail" data-reveal-from="1" hidden>
               <h3>改了幾輪，原因還沒找到</h3>
               <p>例如 AI 調了幾次版面，頁尾還是蓋住文字。</p>
             </article>
-            <article>
+            <article class="reveal-detail" data-reveal-from="1" hidden>
               <h3>單頁能用，整段流程會卡</h3>
               <p>改完工單流程卻跳回首頁，還得再找一次剛才的工單分類。</p>
             </article>
-            <article>
+            <article class="reveal-detail" data-reveal-from="2" hidden>
               <h3>把待確認寫成已定案</h3>
               <p>會議只說「再討論」，AI 卻可能記成「已決定照做」。</p>
             </article>
-            <article>
+            <article class="reveal-detail" data-reveal-from="2" hidden>
               <h3>功能做得快，需求可能猜錯</h3>
               <p>客戶可能只想看「這週還有哪幾件沒做完」，結果做成一整套報表。</p>
             </article>
-            <article>
+            <article class="reveal-detail" data-reveal-from="3" hidden>
               <h3>改對內容，卻看錯版本</h3>
               <p>這份簡報就遇過。我在自己電腦看到新版，分享連結打開卻是舊版。</p>
             </article>
-            <article class="ai-check-ux">
-              <h3>UX｜看懂了才敢按</h3>
-              <p>按「送審」會送給誰？送出後還能改嗎？畫面上要看得出來。</p>
+            <article class="ai-check-ux reveal-detail" data-reveal-from="3" hidden>
+              <h3>UX｜找不到工單，下一步呢？</h3>
+              <p>搜尋沒結果時，提示目前用了哪些篩選，讓人可以清除後再找。</p>
             </article>
           </div>
-          <p class="slide-takeaway">交付前，我會打開客戶拿到的版本，照他的操作方式走一遍。</p>
+          <p class="slide-takeaway reveal-detail" data-reveal-from="3" hidden>交付前，我會打開客戶拿到的版本，照他的操作方式走一遍。</p>
           <template class="speaker-reference">
             <details class="slide-notes"><summary>六個情境的講法</summary><div class="slide-notes-body">
               <p><strong>找問題原因</strong>　例如頁尾蓋住文字，AI 一直縮小字，最下面還是看不到。我會先找出是哪一塊擋住內容，再請 AI 修那一塊。</p>
@@ -1612,16 +1618,16 @@
               <p><strong>保留決議狀態</strong>　會議說「下次再決定」，紀錄就要保留這句意思。接手的人看了，才知道這件事還沒拍板。</p>
               <p><strong>確認客戶要解決什麼</strong>　客戶說「進度不好追」時，我會先問他每天想看到什麼。假如只要知道哪幾件還沒做完，一張清單就可能夠了。</p>
               <p><strong>核對分享版本</strong>　我自己看新版還不夠。我會打開真正要分享的網址，確認別人也能看到剛改的內容。</p>
-              <p><strong>UX 用戶體驗</strong>　拿送審來說，按之前看得到會送給誰、之後能不能改。按完也要看得出是否送成功、接下來要等誰。</p>
+              <p><strong>UX 用戶體驗</strong>　搜尋工單只看到「無資料」，使用者很難知道是工單不存在，還是之前的篩選還開著。把目前的篩選顯示出來，也讓人能直接清除再試。</p>
               <p class="source"><a href="#nticket-feature-comparison">N-Ticket 場景、流程與表單案例</a> · <a href="#nticket-market-perspective">客戶與市場需求</a></p>
             </div></details>
           </template>
         </div>
         <template class="speaker-script">
-          <p>AI 幫我改得很快，但同一個地方改了幾次還有問題，我會先停下來找原因。還有一種是每個畫面單看都正常，整段操作卻不順。像改完工單流程，使用者應該能回到剛才的地方。</p>
-          <p>會議還沒決定的事，整理完也要寫清楚。做功能前，我會先問客戶想知道什麼。可能只要看這週哪些事還沒做完，就能解決他的問題。</p>
-          <p>最後，我會打開真正要分享的網址，確認大家看到的是新版。操作也要讓人放心。以送審來說，使用者要知道會送給誰、送出後還能不能改。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　接下來看 OKR，說明我怎麼把一部分品質檢查放回提交與合併流程。</p>
+          <p><strong>第一下・開發卡點</strong>　AI 幫我改得很快，但同一個地方改了幾次還有問題，我會先停下來找原因。還有一種是每個畫面單看都正常，整段操作卻不順。像改完工單流程，使用者應該能回到剛才的地方。</p>
+          <p><strong>第二下・紀錄與需求</strong>　會議還沒決定的事，整理完也要寫清楚。做功能前，我會先問客戶想知道什麼。可能只要看這週哪些事還沒做完，就能解決他的問題。</p>
+          <p><strong>第三下・版本與 UX</strong>　我會打開真正要分享的網址，確認大家看到的是新版。再從使用者的角度試一次。像找不到工單時，畫面要讓我知道有哪些篩選還開著，並且能清除再找。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　最後兩項亮起後先停住。講完再按一次右方向鍵進 OKR。</p>
         </template>
       </section>
 

@@ -177,6 +177,15 @@ const revealSequences = {
     ],
     done: '看 AI 交付紀錄'
   },
+  'ai-collaboration-checks': {
+    pauseAtEnd: true,
+    steps: [
+      ['看開發卡點', '先找出重複修不好問題的原因，再走完整段工單流程'],
+      ['看紀錄與需求', '保留尚未定案的事項，確認客戶真正想解決的問題'],
+      ['看版本與 UX', '核對分享版本。搜尋工單沒有結果時，讓使用者看得到篩選並可以清除重試']
+    ],
+    done: '前往 OKR'
+  },
   okr: {
     render: renderOkr,
     replay: replayOkr,
