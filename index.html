@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-development-limits">
-  <script src="slides.js?v=ai-development-limits" defer></script>
+  <link rel="stylesheet" href="slides.css?v=form-return-demo">
+  <script src="slides.js?v=form-return-demo" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1394,7 +1394,13 @@
             <h3 id="module-audit-savings">AI 主要省在哪裡？</h3>
             <dl>
               <div><dt>定位舊程式</dt><dd>找出入口與可沿用的元件。</dd></div>
-              <div><dt>改完接著做</dt><dd>改完簽核流程，回到原本的表單設定繼續。</dd></div>
+              <div class="module-audit-demo">
+                <dt><button type="button" aria-controls="module-audit-demo-screen">改完接著做<span class="module-audit-demo-action">播放示範</span></button></dt>
+                <dd id="module-audit-demo-screen" aria-live="polite" aria-atomic="true">
+                  <span class="module-audit-demo-intro">改完簽核流程，回到原本的表單設定繼續。</span>
+                  <span class="module-audit-demo-view" hidden><strong></strong><span></span></span>
+                </dd>
+              </div>
               <div><dt>補回歸測試</dt><dd>確認原有功能仍正常運作。</dd></div>
             </dl>
           </section>
@@ -1411,7 +1417,7 @@
         </div>
         <template class="speaker-script">
           <p>這一頁挑出七個有工時紀錄的模組。從工單設定、API、ISO 文件，到後面的測試和部署，都能回查當時做了哪些工作。</p>
-          <p>AI 幫我省下的，主要是翻舊程式、接功能和補測試。例如設定表單到一半，去另一頁改簽核流程。我先定好改完要回哪裡，AI 協助接回原本的表單設定，省下我逐頁修改和核對返回位置的時間。工單 API 修正時，AI 也幫忙補回歸案例，我再確認結果。日誌記的是該段協作總時間，各步驟沒有拆開計時。</p>
+          <p>AI 幫我省下的，主要是翻舊程式、接功能和補測試。點「改完接著做」，示範從表單設定去改簽核流程，儲存後回到原本的表單設定。我先定好改完要回哪裡，AI 協助接回原本的表單設定，省下我逐頁修改和核對返回位置的時間。工單 API 修正時，AI 也幫忙補回歸案例，我再確認結果。日誌記的是該段協作總時間，各步驟沒有拆開計時。</p>
           <p class="speaker-cue"><strong>轉場</strong>　按右方向鍵亮起 AI 協作日誌，再用工單搜尋的 Markdown 示範，我怎麼先寫清楚需求、能改的範圍和驗收條件。</p>
         </template>
       </section>
@@ -1563,7 +1569,7 @@
               </article>
             </div>
           </div>
-          <p class="slide-takeaway ai-quality-takeaway reveal-detail" data-reveal-from="3" hidden>
+          <p class="slide-takeaway ai-quality-takeaway reveal-detail" data-reveal-from="4" hidden>
             <span class="ai-quality-lead">AI 能加快開發<span class="sr-only">，</span></span>
             <strong>品質仍要靠人介入，逐步測試、反覆確認。</strong>
           </p>
@@ -1584,7 +1590,7 @@
           <p><strong>第二下・完成度與需求</strong>　AI 說做完，我還是會照驗收條件操作一次，看看有沒有漏掉的情境或 Bug。做之前也要把需求問清楚，客戶想知道這週哪幾件沒做完，一張清單就可能夠了。</p>
           <p><strong>第三下・長期維護與 UX</strong>　AI 可以很快做出第一版，但我要先想好下一個功能怎麼接、別人怎麼維護，再分步實作。也要讓使用者真的操作一次，看看他找不找得到每天要用的功能。AI 能幫我加快開發，品質還是要靠我介入，逐步測試、反覆確認。</p>
           <p><strong>轉場講法</strong>　「所以我們把檢查放進每天的開發流程。接下來看共用規範怎麼訂，以及 Git Flow 裡哪些地方會做檢查。」</p>
-          <p class="speaker-cue"><strong>操作提示</strong>　六項講完按一次右方向鍵，品質結語亮起後，會直接進到「組織轉型」。Git Flow 先亮本機 Pre-Commit，再亮 GitLab 的合併前檢查。</p>
+          <p class="speaker-cue"><strong>操作提示</strong>　六項講完後按一次「下一步」，單獨亮出品質結語。講完再按右方向鍵進到「組織轉型」。Git Flow 先亮本機 Pre-Commit，再亮 GitLab 的合併前檢查。</p>
         </template>
       </section>
 

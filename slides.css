@@ -1137,6 +1137,38 @@ h3 { font-size: 1.22rem; }
 .module-audit-effort dl > div + div { border-inline-start: 1px solid #cfe1dc; }
 .module-audit-effort dt { color: #15594f; font-weight: 750; }
 .module-audit-effort dd { margin-block-start: 3px; color: #32463f; }
+.module-audit-effort .module-audit-demo { background: #e3f2ec; }
+.module-audit-demo button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.module-audit-demo button:hover:not([aria-disabled]) .module-audit-demo-action { text-decoration: underline; }
+.module-audit-demo button[aria-disabled] { cursor: default; }
+.module-audit-demo-action {
+  padding-inline: 6px;
+  border-radius: 4px;
+  background: #15594f;
+  color: #fff;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+.module-audit-demo-view:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+.module-audit-demo-view strong { color: #15594f; }
 @media (min-width: 721px) {
   .module-audit-effort dl > div + div::before {
     content: "";
