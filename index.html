@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-collaboration-checks">
+  <link rel="stylesheet" href="slides.css?v=ai-collaboration-six">
   <script src="slides.js?v=full-deck" defer></script>
 </head>
 <body>
@@ -1576,44 +1576,52 @@
         <div class="slide-content">
           <header class="slide-header">
             <p class="eyebrow">2026 · AI 與驗證</p>
-            <h2 id="ai-collaboration-checks-title" tabindex="-1">AI 協作有哪些限制？</h2>
+            <h2 id="ai-collaboration-checks-title" tabindex="-1">AI 協作在哪些地方會卡住？</h2>
           </header>
-          <div class="key-cards key-cards-two ai-checks">
+          <div class="key-cards ai-checks">
             <article>
-              <h3>容易漏掉邊界條件</h3>
-              <p>一般情境通過，查詢終點附近仍可能出現差異。</p>
-              <p class="ai-check-action">補邊界案例，實跑並比對結果</p>
+              <h3>改了幾輪，原因還沒找到</h3>
+              <p>畫面一直跑版時，先找出是哪一層容器切掉文字，再針對那一層修。</p>
             </article>
             <article>
-              <h3>建議可能套錯環境</h3>
-              <p>同一項升級建議，會因版本或主機設定而不同。</p>
-              <p class="ai-check-action">先做唯讀查核，在隔離環境預演</p>
+              <h3>單頁能用，整段流程會卡</h3>
+              <p>改完工單流程回到首頁，使用者又要重找原本的場景和分類。</p>
             </article>
             <article>
-              <h3>貼資料前要確認授權</h3>
-              <p>工單截圖和日誌可能含客戶資料或金鑰。</p>
-              <p class="ai-check-action">使用核准工具，提供最少必要的去識別資料</p>
+              <h3>把待確認寫成已定案</h3>
+              <p>AI 整理會議紀錄時，可能把提議寫成決議，接手的人就會照錯的版本做。</p>
             </article>
             <article>
-              <h3>審查與返工也要算時間</h3>
-              <p>初稿可以很快，核對、測試和修正仍要投入工時。</p>
-              <p class="ai-check-action">用同範圍比較，計入全部交付工時</p>
+              <h3>功能做得快，需求可能猜錯</h3>
+              <p>做了提醒和報表，客戶當下可能只想知道這週哪幾件還沒做完。</p>
+            </article>
+            <article>
+              <h3>改對內容，卻看錯版本</h3>
+              <p>這份簡報也發生過。本機已更新，分享連結打開還是舊畫面。</p>
+            </article>
+            <article class="ai-check-ux">
+              <h3>UX｜看懂了才敢按</h3>
+              <p>按「送審」前，使用者要知道送給誰、送出後還能不能修改。</p>
             </article>
           </div>
-          <p class="slide-takeaway">AI 幫我起草與比對。我用實測結果判斷能否驗收、是否上線。</p>
+          <p class="slide-takeaway">交付前，我會用客戶的操作方式，從頭跑一次實際交付的版本。</p>
           <template class="speaker-reference">
-            <details class="slide-notes"><summary>案例與查核方法</summary><div class="slide-notes-body">
-              <p><strong>結果看起來合理時</strong>　PostgreSQL 17 查詢比對的 21 個情境中，19 個一致，2 個差異出現在查詢終點後不到 1 秒。驗證時要補時間邊界等例外情境，留存實際輸出，再判斷是否接受修正。</p>
-              <p><strong>環境條件不同時</strong>　2.86 先完成隔離還原預演，再用唯讀腳本到目標主機核對設定。實際確認未啟用主備或複寫後，才判定這次不適用主備切換測試。採用查詢修正後，正式升級仍待上線條件確認。</p>
-              <p><strong>資料與工時</strong>　提示與附件只使用經授權的工具及資料。需要重現情境時，可以先用去識別或合成樣本，避免傳送金鑰、客戶原始資料或內部設定。衡量省時時，把寫需求、審查、修正和驗收一併計入，再用相同範圍和品質標準比較。</p>
-              <p class="source"><a href="#nticket-preflight-impact">N-Ticket 2.86 預檢與取捨</a> · <a href="#nticket-feature-comparison">AI 程式開發與工時</a> · <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST 生成式 AI 風險管理指引</a></p>
+            <details class="slide-notes"><summary>六個情境的講法</summary><div class="slide-notes-body">
+              <p><strong>找問題原因</strong>　拿畫面被切掉來說，如果每一輪只換一種 CSS 寫法，問題可能還在。這時要先找出是哪一層的高度或捲動設定造成，再請 AI 改那一層。</p>
+              <p><strong>走完整個流程</strong>　N-Ticket 的場景、流程與表單串接有一個具體例子。使用者從分類跳去編輯流程，完成後要回到原場景、原分類和原本的設定位置。</p>
+              <p><strong>保留決議狀態</strong>　例如會議只是提出一個方案，摘要卻寫成團隊已決定。整理後回看原紀錄，保留「提議」、「待確認」和「已決定」的狀態。</p>
+              <p><strong>確認客戶要解決什麼</strong>　有客戶只想知道這週哪些工作漏了。先看他平常怎麼追，再判斷應該做未完成清單、提醒或報表。</p>
+              <p><strong>核對分享版本</strong>　這份簡報曾出現本機和公開頁看到不同內容的情況。我會從實際分享的連結打開，再確認剛改的那頁。</p>
+              <p><strong>UX 用戶體驗</strong>　用送審當例子。讓使用者在按下前知道下一關是誰、送出後是否還能改。送出後也要讓人知道結果和接下來可以做什麼。</p>
+              <p class="source"><a href="#nticket-feature-comparison">N-Ticket 場景、流程與表單案例</a> · <a href="#nticket-market-perspective">客戶與市場需求</a></p>
             </div></details>
           </template>
         </div>
         <template class="speaker-script">
-          <p>AI 今年幫我起草不少程式和查核腳本，我也發現，最花心力的往往是把結果驗清楚。像 PostgreSQL 十七的查詢，只看一般情境可能會覺得都通過，補上時間邊界才看到差異。升級也是一樣，我做了隔離預演，也查了目標主機的實際設定，再決定哪些修正可以採用、正式上線還要等什麼。</p>
-          <p>貼資料前，我會先確認工具和資料有沒有授權，能用去識別的例子就只給必要的部分。評估效益時，也要把人工審查、測試和返工算進去，才能知道整段工作實際省了多少。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　接下來看 OKR，說明我怎麼把一部分品質檢查放回日常提交與合併流程。</p>
+          <p>AI 讓我改得很快，但如果同一個畫面一直修不好，我會先停下來找原因。N-Ticket 也是，單看流程頁和表單頁都很正常，整段走一次才會發現，改完流程還得回到使用者原本的分類。</p>
+          <p>整理會議時，「待確認」要保留下來。做產品也是，客戶說追不到進度，我會先看他平常怎麼追，才知道是要做提醒、報表，還是一張未完成清單。</p>
+          <p>交付時我會開實際分享連結核對版本，這份簡報就遇過本機改好了、公開頁還是舊版。最後是 UX。拿送審來說，我希望使用者按之前就知道這張單會給誰，之後還能不能改。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　接下來看 OKR，說明我怎麼把一部分品質檢查放回提交與合併流程。</p>
         </template>
       </section>
 
@@ -1985,7 +1993,7 @@
             <option value="ai-second-half">AI 案例｜工單 API</option>
             <option value="ai-push">AI 案例｜推播 SQL</option>
             <option value="no-ai-estimate">10 月無 AI 工期估算</option>
-            <option value="ai-collaboration-checks">AI 協作限制與查核</option>
+            <option value="ai-collaboration-checks">AI 協作的六個卡點</option>
           </optgroup>
           <optgroup label="2026 現在｜OKR">
             <option value="okr">開發品質 OKR</option>
