@@ -1108,12 +1108,25 @@ h3 { font-size: 1.22rem; }
 }
 .module-audit-note {
   margin-block-start: clamp(8px, 1.6vh, 16px);
-  padding: 7px 12px;
+  padding: clamp(8px, 1.4vh, 15px) clamp(12px, 1.5vw, 20px);
   border-inline-start: 3px solid #6d5ba0;
   border-radius: 4px;
   background: #eeebf8;
   color: #37285b;
-  font-size: clamp(.85rem, 1.25vw, 1rem);
+}
+.module-audit-note h3 { font-size: clamp(1rem, 1.6vw, 1.28rem); }
+.module-audit-note dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px clamp(10px, 2vw, 24px);
+  margin-block-start: 6px;
+  font-size: clamp(.875rem, 1.3vw, 1.06rem);
+  line-height: 1.38;
+}
+.module-audit-note dt { font-weight: 750; }
+.module-audit-note dd { color: #443958; }
+@media (max-width: 720px) {
+  .module-audit-note dl { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .module-audit-table thead span { display: block; margin-inline-start: 0; }
