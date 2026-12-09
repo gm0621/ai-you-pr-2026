@@ -8,7 +8,7 @@
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
   <link rel="stylesheet" href="slides.css?v=ai-review-retest">
-  <script src="slides.js?v=ai-review-retest" defer></script>
+  <script src="slides.js?v=ai-precision-after-cases" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1161,107 +1161,8 @@
           <template class="speaker-reference"><p class="source"><a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">N-Ticket 預演、GitLab 盤點與年度 PR 交付紀錄</a></p></template>
         </div>
         <template class="speaker-script">
-          <p>年度續評的需求要用客戶試用來驗證。今年我用 AI 做了兩類技術工作。開發時，讓它協助追程式、寫功能和補測試。升級時，讓它起草盤點和預演腳本，再由我實跑和核對。接下來先看我平常怎麼跟 AI 從討論一路做到開發和驗收。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　按右鍵會亮起「程式開發」，接到 AI 協作開發流程。按左鍵則讓副標滑回「商業切入視角」的成效區。</p>
-        </template>
-      </section>
-
-      <section class="slide paper visual-slide" id="ai-precision" aria-labelledby="ai-precision-title">
-        <div class="slide-content">
-          <header class="slide-header gantt-reveal-header">
-            <div>
-              <p class="eyebrow">2026 · AI 協作</p>
-              <h2 id="ai-precision-title" tabindex="-1">怎麼讓 AI 協作更精準？</h2>
-            </div>
-            <div class="reveal-controls">
-              <button type="button" class="reveal-next">看 Markdown 範例</button>
-              <span class="reveal-status sr-only" role="status"></span>
-            </div>
-          </header>
-          <p class="ai-precision-lead">從需求到上線，每一段都有範圍、有驗收、有紀錄。</p>
-          <div class="ai-precision-flow">
-            <ol aria-label="讓 AI 協作更精準的流程">
-              <li>
-                <span>我和 AI</span>
-                <h3>先討論需求</h3>
-                <p>確認誰要用、核心任務與首版範圍。</p>
-              </li>
-              <li>
-                <span>AI 整理，我確認</span>
-                <h3>寫成 Markdown</h3>
-                <p>把需求、決定和驗收條件寫進 .md 檔。</p>
-              </li>
-              <li class="reveal-detail ai-precision-boundary" data-reveal-from="1" hidden>
-                <span>我把關</span>
-                <h3>定設計與邊界</h3>
-                <p>定模組分工，標明可改的地方與要保留的介面、資料。</p>
-              </li>
-              <li class="reveal-detail ai-precision-assist" data-reveal-from="2" hidden>
-                <span>AI 協助</span>
-                <h3>小步實作</h3>
-                <p>每輪做一個可測的功能，改動分批進 Git。</p>
-              </li>
-              <li class="reveal-detail ai-precision-verify" data-reveal-from="3" hidden>
-                <span>我驗證</span>
-                <h3>逐段驗收</h3>
-                <p>審查改動、實跑關鍵流程，確認 CI 測試結果。</p>
-              </li>
-            </ol>
-          </div>
-          <figure class="ai-precision-spec reveal-detail" data-reveal-from="1" data-reveal-until="3" hidden>
-            <figcaption><code>工單搜尋.md</code><span>開發規格示意</span></figcaption>
-            <pre><code><span><b>- 需求</b>：在工單清單用編號搜尋。</span>
-<span><b>- 可改</b>：搜尋欄與查詢條件。</span>
-<span><b>- 保留</b>：原有的工單資料與查看權限。</span>
-<span><b>- 驗收通過</b>：輸入編號，查得到有權限的工單，無權限的工單不顯示。</span></code></pre>
-          </figure>
-          <section class="ai-precision-review reveal-detail" data-reveal-from="3" data-reveal-until="4" hidden aria-labelledby="ai-precision-change-title">
-            <header>
-              <h3 id="ai-precision-change-title">AI 這輪的改動</h3>
-              <p>新增編號搜尋欄，讓工單清單可以用編號查詢。</p>
-            </header>
-            <p class="ai-precision-expectation"><strong>對照「工單搜尋.md」</strong>　用有權限和無權限的帳號各查一次示意工單 <b>T-042</b>。</p>
-            <div class="ai-precision-verdicts">
-              <article>
-                <h4>通過</h4>
-                <p>有權限查得到，無權限查不到。</p>
-              </article>
-              <article class="ai-precision-retry">
-                <h4>退回再修</h4>
-                <p>無權限仍查得到，把查詢結果交回 AI 檢查權限條件。</p>
-              </article>
-            </div>
-          </section>
-          <ol class="ai-precision-retest reveal-detail" data-reveal-from="4" hidden aria-label="退回修正與重測">
-            <li>
-              <strong>退回 AI 修正</strong>
-              <p>回報「無權限仍查得到」。</p>
-            </li>
-            <li>
-              <strong>重測同一張工單</strong>
-              <p>用同一個無權限帳號再查 <b>T-042</b>。</p>
-            </li>
-            <li>
-              <strong>重測結果</strong>
-              <p><b>無權限查不到</b></p>
-            </li>
-          </ol>
-          <section class="ai-precision-result reveal-detail" data-reveal-from="4" hidden aria-labelledby="ai-precision-release-title">
-            <h3 id="ai-precision-release-title">人決定何時上線</h3>
-            <p><strong>上線前演練</strong>走完測試流程，驗證如何退回可用版本。</p>
-            <p><strong>上線後監看</strong>觀察錯誤與關鍵流程，異常時暫停或回退。</p>
-            <p><strong>維護與交接</strong>把設計理由、部署方式和待辦寫回 Markdown。</p>
-          </section>
-          <template class="speaker-reference">
-            <p class="source"><a href="https://dora.dev/capabilities/working-in-small-batches/">DORA · 小批次變更</a> · <a href="https://sre.google/workbook/canarying-releases/">Google SRE · 分批發布、監看與回退</a></p>
-          </template>
-        </div>
-        <template class="speaker-script">
-          <p><strong>進頁・先討論，再寫規格</strong>　我先跟 AI 討論誰要用這個產品、要幫他完成什麼，以及第一版的重點。我請 AI 把需求、待確認的問題和驗收條件整理成 Markdown，再由我確認。</p>
-          <p><strong>第一下・看一份實際交給 AI 的規格長什麼樣</strong>　拿工單搜尋當示意。我要用編號查工單，只開放修改搜尋欄和查詢條件，原有資料和查看權限要保留。驗收時，同一個編號要分別用有權限和無權限的帳號測。有權限要查得到，無權限的結果不能出現。</p>
-          <p><strong>第二下・照規格分段做</strong>　我確認這四項後，才讓 AI 按範圍開始。可以先完成編號搜尋，再補上有權限和無權限的測試。每段都說明改了什麼、測了什麼，改動分批進 Git。有跨模組或影響既有資料的變更，就先提出來確認。</p>
-          <p><strong>第三下・看 AI 改了什麼，再照 Markdown 驗收</strong>　這輪 AI 加了編號搜尋。對照剛才的規格，我用有權限和無權限的帳號各查一次 T-042。前者查得到、後者查不到，才算通過。兩種結果亮完後先停住，講一下什麼情況要退回。</p>
-          <p><strong>第四下・退回修正、重測，再判斷上線</strong>　我把「無權限仍查得到」的測試步驟、預期和結果交回 AI，請它修正查詢的權限條件。用同一個無權限帳號重查 T-042，確認這次查不到，也再確認有權限的帳號還能查到。功能驗收後，由人決定何時上線，先演練部署和回退，再監看上線後的結果。最後把設計理由、部署步驟、驗證結果和待辦補回 Markdown。</p>
+          <p>年度續評的需求要用客戶試用來驗證。今年我用 AI 做了兩類技術工作。開發時，讓它協助追程式、寫功能和補測試。升級時，讓它起草盤點和預演腳本，再由我實跑和核對。先看 N-Ticket 有哪些開發成果，以及其中一個有工時紀錄的案例。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　按右鍵會亮起「程式開發」，接到 N-Ticket 的開發案例與工時。按左鍵則讓副標滑回「商業切入視角」的成效區。</p>
         </template>
       </section>
 
@@ -1668,7 +1569,107 @@
           </div>
           <p class="source">來源為 10/13《N-Ticket AI 開發成果與無 AI 工期估算》第五節。個別案例的 AI 省時與完成度提升待確認。</p></div></details></template>
         </div>
-        <template class="speaker-script"><p>這是十月針對六到十月九個模組做的無 AI 情境估算，範圍是 180 到 295 人日。假設一位熟悉 PHP、JavaScript 與 PostgreSQL 的工程師接手既有系統，計入測試、部署及一輪返工，跨部門等待與審批另計。</p></template>
+        <template class="speaker-script"><p>這是十月針對六到十月九個模組做的無 AI 情境估算，範圍是 180 到 295 人日。假設一位熟悉 PHP、JavaScript 與 PostgreSQL 的工程師接手既有系統，計入測試、部署及一輪返工，跨部門等待與審批另計。</p><p class="speaker-cue"><strong>轉場</strong>　回到實際開發，我怎麼讓 AI 照著需求、邊界和驗收條件往下做？</p></template>
+      </section>
+
+      <section class="slide paper visual-slide" id="ai-precision" aria-labelledby="ai-precision-title">
+        <div class="slide-content">
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">2026 · AI 協作</p>
+              <h2 id="ai-precision-title" tabindex="-1">怎麼讓 AI 協作更精準？</h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">看 Markdown 範例</button>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
+          </header>
+          <p class="ai-precision-lead">從需求到上線，每一段都有範圍、有驗收、有紀錄。</p>
+          <div class="ai-precision-flow">
+            <ol aria-label="讓 AI 協作更精準的流程">
+              <li>
+                <span>我和 AI</span>
+                <h3>先討論需求</h3>
+                <p>確認誰要用、核心任務與首版範圍。</p>
+              </li>
+              <li>
+                <span>AI 整理，我確認</span>
+                <h3>寫成 Markdown</h3>
+                <p>把需求、決定和驗收條件寫進 .md 檔。</p>
+              </li>
+              <li class="reveal-detail ai-precision-boundary" data-reveal-from="1" hidden>
+                <span>我把關</span>
+                <h3>定設計與邊界</h3>
+                <p>定模組分工，標明可改的地方與要保留的介面、資料。</p>
+              </li>
+              <li class="reveal-detail ai-precision-assist" data-reveal-from="2" hidden>
+                <span>AI 協助</span>
+                <h3>小步實作</h3>
+                <p>每輪做一個可測的功能，改動分批進 Git。</p>
+              </li>
+              <li class="reveal-detail ai-precision-verify" data-reveal-from="3" hidden>
+                <span>我驗證</span>
+                <h3>逐段驗收</h3>
+                <p>審查改動、實跑關鍵流程，確認 CI 測試結果。</p>
+              </li>
+            </ol>
+          </div>
+          <figure class="ai-precision-spec reveal-detail" data-reveal-from="1" data-reveal-until="3" hidden>
+            <figcaption><code>工單搜尋.md</code><span>開發規格示意</span></figcaption>
+            <pre><code><span><b>- 需求</b>：在工單清單用編號搜尋。</span>
+<span><b>- 可改</b>：搜尋欄與查詢條件。</span>
+<span><b>- 保留</b>：原有的工單資料與查看權限。</span>
+<span><b>- 驗收通過</b>：輸入編號，查得到有權限的工單，無權限的工單不顯示。</span></code></pre>
+          </figure>
+          <section class="ai-precision-review reveal-detail" data-reveal-from="3" data-reveal-until="4" hidden aria-labelledby="ai-precision-change-title">
+            <header>
+              <h3 id="ai-precision-change-title">AI 這輪的改動</h3>
+              <p>新增編號搜尋欄，讓工單清單可以用編號查詢。</p>
+            </header>
+            <p class="ai-precision-expectation"><strong>對照「工單搜尋.md」</strong>　用有權限和無權限的帳號各查一次示意工單 <b>T-042</b>。</p>
+            <div class="ai-precision-verdicts">
+              <article>
+                <h4>通過</h4>
+                <p>有權限查得到，無權限查不到。</p>
+              </article>
+              <article class="ai-precision-retry">
+                <h4>退回再修</h4>
+                <p>無權限仍查得到，把查詢結果交回 AI 檢查權限條件。</p>
+              </article>
+            </div>
+          </section>
+          <ol class="ai-precision-retest reveal-detail" data-reveal-from="4" hidden aria-label="退回修正與重測">
+            <li>
+              <strong>退回 AI 修正</strong>
+              <p>回報「無權限仍查得到」。</p>
+            </li>
+            <li>
+              <strong>重測同一張工單</strong>
+              <p>用同一個無權限帳號再查 <b>T-042</b>。</p>
+            </li>
+            <li>
+              <strong>重測結果</strong>
+              <p><b>無權限查不到</b></p>
+            </li>
+          </ol>
+          <section class="ai-precision-result reveal-detail" data-reveal-from="4" hidden aria-labelledby="ai-precision-release-title">
+            <h3 id="ai-precision-release-title">人決定何時上線</h3>
+            <p><strong>上線前演練</strong>走完測試流程，驗證如何退回可用版本。</p>
+            <p><strong>上線後監看</strong>觀察錯誤與關鍵流程，異常時暫停或回退。</p>
+            <p><strong>維護與交接</strong>把設計理由、部署方式和待辦寫回 Markdown。</p>
+          </section>
+          <template class="speaker-reference">
+            <p class="source"><a href="https://dora.dev/capabilities/working-in-small-batches/">DORA · 小批次變更</a> · <a href="https://sre.google/workbook/canarying-releases/">Google SRE · 分批發布、監看與回退</a></p>
+          </template>
+        </div>
+        <template class="speaker-script">
+          <p><strong>進頁・先討論，再寫規格</strong>　我先跟 AI 討論誰要用這個產品、要幫他完成什麼，以及第一版的重點。我請 AI 把需求、待確認的問題和驗收條件整理成 Markdown，再由我確認。</p>
+          <p><strong>第一下・看一份實際交給 AI 的規格長什麼樣</strong>　拿工單搜尋當示意。我要用編號查工單，只開放修改搜尋欄和查詢條件，原有資料和查看權限要保留。驗收時，同一個編號要分別用有權限和無權限的帳號測。有權限要查得到，無權限的結果不能出現。</p>
+          <p><strong>第二下・照規格分段做</strong>　我確認這四項後，才讓 AI 按範圍開始。可以先完成編號搜尋，再補上有權限和無權限的測試。每段都說明改了什麼、測了什麼，改動分批進 Git。有跨模組或影響既有資料的變更，就先提出來確認。</p>
+          <p><strong>第三下・看 AI 改了什麼，再照 Markdown 驗收</strong>　這輪 AI 加了編號搜尋。對照剛才的規格，我用有權限和無權限的帳號各查一次 T-042。前者查得到、後者查不到，才算通過。兩種結果亮完後先停住，講一下什麼情況要退回。</p>
+          <p><strong>第四下・退回修正、重測，再判斷上線</strong>　我把「無權限仍查得到」的測試步驟、預期和結果交回 AI，請它修正查詢的權限條件。用同一個無權限帳號重查 T-042，確認這次查不到，也再確認有權限的帳號還能查到。功能驗收後，由人決定何時上線，先演練部署和回退，再監看上線後的結果。最後把設計理由、部署步驟、驗證結果和待辦補回 Markdown。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　接下來看實際用 AI 開發時，哪些地方容易卡住，哪些結果還要人親自確認。</p>
+        </template>
       </section>
 
       <section class="slide paper visual-slide" id="ai-collaboration-checks" aria-labelledby="ai-collaboration-checks-title">
@@ -2102,7 +2103,6 @@
           </optgroup>
           <optgroup label="2026 現在｜AI 與驗證">
             <option value="ai-work-overview">AI 協作總覽</option>
-            <option value="ai-precision">怎麼讓 AI 協作更精準？</option>
             <option value="nticket-feature-comparison">AI 程式開發與工時</option>
             <option value="workflow">N-Ticket 隔離預演</option>
             <option value="delivery">預演實測與交付</option>
@@ -2116,6 +2116,7 @@
             <option value="ai-second-half">AI 案例｜工單 API</option>
             <option value="ai-push">AI 案例｜推播 SQL</option>
             <option value="no-ai-estimate">10 月無 AI 工期估算</option>
+            <option value="ai-precision">怎麼讓 AI 協作更精準？</option>
             <option value="ai-collaboration-checks">AI 協作的六個卡點</option>
           </optgroup>
           <optgroup label="2026 現在｜組織轉型">
