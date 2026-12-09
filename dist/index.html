@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-okr-handoff">
-  <script src="slides.js?v=ai-okr-handoff" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-okr-return">
+  <script src="slides.js?v=ai-okr-return" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1619,7 +1619,10 @@
               </article>
             </div>
           </div>
-          <p class="slide-takeaway ai-quality-takeaway reveal-detail" data-reveal-from="3" hidden>AI 能加快開發，<strong>品質仍要靠人介入，逐步測試、反覆確認。</strong></p>
+          <p class="slide-takeaway ai-quality-takeaway reveal-detail" data-reveal-from="3" hidden>
+            <span class="ai-quality-lead">AI 能加快開發<span class="sr-only">，</span></span>
+            <strong>品質仍要靠人介入，逐步測試、反覆確認。</strong>
+          </p>
           <template class="speaker-reference">
             <details class="slide-notes"><summary>六個情境的講法</summary><div class="slide-notes-body">
               <p><strong>找出 Bug 的真正原因</strong>　同一個 Bug 反覆出現時，我會先找出穩定重現的條件，再確認是哪個環節出了問題。修完用相同步驟重測，也要看原本正常的操作有沒有受影響。</p>
@@ -1754,6 +1757,7 @@
         </div>
         <template class="speaker-script">
           <p><strong>第一下・規範與流程</strong>　我們是 Coding Style &amp; Code IDE 小組，希望大家用一致的寫法，讓別人接手時更好讀、更好維護。規範訂好之後，還要決定誰來檢查。如果每次格式修正都等到 GitLab CI 才驗，就容易反覆跑流水線，增加伺服器負擔。所以我們把 Pre-Commit 放在 Commit 前，用 Lint 先在本機找問題。Push 後，GitLab 會在 MR 階段做合併前檢查。IDE 則維持最小變動，VS Code 和以它為基底的編輯器都可以。</p>
+          <p class="speaker-cue"><strong>返回提示</strong>　從 AI 協作進到第一步時，按一次左方向鍵可回到六項都已展開的畫面，品質結語會再亮一下。</p>
           <p><strong>第二下・PHP 自動排版</strong>　這裡是我把 PHP CS Fixer 接進 Pre-Commit 的本機示範。左邊標出空格、括號和縮排的問題，右邊自動整理，計算結果相同。排完再帶到 GitLab 的合併前檢查。</p>
           <p><strong>第三下・成效目標</strong>　GitLab 已把檢查接上。接著要量兩件事。先看從開發完成到審查通過，能不能縮短 20%。再看格式問題造成的退件重工，能不能減少 30%。兩項都還待實測。</p>
           <p><strong>轉場</strong>　等兩張卡亮完，停一拍。可以說「這兩項成效接下來要實測。先看今年已經交付了什麼。」再點一下或按右方向鍵，成果會直接出現。</p>
