@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-effort-flow-final">
-  <script src="slides.js?v=audit-to-markdown" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-development-limits">
+  <script src="slides.js?v=ai-development-limits" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1394,7 +1394,7 @@
             <h3 id="module-audit-savings">AI 主要省在哪裡？</h3>
             <dl>
               <div><dt>定位舊程式</dt><dd>找出入口與可沿用的元件。</dd></div>
-              <div><dt>串接流程</dt><dd>接上表單與跨頁返回。</dd></div>
+              <div><dt>改完接著做</dt><dd>改完簽核流程，回到原本的表單設定繼續。</dd></div>
               <div><dt>補回歸測試</dt><dd>確認原有功能仍正常運作。</dd></div>
             </dl>
           </section>
@@ -1411,7 +1411,7 @@
         </div>
         <template class="speaker-script">
           <p>這一頁挑出七個有工時紀錄的模組。從工單設定、API、ISO 文件，到後面的測試和部署，都能回查當時做了哪些工作。</p>
-          <p>AI 幫我省下的，主要是翻舊程式、接功能和補測試。像場景與表單串接，我先定操作順序，AI 協助沿用原本的設定入口，接上流程版本和跨頁返回。工單 API 修正時，AI 也幫忙補回歸案例，我再確認結果。日誌記的是該段協作總時間，各步驟沒有拆開計時。</p>
+          <p>AI 幫我省下的，主要是翻舊程式、接功能和補測試。例如設定表單到一半，去另一頁改簽核流程。我先定好改完要回哪裡，AI 協助接回原本的表單設定，省下我逐頁修改和核對返回位置的時間。工單 API 修正時，AI 也幫忙補回歸案例，我再確認結果。日誌記的是該段協作總時間，各步驟沒有拆開計時。</p>
           <p class="speaker-cue"><strong>轉場</strong>　按右方向鍵亮起 AI 協作日誌，再用工單搜尋的 Markdown 示範，我怎麼先寫清楚需求、能改的範圍和驗收條件。</p>
         </template>
       </section>
@@ -1512,7 +1512,7 @@
           <p><strong>第二下・照規格分段做</strong>　我確認這四項後，才讓 AI 按範圍開始。可以先完成編號搜尋，再補上有權限和無權限的測試。每段都說明改了什麼、測了什麼，改動分批進 Git。有跨模組或影響既有資料的變更，就先提出來確認。</p>
           <p><strong>第三下・看 AI 改了什麼，再照 Markdown 驗收</strong>　這輪 AI 加了編號搜尋。對照剛才的規格，我用有權限和無權限的帳號各查一次 T-042。前者查得到、後者查不到，才算通過。兩種結果亮完後先停住，講一下什麼情況要退回。</p>
           <p><strong>第四下・退回修正、重測，再判斷上線</strong>　我把「無權限仍查得到」的測試步驟、預期和結果交回 AI，請它修正查詢的權限條件。用同一個無權限帳號重查 T-042，確認這次查不到，也再確認有權限的帳號還能查到。功能驗收後，由人決定何時上線，先演練部署和回退，再監看上線後的結果。最後把設計理由、部署步驟、驗證結果和待辦補回 Markdown。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　接下來看實際用 AI 開發時，哪些地方容易卡住，哪些結果還要人親自確認。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　接下來看用 AI 開發的六個限制，以及哪些結果還要人親自確認。</p>
         </template>
       </section>
 
@@ -1521,7 +1521,7 @@
           <header class="slide-header gantt-reveal-header">
             <div>
               <p class="eyebrow">2026 · AI 與驗證</p>
-              <h2 id="ai-collaboration-checks-title" tabindex="-1">AI 協作在哪些地方會卡住？</h2>
+              <h2 id="ai-collaboration-checks-title" tabindex="-1">用 AI 開發的六個限制</h2>
             </div>
             <div class="reveal-controls">
               <button type="button" class="reveal-next">看開發卡點</button>
@@ -1954,7 +1954,7 @@
             <option value="nticket-preflight-impact">N-Ticket 預檢與取捨</option>
             <option value="nticket-module-audit">N-Ticket 七個模組的開發工時</option>
             <option value="ai-precision">怎麼讓 AI 協作更精準？</option>
-            <option value="ai-collaboration-checks">AI 協作的六個卡點</option>
+            <option value="ai-collaboration-checks">用 AI 開發的六個限制</option>
           </optgroup>
           <optgroup label="2026 現在｜組織轉型">
             <option value="okr">組織轉型｜開發品質</option>
