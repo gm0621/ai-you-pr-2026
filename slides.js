@@ -488,7 +488,6 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   const returnedFromOkr = slides[current].id === 'ai-collaboration-checks' && history.state?.fromOkr === true;
   const returnedFromMarkdown = slides[current].id === 'nticket-module-audit' && history.state?.fromMarkdown === true;
   slides[current].toggleAttribute('data-okr-return', returnedFromOkr);
-  slides[current].toggleAttribute('data-markdown-return', returnedFromMarkdown);
   if (returnedFromMarkdown) finishModuleAuditDemo();
   slides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== current;
@@ -835,7 +834,12 @@ async function advanceAiPrecisionStep(step, lastItemSelector) {
 async function openMarkdownFromModuleAudit(destination) {
   if (moduleAuditPulse) return;
   if (!reducedMotion.matches) {
-    const pulse = pulseModuleAuditSaving();
+    const logHeader = slides[current].querySelector('.module-audit-log');
+    const pulse = logHeader.animate([
+      { backgroundColor: '#15594f', boxShadow: 'inset 0 0 0 0 transparent' },
+      { backgroundColor: '#075b4d', boxShadow: 'inset 0 0 0 3px #a5f2dc', offset: .38 },
+      { backgroundColor: '#075b4d', boxShadow: 'inset 0 0 0 2px #a5f2dc' }
+    ], { duration: 460, easing: 'ease-out', fill: 'forwards' });
     moduleAuditPulse = pulse;
     await Promise.allSettled([pulse.finished]);
     if (moduleAuditPulse !== pulse) return;
@@ -844,21 +848,6 @@ async function openMarkdownFromModuleAudit(destination) {
     if (speakerDialog.open) return;
   }
   await navigate(destination, true, 1, { fromModuleAudit: true });
-}
-
-function pulseModuleAuditSaving(delay = 0) {
-  return slides[current].querySelector('.module-audit-saving').animate([
-    { backgroundColor: '#e6f3ed', outline: '0 solid #57a88b00' },
-    { backgroundColor: '#c5f1df', outline: '3px solid #57a88b', offset: .4 },
-    { backgroundColor: '#e6f3ed', outline: '0 solid #57a88b00' }
-  ], { duration: 570, delay, easing: 'ease-out' });
-}
-
-async function returnToModuleAuditFromMarkdown() {
-  const destination = current - 1;
-  const target = slides[destination];
-  await navigate(destination, true, 0, { fromMarkdown: true });
-  if (!reducedMotion.matches && slides[current] === target) pulseModuleAuditSaving(150);
 }
 
 function resetModuleAuditDemo() {
@@ -1629,7 +1618,7 @@ function move(direction, focusHeading = false) {
       return;
     }
     if (direction < 0 && revealed === 1 && isMarkdownEntryFromModuleAudit()) {
-      returnToModuleAuditFromMarkdown();
+      navigate(current - 1, true, 0, { fromMarkdown: true });
       return;
     }
     if (direction > 0 && (revealed === 1 || revealed === 2) && slides[current].id === 'okr') {

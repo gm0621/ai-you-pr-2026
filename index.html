@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=markdown-return">
-  <script src="slides.js?v=markdown-return" defer></script>
+  <link rel="stylesheet" href="slides.css?v=audit-without-savings-badge">
+  <script src="slides.js?v=audit-without-savings-badge" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1366,16 +1366,10 @@
 
       <section class="slide paper visual-slide" id="nticket-module-audit" aria-labelledby="nticket-module-audit-title">
         <div class="slide-content">
-          <header class="slide-header module-audit-header">
-            <div class="module-audit-heading">
-              <p class="eyebrow">N-Ticket · 2026 開發日誌</p>
-              <h2 id="nticket-module-audit-title" tabindex="-1">七個模組的開發工時</h2>
-              <p id="module-audit-scope">人工估算涵蓋完整模組，日誌只列能單獨歸到該模組的工時。</p>
-            </div>
-            <div class="module-audit-saving">
-              <p>8/31 場景與表單案例 · 推估省下</p>
-              <strong>約 3 小時</strong>
-            </div>
+          <header class="slide-header">
+            <p class="eyebrow">N-Ticket · 2026 開發日誌</p>
+            <h2 id="nticket-module-audit-title" tabindex="-1">七個模組的開發工時</h2>
+            <p id="module-audit-scope">人工估算涵蓋完整模組，日誌只列能單獨歸到該模組的工時。</p>
           </header>
           <table class="module-audit-table" aria-labelledby="nticket-module-audit-title" aria-describedby="module-audit-scope">
             <colgroup><col class="module-audit-name"><col><col></colgroup>
@@ -1415,7 +1409,7 @@
           <template class="speaker-reference"><details class="slide-notes"><summary>純人工怎麼估算？</summary><div class="slide-notes-body">
             <p>左欄沿用 2026/10/13 的事後估算。假設一位熟悉 PHP、JavaScript、PostgreSQL 的工程師接手既有系統，以一人工作一天為一人日。估算把需求釐清、設計、實作、測試、文件、部署與一輪返工算入，審批和跨部門等待另計。</p>
             <p>表上的數字是模組級區間。例如工單 API 的 20–35 人日涵蓋 API、權限、歷程與 OpenAPI。現有備查表沒有各子工作的人日明細。右欄 7 小時 45 分只加總能歸給這個模組的日誌區間，兩欄範圍不同。</p>
-            <p>8/31 的場景與表單串接有逐項估算：釐清 45–75 分、實作 120–180 分、整合與驗證 105–165 分，合計 270–420 分。扣掉 AI 協作日誌記載的 170 分，推估省 100–250 分。簡報取區間中點 175 分，四捨五入顯示為「約 3 小時」。</p>
+            <p>8/31 的場景與表單串接有逐項估算：釐清 45–75 分、實作 120–180 分、整合與驗證 105–165 分，合計 270–420 分。AI 協作日誌記載同一段工作的工時為 170 分。</p>
           </div></details><details class="slide-notes"><summary>39 段原始時段與分配依據</summary><div class="slide-notes-body">
             <p>P44 首頁先選場景再選分類為 13 分鐘，P72 工單分類設定頁為 2 小時 55 分，10/6 首頁場景整理為 1 小時 05 分。找到這些子功能的日誌與開發紀錄，但原人工估算只給整個模組。P45–51 與組織優先的實作同時涉及範圍防護和介面，合計 4 小時 06 分留在兩個場景模組共用。未按項目數或提交數分攤。</p>
             <p>10/7 時段是事後依提交與部署紀錄重建。人工估算涵蓋整個模組的開發、測試、文件、部署與一輪返工，日誌紀錄包含協作中的人工作業。</p>
@@ -1426,8 +1420,7 @@
         <template class="speaker-script">
           <p>這一頁挑出七個有工時紀錄的模組。從工單設定、API、ISO 文件，到後面的測試和部署，都能回查當時做了哪些工作。</p>
           <p>AI 幫我省下的，主要是翻舊程式、接功能和補測試。點「改完接著做」，示範從表單設定去改簽核流程，儲存後回到原本的表單設定。我先定好改完要回哪裡，AI 協助接回原本的表單設定，省下我逐頁修改和核對返回位置的時間。工單 API 修正時，AI 也幫忙補回歸案例，我再確認結果。日誌記的是該段協作總時間，各步驟沒有拆開計時。</p>
-          <p>右上角的「約三小時」是 8 月 31 日這個案例的推估。日誌記了兩小時五十分，同範圍的純人工估算是四個半到七小時，取省時區間的中間值來講。示範最後會亮一下同一個帳號名稱欄位，讓大家看到回到原本編輯的位置。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　示範停住後按右方向鍵，先亮右上角的省時數字。「那我怎麼把時間省下來？下一頁用工單搜尋的 Markdown，給大家看我怎麼先寫清楚需求、修改範圍和驗收條件。」</p>
+          <p class="speaker-cue"><strong>轉場</strong>　示範停在原本的欄位後按右方向鍵，先亮起「AI 協作日誌」。「接下來用工單搜尋當例子，給大家看我怎麼在 Markdown 先寫清楚需求、修改範圍和驗收條件。」</p>
         </template>
       </section>
 
@@ -1523,7 +1516,7 @@
         </div>
         <template class="speaker-script">
           <p><strong>進頁・先討論，再寫規格</strong>　我先跟 AI 討論誰要用這個產品、要幫他完成什麼，以及第一版的重點。我請 AI 把需求、待確認的問題和驗收條件整理成 Markdown，再由我確認。</p>
-          <p><strong>Markdown 範例・看交給 AI 的規格</strong>　拿工單搜尋當示意。我要用編號查工單，只開放修改搜尋欄和查詢條件，原有資料和查看權限要保留。驗收時，同一個編號要分別用有權限和無權限的帳號測。有權限要查得到，無權限的結果不能出現。從工時頁進到這一拍時，按一次左鍵就會回到原本的表單欄位，右上角的省時數字也會再亮一下。</p>
+          <p><strong>Markdown 範例・看交給 AI 的規格</strong>　拿工單搜尋當示意。我要用編號查工單，只開放修改搜尋欄和查詢條件，原有資料和查看權限要保留。驗收時，同一個編號要分別用有權限和無權限的帳號測。有權限要查得到，無權限的結果不能出現。從工時頁進到這一拍時，按一次左鍵就會回到原本的表單欄位。</p>
           <p><strong>第二下・照規格分段做</strong>　我確認這四項後，才讓 AI 按範圍開始。可以先完成編號搜尋，再補上有權限和無權限的測試。每段都說明改了什麼、測了什麼，改動分批進 Git。有跨模組或影響既有資料的變更，就先提出來確認。</p>
           <p><strong>第三下・看 AI 改了什麼，再照 Markdown 驗收</strong>　這輪 AI 加了編號搜尋。對照剛才的規格，我用有權限和無權限的帳號各查一次 T-042。前者查得到、後者查不到，才算通過。兩種結果亮完後先停住，講一下什麼情況要退回。</p>
           <p><strong>第四下・退回修正、重測，再判斷上線</strong>　我把「無權限仍查得到」的測試步驟、預期和結果交回 AI，請它修正查詢的權限條件。用同一個無權限帳號重查 T-042，確認這次查不到，也再確認有權限的帳號還能查到。功能驗收後，由人決定何時上線，先演練部署和回退，再監看上線後的結果。最後把設計理由、部署步驟、驗證結果和待辦補回 Markdown。</p>
