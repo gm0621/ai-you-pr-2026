@@ -186,7 +186,7 @@ const revealSequences = {
       ['看我怎麼到主機實跑', '我到目標主機實跑，確認沒有啟用主備或複寫，並另外核對查詢結果'],
       ['亮出上線判斷', '先採用查詢修正，正式升級暫緩，待 ISO 和上線條件確認']
     ],
-    done: '看九個模組的開發工時'
+    done: '看七個模組的開發工時'
   },
   'ai-collaboration-checks': {
     render: renderAiCollaborationChecks,
@@ -263,6 +263,7 @@ let audienceHandoff;
 let workflowCardHandoff;
 let workflowResultExit;
 let featureUpgradeHandoff;
+let moduleAuditPulse;
 
 function cancelAnnualTrackHighlights() {
   for (const animation of annualTrackHighlights) animation.cancel();
@@ -456,6 +457,8 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   cancelAudienceHandoff();
   cancelWorkflowResultExit();
   cancelFeatureUpgrade();
+  moduleAuditPulse?.cancel();
+  moduleAuditPulse = undefined;
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
   incidentGuideTravel?.cancel();
@@ -808,6 +811,25 @@ async function advanceAiPrecisionStep(step, lastItemSelector) {
   }
   if (slides[current] !== slide || revealed !== step - 1 || speakerDialog.open) return;
   setRevealStep(step, activeReveal.steps[step - 1][1]);
+}
+
+async function openMarkdownFromModuleAudit(destination) {
+  if (moduleAuditPulse) return;
+  if (!reducedMotion.matches) {
+    const logHeader = slides[current].querySelector('.module-audit-log');
+    const pulse = logHeader.animate([
+      { backgroundColor: '#15594f', boxShadow: 'inset 0 0 0 0 transparent' },
+      { backgroundColor: '#075b4d', boxShadow: 'inset 0 0 0 3px #a5f2dc', offset: .38 },
+      { backgroundColor: '#075b4d', boxShadow: 'inset 0 0 0 2px #a5f2dc' }
+    ], { duration: 460, easing: 'ease-out', fill: 'forwards' });
+    moduleAuditPulse = pulse;
+    await Promise.allSettled([pulse.finished]);
+    if (moduleAuditPulse !== pulse) return;
+    moduleAuditPulse = undefined;
+    pulse.cancel();
+    if (speakerDialog.open) return;
+  }
+  await navigate(destination, true, 1);
 }
 
 function renderAiCollaborationChecks(slide, step) {
@@ -1557,6 +1579,8 @@ function move(direction, focusHeading = false) {
     : null;
   if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
     openSlideFromCard(destination, slides[current].querySelector('.ai-work-development'));
+  } else if (direction > 0 && slides[current].id === 'nticket-module-audit' && target?.id === 'ai-precision') {
+    openMarkdownFromModuleAudit(destination);
   } else if (returnQuestion) {
     transferMarketSubtitle(destination, returnQuestion, slides[current].querySelector('.ai-work-bridge'), true);
   } else if (direction > 0 && target && Object.hasOwn(chapterJourneys, target.id)) {

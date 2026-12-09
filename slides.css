@@ -1086,7 +1086,7 @@ h3 { font-size: 1.22rem; }
   background: #1e2b51;
   color: #fff;
 }
-.module-audit-table thead th:last-child { background: #15594f; }
+.module-audit-table .module-audit-log { background: #15594f; }
 .module-audit-table thead span {
   margin-inline-start: .5em;
   color: #ccece5;
@@ -1105,11 +1105,6 @@ h3 { font-size: 1.22rem; }
   background: #e1f2ec;
   color: #154e44;
   font-weight: 750;
-}
-.module-audit-table td.module-audit-untracked {
-  background: #eff4f2;
-  color: #485b58;
-  font-weight: 550;
 }
 .module-audit-note {
   margin-block-start: clamp(8px, 1.6vh, 16px);
