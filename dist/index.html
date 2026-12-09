@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=audit-without-savings-badge">
-  <script src="slides.js?v=audit-without-savings-badge" defer></script>
+  <link rel="stylesheet" href="slides.css?v=audit-column-scopes">
+  <script src="slides.js?v=audit-column-scopes" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1369,15 +1369,14 @@
           <header class="slide-header">
             <p class="eyebrow">N-Ticket · 2026 開發日誌</p>
             <h2 id="nticket-module-audit-title" tabindex="-1">七個模組的開發工時</h2>
-            <p id="module-audit-scope">人工估算涵蓋完整模組，日誌只列能單獨歸到該模組的工時。</p>
           </header>
-          <table class="module-audit-table" aria-labelledby="nticket-module-audit-title" aria-describedby="module-audit-scope">
+          <table class="module-audit-table" aria-labelledby="nticket-module-audit-title">
             <colgroup><col class="module-audit-name"><col><col></colgroup>
             <thead>
               <tr>
                 <th scope="col">開發模組</th>
-                <th scope="col">純人工估算</th>
-                <th scope="col" class="module-audit-log">AI 協作日誌</th>
+                <th scope="col" class="module-audit-estimate">純人工估算<span>整個模組的人工估算</span></th>
+                <th scope="col" class="module-audit-log">AI 協作日誌<span>日誌有記到的協作時間</span></th>
               </tr>
             </thead>
             <tbody>
@@ -1418,7 +1417,7 @@
           </div></details></template>
         </div>
         <template class="speaker-script">
-          <p>這一頁挑出七個有工時紀錄的模組。從工單設定、API、ISO 文件，到後面的測試和部署，都能回查當時做了哪些工作。</p>
+          <p>進頁先看人工估算欄，這是把整個模組從需求到部署都估進去。接著亮起 AI 協作日誌欄，這裡加總的是有記到時間的協作工作。兩欄涵蓋的範圍不同。從工單設定、API、ISO 文件，到後面的測試和部署，都能回查日誌當時記了哪些工作。</p>
           <p>AI 幫我省下的，主要是翻舊程式、接功能和補測試。點「改完接著做」，示範從表單設定去改簽核流程，儲存後回到原本的表單設定。我先定好改完要回哪裡，AI 協助接回原本的表單設定，省下我逐頁修改和核對返回位置的時間。工單 API 修正時，AI 也幫忙補回歸案例，我再確認結果。日誌記的是該段協作總時間，各步驟沒有拆開計時。</p>
           <p class="speaker-cue"><strong>轉場</strong>　示範停在原本的欄位後按右方向鍵，先亮起「AI 協作日誌」。「接下來用工單搜尋當例子，給大家看我怎麼在 Markdown 先寫清楚需求、修改範圍和驗收條件。」</p>
         </template>
