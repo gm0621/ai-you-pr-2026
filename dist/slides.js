@@ -153,9 +153,11 @@ const revealSequences = {
     done: '看商業切入視角'
   },
   'ai-precision': {
+    pauseAtStep: 1,
     pauseAtEnd: true,
     steps: [
-      ['看怎麼設定邊界', '先定模組職責和允許修改的範圍，保留既有介面和資料。AI 每輪只實作一個可測的功能'],
+      ['看 Markdown 範例', '以工單編號搜尋為例，依序列出需求、可改範圍、保留的資料與權限，以及通過驗收的條件'],
+      ['交給 AI 分段實作', '我確認 Markdown 的四項條件，再讓 AI 照範圍分段實作與測試'],
       ['看怎麼逐段驗收', '我看程式差異、實跑關鍵流程，讓 CI 重跑測試。有落差就把結果交回 AI 再修'],
       ['看上線與維護', '由人決定是否上線。發布前演練和驗證回退，上線後監看，更新 Markdown 和部署紀錄供維護交接']
     ],
@@ -792,6 +794,20 @@ function replayRenewalStep(slide, step) {
     animation.currentTime = 0;
     animation.play();
   }
+}
+
+async function advanceFromAiPrecisionSpec() {
+  const slide = slides[current];
+  const lastLine = slide.querySelector('.ai-precision-spec pre span:last-child');
+  const reveal = lastLine.getAnimations().find(animation => animation.animationName === 'ai-precision-spec-line');
+  try {
+    await reveal?.finished;
+  } catch (error) {
+    if (error.name !== 'AbortError') throw error;
+    return;
+  }
+  if (slides[current] !== slide || revealed !== 1 || speakerDialog.open) return;
+  setRevealStep(2, activeReveal.steps[1][1]);
 }
 
 function renderAiCollaborationChecks(slide, step) {
@@ -1504,6 +1520,10 @@ function move(direction, focusHeading = false) {
     }
     if (direction > 0 && (revealed === 1 || revealed === 2) && slides[current].id === 'okr') {
       openOkrStep(revealed + 1);
+      return;
+    }
+    if (direction > 0 && revealed === 1 && slides[current].id === 'ai-precision') {
+      advanceFromAiPrecisionSpec();
       return;
     }
     const { steps, nextSlide, continueTo } = activeReveal;
