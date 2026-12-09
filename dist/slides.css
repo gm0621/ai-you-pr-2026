@@ -699,7 +699,7 @@ h3 { font-size: 1.22rem; }
 #ai-precision .slide-content { padding: clamp(12px, 2.8vh, 36px) 4% 10px; }
 #ai-precision h2 { font-size: clamp(1.6rem, 3.5vw, 3.2rem); }
 .ai-precision-lead {
-  margin-block: clamp(9px, 2.5vh, 26px) clamp(11px, 3vh, 30px);
+  margin-block: clamp(8px, 1.8vh, 20px) clamp(9px, 2.1vh, 23px);
   padding: clamp(8px, 1.65vh, 17px) clamp(11px, 1.8vw, 24px);
   border-inline-start: 4px solid #bba8f1;
   border-radius: 8px;
@@ -778,18 +778,28 @@ h3 { font-size: 1.22rem; }
   content: "";
 }
 .ai-precision-result {
+  grid-template-columns: minmax(7rem, .8fr) repeat(3, minmax(0, 1.27fr));
+  gap: 7px clamp(9px, 1.65vw, 22px);
+  align-items: start;
   margin-top: clamp(7px, 1.8vh, 20px);
   padding: clamp(7px, 1.4vh, 14px) clamp(10px, 1.8vw, 24px);
   border: 1px solid #a6c9bc;
   border-radius: 8px;
   color: #1e554b;
   background: #e9f5ef;
-  font-size: clamp(.92rem, 1.4vw, 1.2rem);
 }
+.ai-precision-result:not([hidden]) { display: grid; }
+#ai-precision .ai-precision-result h3 { margin: 0; font-size: clamp(1rem, 1.6vw, 1.35rem); }
+.ai-precision-result p { line-height: 1.36; font-size: clamp(.875rem, 1.22vw, 1.06rem); }
+.ai-precision-result strong { display: block; margin-bottom: 2px; }
 @media (max-height: 680px) and (min-width: 761px) {
   #ai-precision .slide-content { padding-block: 9px 6px; }
-  .ai-precision-lead { margin-block: 9px 11px; }
-  .ai-precision-flow li { padding-block: 9px; }
+  .ai-precision-lead { margin-block: 7px 9px; padding-block: 6px; }
+  .ai-precision-flow li { padding-block: 7px; }
+  .ai-precision-flow h3 { margin-block: 3px; }
+  .ai-precision-loop { padding-block: 15px 2px; }
+  .ai-precision-loop::before { height: 12px; }
+  .ai-precision-result { margin-top: 6px; padding-block: 6px; }
 }
 @media screen and (min-width: 761px) {
   #ai-precision .ai-precision-flow li[hidden] { display: list-item; visibility: hidden; }
@@ -799,13 +809,16 @@ h3 { font-size: 1.22rem; }
   .ai-precision-flow li:nth-child(odd)::before { display: none; }
   .ai-precision-loop { width: 100%; padding: 8px 0 2px; text-align: start; }
   .ai-precision-loop::before, .ai-precision-loop::after { display: none; }
+  .ai-precision-result { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media screen and (max-width: 470px) {
   .ai-precision-flow ol { grid-template-columns: 1fr; }
   .ai-precision-flow li + li::before { display: none; }
+  .ai-precision-result { grid-template-columns: 1fr; }
 }
 @media print {
   #ai-precision .ai-precision-flow li[hidden] { display: list-item; }
+  #ai-precision .ai-precision-result[hidden] { display: grid; }
 }
 
 .ai-work-table {

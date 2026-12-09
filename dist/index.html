@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-development-workflow">
-  <script src="slides.js?v=ai-development-workflow" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-product-workflow">
+  <script src="slides.js?v=ai-product-workflow" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1178,45 +1178,54 @@
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
-          <p class="ai-precision-lead">先把共識寫下來，再照範圍分段開發。</p>
+          <p class="ai-precision-lead">從需求到上線，每一段都有範圍、有驗收、有紀錄。</p>
           <div class="ai-precision-flow">
             <ol aria-label="讓 AI 協作更精準的流程">
               <li>
                 <span>我和 AI</span>
                 <h3>先討論需求</h3>
-                <p>釐清要解決的問題、可行做法和待確認的地方。</p>
+                <p>確認誰要用、核心任務與首版範圍。</p>
               </li>
               <li>
                 <span>AI 整理，我確認</span>
                 <h3>寫成 Markdown</h3>
-                <p>把討論結果整理成 .md 檔，記下需求、決定和待辦。</p>
+                <p>把需求、決定和驗收條件寫進 .md 檔。</p>
               </li>
               <li class="reveal-detail ai-precision-boundary" data-reveal-from="1" hidden>
                 <span>我把關</span>
-                <h3>設定開發邊界</h3>
-                <p>寫明這輪可以改哪裡、要保留什麼，做到哪裡算完成。</p>
+                <h3>定設計與邊界</h3>
+                <p>定模組分工，標明可改的地方與要保留的介面、資料。</p>
               </li>
               <li class="reveal-detail ai-precision-assist" data-reveal-from="1" hidden>
                 <span>AI 協助</span>
-                <h3>分段實作</h3>
-                <p>每次做一小段，交代改了什麼、測了什麼。</p>
+                <h3>小步實作</h3>
+                <p>每輪做一個可測的功能，改動分批進 Git。</p>
               </li>
               <li class="reveal-detail" data-reveal-from="2" hidden>
                 <span>我驗證</span>
                 <h3>逐段驗收</h3>
-                <p>查看變更、實跑測試，對照原先訂的完成條件。</p>
+                <p>審查改動、實跑關鍵流程，確認 CI 測試結果。</p>
               </li>
             </ol>
             <div class="ai-precision-loop reveal-detail" data-reveal-from="2" hidden>
               <p>驗收有落差，把實際結果交回 AI，再修、再驗。</p>
             </div>
           </div>
-          <p class="ai-precision-result reveal-detail" data-reveal-from="2" hidden><strong>更新同一份 Markdown</strong>　記下完成的改動、驗證結果與下一步，方便下次接著做。</p>
+          <section class="ai-precision-result reveal-detail" data-reveal-from="3" hidden aria-labelledby="ai-precision-release-title">
+            <h3 id="ai-precision-release-title">人決定何時上線</h3>
+            <p><strong>上線前演練</strong>走完測試流程，驗證如何退回可用版本。</p>
+            <p><strong>上線後監看</strong>觀察錯誤與關鍵流程，異常時暫停或回退。</p>
+            <p><strong>維護與交接</strong>把設計理由、部署方式和待辦寫回 Markdown。</p>
+          </section>
+          <template class="speaker-reference">
+            <p class="source"><a href="https://dora.dev/capabilities/working-in-small-batches/">DORA · 小批次變更</a> · <a href="https://sre.google/workbook/canarying-releases/">Google SRE · 分批發布、監看與回退</a></p>
+          </template>
         </div>
         <template class="speaker-script">
-          <p><strong>進頁・先討論，再寫成檔案</strong>　我會先跟 AI 討論，確認我們到底要解決什麼問題，有哪些做法，哪些地方還沒想清楚。討論完，我請 AI 把結果整理成 Markdown，我再看一遍，確認需求、已決定的事和待辦都寫對。</p>
-          <p><strong>按一下・先定範圍，再開工</strong>　我會在這份文件裡說清楚這次可以改哪裡、哪些行為要保留，以及怎樣才算完成。碰到超出範圍的變更，先提出來確認。接著把工作拆成幾段，讓 AI 一次只做一段，把改動和測試結果交回來。</p>
-          <p><strong>再按一下・我驗收，結果寫回去</strong>　每做完一段，我會看改了什麼，實際跑一次測試，對照原本寫的完成條件。如果有落差，就把預期和實際的差異交回 AI 再修。最後更新同一份 Markdown，留下做完的事、驗證結果和下一步。</p>
+          <p><strong>進頁・先討論，再寫規格</strong>　我先跟 AI 討論誰要用這個產品、要幫他完成什麼，以及第一版的重點。我請 AI 把需求、待確認的問題和驗收條件整理成 Markdown，再由我確認。</p>
+          <p><strong>第一下・先定設計與邊界，再開工</strong>　我會先看模組怎麼分工，寫清楚這輪能改哪裡、哪些介面和資料要保留。碰到跨模組或會影響既有資料的變更，先請 AI 說明影響，我確認後再做。每次只做一個能驗證的小功能，改動分批放進 Git，有問題才好查是哪一段造成的。</p>
+          <p><strong>第二下・每一段都要驗收</strong>　我先看程式變更，再走一次使用者的關鍵流程，並看 CI 跑的回歸測試。實際結果和預期有落差，我就把步驟、差異和錯誤訊息交回 AI，再修一次。</p>
+          <p><strong>第三下・人決定上線，也要能交接</strong>　上線前先在測試環境演練完整流程，確認部署出問題時真的能回到可用版本。上線後看錯誤和關鍵流程的表現，有異常就暫停或回退。最後把設計理由、部署步驟、驗證結果和待辦補回 Markdown，換人接手也查得到。AI 可以幫我準備和檢查，是否上線由人判斷。</p>
         </template>
       </section>
 
