@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=form-return-demo">
-  <script src="slides.js?v=form-return-demo" defer></script>
+  <link rel="stylesheet" href="slides.css?v=form-field-and-effort">
+  <script src="slides.js?v=form-field-and-effort" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1366,10 +1366,16 @@
 
       <section class="slide paper visual-slide" id="nticket-module-audit" aria-labelledby="nticket-module-audit-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">N-Ticket · 2026 開發日誌</p>
-            <h2 id="nticket-module-audit-title" tabindex="-1">七個模組的開發工時</h2>
-            <p id="module-audit-scope">人工估算涵蓋完整模組，日誌只列能單獨歸到該模組的工時。</p>
+          <header class="slide-header module-audit-header">
+            <div class="module-audit-heading">
+              <p class="eyebrow">N-Ticket · 2026 開發日誌</p>
+              <h2 id="nticket-module-audit-title" tabindex="-1">七個模組的開發工時</h2>
+              <p id="module-audit-scope">人工估算涵蓋完整模組，日誌只列能單獨歸到該模組的工時。</p>
+            </div>
+            <div class="module-audit-saving">
+              <p>8/31 場景與表單案例 · 推估省下</p>
+              <strong>1 小時 40 分–4 小時 10 分</strong>
+            </div>
           </header>
           <table class="module-audit-table" aria-labelledby="nticket-module-audit-title" aria-describedby="module-audit-scope">
             <colgroup><col class="module-audit-name"><col><col></colgroup>
@@ -1377,7 +1383,7 @@
               <tr>
                 <th scope="col">開發模組</th>
                 <th scope="col">純人工估算</th>
-                <th scope="col" class="module-audit-log">AI 協作日誌<span>部分工時</span></th>
+                <th scope="col" class="module-audit-log">AI 協作日誌</th>
               </tr>
             </thead>
             <tbody>
@@ -1398,7 +1404,9 @@
                 <dt><button type="button" aria-controls="module-audit-demo-screen">改完接著做<span class="module-audit-demo-action">播放示範</span></button></dt>
                 <dd id="module-audit-demo-screen" aria-live="polite" aria-atomic="true">
                   <span class="module-audit-demo-intro">改完簽核流程，回到原本的表單設定繼續。</span>
-                  <span class="module-audit-demo-view" hidden><strong></strong><span></span></span>
+                  <span class="module-audit-demo-view" hidden>
+                    <strong></strong><span class="module-audit-demo-field" hidden>帳號名稱欄位</span><span class="module-audit-demo-status"></span>
+                  </span>
                 </dd>
               </div>
               <div><dt>補回歸測試</dt><dd>確認原有功能仍正常運作。</dd></div>
@@ -1418,7 +1426,8 @@
         <template class="speaker-script">
           <p>這一頁挑出七個有工時紀錄的模組。從工單設定、API、ISO 文件，到後面的測試和部署，都能回查當時做了哪些工作。</p>
           <p>AI 幫我省下的，主要是翻舊程式、接功能和補測試。點「改完接著做」，示範從表單設定去改簽核流程，儲存後回到原本的表單設定。我先定好改完要回哪裡，AI 協助接回原本的表單設定，省下我逐頁修改和核對返回位置的時間。工單 API 修正時，AI 也幫忙補回歸案例，我再確認結果。日誌記的是該段協作總時間，各步驟沒有拆開計時。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　按右方向鍵亮起 AI 協作日誌，再用工單搜尋的 Markdown 示範，我怎麼先寫清楚需求、能改的範圍和驗收條件。</p>
+          <p>右上角的省時區間是 8 月 31 日的單一案例。日誌記了兩小時五十分，同範圍的純人工估算是四個半到七小時。示範最後亮一下同一個帳號名稱欄位，讓大家看到回到原本編輯的位置。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　示範停住後按右方向鍵，亮起 AI 協作日誌，再用工單搜尋的 Markdown 示範，我怎麼先寫清楚需求、能改的範圍和驗收條件。</p>
         </template>
       </section>
 

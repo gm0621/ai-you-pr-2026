@@ -45,6 +45,7 @@ const moduleAuditDemoButton = moduleAuditDemo.querySelector('button');
 const moduleAuditDemoAction = moduleAuditDemo.querySelector('.module-audit-demo-action');
 const moduleAuditDemoIntro = moduleAuditDemo.querySelector('.module-audit-demo-intro');
 const moduleAuditDemoView = moduleAuditDemo.querySelector('.module-audit-demo-view');
+const moduleAuditDemoField = moduleAuditDemoView.querySelector('.module-audit-demo-field');
 const revealSequences = {
   'ai-opening': {
     steps: [
@@ -846,6 +847,7 @@ function resetModuleAuditDemo() {
   moduleAuditDemoAnimation = undefined;
   moduleAuditDemoIntro.hidden = false;
   moduleAuditDemoView.hidden = true;
+  moduleAuditDemoField.removeAttribute('data-returned');
   moduleAuditDemoButton.removeAttribute('aria-disabled');
   moduleAuditDemoAction.textContent = '播放示範';
 }
@@ -854,19 +856,22 @@ async function playModuleAuditDemo() {
   if (moduleAuditDemoAnimation) return;
 
   const screens = [
-    { page: '表單設定', status: '編輯中', offset: 0, duration: 650 },
+    { page: '表單設定', status: '編輯中', showField: true, offset: 0, duration: 700 },
     { page: '簽核流程', status: '修改中', offset: 14, duration: 740 },
     { page: '簽核流程', status: '已儲存', offset: 0, duration: 560 },
-    { page: '表單設定', status: '回到原設定，繼續編輯', offset: -14, duration: 480 }
+    { page: '表單設定', status: '繼續編輯', showField: true, offset: -14, duration: 370 }
   ];
-  const [pageName, statusText] = moduleAuditDemoView.children;
+  const pageName = moduleAuditDemoView.querySelector('strong');
+  const statusText = moduleAuditDemoView.querySelector('.module-audit-demo-status');
+  moduleAuditDemoField.removeAttribute('data-returned');
   moduleAuditDemoButton.setAttribute('aria-disabled', 'true');
   moduleAuditDemoAction.textContent = '播放中';
   moduleAuditDemoIntro.hidden = true;
 
-  for (const { page, status, offset, duration } of screens) {
+  for (const { page, status, showField, offset, duration } of screens) {
     pageName.textContent = page;
     statusText.textContent = status;
+    moduleAuditDemoField.hidden = !showField;
     moduleAuditDemoView.hidden = false;
     const frames = reducedMotion.matches
       ? [{ opacity: 1 }, { opacity: 1 }]
@@ -882,6 +887,7 @@ async function playModuleAuditDemo() {
   }
 
   moduleAuditDemoAnimation = undefined;
+  moduleAuditDemoField.setAttribute('data-returned', '');
   moduleAuditDemoButton.removeAttribute('aria-disabled');
   moduleAuditDemoAction.textContent = '重播';
 }
