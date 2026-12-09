@@ -161,7 +161,7 @@ const revealSequences = {
       ['看改動與驗收對照', 'AI 這輪新增工單編號搜尋。對照 Markdown，有權限查得到且無權限查不到才通過，無權限仍查得到就退回修正'],
       ['看修正重測與上線', '把無權限仍可查到工單的結果交回 AI 修正。用原本無權限的帳號重查 T-042，確認查不到，再由人決定何時上線']
     ],
-    done: '看 AI 協作的六個卡點'
+    done: '看 AI 開發的限制'
   },
   'nticket-feature-comparison': {
     pauseAtEnd: true,
