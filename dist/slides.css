@@ -892,23 +892,20 @@ h3 { font-size: 1.22rem; }
 #ai-collaboration-checks .slide-content { padding-block: clamp(12px, 2.8vh, 36px) 10px; }
 #ai-collaboration-checks h2 { font-size: clamp(1.6rem, 3.5vw, 3.2rem); }
 .ai-checks { gap: clamp(8px, 1.8vh, 16px); margin-top: clamp(10px, 2.7vh, 30px); }
-.ai-checks article {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: clamp(8px, 1.55vh, 18px) clamp(12px, 1.9vw, 25px);
+.ai-checks article:nth-child(n) {
+  padding: clamp(10px, 2vh, 21px) clamp(12px, 1.7vw, 22px);
+  border-color: #a391cd;
   border-radius: 8px;
+  background: #f2f0f8;
 }
-.ai-checks h3 { margin: 0; font-size: clamp(1.08rem, 2vw, 1.75rem); }
-.ai-checks p { font-size: clamp(.875rem, 1.15vw, 1.08rem); line-height: 1.34; }
-.ai-checks .ai-check-action {
-  align-self: start;
-  margin-top: auto;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: #e9e1f5;
-  color: #493279;
-  font-weight: 680;
+.ai-checks article.ai-check-ux { border-color: #639a87; background: #e8f4ef; }
+.ai-checks h3 { margin: 0 0 5px; font-size: clamp(1.03rem, 1.6vw, 1.5rem); }
+.ai-checks p { font-size: clamp(.875rem, 1.15vw, 1.08rem); line-height: 1.4; }
+@media (max-width: 900px) {
+  .ai-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .ai-checks { grid-template-columns: minmax(0, 1fr); }
 }
 #ai-collaboration-checks .slide-takeaway {
   margin-top: clamp(8px, 1.8vh, 18px);
