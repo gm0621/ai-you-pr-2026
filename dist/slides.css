@@ -1294,11 +1294,11 @@ h3 { font-size: 1.22rem; }
 .okr-git-flow .okr-flow-local { border-color: #9273d1; background: #eee7fa; color: #4d2a92; }
 .okr-git-flow .okr-flow-ci { border-color: #85aace; background: #eaf2fb; color: #234e78; }
 @media (prefers-reduced-motion: no-preference) {
-  #okr:is([data-okr-checkpoint-arrival], [data-okr-php-handoff]) .okr-flow-local {
+  #okr:is([data-okr-checkpoint-arrival], [data-okr-step-handoff="php"]) .okr-flow-local {
     --okr-check-accent: #8055cd;
     animation: okr-checkpoint-pulse 470ms ease-in-out 310ms;
   }
-  #okr[data-okr-php-handoff] .okr-flow-local { animation-delay: 0ms; }
+  #okr[data-okr-step-handoff="php"] .okr-flow-local { animation-delay: 0ms; }
   #okr[data-okr-checkpoint-arrival] .okr-flow-ci {
     --okr-check-accent: #367cbb;
     animation: okr-checkpoint-pulse 470ms ease-in-out 850ms;
@@ -1418,15 +1418,15 @@ h3 { font-size: 1.22rem; }
 }
 .okr-ci li span { display: block; margin-top: 2px; }
 @media (max-height: 680px) and (min-width: 761px) {
-  #okr .slide-content:has(.okr-demo:not([hidden])) { padding-block: 9px 5px; }
-  #okr .slide-content:has(.okr-demo:not([hidden])) .okr-playback { margin-block: 4px; }
+  #okr .slide-content:has(:is(.okr-demo, .okr-goals):not([hidden])) { padding-block: 9px 5px; }
+  #okr .slide-content:has(:is(.okr-demo, .okr-goals):not([hidden])) .okr-playback { margin-block: 4px; }
   .okr-demo .okr-code-editor {
     --okr-code-size: clamp(.95rem, min(1.7vw, 3.3vh), 1.7rem);
     margin-block: 4px 6px;
     padding-block: 7px;
   }
-  .okr-demo:not([hidden]) + .okr-ci ul { margin-top: 4px; }
-  .okr-demo:not([hidden]) + .okr-ci li { padding-block: 4px; }
+  :is(.okr-demo:not([hidden]) + .okr-ci, .okr-ci:has(+ .okr-goals:not([hidden]))) ul { margin-top: 4px; }
+  :is(.okr-demo:not([hidden]) + .okr-ci, .okr-ci:has(+ .okr-goals:not([hidden]))) li { padding-block: 4px; }
 }
 .okr-goal-grid {
   position: relative;
@@ -1484,8 +1484,12 @@ h3 { font-size: 1.22rem; }
   font-size: .94rem;
   font-weight: 700;
 }
+@media (max-height: 680px) and (min-width: 761px) {
+  .okr-goal-grid article { padding-block: 8px; }
+  .okr-goal-grid strong { font-size: clamp(3rem, 10vh, 4.25rem); }
+}
 @keyframes okr-ci-focus {
-  45% { filter: drop-shadow(0 0 8px #8066c499); }
+  38%, 62% { filter: drop-shadow(0 0 8px #8066c499); }
 }
 @keyframes okr-goal-arrive {
   from { opacity: 0; visibility: hidden; transform: translateY(7px); }
@@ -1539,8 +1543,8 @@ h3 { font-size: 1.22rem; }
   .okr-demo:not([hidden]) + .okr-ci:not([hidden]) {
     animation: okr-code-reveal 270ms ease-out calc(var(--scan-start) + var(--scan-duration)) both;
   }
-  .okr-ci:has(+ .okr-goals:not([hidden])) ul {
-    animation: okr-ci-focus 540ms ease-out both;
+  #okr[data-okr-step-handoff="goals"] .okr-ci ul {
+    animation: okr-ci-focus 540ms ease-in-out;
   }
   .okr-goals:not([hidden]) .okr-goal-grid::before {
     animation: okr-code-reveal 160ms ease-out 270ms both;

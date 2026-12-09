@@ -437,7 +437,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   slides[current].removeAttribute('data-audience-arrival');
   slides[current].removeAttribute('data-feature-upgrade-arrival');
   slides[current].removeAttribute('data-okr-checkpoint-arrival');
-  slides[current].removeAttribute('data-okr-php-handoff');
+  slides[current].removeAttribute('data-okr-step-handoff');
   cancelWorkflowCardHandoff();
   cancelAiOkrHandoff();
   cancelOkrSummaryExit();
@@ -838,7 +838,7 @@ async function returnToAiChecksFromOkr() {
   const target = slides[destination];
   const finalStep = revealSequences[target.id].steps.length;
   source.removeAttribute('data-okr-checkpoint-arrival');
-  source.removeAttribute('data-okr-php-handoff');
+  source.removeAttribute('data-okr-step-handoff');
   if (!reducedMotion.matches) {
     const animation = source.querySelector('.okr-standards').animate(okrQualityArrival, {
       duration: 250, direction: 'reverse', easing: 'ease-in', fill: 'forwards'
@@ -857,33 +857,43 @@ async function returnToAiChecksFromOkr() {
   ], { id: 'ai-quality-return', duration: 560, easing: 'ease-in-out' });
 }
 
-async function openOkrFormatting() {
+async function openOkrStep(step) {
   const slide = slides[current];
-  if (slide.hasAttribute('data-okr-php-handoff')) return;
+  if (slide.hasAttribute('data-okr-step-handoff')) return;
   if (!reducedMotion.matches) {
-    const checkpoint = slide.querySelector('.okr-flow-local');
-    slide.removeAttribute('data-okr-checkpoint-arrival');
-    // Resolve the previous animation's removal before starting the same pulse again.
-    checkpoint.getAnimations();
-    slide.setAttribute('data-okr-php-handoff', '');
-    const pulse = checkpoint.getAnimations().find(
-      animation => animation.animationName === 'okr-checkpoint-pulse'
-    );
+    const openingDemo = step === 2;
+    const cue = openingDemo ? 'php' : 'goals';
+    const pulseTarget = slide.querySelector(openingDemo ? '.okr-flow-local' : '.okr-ci ul');
+    const pulseName = openingDemo ? 'okr-checkpoint-pulse' : 'okr-ci-focus';
+    slide.dataset.okrStepHandoff = 'waiting';
     try {
+      if (openingDemo) {
+        slide.removeAttribute('data-okr-checkpoint-arrival');
+        // Resolve the previous animation's removal before starting the same pulse again.
+        pulseTarget.getAnimations();
+      } else {
+        const checks = slide.querySelector('.okr-ci');
+        const reveal = checks.getAnimations().find(animation => animation.animationName === 'okr-code-reveal');
+        // A key press during the scan still waits for GitLab to become visible.
+        await reveal?.finished;
+      }
+      if (slides[current] !== slide || slide.dataset.okrStepHandoff !== 'waiting') return;
+      slide.dataset.okrStepHandoff = cue;
+      const pulse = pulseTarget.getAnimations().find(animation => animation.animationName === pulseName);
       await pulse?.finished;
     } catch (error) {
       if (error.name !== 'AbortError') throw error;
       return;
     }
-    if (slides[current] !== slide || !slide.hasAttribute('data-okr-php-handoff')) return;
+    if (slides[current] !== slide || slide.dataset.okrStepHandoff !== cue) return;
   }
-  setRevealStep(2, activeReveal.steps[1][1]);
+  setRevealStep(step, activeReveal.steps[step - 1][1]);
 }
 
 function renderOkr(slide, step) {
   cancelOkrSummaryExit();
   slide.removeAttribute('data-okr-checkpoint-arrival');
-  slide.removeAttribute('data-okr-php-handoff');
+  slide.removeAttribute('data-okr-step-handoff');
   const checks = slide.querySelector('.okr-ci');
   checks.getAnimations().find(animation => animation.id === 'okr-checks-handoff')?.cancel();
   const fromFormatting = step === 3 && !slide.querySelector('.okr-demo').hidden && !reducedMotion.matches;
@@ -900,8 +910,9 @@ function renderOkr(slide, step) {
 
 function replayOkr(slide, step) {
   if (step !== 2 && step !== 3) return;
+  slide.removeAttribute('data-okr-step-handoff');
   cancelOkrSummaryExit();
-  const groups = slide.querySelectorAll(step === 2 ? '.okr-demo, .okr-ci' : '.okr-ci ul, .okr-goals');
+  const groups = slide.querySelectorAll(step === 2 ? '.okr-demo, .okr-ci' : '.okr-goals');
   for (const animation of [...groups].flatMap(group => group.getAnimations({ subtree: true }))) {
     animation.currentTime = 0;
     animation.play();
@@ -1482,8 +1493,8 @@ function move(direction, focusHeading = false) {
       returnToAiChecksFromOkr();
       return;
     }
-    if (direction > 0 && revealed === 1 && slides[current].id === 'okr') {
-      openOkrFormatting();
+    if (direction > 0 && (revealed === 1 || revealed === 2) && slides[current].id === 'okr') {
+      openOkrStep(revealed + 1);
       return;
     }
     const { steps, nextSlide, continueTo } = activeReveal;
@@ -1654,7 +1665,7 @@ speakerButton.hidden = false;
 speakerButton.addEventListener('click', () => {
   cancelWorkflowCardHandoff();
   cancelAiOkrHandoff();
-  slides[current].removeAttribute('data-okr-php-handoff');
+  slides[current].removeAttribute('data-okr-step-handoff');
   cancelMarketAiHandoff();
   cancelAudienceHandoff();
   cancelWorkflowResultExit();
