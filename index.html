@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-collaboration-pairs">
-  <script src="slides.js?v=ai-collaboration-quality" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-okr-handoff">
+  <script src="slides.js?v=ai-okr-handoff" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1584,33 +1584,42 @@
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
-          <div class="key-cards ai-checks">
-            <article class="reveal-detail" data-reveal-from="1" hidden>
-              <h3>同一個 Bug 修了又出現</h3>
-              <p>AI 改了好幾輪，問題還是會重現，真正的原因還沒找到。</p>
-            </article>
-            <article class="reveal-detail" data-reveal-from="1" hidden>
-              <h3>單頁能用，整段流程會卡</h3>
-              <p>改完工單流程卻跳回首頁，還得再找一次剛才的工單分類。</p>
-            </article>
-            <article class="reveal-detail" data-reveal-from="2" hidden>
-              <h3>功能還沒做完，AI 就說完成了</h3>
-              <p>實際一測才發現，有些情境還沒處理，甚至還有 Bug。</p>
-            </article>
-            <article class="reveal-detail" data-reveal-from="2" hidden>
-              <h3>功能做得快，需求可能猜錯</h3>
-              <p>客戶可能只想看「這週還有哪幾件沒做完」，結果做成一整套報表。</p>
-            </article>
-            <article class="reveal-detail" data-reveal-from="3" hidden>
-              <h3>第一版很快，長期維護要先規劃</h3>
-              <p>第一版能跑，但有些設計一加新功能就得重改。工程師要先想好怎麼擴充，再分步做。</p>
-            </article>
-            <article class="ai-check-ux reveal-detail" data-reveal-from="3" hidden>
-              <h3>UX｜功能都有，用起來卻不順</h3>
-              <p>常用操作藏得太深，按鈕名稱又不直覺，每次操作都得找一遍。</p>
-            </article>
+          <div class="ai-checks">
+            <div class="ai-check-pair reveal-detail" role="group" aria-label="除錯與流程" data-reveal-from="1" hidden>
+              <span class="ai-check-topic" aria-hidden="true">除錯與流程</span>
+              <article>
+                <h3>同一個 Bug 修了又出現</h3>
+                <p>AI 改了好幾輪，問題還是會重現，真正的原因還沒找到。</p>
+              </article>
+              <article>
+                <h3>單頁能用，整段流程會卡</h3>
+                <p>改完工單流程卻跳回首頁，還得再找一次剛才的工單分類。</p>
+              </article>
+            </div>
+            <div class="ai-check-pair reveal-detail" role="group" aria-label="驗收與需求" data-reveal-from="2" hidden>
+              <span class="ai-check-topic" aria-hidden="true">驗收與需求</span>
+              <article>
+                <h3>功能還沒做完，AI 就說完成了</h3>
+                <p>實際一測才發現，有些情境還沒處理，甚至還有 Bug。</p>
+              </article>
+              <article>
+                <h3>功能做得快，需求可能猜錯</h3>
+                <p>客戶可能只想看「這週還有哪幾件沒做完」，結果做成一整套報表。</p>
+              </article>
+            </div>
+            <div class="ai-check-pair reveal-detail" role="group" aria-label="維護與體驗" data-reveal-from="3" hidden>
+              <span class="ai-check-topic" aria-hidden="true">維護與體驗</span>
+              <article>
+                <h3>第一版很快，長期維護要先規劃</h3>
+                <p>第一版能跑，但有些設計一加新功能就得重改。工程師要先想好怎麼擴充，再分步做。</p>
+              </article>
+              <article>
+                <h3>UX｜功能都有，用起來卻不順</h3>
+                <p>常用操作藏得太深，按鈕名稱又不直覺，每次操作都得找一遍。</p>
+              </article>
+            </div>
           </div>
-          <p class="slide-takeaway reveal-detail" data-reveal-from="3" hidden>AI 能加快開發，品質仍要靠人介入，逐步測試、反覆確認。</p>
+          <p class="slide-takeaway ai-quality-takeaway reveal-detail" data-reveal-from="3" hidden>AI 能加快開發，<strong>品質仍要靠人介入，逐步測試、反覆確認。</strong></p>
           <template class="speaker-reference">
             <details class="slide-notes"><summary>六個情境的講法</summary><div class="slide-notes-body">
               <p><strong>找出 Bug 的真正原因</strong>　同一個 Bug 反覆出現時，我會先找出穩定重現的條件，再確認是哪個環節出了問題。修完用相同步驟重測，也要看原本正常的操作有沒有受影響。</p>
@@ -1627,7 +1636,8 @@
           <p><strong>第一下・開發卡點</strong>　同一個 Bug 改了幾次還會出現，我會先找出怎麼重現，再回頭查真正的原因。另一種卡點是每個畫面單看都能用，串起來卻走不通，所以我也會把工單流程從頭走到尾。</p>
           <p><strong>第二下・完成度與需求</strong>　AI 說做完，我還是會照驗收條件操作一次，看看有沒有漏掉的情境或 Bug。做之前也要把需求問清楚，客戶想知道這週哪幾件沒做完，一張清單就可能夠了。</p>
           <p><strong>第三下・長期維護與 UX</strong>　AI 可以很快做出第一版，但我要先想好下一個功能怎麼接、別人怎麼維護，再分步實作。也要讓使用者真的操作一次，看看他找不找得到每天要用的功能。AI 能幫我加快開發，品質還是要靠我介入，逐步測試、反覆確認。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　最後兩項亮起後先停住。講完再按一次右方向鍵進 OKR。</p>
+          <p><strong>轉場講法</strong>　「所以我們把檢查放進每天的開發流程。接下來看共用規範怎麼訂，以及 Git Flow 裡哪些地方會做檢查。」</p>
+          <p class="speaker-cue"><strong>操作提示</strong>　六項講完按一次右方向鍵，品質結語亮起後，會直接進到 OKR 的規範與流程。</p>
         </template>
       </section>
 
