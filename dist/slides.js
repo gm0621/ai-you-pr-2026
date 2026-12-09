@@ -40,6 +40,11 @@ const speakerDialogTitle = document.querySelector('#speaker-dialog-title');
 const speakerSlideTitle = document.querySelector('#speaker-slide-title');
 const speakerContent = document.querySelector('#speaker-dialog-content');
 const upgradePreflightLink = document.querySelector('.upgrade-preflight-link');
+const moduleAuditDemo = document.querySelector('.module-audit-demo');
+const moduleAuditDemoButton = moduleAuditDemo.querySelector('button');
+const moduleAuditDemoAction = moduleAuditDemo.querySelector('.module-audit-demo-action');
+const moduleAuditDemoIntro = moduleAuditDemo.querySelector('.module-audit-demo-intro');
+const moduleAuditDemoView = moduleAuditDemo.querySelector('.module-audit-demo-view');
 const revealSequences = {
   'ai-opening': {
     steps: [
@@ -191,11 +196,13 @@ const revealSequences = {
   'ai-collaboration-checks': {
     render: renderAiCollaborationChecks,
     continueTo: openOkrFromAiChecks,
+    pauseAtStep: 3,
     pauseAtEnd: true,
     steps: [
       ['看開發卡點', '找出反覆出現的 Bug 為什麼重現，再走完整段工單流程'],
       ['看完成度與需求', '實際驗收功能是否做完，確認客戶真正想解決的問題'],
-      ['看維護與 UX', '由工程師規劃長期維護，再確認使用者操作時是否順手']
+      ['看維護與 UX', '由工程師規劃長期維護，再確認使用者操作時是否順手'],
+      ['看品質結語', 'AI 能加快開發，品質仍要靠人介入，逐步測試、反覆確認']
     ],
     done: '前往組織轉型'
   },
@@ -264,6 +271,7 @@ let workflowCardHandoff;
 let workflowResultExit;
 let featureUpgradeHandoff;
 let moduleAuditPulse;
+let moduleAuditDemoAnimation;
 
 function cancelAnnualTrackHighlights() {
   for (const animation of annualTrackHighlights) animation.cancel();
@@ -459,6 +467,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   cancelFeatureUpgrade();
   moduleAuditPulse?.cancel();
   moduleAuditPulse = undefined;
+  if (slides[current].id === 'nticket-module-audit') resetModuleAuditDemo();
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
   incidentGuideTravel?.cancel();
@@ -830,6 +839,51 @@ async function openMarkdownFromModuleAudit(destination) {
     if (speakerDialog.open) return;
   }
   await navigate(destination, true, 1);
+}
+
+function resetModuleAuditDemo() {
+  moduleAuditDemoAnimation?.cancel();
+  moduleAuditDemoAnimation = undefined;
+  moduleAuditDemoIntro.hidden = false;
+  moduleAuditDemoView.hidden = true;
+  moduleAuditDemoButton.removeAttribute('aria-disabled');
+  moduleAuditDemoAction.textContent = '播放示範';
+}
+
+async function playModuleAuditDemo() {
+  if (moduleAuditDemoAnimation) return;
+
+  const screens = [
+    { page: '表單設定', status: '編輯中', offset: 0, duration: 650 },
+    { page: '簽核流程', status: '修改中', offset: 14, duration: 740 },
+    { page: '簽核流程', status: '已儲存', offset: 0, duration: 560 },
+    { page: '表單設定', status: '回到原設定，繼續編輯', offset: -14, duration: 480 }
+  ];
+  const [pageName, statusText] = moduleAuditDemoView.children;
+  moduleAuditDemoButton.setAttribute('aria-disabled', 'true');
+  moduleAuditDemoAction.textContent = '播放中';
+  moduleAuditDemoIntro.hidden = true;
+
+  for (const { page, status, offset, duration } of screens) {
+    pageName.textContent = page;
+    statusText.textContent = status;
+    moduleAuditDemoView.hidden = false;
+    const frames = reducedMotion.matches
+      ? [{ opacity: 1 }, { opacity: 1 }]
+      : [
+          { opacity: .55, transform: `translateX(${offset}px)` },
+          { opacity: 1, transform: 'none', offset: .35 },
+          { opacity: 1, transform: 'none' }
+        ];
+    const animation = moduleAuditDemoView.animate(frames, { duration, easing: 'ease-out' });
+    moduleAuditDemoAnimation = animation;
+    await animation.finished.catch(() => {});
+    if (moduleAuditDemoAnimation !== animation) return;
+  }
+
+  moduleAuditDemoAnimation = undefined;
+  moduleAuditDemoButton.removeAttribute('aria-disabled');
+  moduleAuditDemoAction.textContent = '重播';
 }
 
 function renderAiCollaborationChecks(slide, step) {
@@ -1592,6 +1646,7 @@ function move(direction, focusHeading = false) {
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
+moduleAuditDemoButton.addEventListener('click', playModuleAuditDemo);
 coverGatherArtwork.addEventListener('animationend', () => openingSlide.removeAttribute('data-cover-gathering'));
 openingSlide.querySelector('.cover-brand').addEventListener('click', event => {
   if (!event.target.closest('a')) expandPausedYear();
