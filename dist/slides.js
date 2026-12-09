@@ -159,7 +159,7 @@ const revealSequences = {
       ['看 Markdown 範例', '以工單編號搜尋為例，依序列出需求、可改範圍、保留的資料與權限，以及通過驗收的條件'],
       ['交給 AI 分段實作', '我確認 Markdown 的四項條件，再讓 AI 照範圍分段實作與測試'],
       ['看改動與驗收對照', 'AI 這輪新增工單編號搜尋。對照 Markdown，有權限查得到且無權限查不到才通過，無權限仍查得到就退回修正'],
-      ['看上線與維護', '由人決定是否上線。發布前演練和驗證回退，上線後監看，更新 Markdown 和部署紀錄供維護交接']
+      ['看修正重測與上線', '把無權限仍可查到工單的結果交回 AI 修正。用原本無權限的帳號重查 T-042，確認查不到，再由人決定何時上線']
     ],
     done: '看 N-Ticket 開發案例'
   },
@@ -796,18 +796,18 @@ function replayRenewalStep(slide, step) {
   }
 }
 
-async function advanceFromAiPrecisionSpec() {
+async function advanceAiPrecisionStep(step, lastItemSelector) {
   const slide = slides[current];
-  const lastLine = slide.querySelector('.ai-precision-spec pre span:last-child');
-  const reveal = lastLine.getAnimations().find(animation => animation.animationName === 'ai-precision-item-reveal');
+  const lastItem = slide.querySelector(lastItemSelector);
+  const reveal = lastItem.getAnimations().find(animation => animation.animationName === 'ai-precision-item-reveal');
   try {
     await reveal?.finished;
   } catch (error) {
     if (error.name !== 'AbortError') throw error;
     return;
   }
-  if (slides[current] !== slide || revealed !== 1 || speakerDialog.open) return;
-  setRevealStep(2, activeReveal.steps[1][1]);
+  if (slides[current] !== slide || revealed !== step - 1 || speakerDialog.open) return;
+  setRevealStep(step, activeReveal.steps[step - 1][1]);
 }
 
 function renderAiCollaborationChecks(slide, step) {
@@ -1523,7 +1523,11 @@ function move(direction, focusHeading = false) {
       return;
     }
     if (direction > 0 && revealed === 1 && slides[current].id === 'ai-precision') {
-      advanceFromAiPrecisionSpec();
+      advanceAiPrecisionStep(2, '.ai-precision-spec pre span:last-child');
+      return;
+    }
+    if (direction > 0 && revealed === 3 && slides[current].id === 'ai-precision') {
+      advanceAiPrecisionStep(4, '.ai-precision-retry');
       return;
     }
     const { steps, nextSlide, continueTo } = activeReveal;
