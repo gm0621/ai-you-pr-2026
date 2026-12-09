@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-review-retest">
-  <script src="slides.js?v=ai-precision-after-cases" defer></script>
+  <link rel="stylesheet" href="slides.css?v=module-audit-layout">
+  <script src="slides.js?v=module-audit-layout" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1200,7 +1200,7 @@
           </div>
           <p class="ai-development-scope reveal-detail" data-reveal-from="1" hidden>人工以熟悉系統的工程師估算。僅比較 8/31 這段實作，42 項整體省時、效率與完成度提升待確認。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>開發案例、工時口徑與證據</summary><div class="slide-notes-body">
-            <p><strong>可核對的開發案例</strong>　電子簽章與待簽篩選有本機提交及 4 項語法檢查；圖片預覽有上傳驗證，單張樣本預覽檔縮小 6.4%，載入時間待確認；工單 API 修正已合併並部署到 2.86，冒煙測試通過，正式整合驗收待確認。 <a href="#ai-first-half">電子簽章</a> · <a href="#ai-image">圖片預覽</a> · <a href="#ai-second-half">工單 API</a></p>
+            <p><strong>可核對的開發案例</strong>　電子簽章與待簽篩選有本機提交及 4 項語法檢查；圖片預覽有上傳驗證，單張樣本預覽檔縮小 6.4%，載入時間待確認；工單 API 修正已合併並部署到 2.86，冒煙測試通過，正式整合驗收待確認。</p>
             <p><strong>估算假設</strong>　假設由一位熟悉 N-Ticket 的工程師，沿用同一版程式及既有元件。低值為改動順利，高值含一輪局部修正與複驗。日誌記的是協作時段，包含我在過程中的操作，未細分各階段時間。</p>
             <p><strong>P45–P51｜8/31 15:00–17:50（170 分）</strong>　從 P44 基線延伸。AI 協助把場景設定拆成六步、整理分類的流程狀態和目前版本、先設流程再管理多張表單樣板，並讓流程編輯頁返回原場景、原分類和原設定區塊，避免跨頁編輯跑錯位置。</p>
             <p><strong>P45–P51 純人工估算</strong>　釐清既有入口、流程版本及設定順序 45–75 分；改六步設定、流程總覽與多表單樣板管理 120–180 分；接上場景及分類限制、保留返回位置並核對 105–165 分。合計 270–420 分，減去日誌記錄的 170 分，推估省 100–250 分。只比較當段實作，正式部署與完整驗收另計。</p>
@@ -1360,216 +1360,50 @@
           <p><strong>第一下</strong>　我請 AI 把主機查核整理成唯讀腳本，也找出可能影響查詢的舊時間型別。</p>
           <p><strong>第二下</strong>　我自己到目標主機實跑，確認沒有啟用主備或複寫，所以這次可以略過主備切換測試。我也另外核對了查詢結果。</p>
           <p><strong>第三下</strong>　先採用查詢修正，正式升級先暫緩，等 ISO 和上線條件確認。腳本、測試和清單可以交給同事重跑。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　判斷卡亮起後先停住，講完再按右方向鍵看 AI 的交付紀錄。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　判斷卡亮起後先停住，講完再按右方向鍵看九個模組的開發工時。</p>
         </template>
-      </section>
-
-      <section class="slide paper visual-slide" id="ai-delivery-time" aria-labelledby="ai-delivery-time-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">11/24 · AI 協作成果</p>
-            <h2 id="ai-delivery-time-title" tabindex="-1">兩筆處理時間，兩項實際交付</h2>
-          </header>
-          <div class="key-cards key-cards-two key-numbers">
-            <article><p class="card-label">GitLab 文件盤點</p><h3>21 分鐘</h3><p><strong>24 個檔案 → 4 份主紀錄</strong><br>保留部署、回復與驗證附件。</p></article>
-            <article><p class="card-label">年度 PR 簡報 · 27 輪</p><h3>1 小時 15 分 13 秒</h3><p><strong>29 頁互動簡報</strong><br>已部署，另交付 1 份五分鐘講稿。</p></article>
-          </div>
-          <p class="slide-takeaway">Codex 各輪處理時間加總，扣除輪次間等待。簡報構思與審閱未另計。</p>
-          <template class="speaker-reference"><p class="source"><a href="https://app.notion.com/p/4229dd732cdf813f809eebbdb627f394">GitLab 工時明細</a> · <a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">年度簡報交付紀錄</a></p></template>
-        </div>
-        <template class="speaker-script"><p>GitLab 用二十一分鐘整理成四份主紀錄。年度簡報的 Codex 處理時間是一小時十五分十三秒，交付二十九頁和講稿。</p></template>
-      </section>
-
-      <section class="slide paper visual-slide" id="impact" aria-labelledby="impact-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">6/29–10/12 開發範圍 · 無 AI 估算對照已查到的協作時段</p>
-            <h2 id="impact-title" tabindex="-1">N-Ticket 與場景功能的工時比較</h2>
-          </header>
-          <table class="ai-work-table">
-            <thead><tr><th scope="col">開發範圍</th><th scope="col">無 AI 估算</th><th scope="col">AI 協作期間 · 可歸屬時段</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">九個模組 · 原盤點總計</th><td><strong>180–295</strong> 人日</td><td><strong>38 小時 15 分</strong>｜39 段</td></tr>
-              <tr><th scope="row">多場景／多組織平台基礎</th><td>25–40 人日</td><td>無獨立時段</td></tr>
-              <tr><th scope="row">首頁場景／工單分類設定頁／組織優先</th><td>20–35 人日</td><td><strong>8 小時 56 分</strong></td></tr>
-              <tr><th scope="row">兩個場景模組共用</th><td>含在上面兩項估算</td><td><strong>4 小時 06 分</strong></td></tr>
-            </tbody>
-          </table>
-          <p class="slide-takeaway">場景小計 13 小時 02 分。人工估算涵蓋整個模組，子功能尚無同範圍工時可計算節省量。</p>
-          <template class="speaker-reference"><details class="slide-notes"><summary>工期口徑與來源</summary><div class="slide-notes-body">
-            <p>場景小計為「多場景與多組織平台基礎」25–40 人日，加「首頁場景、工單分類設定頁與組織優先設定」20–35 人日。ISO 文件和共用測試、部署另列在九個模組中。</p>
-            <p>無 AI 估算假設一位熟悉既有技術的工程師，依 10/13 報告範圍計入開發、測試、文件、部署與一輪返工。工時節省率＝（無 AI 工時－AI 協作總工時）÷ 無 AI 工時。兩側用相同範圍與驗收標準。</p>
-            <p>從 63 份每日工作日誌回查，收錄 15 天、39 段同日不重複計入的已記錄區間。場景子集為 5 天、10 段。未填時段、只有時間點、等待，及無法拆分的跨專案時段不納入。</p>
-            <p><strong>逐段已記錄</strong>　九模組 34 小時 34 分，場景 9 小時 35 分。<strong>10/7 事後重建</strong>　另有 3 小時 41 分，場景占 3 小時 27 分。這是可歸屬工作區間的加總，包含協作中的人工作業；未建立完整人時或 AI 運算時間。10/7 並行 ISO 批次未重複計入。</p>
-            <table class="estimate-table"><thead><tr><th scope="col">工作日誌</th><th scope="col">納入區間（＊場景）</th><th scope="col">合計分</th><th scope="col">場景分</th></tr></thead><tbody><tr><th scope="row"><a href="https://app.notion.com/p/3aa9dd732cdf81eaab46d51bff6e6a86">07/27</a></th><td>09:00–10:50、10:50–12:00</td><td>180</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3ab9dd732cdf8157b782ef4000d40d26">07/28</a></th><td>09:00–10:50、10:50–12:00、15:25–17:10</td><td>285</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3b59dd732cdf8140a00ccea2ab3cf9b1">08/07</a></th><td>15:30–17:30</td><td>120</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">08/31</a></th><td>09:30–10:32＊、10:40–11:06＊、11:10–11:45、12:40–12:50、13:25–13:45＊、14:01–14:08、14:47–15:00＊、15:00–17:50＊</td><td>343</td><td>291</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">09/02</a></th><td>09:00–11:10、11:10–14:05＊、14:05–15:10、15:10–16:10、16:10–16:50</td><td>470</td><td>175</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3d59dd732cdf8106a664fb5ea66b39ad">09/08</a></th><td>09:42–10:05</td><td>23</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3d89dd732cdf811d84d8d17ddd1408cb">09/11</a></th><td>08:40–09:17、16:21–17:23</td><td>99</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3db9dd732cdf811c8c5bd8f8687d5181">09/14</a></th><td>09:00–09:44＊、17:23–17:34</td><td>55</td><td>44</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3dd9dd732cdf814e8ba9fc85e88e03ab">09/16</a></th><td>09:36–11:04、11:40–12:52</td><td>160</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3e69dd732cdf81fab8bce751d3aabebb">09/25</a></th><td>15:59–16:22、16:28–16:54、17:03–17:23、17:23–17:30</td><td>76</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3ea9dd732cdf819ba746de4ab3f58538">09/29</a></th><td>08:00–10:30</td><td>150</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f19dd732cdf81218658e001fe1c4192">10/06</a></th><td>09:30–10:35＊</td><td>65</td><td>65</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f29dd732cdf81239e61e68272b88f84">10/07</a>（重建）</th><td>09:57–12:08＊、15:18–16:34＊、17:16–17:30</td><td>221</td><td>207</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f39dd732cdf81b68d2ee97635f87911">10/08</a></th><td>00:43–00:45、09:03–09:14、13:57–14:13</td><td>29</td><td>0</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f79dd732cdf81f99e1ce040472f72e6">10/12</a></th><td>08:29–08:48</td><td>19</td><td>0</td></tr></tbody></table>
-            <p class="source"><a href="#no-ai-estimate">九個模組估算明細</a> · <a href="https://app.notion.com/p/3f89dd732cdf81cc8207f4c4f8c72d35">10/13 工作日誌</a></p>
-          </div></details></template>
-        </div>
-        <template class="speaker-script"><p>場景拆開看，首頁與工單分類設定頁可獨立歸屬八小時五十六分。另有四小時零六分橫跨兩個場景模組，平台基礎沒有單獨計時。人工估算涵蓋整個模組，目前還不能算子功能省了多少。</p></template>
       </section>
 
       <section class="slide paper visual-slide" id="nticket-module-audit" aria-labelledby="nticket-module-audit-title">
         <div class="slide-content">
           <header class="slide-header">
             <p class="eyebrow">N-Ticket · 2026 開發日誌</p>
-            <h2 id="nticket-module-audit-title" tabindex="-1">39 段開發紀錄的模組歸屬</h2>
+            <h2 id="nticket-module-audit-title" tabindex="-1">九個模組的開發工時</h2>
+            <p>人工估算涵蓋完整模組，日誌只列能單獨歸到該模組的工時。</p>
           </header>
-          <table class="ai-work-table module-audit-table">
-            <thead><tr><th scope="col">模組</th><th scope="col">無 AI 估算</th><th scope="col">可獨立歸屬的部分時段</th></tr></thead>
+          <table class="module-audit-table" aria-labelledby="nticket-module-audit-title" aria-describedby="module-audit-note">
+            <colgroup><col class="module-audit-name"><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">開發模組</th>
+                <th scope="col">純人工估算</th>
+                <th scope="col">AI 協作日誌<span>部分工時</span></th>
+              </tr>
+            </thead>
             <tbody>
-<tr><th scope="row">1. 圖像伺服器與 NFS 圖片儲存</th><td>15–25 人日</td><td>2 小時 00 分</td></tr>
-<tr><th scope="row">2. Ticket API、權限、歷程與 OpenAPI</th><td>20–35 人日</td><td>7 小時 45 分</td></tr>
-<tr><th scope="row">3. 動態欄位、編輯器、簽名與資料保護</th><td>15–25 人日</td><td>1 小時 40 分</td></tr>
-<tr><th scope="row">4. 多場景與多組織平台基礎</th><td>25–40 人日</td><td>無獨立時段</td></tr>
-<tr><th scope="row">5. ISO 文件管理核心</th><td>35–55 人日</td><td>44 分鐘</td></tr>
-<tr><th scope="row">6. ISO 執行紀錄上傳、分組、作廢與恢復</th><td>15–25 人日</td><td>無獨立時段</td></tr>
-<tr><th scope="row">7. 首頁場景、工單分類設定頁與組織優先設定</th><td>20–35 人日</td><td>8 小時 56 分</td></tr>
-<tr><th scope="row">8. ISO 獨立入口、來源與流程範圍限制</th><td>15–25 人日</td><td>1 小時 53 分</td></tr>
-<tr><th scope="row">9. 測試、部署、備份、回滾與文件</th><td>20–30 人日</td><td>2 小時 30 分</td></tr>
-<tr><th scope="row">共用／另留時段</th><td>見備忘錄</td><td>12 小時 47 分（含場景共用及 2.86 準備）</td></tr>
+              <tr><th scope="row">圖像伺服器與 NFS 圖片儲存</th><td>15–25 人日</td><td>2 小時</td></tr>
+              <tr><th scope="row">工單 API、權限、歷程與 OpenAPI</th><td>20–35 人日</td><td>7 小時 45 分</td></tr>
+              <tr><th scope="row">動態欄位、編輯器、簽章與資料保護</th><td>15–25 人日</td><td>1 小時 40 分</td></tr>
+              <tr><th scope="row">多場景與多組織平台基礎</th><td>25–40 人日</td><td class="module-audit-untracked">日誌未單獨計時</td></tr>
+              <tr><th scope="row">ISO 文件管理核心</th><td>35–55 人日</td><td>44 分鐘</td></tr>
+              <tr><th scope="row">ISO 執行紀錄上傳、分組、作廢與恢復</th><td>15–25 人日</td><td class="module-audit-untracked">日誌未單獨計時</td></tr>
+              <tr><th scope="row">首頁場景、工單分類設定頁與組織優先設定</th><td>20–35 人日</td><td>8 小時 56 分</td></tr>
+              <tr><th scope="row">ISO 獨立入口、來源與流程範圍限制</th><td>15–25 人日</td><td>1 小時 53 分</td></tr>
+              <tr><th scope="row">測試、部署、備份、回滾與文件</th><td>20–30 人日</td><td>2 小時 30 分</td></tr>
             </tbody>
           </table>
+          <p class="module-audit-note" id="module-audit-note">兩欄涵蓋的工作範圍不同，整體省時仍待確認。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>39 段原始時段與分配依據</summary><div class="slide-notes-body">
             <p>P44 首頁先選場景再選分類為 13 分鐘，P72 工單分類設定頁為 2 小時 55 分，10/6 首頁場景整理為 1 小時 05 分。找到這些子功能的日誌與開發紀錄，但原人工估算只給整個模組。P45–51 與組織優先的實作同時涉及範圍防護和介面，合計 4 小時 06 分留在兩個場景模組共用。未按項目數或提交數分攤。</p>
-            <p>九模組單獨歸屬 25 小時 28 分，場景共用 4 小時 06 分，其他跨模組 7 小時 56 分，另保留 2.86 部署準備 45 分鐘。四項合計 38 小時 15 分；2.86 時段沒有分配到 6.69 的估算列。10/7 時段是事後依提交與部署等證據重建。</p>
+            <p>10/7 時段是事後依提交與部署紀錄重建。人工估算涵蓋整個模組的開發、測試、文件、部署與一輪返工，日誌紀錄包含協作中的人工作業。</p>
             <table class="estimate-table"><thead><tr><th scope="col">日誌</th><th scope="col">時段</th><th scope="col">工作</th><th scope="col">歸屬</th></tr></thead><tbody><tr><th scope="row"><a href="https://app.notion.com/p/3aa9dd732cdf81eaab46d51bff6e6a86">07/27</a></th><td>09:00–10:50 · 110 分</td><td>Swagger 路徑與匯入</td><td>Ticket API、權限、歷程與 OpenAPI</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3aa9dd732cdf81eaab46d51bff6e6a86">07/27</a></th><td>10:50–12:00 · 70 分</td><td>API by filter 規劃</td><td>Ticket API、權限、歷程與 OpenAPI</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3ab9dd732cdf8157b782ef4000d40d26">07/28</a></th><td>09:00–10:50 · 110 分</td><td>API by filter／動態欄位</td><td>Ticket API、權限、歷程與 OpenAPI</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3ab9dd732cdf8157b782ef4000d40d26">07/28</a></th><td>10:50–12:00 · 70 分</td><td>Swagger 匯入驗證</td><td>Ticket API、權限、歷程與 OpenAPI</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3ab9dd732cdf8157b782ef4000d40d26">07/28</a></th><td>15:25–17:10 · 105 分</td><td>API 補測與文件</td><td>Ticket API、權限、歷程與 OpenAPI</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3b59dd732cdf8140a00ccea2ab3cf9b1">08/07</a></th><td>15:30–17:30 · 120 分</td><td>NAS 圖庫設定與規則</td><td>圖像伺服器與 NFS 圖片儲存</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">08/31</a></th><td>09:30–10:32 · 62 分</td><td>分類詳情與一覽</td><td>首頁場景、工單分類設定頁與組織優先設定</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">08/31</a></th><td>10:40–11:06 · 26 分</td><td>P35 分類優先入口</td><td>首頁場景、工單分類設定頁與組織優先設定</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">08/31</a></th><td>11:10–11:45 · 35 分</td><td>2.86 handoff／預檢</td><td>2.86 準備，獨立保留</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">08/31</a></th><td>12:40–12:50 · 10 分</td><td>2.86 部署計畫</td><td>2.86 準備，獨立保留</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">08/31</a></th><td>13:25–13:45 · 20 分</td><td>P40 分類優先文案</td><td>首頁場景、工單分類設定頁與組織優先設定</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">08/31</a></th><td>14:01–14:08 · 7 分</td><td>P41–43 分類導覽／查詢／驗收（7＋9）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">08/31</a></th><td>14:47–15:00 · 13 分</td><td>P44 首頁先選場景再選分類</td><td>首頁場景、工單分類設定頁與組織優先設定</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cd9dd732cdf81ae8193e003f79ae67b">08/31</a></th><td>15:00–17:50 · 170 分</td><td>P45–51 場景管理／分類／流程／樣板（4＋7）</td><td>兩個場景模組共用（4＋7）</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">09/02</a></th><td>09:00–11:10 · 130 分</td><td>P68–71 設定入口／分類／樣板（3＋7）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">09/02</a></th><td>11:10–14:05 · 175 分</td><td>P72 工單分類設定頁</td><td>首頁場景、工單分類設定頁與組織優先設定</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">09/02</a></th><td>14:05–15:10 · 65 分</td><td>P73–74 分類設定頁籤／共用欄位庫（3＋7）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">09/02</a></th><td>15:10–16:10 · 60 分</td><td>P75 共用欄位維護</td><td>動態欄位、編輯器、簽名與資料保護</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3cf9dd732cdf81728800fc877dd99ae9">09/02</a></th><td>16:10–16:50 · 40 分</td><td>P76 動態欄位頁籤修正</td><td>動態欄位、編輯器、簽名與資料保護</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3d59dd732cdf8106a664fb5ea66b39ad">09/08</a></th><td>09:42–10:05 · 23 分</td><td>ISO 文件一覽與場景專屬入口（5＋8）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3d89dd732cdf811d84d8d17ddd1408cb">09/11</a></th><td>08:40–09:17 · 37 分</td><td>ISO 文件管理與 PDF 修正</td><td>ISO 文件管理核心</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3d89dd732cdf811d84d8d17ddd1408cb">09/11</a></th><td>16:21–17:23 · 62 分</td><td>四階名冊表單試作與文件納管（3＋5）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3db9dd732cdf811c8c5bd8f8687d5181">09/14</a></th><td>09:00–09:44 · 44 分</td><td>同分類多流程入口</td><td>首頁場景、工單分類設定頁與組織優先設定</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3db9dd732cdf811c8c5bd8f8687d5181">09/14</a></th><td>17:23–17:34 · 11 分</td><td>名冊呈現與核准人資料流（3＋5）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3dd9dd732cdf814e8ba9fc85e88e03ab">09/16</a></th><td>09:36–11:04 · 88 分</td><td>表格 UI／表單入口／場景 CSS（3＋7＋8）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3dd9dd732cdf814e8ba9fc85e88e03ab">09/16</a></th><td>11:40–12:52 · 72 分</td><td>ISO 唯讀入口／跨組織拒絕驗證</td><td>ISO 獨立入口、來源與流程範圍限制</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3e69dd732cdf81fab8bce751d3aabebb">09/25</a></th><td>15:59–16:22 · 23 分</td><td>表單往返和資料隔離（3＋5）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3e69dd732cdf81fab8bce751d3aabebb">09/25</a></th><td>16:28–16:54 · 26 分</td><td>ISO 表列／固定欄位契約（3＋5）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3e69dd732cdf81fab8bce751d3aabebb">09/25</a></th><td>17:03–17:23 · 20 分</td><td>ISO 表格列識別與刪除（3＋5）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3e69dd732cdf81fab8bce751d3aabebb">09/25</a></th><td>17:23–17:30 · 7 分</td><td>來源條款與簽署槽規劃</td><td>ISO 文件管理核心</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3ea9dd732cdf819ba746de4ab3f58538">09/29</a></th><td>08:00–10:30 · 150 分</td><td>6.69 備份、分批部署與入口驗證</td><td>測試、部署、備份、回滾與文件</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f19dd732cdf81218658e001fe1c4192">10/06</a></th><td>09:30–10:35 · 65 分</td><td>首頁只顯示真正的場景</td><td>首頁場景、工單分類設定頁與組織優先設定</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f29dd732cdf81239e61e68272b88f84">10/07</a></th><td>09:57–12:08 · 131 分（重建）</td><td>場景／分類麵包屑與工單選單</td><td>首頁場景、工單分類設定頁與組織優先設定</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f29dd732cdf81239e61e68272b88f84">10/07</a></th><td>15:18–16:34 · 76 分（重建）</td><td>組織優先介面與組織範圍防護（4＋7）</td><td>兩個場景模組共用（4＋7）</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f29dd732cdf81239e61e68272b88f84">10/07</a></th><td>17:16–17:30 · 14 分（重建）</td><td>獨立 ISO 場景入口規劃</td><td>ISO 獨立入口、來源與流程範圍限制</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f39dd732cdf81b68d2ee97635f87911">10/08</a></th><td>00:43–00:45 · 2 分</td><td>Phase 1C 舊建單保存（3＋8）</td><td>其他跨模組</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f39dd732cdf81b68d2ee97635f87911">10/08</a></th><td>09:03–09:14 · 11 分</td><td>Phase 1D ISO scope 驗證</td><td>ISO 獨立入口、來源與流程範圍限制</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f39dd732cdf81b68d2ee97635f87911">10/08</a></th><td>13:57–14:13 · 16 分</td><td>Phase 1E constraint 盤點</td><td>ISO 獨立入口、來源與流程範圍限制</td></tr><tr><th scope="row"><a href="https://app.notion.com/p/3f79dd732cdf81f99e1ce040472f72e6">10/12</a></th><td>08:29–08:48 · 19 分</td><td>Phase 1E 約束／手冊／empty-flow 修正（8＋9）</td><td>其他跨模組</td></tr></tbody></table>
             <p class="source"><a href="https://app.notion.com/p/3f89dd732cdf81cc8207f4c4f8c72d35">10/13 無 AI 估算工作日誌</a></p>
           </div></details></template>
         </div>
-        <template class="speaker-script"><p>這是完整簡報的備查頁。各模組只加總可以從日誌單獨歸屬的區間。共用工作與 2.86 準備另列，39 段逐筆來源收在講者備忘錄。</p></template>
-      </section>
-
-      <section class="slide paper visual-slide" id="ai-first-half" aria-labelledby="ai-first-half-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">上半年 AI 案例 · 6 月上旬</p>
-            <h2 id="ai-first-half-title" tabindex="-1">用 AI 追查待簽清單</h2>
-          </header>
-          <div class="key-cards visual-flow"><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" /><path d="M3 21h18" /></svg></span>同期工作</p><h3>電子簽章</h3><p>簽署狀態・篩選</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></span>AI 協助</p><h3>追查查詢與畫面</h3><p>修正判斷</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>實際交付</p><h3>單次簽署</h3><p>本機提交</p></article></div><p class="slide-takeaway">4 項語法檢查通過。正式部署與端到端驗收待確認。</p>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><article class="ai-case">
-              <header><p class="stage-tag">6 月上旬 · N-Ticket</p><h3>單次簽署與待簽文件</h3></header>
-              <dl>
-                <div><dt>同期工作</dt><dd>推進電子簽章，並處理簽署狀態、列表篩選與待簽統計。</dd></div>
-                <div><dt>AI 協助</dt><dd>我提出單次簽署與待簽條件，請 Codex 追查畫面與後端查詢，協助修正資料判斷並執行語法檢查。</dd></div>
-                <div><dt>實際交付</dt><dd>電子簽章與篩選修正收錄於 6/18 本機提交，包含待簽清單與統計。正式部署待確認。</dd></div>
-                <div><dt>驗收紀錄</dt><dd>6/5 首輪 <strong>4 項</strong> PHP／JavaScript 語法檢查通過，我也回報簽名圖片與憑證可查看。正式端到端驗收待確認。</dd></div>
-              </dl>
-              <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
-              <p class="case-evidence">Codex「調整單次簽名流程」 · Git 本機提交 <code>5cfa476</code></p>
-            </article></div></details></template>
-        </div>
-        <template class="speaker-script"><p>六月上旬我同時做電子簽章、簽署狀態和待簽篩選。我把單次簽署及待簽條件交給 Codex，讓它協助追查畫面和後端查詢，我再核對修改。待簽清單、統計與單次簽署進了本機提交。四項語法檢查通過，正式驗收待確認。</p></template>
-      </section>
-
-      <section class="slide paper visual-slide" id="ai-image" aria-labelledby="ai-image-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">上半年 AI 案例 · 6/29–6/30</p>
-            <h2 id="ai-image-title" tabindex="-1">用 AI 把圖片預覽和原圖分開</h2>
-          </header>
-          <div class="key-cards visual-flow"><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></svg></span>同期工作</p><h3>NFS 路徑</h3><p>圖片儲存</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></svg></span>AI 協助</p><h3>追查上傳流程</h3><p>儲存・顯示</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg></span>實際交付</p><h3>預覽與原圖</h3><p>預覽先載入</p></article></div><p class="slide-takeaway">單張樣本的預覽檔小 6.4%。載入時間待確認。</p>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><article class="ai-case">
-              <header><p class="stage-tag">6/29–6/30 · N-Ticket</p><h3>圖片上傳與預覽</h3></header>
-              <dl>
-                <div><dt>同期工作</dt><dd>調整 NFS 圖片儲存路徑，同期改善瀏覽預覽與原圖的讀取流程。</dd></div>
-                <div><dt>AI 協助</dt><dd>我指定儲存位置與保留原圖的需求，請 Codex 追查 TinyMCE 上傳、後端儲存與預覽顯示，協助修改程式。</dd></div>
-                <div><dt>實際交付</dt><dd>完成 NFS 路徑設定與壓縮預覽程式，瀏覽先讀預覽、點擊可看原圖，並整理變更說明。正式部署待確認。</dd></div>
-                <div><dt>實測結果</dt><dd>6/30 上傳回應與檔案清單確認預覽檔已寫入。單張樣本由 <strong>156,723 B</strong> 到 <strong>146,670 B</strong>，檔案小 <strong>6.4%</strong>。載入時間待確認。</dd></div>
-              </dl>
-              <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
-              <p class="case-evidence">Codex「評估 FTP/NFS 上傳方案」6/29–6/30 開發紀錄</p>
-            </article></div></details></template>
-        </div>
-        <template class="speaker-script"><p>六月底同時處理 NFS 圖片儲存和預覽讀取。我指定保留原圖，請 Codex 協助追查上傳、儲存與顯示，最後做到先讀預覽、點擊才開原圖。一張測試樣本的預覽檔小了 6.4%，整體載入時間與正式部署待確認。</p></template>
-      </section>
-
-      <section class="slide paper visual-slide" id="ai-second-half" aria-labelledby="ai-second-half-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">下半年 AI 案例 · 9/21</p>
-            <h2 id="ai-second-half-title" tabindex="-1">用 AI 定位工單欄位被清空的原因</h2>
-          </header>
-          <div class="key-cards visual-flow"><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg></span>同期工作</p><h3>工單 API 與推播設計</h3><p>同步處理</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></span>AI 協助</p><h3>定位資料合併問題</h3><p>補回歸測試</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></svg></span>實際交付</p><h3>修正部署至 2.86</h3><p>MR !1084</p></article></div><p class="slide-takeaway">部署後冒煙測試通過。正式整合驗收待確認。</p>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><article class="ai-case">
-              <header><p class="stage-tag">9/21 · N-Ticket</p><h3>API 局部更新與資料保留</h3></header>
-              <dl>
-                <div><dt>同期工作</dt><dd>處理工單資料保留，並補 API 文件、回歸測試及部署紀錄。9 月下旬亦推進 NAPP 推播設計。</dd></div>
-                <div><dt>AI 協助</dt><dd>我提供局部更新後其他欄位被清空的案例，請 Codex 定位資料合併問題、修改程式並補資料保留測試。</dd></div>
-                <div><dt>實際交付</dt><dd>修正已部署至 2.86。GitLab MR !1084 同日合併至 develop。</dd></div>
-                <div><dt>驗收紀錄</dt><dd>本機 Controller 冒煙測試與 API 回歸測試通過。2.86 部署後通過 PHP 7.1 語法與資料保留冒煙測試。正式工單 PATCH 整合驗收待確認。</dd></div>
-              </dl>
-              <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
-              <p class="case-evidence"><a href="https://git.npartner.com/npartner/ncloud/-/merge_requests/1084">GitLab MR !1084</a> · <a href="https://git.npartner.com/npartner/ncloud/-/blob/8ce58b3450d6dd985aa7644f9538c3623728eecd/www_ticket/docs/deployment/2026-09-21-286-api-dynamic-fields-patch.md">GitLab 部署與驗收紀錄</a></p>
-            </article></div></details></template>
-        </div>
-        <template class="speaker-script"><p>九月我一邊修正工單 API，一邊推進 N-APP 推播設計。我提供局部更新清空其他欄位的案例，讓 Codex 協助定位資料合併、補回歸測試。修正部署到 2.86，MR !1084 已合併，冒煙測試通過，正式整合驗收待確認。</p></template>
-      </section>
-
-      <section class="slide paper visual-slide" id="ai-push" aria-labelledby="ai-push-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">下半年 AI 案例 · 9/29</p>
-            <h2 id="ai-push-title" tabindex="-1">用 AI 起草推播資料表 SQL</h2>
-          </header>
-          <div class="key-cards visual-flow"><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg></span>同期工作</p><h3>App 裝置註冊與推播</h3><p>兩線並行</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></svg></span>AI 協助</p><h3>起草資料表與索引</h3><p>檢查・回復</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg></span>實際交付</p><h3>3 張表、4 支 SQL</h3><p>交付 DBA</p></article></div><p class="slide-takeaway">已做靜態核對。實機測試與正式啟用待確認。</p>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><article class="ai-case">
-              <header><p class="stage-tag">9/29 · NAPP</p><h3>推播資料表與 DBA 交付</h3></header>
-              <dl>
-                <div><dt>同期工作</dt><dd>規劃 App 裝置註冊、後端推播與資料庫備份相容性。同月另處理 N-Ticket API 修正。</dd></div>
-                <div><dt>AI 協助</dt><dd>我整理 DBA 的命名規則，請 Codex 起草表結構，並同步更新索引、外鍵引用、檢查與回復 SQL。</dd></div>
-                <div><dt>實際交付</dt><dd>交付裝置綁定、通知事件與發送紀錄三張資料表的 SQL 與 ZIP。</dd></div>
-                <div><dt>驗收紀錄</dt><dd>交付包含 <strong>4 支 SQL</strong>（前置檢查、建表、驗證、回復）及說明，已做靜態核對。PostgreSQL 實機往返測試與正式推播啟用待確認。</dd></div>
-              </dl>
-              <p class="case-status">省時：待確認 <span>完成度提升：待確認</span></p>
-              <p class="case-evidence">Codex「確認推播資料庫欄位」9/29 交付紀錄</p>
-            </article></div></details></template>
-        </div>
-        <template class="speaker-script"><p>在 N-APP 推播設計這條線，我提供 DBA 命名規則，請 Codex 起草表結構、索引，以及驗證和回復 SQL。最後交付三張表、四支 SQL 和說明，已做靜態核對。PostgreSQL 實機往返測試與正式啟用待確認。</p></template>
-      </section>
-
-      <section class="slide paper visual-slide" id="no-ai-estimate" aria-labelledby="estimate-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">10/13 估算 · 涵蓋 6/29–10/12</p>
-            <h2 id="estimate-title" tabindex="-1">無 AI 情境估算為 180–295 人日</h2>
-          </header>
-          <div class="key-cards key-numbers"><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></svg></span>估算範圍</p><h3>9 個模組</h3><p>圖像・API・ISO</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg></span>估算假設</p><h3>1 位工程師</h3><p>既有系統・1 輪返工</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16.5 12" /></svg></span>每月 20 個有效人日</p><h3>約 9–15 開發月</h3><p>外部等待另計</p></article></div><p class="slide-takeaway">整批功能工期估算</p>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="estimate-grid">
-            <table class="estimate-table">
-              <caption>估算涵蓋的九個工作模組</caption>
-              <thead class="sr-only"><tr><th scope="col">工作模組</th><th scope="col">估算人日</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">圖像伺服器與 NFS 圖片儲存</th><td>15–25 人日</td></tr>
-                <tr><th scope="row">Ticket API v1、權限、歷程與 OpenAPI</th><td>20–35 人日</td></tr>
-                <tr><th scope="row">動態欄位、編輯器、簽名與資料保護</th><td>15–25 人日</td></tr>
-                <tr><th scope="row">多場景與多組織平台基礎</th><td>25–40 人日</td></tr>
-                <tr><th scope="row">ISO 文件管理核心</th><td>35–55 人日</td></tr>
-                <tr><th scope="row">ISO 執行紀錄上傳、分組、作廢與恢復</th><td>15–25 人日</td></tr>
-                <tr><th scope="row">首頁場景、工單分類設定頁與組織優先設定</th><td>20–35 人日</td></tr>
-                <tr><th scope="row">ISO 獨立入口、來源與流程範圍限制</th><td>15–25 人日</td></tr>
-                <tr><th scope="row">測試、部署、備份、回滾與文件</th><td>20–30 人日</td></tr>
-              </tbody>
-            </table>
-
-            <div class="estimate-aside">
-              <div class="estimate-total">
-                <p class="stage-tag">無 AI 情境 · 估算合計</p>
-                <p class="estimate-value">180–295 <small>人日</small></p>
-                <p>每月 20 個有效人日，約 9–15 個開發月。每月 15 個有效人日，約 12–20 個日曆月。</p>
-              </div>
-              <div class="estimate-assumptions">
-                <h3>估算假設</h3>
-                <ul>
-                  <li>由一位熟悉 PHP、JavaScript、PostgreSQL 的一般至資深工程師接手既有 PHP 7.1／PostgreSQL 9.5 系統，以非原作者的熟悉度估算。</li>
-                  <li>計入需求、設計、實作、測試、文件、6.69 部署及一輪返工，也計入舊程式、環境差異、本機環境不完整、手動部署與回滾。</li>
-                  <li>主管審批、外部稽核排程及跨部門等待另計。</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <p class="source">來源為 10/13《N-Ticket AI 開發成果與無 AI 工期估算》第五節。個別案例的 AI 省時與完成度提升待確認。</p></div></details></template>
-        </div>
-        <template class="speaker-script"><p>這是十月針對六到十月九個模組做的無 AI 情境估算，範圍是 180 到 295 人日。假設一位熟悉 PHP、JavaScript 與 PostgreSQL 的工程師接手既有系統，計入測試、部署及一輪返工，跨部門等待與審批另計。</p><p class="speaker-cue"><strong>轉場</strong>　回到實際開發，我怎麼讓 AI 照著需求、邊界和驗收條件往下做？</p></template>
+        <template class="speaker-script">
+          <p>這一頁放九個模組的純人工估算，以及日誌中能明確歸給各模組的部分工時。「日誌未單獨計時」表示做了這塊工作，但沒有記下這個模組自己的起訖時間。要算整體省時，兩邊還要先對齊工作範圍。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　接下來用工單搜尋當例子，說明我怎麼把需求、修改範圍和驗收條件寫清楚，讓 AI 分段實作。</p>
+        </template>
       </section>
 
       <section class="slide paper visual-slide" id="ai-precision" aria-labelledby="ai-precision-title">
@@ -2108,14 +1942,7 @@
             <option value="delivery">預演實測與交付</option>
             <option value="restore-timing">兩輪還原實測</option>
             <option value="nticket-preflight-impact">N-Ticket 預檢與取捨</option>
-            <option value="ai-delivery-time">AI 處理時間與交付</option>
-            <option value="impact">N-Ticket 與場景功能工時</option>
-            <option value="nticket-module-audit">39 段開發工時歸屬</option>
-            <option value="ai-first-half">AI 案例｜電子簽章</option>
-            <option value="ai-image">AI 案例｜圖片預覽</option>
-            <option value="ai-second-half">AI 案例｜工單 API</option>
-            <option value="ai-push">AI 案例｜推播 SQL</option>
-            <option value="no-ai-estimate">10 月無 AI 工期估算</option>
+            <option value="nticket-module-audit">N-Ticket 九個模組的開發工時</option>
             <option value="ai-precision">怎麼讓 AI 協作更精準？</option>
             <option value="ai-collaboration-checks">AI 協作的六個卡點</option>
           </optgroup>

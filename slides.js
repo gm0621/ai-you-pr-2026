@@ -186,7 +186,7 @@ const revealSequences = {
       ['看我怎麼到主機實跑', '我到目標主機實跑，確認沒有啟用主備或複寫，並另外核對查詢結果'],
       ['亮出上線判斷', '先採用查詢修正，正式升級暫緩，待 ISO 和上線條件確認']
     ],
-    done: '看 AI 交付紀錄'
+    done: '看九個模組的開發工時'
   },
   'ai-collaboration-checks': {
     render: renderAiCollaborationChecks,
