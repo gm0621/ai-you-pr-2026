@@ -1294,10 +1294,11 @@ h3 { font-size: 1.22rem; }
 .okr-git-flow .okr-flow-local { border-color: #9273d1; background: #eee7fa; color: #4d2a92; }
 .okr-git-flow .okr-flow-ci { border-color: #85aace; background: #eaf2fb; color: #234e78; }
 @media (prefers-reduced-motion: no-preference) {
-  #okr[data-okr-checkpoint-arrival] .okr-flow-local {
+  #okr:is([data-okr-checkpoint-arrival], [data-okr-php-handoff]) .okr-flow-local {
     --okr-check-accent: #8055cd;
     animation: okr-checkpoint-pulse 470ms ease-in-out 310ms;
   }
+  #okr[data-okr-php-handoff] .okr-flow-local { animation-delay: 0ms; }
   #okr[data-okr-checkpoint-arrival] .okr-flow-ci {
     --okr-check-accent: #367cbb;
     animation: okr-checkpoint-pulse 470ms ease-in-out 850ms;
@@ -1416,6 +1417,17 @@ h3 { font-size: 1.22rem; }
   line-height: 1.3;
 }
 .okr-ci li span { display: block; margin-top: 2px; }
+@media (max-height: 680px) and (min-width: 761px) {
+  #okr .slide-content:has(.okr-demo:not([hidden])) { padding-block: 9px 5px; }
+  #okr .slide-content:has(.okr-demo:not([hidden])) .okr-playback { margin-block: 4px; }
+  .okr-demo .okr-code-editor {
+    --okr-code-size: clamp(.95rem, min(1.7vw, 3.3vh), 1.7rem);
+    margin-block: 4px 6px;
+    padding-block: 7px;
+  }
+  .okr-demo:not([hidden]) + .okr-ci ul { margin-top: 4px; }
+  .okr-demo:not([hidden]) + .okr-ci li { padding-block: 4px; }
+}
 .okr-goal-grid {
   position: relative;
   grid-template-columns: repeat(2, minmax(0, 1fr));
