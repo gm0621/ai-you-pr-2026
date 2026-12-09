@@ -826,12 +826,12 @@ async function advanceAiPrecisionStep(step, lastItemSelector) {
 async function openMarkdownFromModuleAudit(destination) {
   if (moduleAuditPulse) return;
   if (!reducedMotion.matches) {
-    const logHeader = slides[current].querySelector('.module-audit-log');
-    const pulse = logHeader.animate([
-      { backgroundColor: '#15594f', boxShadow: 'inset 0 0 0 0 transparent' },
-      { backgroundColor: '#075b4d', boxShadow: 'inset 0 0 0 3px #a5f2dc', offset: .38 },
-      { backgroundColor: '#075b4d', boxShadow: 'inset 0 0 0 2px #a5f2dc' }
-    ], { duration: 460, easing: 'ease-out', fill: 'forwards' });
+    const saving = slides[current].querySelector('.module-audit-saving');
+    const pulse = saving.animate([
+      { backgroundColor: '#e6f3ed', outline: '0 solid #57a88b00' },
+      { backgroundColor: '#c5f1df', outline: '3px solid #57a88b', offset: .4 },
+      { backgroundColor: '#d6f5e8', outline: '2px solid #57a88baa' }
+    ], { duration: 570, easing: 'ease-out', fill: 'forwards' });
     moduleAuditPulse = pulse;
     await Promise.allSettled([pulse.finished]);
     if (moduleAuditPulse !== pulse) return;
