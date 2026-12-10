@@ -252,6 +252,13 @@ const revealSequences = {
       ['亮出 N-Cloud 8 技術研究', '研究 N-Cloud 8 所需技術，盤點需求與驗證可行性']
     ],
     done: '看 N-Ticket 首發時程'
+  },
+  'company-support': {
+    pauseAtStep: 1,
+    steps: [
+      ['亮出固定學習時間', '保留固定學習時間，例如每月半天，讓同事在工作時間學習並實作'],
+      ['亮出員工自辦交流', '支持員工自己辦交流活動，我可以先辦一場 AI 實作分享']
+    ]
   }
 };
 let current = 0;
@@ -450,15 +457,24 @@ function renderReveal(incidentOrigin) {
   cancelAnnualTrackHighlights();
   const { steps, done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
   const slide = slides[current];
+  const step = steps[revealed];
+  const atEnd = current === slides.length - 1 && !step;
+  const revealNext = slide.querySelector('.reveal-next');
+  const advanceHadFocus = document.activeElement === next || document.activeElement === revealNext;
   render(slide, revealed, incidentOrigin);
   slide.querySelector('.reveal-count')?.replaceChildren(`${revealed + stepOffset} / ${sequenceLength}`);
-  slide.querySelector('.reveal-next')?.replaceChildren(steps[revealed]?.[0] ?? done);
-  next.textContent = revealed < steps.length ? '下一步' : nextSlideLabel();
+  if (revealNext) {
+    revealNext.hidden = atEnd;
+    revealNext.replaceChildren(step?.[0] ?? done ?? '');
+  }
+  next.textContent = step ? '下一步' : nextSlideLabel();
+  next.disabled = atEnd;
   previous.textContent = revealed > 0 ? '上一步' : '上一頁';
   if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
   if (revealed === 1 && isOkrEntryFromAiChecks()) previous.textContent = '回到 AI 協作';
   if (revealed === 1 && isMarkdownEntryFromModuleAudit()) previous.textContent = '回到開發工時';
   previous.disabled = current === 0 && revealed === 0;
+  if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
 }
 
 function showSlide(focusHeading = false, startingStep, openingOrigin) {
