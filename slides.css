@@ -1325,6 +1325,20 @@ h3 { font-size: 1.22rem; }
 }
 #company-support .key-cards article { border-radius: 12px; }
 #company-support .key-cards h3 { margin-block-start: 0; }
+#company-support .support-staffing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px clamp(12px, 2vw, 26px);
+  margin-block-start: clamp(12px, 2.8vh, 28px);
+  padding: clamp(8px, 1.6vh, 16px) clamp(14px, 2.1vw, 27px);
+  border-inline-start: 4px solid #427296;
+  border-radius: 8px;
+  background: #e8f0f7;
+  color: #203d5b;
+}
+#company-support .support-staffing strong { color: var(--navy); }
+#company-support .support-staffing + .key-cards { margin-block-start: clamp(10px, 2vh, 20px); }
 #ai-collaboration-checks .slide-content { padding-block: clamp(12px, 2.8vh, 36px) 10px; }
 #ai-collaboration-checks h2 { font-size: clamp(1.6rem, 3.5vw, 3.2rem); }
 .ai-checks {
