@@ -1352,6 +1352,38 @@ h3 { font-size: 1.22rem; }
 @media (max-width: 760px) {
   #company-support .key-cards article { min-height: 0; }
 }
+#thank-you .slide-content {
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 5vw, 64px);
+  text-align: center;
+  color: #fbf9ff;
+  background:
+    radial-gradient(ellipse at 22% 12%, #4b3380, transparent 55%),
+    radial-gradient(ellipse at 88% 80%, #175566, transparent 56%),
+    #101732;
+}
+#thank-you .closing-deck-name {
+  margin-block-end: .75rem;
+  font-size: clamp(.875rem, 1.7vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #d8e2ff;
+}
+#thank-you-title {
+  font-size: clamp(3rem, 7.3vw, 7rem);
+  letter-spacing: .06em;
+}
+#thank-you-title:focus { outline: none; }
+#thank-you-title::after {
+  display: block;
+  width: clamp(44px, 7vw, 90px);
+  height: 4px;
+  margin: clamp(12px, 2.8vh, 28px) auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #b792fd, #8fe8e9);
+  content: "";
+}
 #ai-collaboration-checks .slide-content { padding-block: clamp(12px, 2.8vh, 36px) 10px; }
 #ai-collaboration-checks h2 { font-size: clamp(1.6rem, 3.5vw, 3.2rem); }
 .ai-checks {
