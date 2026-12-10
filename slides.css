@@ -1317,8 +1317,7 @@ h3 { font-size: 1.22rem; }
 .key-cards h3 { margin: 10px 0 8px; font-size: clamp(1.25rem, 2.35vw, 2rem); }
 .key-cards p { color: var(--muted); }
 .key-cards .card-label { color: var(--purple); font-size: .875rem; font-weight: 750; }
-#future-plans .future-plan-feedback,
-#company-support .support-example {
+#future-plans .future-plan-feedback {
   margin-block-start: .65em;
   color: var(--navy);
   font-weight: 650;
@@ -1327,6 +1326,7 @@ h3 { font-size: 1.22rem; }
   min-height: clamp(150px, 34vh, 290px);
   border-radius: 12px;
 }
+#company-support .card-label { margin-block-end: .4em; }
 #company-support .key-cards h3 { margin-block-start: 0; }
 #company-support .key-cards .support-staffing {
   border-color: #49897b;
