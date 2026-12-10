@@ -236,6 +236,7 @@ const revealSequences = {
   },
   'nticket-gantt': {
     render: renderLaunchMilestone,
+    continueTo: openCompanySuggestionsFromLaunch,
     pauseAtEnd: true,
     steps: [
       ['亮出 1 月底候選版', '1 月底交候選版，完成首發功能整合與自測後交版'],
@@ -280,12 +281,17 @@ let audienceHandoff;
 let workflowCardHandoff;
 let workflowResultExit;
 let featureUpgradeHandoff;
-let moduleAuditPulse;
+let slideExitPulse;
 let moduleAuditDemoAnimation;
 
 function cancelAnnualTrackHighlights() {
   for (const animation of annualTrackHighlights) animation.cancel();
   annualTrackHighlights = [];
+}
+
+function cancelSlideExitPulse() {
+  slideExitPulse?.cancel();
+  slideExitPulse = undefined;
 }
 
 function resetOpeningRobot() {
@@ -489,8 +495,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   cancelAudienceHandoff();
   cancelWorkflowResultExit();
   cancelFeatureUpgrade();
-  moduleAuditPulse?.cancel();
-  moduleAuditPulse = undefined;
+  cancelSlideExitPulse();
   if (slides[current].id === 'nticket-module-audit') resetModuleAuditDemo();
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
@@ -626,6 +631,7 @@ function expandPausedYear() {
 }
 
 function setRevealStep(step, status, incidentOrigin) {
+  cancelSlideExitPulse();
   cancelAiOkrHandoff();
   slides[current].removeAttribute('data-okr-return');
   cancelMarketAiHandoff();
@@ -854,23 +860,36 @@ async function advanceAiPrecisionStep(step, lastItemSelector) {
   setRevealStep(step, activeReveal.steps[step - 1][1]);
 }
 
+async function pulseBeforeSlideAdvance(element, keyframes, duration) {
+  if (slideExitPulse) return false;
+  if (reducedMotion.matches) return true;
+  const pulse = element.animate(keyframes, { duration, easing: 'ease-in-out' });
+  slideExitPulse = pulse;
+  await pulse.finished.catch(() => {});
+  if (slideExitPulse !== pulse) return false;
+  cancelSlideExitPulse();
+  return !speakerDialog.open;
+}
+
 async function openMarkdownFromModuleAudit(destination) {
-  if (moduleAuditPulse) return;
-  if (!reducedMotion.matches) {
-    const row = slides[current].querySelector('.module-audit-example');
-    const pulse = row.animate([
-      { outlineColor: '#8c79ad', outlineWidth: '2px', outlineOffset: '-2px' },
-      { outlineColor: '#7855af', outlineWidth: '4px', outlineOffset: '-4px', offset: .45 },
-      { outlineColor: '#8c79ad', outlineWidth: '2px', outlineOffset: '-2px' }
-    ], { duration: 510, easing: 'ease-in-out' });
-    moduleAuditPulse = pulse;
-    await Promise.allSettled([pulse.finished]);
-    if (moduleAuditPulse !== pulse) return;
-    moduleAuditPulse = undefined;
-    pulse.cancel();
-    if (speakerDialog.open) return;
-  }
-  await navigate(destination, true, 1, { fromModuleAudit: true });
+  const row = slides[current].querySelector('.module-audit-example');
+  const ready = await pulseBeforeSlideAdvance(row, [
+    { outlineColor: '#8c79ad', outlineWidth: '2px', outlineOffset: '-2px' },
+    { outlineColor: '#7855af', outlineWidth: '4px', outlineOffset: '-4px', offset: .45 },
+    { outlineColor: '#8c79ad', outlineWidth: '2px', outlineOffset: '-2px' }
+  ], 510);
+  if (ready) await navigate(destination, true, 1, { fromModuleAudit: true });
+}
+
+async function openCompanySuggestionsFromLaunch() {
+  const destination = current + 1;
+  const march = slides[current].querySelector('.gantt-bar[data-launch-milestone="3"]');
+  const ready = await pulseBeforeSlideAdvance(march, [
+    { filter: 'brightness(1)', boxShadow: '0 0 0 0 #8dd8bb00' },
+    { filter: 'brightness(1.26)', boxShadow: '0 0 0 3px #8dd8bb', offset: .45 },
+    { filter: 'brightness(1)', boxShadow: '0 0 0 0 #8dd8bb00' }
+  ], 540);
+  if (ready) await navigate(destination, true);
 }
 
 function resetModuleAuditDemo() {
