@@ -466,7 +466,6 @@ h3 { font-size: 1.22rem; }
 .feature td span { color: #31215d; background: #f1ebfc; }
 .upgrade td span { color: #1a4577; background: #e8f1fe; }
 .audit td span { color: #12554c; background: #e5f5f0; }
-.timeline td .pending { color: #57566b; background: #f0f0f5; }
 .timeline td .empty { color: #6e778a; background: transparent; }
 .quality td span { color: #69451e; background: #fbf0df; }
 .annual-table { min-width: 720px; }
@@ -4129,21 +4128,6 @@ h3 { font-size: 1.22rem; }
   border: 1px solid #d6deed;
   border-radius: 10px;
   background: white;
-}
-.gantt-month-focus {
-  position: absolute;
-  z-index: 2;
-  border: 2px solid #7150cc;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #a594ff66, #ad98ff2d);
-  box-shadow: inset 0 0 20px #9c7bf080;
-  pointer-events: none;
-}
-#timeline { container-name: november-week; }
-#timeline .timeline { min-width: 640px; }
-#timeline .scroll-hint { display: none; }
-@container november-week (max-width: 725px) {
-  #timeline .scroll-hint { display: block; margin-top: 10px; font-size: .875rem; color: var(--muted); }
 }
 .annual-chart-slide .scroll-hint { display: none; }
 .annual-chart-slide .gantt-table thead th {
