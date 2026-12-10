@@ -1317,6 +1317,14 @@ h3 { font-size: 1.22rem; }
 .key-cards h3 { margin: 10px 0 8px; font-size: clamp(1.25rem, 2.35vw, 2rem); }
 .key-cards p { color: var(--muted); }
 .key-cards .card-label { color: var(--purple); font-size: .875rem; font-weight: 750; }
+#future-plans .future-plan-feedback,
+#company-support .support-example {
+  margin-block-start: .65em;
+  color: var(--navy);
+  font-weight: 650;
+}
+#company-support .key-cards article { border-radius: 12px; }
+#company-support .key-cards h3 { margin-block-start: 0; }
 #ai-collaboration-checks .slide-content { padding-block: clamp(12px, 2.8vh, 36px) 10px; }
 #ai-collaboration-checks h2 { font-size: clamp(1.6rem, 3.5vw, 3.2rem); }
 .ai-checks {
@@ -3606,8 +3614,6 @@ h3 { font-size: 1.22rem; }
 .feature-bars dd span { flex: none; width: var(--bar-size); height: 13px; background: #8867c7; border-radius: 3px; }
 .controls { margin-top: 13px; justify-content: space-between; gap: 8px; }
 .navigation { gap: 12px; justify-content: center; min-width: 0; }
-.review-card-list { margin: .65em 0 0; padding-inline-start: 1.25em; color: var(--muted); }
-.review-card-list li + li { margin-block-start: .45em; }
 .chapters { margin-bottom: 12px; }
 .chapters ol { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
 .chapters a { display: block; padding: 5px 11px; color: var(--muted); font-size: .875rem; font-weight: 650; border-radius: 5px; text-decoration: none; }
