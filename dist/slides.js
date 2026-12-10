@@ -105,6 +105,15 @@ const revealSequences = {
       ['亮起組織轉型／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練']
     ]
   },
+  'first-half': {
+    pauseAtStep: 1,
+    pauseAtEnd: true,
+    steps: [
+      ['亮出工單動態篩選', '四月新增工單動態篩選，示範 PHP 提交前自動排版'],
+      ['亮出電子簽章', '五到六月推進電子簽章、單次簽署與待簽篩選']
+    ],
+    done: '看下半年交付'
+  },
   'nticket-product-demo': {
     render: renderProductOverview,
     replay: replayProductOverview,

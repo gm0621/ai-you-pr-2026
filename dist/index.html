@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=annual-to-first-half">
-  <script src="slides.js?v=annual-to-first-half" defer></script>
+  <link rel="stylesheet" href="slides.css?v=first-half-reveal">
+  <script src="slides.js?v=first-half-reveal" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -430,11 +430,33 @@
 
       <section class="slide paper visual-slide" id="first-half" aria-labelledby="first-half-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2026.01–06 · 重點交付</p>
-            <h2 id="first-half-title" tabindex="-1">上半年推進工單功能與開發品質</h2>
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">2026.01–06 · 重點交付</p>
+              <h2 id="first-half-title" tabindex="-1">上半年推進工單功能與開發品質</h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">亮出工單動態篩選</button>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
-          <div class="key-cards visual-flow"><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" x2="3" y1="12" y2="12" /></svg></span>1–3 月</p><h3>N-APP 登入整合</h3><p>N-Ticket 第一階段提交準備</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 6h18" /><path d="M7 12h10" /><path d="M10 18h4" /></svg></span>4 月</p><h3>工單動態篩選</h3><p>PHP 提交前自動排版示範</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" /><path d="M3 21h18" /></svg></span>5–6 月</p><h3>電子簽章</h3><p>單次簽署與待簽篩選</p></article></div>
+          <div class="key-cards visual-flow">
+            <article>
+              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" x2="3" y1="12" y2="12" /></svg></span>1–3 月</p>
+              <h3>N-APP 登入整合</h3>
+              <p>N-Ticket 第一階段提交準備</p>
+            </article>
+            <article class="reveal-detail" data-reveal-from="1" hidden>
+              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 6h18" /><path d="M7 12h10" /><path d="M10 18h4" /></svg></span>4 月</p>
+              <h3>工單動態篩選</h3>
+              <p>PHP 提交前自動排版示範</p>
+            </article>
+            <article class="reveal-detail" data-reveal-from="2" hidden>
+              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" /><path d="M3 21h18" /></svg></span>5–6 月</p>
+              <h3>電子簽章</h3>
+              <p>單次簽署與待簽篩選</p>
+            </article>
+          </div>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="milestones">
             <article>
               <p class="stage-tag">1–3 月</p>
@@ -456,7 +478,12 @@
             </article>
           </div></div></details></template>
         </div>
-        <template class="speaker-script"><p>上半年先把 N-APP 登入與登出狀態接起來，同時準備 N-Ticket 第一階段提交。第二季補了多語系、動態欄位和動態篩選。我也做了 PHP 提交前排版示範，六月再往單次簽署、待簽篩選推進。</p></template>
+        <template class="speaker-script">
+          <p><strong>進頁・N-APP 登入整合</strong>　上半年我先把 N-APP 的登入和登出狀態接起來，同時準備 N-Ticket 第一階段提交。</p>
+          <p><strong>點一次・工單動態篩選</strong>　四月我補了多語系、修正動態欄位，並新增動態篩選。另外也做了 PHP 提交前自動排版示範，讓大家看到共用規範怎麼落實在提交前。</p>
+          <p><strong>再點一次・電子簽章</strong>　五月啟動電子簽章開發，六月推進單次簽署和待簽文件篩選。</p>
+          <p class="speaker-cue"><strong>轉場提示</strong>　電子簽章講完後，按一次右鍵進入「下半年交付」。可以接著說「上半年把工單功能和開發規範往前推，下半年接著看 ISO 功能怎麼交付、升級怎麼預演。」</p>
+        </template>
       </section>
 
       <section class="slide paper visual-slide" id="second-half" aria-labelledby="second-half-title">
