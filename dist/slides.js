@@ -256,10 +256,12 @@ const revealSequences = {
   },
   'company-support': {
     pauseAtStep: 1,
+    pauseAtEnd: true,
     steps: [
       ['亮出固定學習時間', '保留固定學習時間，例如每月半天，讓同事在工作時間學習並實作'],
       ['亮出員工自辦交流', '支持員工自己提題辦交流活動，有興趣的同事可以自由參加']
-    ]
+    ],
+    done: '前往結尾'
   }
 };
 let current = 0;
