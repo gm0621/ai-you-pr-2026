@@ -775,6 +775,14 @@ h3 { font-size: 1.22rem; }
   line-height: 1.45;
 }
 .ai-precision-spec pre b { color: #e1c7ff; }
+#ai-precision[data-markdown-scope-focus] .ai-precision-scope {
+  border-radius: 3px;
+  background: #514071;
+  box-shadow: 0 0 0 2px #514071;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#ai-precision[data-markdown-scope-focus] .ai-precision-scope b { color: #fff; }
 @media screen and (prefers-reduced-motion: no-preference) {
   .ai-precision-spec:not([hidden]) pre span { animation: ai-precision-item-reveal 240ms ease-out both; }
   .ai-precision-spec pre span:nth-child(2) { animation-delay: 210ms; }

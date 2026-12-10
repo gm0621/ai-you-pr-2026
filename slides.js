@@ -160,6 +160,7 @@ const revealSequences = {
     done: '看商業切入視角'
   },
   'ai-precision': {
+    render: renderAiPrecision,
     pauseAtStep: 1,
     pauseAtEnd: true,
     steps: [
@@ -818,6 +819,11 @@ function replayRenewalStep(slide, step) {
   }
 }
 
+function renderAiPrecision(slide, step) {
+  renderRevealItems(slide, step);
+  slide.toggleAttribute('data-markdown-scope-focus', step === 1 && isMarkdownEntryFromModuleAudit());
+}
+
 async function advanceAiPrecisionStep(step, lastItemSelector) {
   const slide = slides[current];
   const lastItem = slide.querySelector(lastItemSelector);
@@ -835,12 +841,12 @@ async function advanceAiPrecisionStep(step, lastItemSelector) {
 async function openMarkdownFromModuleAudit(destination) {
   if (moduleAuditPulse) return;
   if (!reducedMotion.matches) {
-    const logHeader = slides[current].querySelector('.module-audit-log');
-    const pulse = logHeader.animate([
-      { backgroundColor: '#15594f', boxShadow: 'inset 0 0 0 0 transparent' },
-      { backgroundColor: '#075b4d', boxShadow: 'inset 0 0 0 3px #a5f2dc', offset: .38 },
-      { backgroundColor: '#075b4d', boxShadow: 'inset 0 0 0 2px #a5f2dc' }
-    ], { duration: 460, easing: 'ease-out', fill: 'forwards' });
+    const row = slides[current].querySelector('.module-audit-example');
+    const pulse = row.animate([
+      { outlineColor: '#8c79ad', outlineWidth: '2px', outlineOffset: '-2px' },
+      { outlineColor: '#7855af', outlineWidth: '4px', outlineOffset: '-4px', offset: .45 },
+      { outlineColor: '#8c79ad', outlineWidth: '2px', outlineOffset: '-2px' }
+    ], { duration: 510, easing: 'ease-in-out' });
     moduleAuditPulse = pulse;
     await Promise.allSettled([pulse.finished]);
     if (moduleAuditPulse !== pulse) return;

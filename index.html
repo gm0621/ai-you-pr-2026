@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=audit-row-outline">
-  <script src="slides.js?v=audit-column-scopes" defer></script>
+  <link rel="stylesheet" href="slides.css?v=audit-example-to-markdown">
+  <script src="slides.js?v=audit-example-to-markdown" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1419,7 +1419,7 @@
         <template class="speaker-script">
           <p>兩欄亮完後會框住動態欄位這一列，停著讓我講。左邊的 15–25 人日估的是整個模組，包含動態欄位、編輯器、簽章和資料保護，從需求到部署都算進去。右邊的 1 小時 40 分只加總日誌有記到的協作時段。兩邊涵蓋的工作範圍不同。</p>
           <p>AI 幫我省下的，主要是翻舊程式、接功能和補測試。點「改完接著做」，示範從表單設定去改簽核流程，儲存後回到原本的表單設定。我先定好改完要回哪裡，AI 協助接回原本的表單設定，省下我逐頁修改和核對返回位置的時間。工單 API 修正時，AI 也幫忙補回歸案例，我再確認結果。日誌記的是該段協作總時間，各步驟沒有拆開計時。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　示範停在原本的欄位後按右方向鍵，先亮起「AI 協作日誌」。「接下來用工單搜尋當例子，給大家看我怎麼在 Markdown 先寫清楚需求、修改範圍和驗收條件。」</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完動態欄位這一列，按一次右方向鍵。這列會再亮一下，接到工單搜尋的 Markdown 範例。「我交給 AI 實作前，會先寫清楚哪些地方可以改、哪些要保留。」</p>
         </template>
       </section>
 
@@ -1468,8 +1468,8 @@
           <figure class="ai-precision-spec reveal-detail" data-reveal-from="1" data-reveal-until="3" hidden>
             <figcaption><code>工單搜尋.md</code><span>開發規格示意</span></figcaption>
             <pre><code><span><b>- 需求</b>：在工單清單用編號搜尋。</span>
-<span><b>- 可改</b>：搜尋欄與查詢條件。</span>
-<span><b>- 保留</b>：原有的工單資料與查看權限。</span>
+<span class="ai-precision-scope"><b>- 可改</b>：搜尋欄與查詢條件。</span>
+<span class="ai-precision-scope"><b>- 保留</b>：原有的工單資料與查看權限。</span>
 <span><b>- 驗收通過</b>：輸入編號，查得到有權限的工單，無權限的工單不顯示。</span></code></pre>
           </figure>
           <section class="ai-precision-review reveal-detail" data-reveal-from="3" data-reveal-until="4" hidden aria-labelledby="ai-precision-change-title">
