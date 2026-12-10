@@ -466,9 +466,7 @@ h3 { font-size: 1.22rem; }
 .feature td span { color: #31215d; background: #f1ebfc; }
 .upgrade td span { color: #1a4577; background: #e8f1fe; }
 .audit td span { color: #12554c; background: #e5f5f0; }
-.timeline td .empty { color: #6e778a; background: transparent; }
 .quality td span { color: #69451e; background: #fbf0df; }
-.annual-table { min-width: 720px; }
 .gantt-table { min-width: 750px; }
 .gantt-table .gantt-label { width: 116px; }
 .gantt-table th:first-child { width: auto; }

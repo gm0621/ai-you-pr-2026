@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=annual-to-quarterly">
-  <script src="slides.js?v=annual-to-quarterly" defer></script>
+  <link rel="stylesheet" href="slides.css?v=annual-to-first-half">
+  <script src="slides.js?v=annual-to-first-half" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -424,32 +424,8 @@
           <p><strong>第二下・N-Ticket</strong>　二月啟動 N-Ticket。從動態欄位、電子簽章做到 API、ISO 與流程部署。截至 12/6，盤點出 42 項功能開發成果。十到十一月分批部署 6.69 的 ISO 與流程功能，十一月完成 2.86 升級隔離預演，171 項腳本測試通過。十二月推進首發前優化與測試，也在 2.86 驗證了工單批次修改與關注人。</p>
           <p><strong>第三下・ISO 27001</strong>　4/22 啟動 ISMS，期間進行內訓、文件與稽核工作，完成 10 場會議及 18 份檔案歸檔核對。公司在 N-Ticket 部署與升級準備並行的同一週，於 11/11 取得證書。取證後持續進行文件簽署、狀態核對與留證，十二月也繼續維護 N-Ticket。</p>
           <p><strong>第四下・組織轉型／開發品質</strong>　四到五月推進 Coding Style 與 IDE 規範。開發品質從四到六月的 Playwright 測試，接到七到十月的 AI 腳本測試，十一到十二月做整合上線、測試與還原演練。</p>
-          <p class="speaker-cue"><strong>轉場提示</strong>　四條主線講完後，按一次右方向鍵或「下一頁」，直接進入「季度交付總覽」。</p>
+          <p class="speaker-cue"><strong>轉場提示</strong>　四條主線講完後，按一次右方向鍵或「下一頁」，直接進入「上半年交付」。</p>
         </template>
-      </section>
-
-      <section class="slide paper visual-slide" id="annual" aria-labelledby="annual-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2026 年度 · 季度成果</p>
-            <h2 id="annual-title" tabindex="-1">從各季度看交付進度</h2>
-          </header>
-          <p class="scroll-hint">左右滑動查看各季紀錄</p>
-          <div class="timeline-scroll" role="region" aria-label="年度工作矩陣，可水平捲動" tabindex="0">
-            <table class="timeline annual-table">
-              <caption class="sr-only">2026 各季工作里程碑</caption>
-              <thead><tr><th scope="col">工作線</th><th scope="col">1–3 月</th><th scope="col">4–6 月</th><th scope="col">7–9 月</th><th scope="col">10–12 月</th></tr></thead>
-              <tbody>
-                <tr class="feature"><th scope="row">N-Ticket</th><td><span>2 月啟動・第一階段準備</span></td><td><span>篩選・電子簽章</span></td><td><span>API・欄位修正</span></td><td><span>6.69 部署・2.86 預演<br>12 月上線前優化、部署與測試</span></td></tr>
-                <tr class="upgrade"><th scope="row">N-APP</th><td><span>1–2 月登入整合</span></td><td><span class="empty" aria-label="未列里程碑">—</span></td><td><span>7–8 月雙平台驗證<br>9 月起改版上架</span></td><td><span>改版上架至 10 月</span></td></tr>
-                <tr class="audit"><th scope="row">ISO 與教學</th><td><span>2 月 Coffee Time 分享</span></td><td><span class="empty" aria-label="未列里程碑">—</span></td><td><span>資安內訓</span></td><td><span>11/11 取證・歸檔・教材<br>12 月 N-Ticket 維護、文件簽核與留證</span></td></tr>
-                <tr class="quality"><th scope="row">組織轉型與開發品質</th><td><span class="empty" aria-label="未列里程碑">—</span></td><td><span>Coding Style &amp; IDE 規範<br>Playwright 測試</span></td><td><span>AI 腳本測試</span></td><td><span>AI 腳本測試至 10 月<br>整合上線、測試與還原演練</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><p class="context-note">同一期間有多條工作線的里程碑。精確的同時進行數待確認。</p></div></details></template>
-        </div>
-        <template class="speaker-script"><p>二月啟動 N-Ticket，第二季推進工單功能、Coding Style 與 IDE 規範及 Playwright 測試。下半年做 AI 腳本測試，N-APP 在九到十月改版上架。十一月 ISO 取證，十二月接續產品上線前優化與測試，也持續維護 N-Ticket、辦理 ISO 文件簽核與留證。</p></template>
       </section>
 
       <section class="slide paper visual-slide" id="first-half" aria-labelledby="first-half-title">
@@ -1949,7 +1925,6 @@
           </optgroup>
           <optgroup label="2026 現在｜執行與交付">
             <option value="annual-gantt">年度時間軸｜月度甘特圖</option>
-            <option value="annual">季度交付總覽</option>
             <option value="first-half">上半年交付</option>
             <option value="second-half">下半年交付</option>
             <option value="iso-goal">ISO 27001 取證</option>
@@ -1996,7 +1971,7 @@
           </optgroup>
         </select>
         <span id="chapter-progress" class="chapter-progress" aria-hidden="true"></span>
-        <output id="progress" aria-live="polite">1 / 37</output>
+        <output id="progress" aria-live="polite">1 / 36</output>
       </div>
       <button type="button" id="next">下一頁</button>
     </nav>

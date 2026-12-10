@@ -505,7 +505,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   if (!openingOrigin) resetOpeningRobot();
   if (speakerDialog.open) speakerDialog.close();
   if (location.hash === '#annual-gantt-details') history.replaceState(history.state, '', '#annual-gantt');
-  if (location.hash === '#timeline') history.replaceState(history.state, '', '#annual');
+  if (location.hash === '#timeline' || location.hash === '#annual') history.replaceState(history.state, '', '#first-half');
   if (formerFuturePlanHashes.has(location.hash)) history.replaceState(history.state, '', '#future-plans');
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
