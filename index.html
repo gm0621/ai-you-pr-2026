@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=company-launch-staffing">
-  <script src="slides.js?v=employee-learning-and-sharing" defer></script>
+  <link rel="stylesheet" href="slides.css?v=company-suggestions-cards">
+  <script src="slides.js?v=company-suggestions-reveal" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1909,20 +1909,27 @@
 
       <section class="slide paper visual-slide review-brief" id="company-support" aria-labelledby="company-support-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2027 · 員工成長與交流</p>
-            <h2 id="company-support-title" tabindex="-1">給公司的建議</h2>
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">2027 · 首發與員工成長</p>
+              <h2 id="company-support-title" tabindex="-1">給公司的建議</h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">亮出固定學習時間</button>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
-          <p class="support-staffing">
-            <span>N-Ticket 首發人力</span>
-            <strong>1 位專責工程師＋測試支援</strong>
-          </p>
-          <div class="key-cards key-cards-two">
-            <article>
+          <div class="key-cards">
+            <article class="support-staffing">
+              <h3>N-Ticket 首發人力</h3>
+              <p class="support-ask">1 位專責工程師<span>＋測試支援</span></p>
+              <p>支援候選版交付、回歸測試與首發驗收。</p>
+            </article>
+            <article class="reveal-detail" data-reveal-from="1" hidden>
               <h3>保留固定學習時間</h3>
               <p>例如每月半天，讓同事在工作時間學一項用得上的技能，動手試一個小題目。</p>
             </article>
-            <article>
+            <article class="reveal-detail" data-reveal-from="2" hidden>
               <h3>支持員工自辦交流</h3>
               <p>讓同事自己提題、辦小型活動，有興趣的人自由參加。</p>
               <p class="support-example">我可以先辦一場 AI 實作分享。</p>
@@ -1930,9 +1937,9 @@
           </div>
         </div>
         <template class="speaker-script">
-          <p><strong>N-Ticket 首發人力</strong>　希望公司能安排一位專責工程師和測試支援，讓候選版交付、回歸測試和首發驗收能照計畫推進。</p>
-          <p><strong>固定學習時間</strong>　我希望公司能在工作時間留一段固定時段，例如每月半天，讓大家學自己想學、也用得上的技能。我可以拿這段時間研究 N-Cloud 8 需要的技術，挑一個問題動手驗證。</p>
-          <p><strong>支持員工自辦交流</strong>　也希望公司能協助安排時間和場地，讓同事自己提題辦小型活動，有興趣的人自由參加。我可以先辦一場 AI 實作分享，用今年的開發案例示範我怎麼跟 AI 討論、寫規格、分段實作和驗收，也請同事帶自己的案例來聊。</p>
+          <p><strong>進頁・N-Ticket 首發人力</strong>　希望公司能安排一位專責工程師和測試支援，讓候選版交付、回歸測試和首發驗收能照計畫推進。</p>
+          <p><strong>點一次・固定學習時間</strong>　我希望公司能在工作時間留一段固定時段，例如每月半天，讓大家學自己想學、也用得上的技能。我可以拿這段時間研究 N-Cloud 8 需要的技術，挑一個問題動手驗證。</p>
+          <p><strong>再點一次・員工自辦交流</strong>　也希望公司能協助安排時間和場地，讓同事自己提題辦小型活動，有興趣的人自由參加。我可以先辦一場 AI 實作分享，用今年的開發案例示範我怎麼跟 AI 討論、寫規格、分段實作和驗收，也請同事帶自己的案例來聊。三框都亮起後停在這頁。</p>
         </template>
       </section>
 
