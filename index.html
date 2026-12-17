@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=second-half-reveal">
-  <script src="slides.js?v=second-half-reveal" defer></script>
+  <link rel="stylesheet" href="slides.css?v=annual-to-product">
+  <script src="slides.js?v=annual-to-product" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -424,176 +424,8 @@
           <p><strong>第二下・N-Ticket</strong>　二月啟動 N-Ticket。從動態欄位、電子簽章做到 API、ISO 與流程部署。截至 12/6，盤點出 42 項功能開發成果。十到十一月分批部署 6.69 的 ISO 與流程功能，十一月完成 2.86 升級隔離預演，171 項腳本測試通過。十二月推進首發前優化與測試，也在 2.86 驗證了工單批次修改與關注人。</p>
           <p><strong>第三下・ISO 27001</strong>　4/22 啟動 ISMS，期間進行內訓、文件與稽核工作，完成 10 場會議及 18 份檔案歸檔核對。公司在 N-Ticket 部署與升級準備並行的同一週，於 11/11 取得證書。取證後持續進行文件簽署、狀態核對與留證，十二月也繼續維護 N-Ticket。</p>
           <p><strong>第四下・組織轉型／開發品質</strong>　四到五月推進 Coding Style 與 IDE 規範。開發品質從四到六月的 Playwright 測試，接到七到十月的 AI 腳本測試，十一到十二月做整合上線、測試與還原演練。</p>
-          <p class="speaker-cue"><strong>轉場提示</strong>　四條主線講完後，按一次右方向鍵或「下一頁」，直接進入「上半年交付」。</p>
+          <p class="speaker-cue"><strong>轉場提示</strong>　四條主線講完後，按一次右方向鍵或「下一頁」進入「N-Ticket 功能與賣點」。可以接著說「接下來看這些交付怎麼用在實際的工單流程。」</p>
         </template>
-      </section>
-
-      <section class="slide paper visual-slide" id="first-half" aria-labelledby="first-half-title">
-        <div class="slide-content">
-          <header class="slide-header gantt-reveal-header">
-            <div>
-              <p class="eyebrow">2026.01–06 · 重點交付</p>
-              <h2 id="first-half-title" tabindex="-1">上半年推進工單功能與開發品質</h2>
-            </div>
-            <div class="reveal-controls">
-              <button type="button" class="reveal-next">亮出工單動態篩選</button>
-              <span class="reveal-status sr-only" role="status"></span>
-            </div>
-          </header>
-          <div class="key-cards visual-flow">
-            <article>
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" x2="3" y1="12" y2="12" /></svg></span>1–3 月</p>
-              <h3>N-APP 登入整合</h3>
-              <p>N-Ticket 第一階段提交準備</p>
-            </article>
-            <article class="reveal-detail" data-reveal-from="1" hidden>
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 6h18" /><path d="M7 12h10" /><path d="M10 18h4" /></svg></span>4 月</p>
-              <h3>工單動態篩選</h3>
-              <p>PHP 提交前自動排版示範</p>
-            </article>
-            <article class="reveal-detail" data-reveal-from="2" hidden>
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" /><path d="M3 21h18" /></svg></span>5–6 月</p>
-              <h3>電子簽章</h3>
-              <p>單次簽署與待簽篩選</p>
-            </article>
-          </div>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="milestones">
-            <article>
-              <p class="stage-tag">1–3 月</p>
-              <h3>NAPP 登入整合與 N-Ticket 第一階段準備</h3>
-              <p>我交付 NAPP 登入與登出狀態判斷，提交已進入 GitLab develop。2 月完成 Coffee Time 分享，3 月推進 N-Ticket 第一階段修正與提交準備。</p>
-              <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/commit/e8a7302bc47b0af35018d0b5af8750ae4ab2f8a4">1 月 GitLab 提交</a> · <a href="https://app.notion.com/p/gmchiu/03-26-N-Ticket-32f9dd732cdf804f9bd3e7ff58d5e623">3 月 Notion 日誌</a></p>
-            </article>
-            <article>
-              <p class="stage-tag">4 月</p>
-              <h3>新增動態篩選，建立自動排版示範</h3>
-              <p>我補齊多語系、修正動態欄位並新增動態篩選。同月在本機示範專案提交 pre-commit 與 PHP CS Fixer 設定，提供 KR 2.2 的個人實作佐證。</p>
-              <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/commit/eadf548a33d1a9fc70cb07cc48d8dc86707de9ad">4 月 GitLab 提交</a></p>
-            </article>
-            <article>
-              <p class="stage-tag">5–6 月</p>
-              <h3>修正篩選與多選，推進電子簽章</h3>
-              <p>我修正 Select2 下拉篩選與處理人多選問題，兩筆提交已進入 develop。5 月啟動電子簽章開發，6 月處理單次簽署流程與待簽文件篩選。</p>
-              <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/commit/425dad0f1ce0b151b0a47ffc409d9f5de3e0e35c">篩選修正</a> · <a href="https://git.npartner.com/npartner/ncloud/-/commit/919b69afa1b954dce0a2456a9b05b5f3750cea8c">多選修正</a> · <a href="https://app.notion.com/p/gmchiu/05-26-3649dd732cdf80398c69e59aac9c4edd">電子簽章開發日誌</a></p>
-            </article>
-          </div></div></details></template>
-        </div>
-        <template class="speaker-script">
-          <p><strong>進頁・N-APP 登入整合</strong>　上半年我先把 N-APP 的登入和登出狀態接起來，同時準備 N-Ticket 第一階段提交。</p>
-          <p><strong>點一次・工單動態篩選</strong>　四月我補了多語系、修正動態欄位，並新增動態篩選。另外也做了 PHP 提交前自動排版示範，讓大家看到共用規範怎麼落實在提交前。</p>
-          <p><strong>再點一次・電子簽章</strong>　五月啟動電子簽章開發，六月推進單次簽署和待簽文件篩選。</p>
-          <p class="speaker-cue"><strong>轉場提示</strong>　電子簽章講完後，按一次右鍵進入「下半年交付」。可以接著說「上半年把工單功能和開發規範往前推，下半年接著看 ISO 功能怎麼交付、升級怎麼預演。」</p>
-        </template>
-      </section>
-
-      <section class="slide paper visual-slide" id="second-half" aria-labelledby="second-half-title">
-        <div class="slide-content">
-          <header class="slide-header gantt-reveal-header">
-            <div>
-              <p class="eyebrow">2026.07–11.23 · 重點交付</p>
-              <h2 id="second-half-title" tabindex="-1">下半年交付 ISO 功能與升級預演</h2>
-            </div>
-            <div class="reveal-controls">
-              <button type="button" class="reveal-next">亮出工單資料保留</button>
-              <span class="reveal-status sr-only" role="status"></span>
-            </div>
-          </header>
-          <div class="key-cards key-cards-four visual-flow">
-            <article>
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg></span>7–8 月</p>
-              <h3>雙平台上傳驗證</h3>
-              <p>N-APP 7.2.0・資安內訓</p>
-            </article>
-            <article class="reveal-detail" data-reveal-from="1" hidden>
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></svg></span>9 月</p>
-              <h3>工單資料保留</h3>
-              <p>API 修正・推播 SQL</p>
-            </article>
-            <article class="reveal-detail" data-reveal-from="2" hidden>
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span>10 月</p>
-              <h3>ISO 功能上線</h3>
-              <p>執行紀錄・文件歸檔</p>
-            </article>
-            <article class="reveal-detail" data-reveal-from="3" hidden>
-              <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></svg></span>11 月</p>
-              <h3>隔離還原驗證</h3>
-              <p>權限與表單版本交付</p>
-            </article>
-          </div>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="milestones second-half">
-            <article>
-              <p class="stage-tag">7–8 月</p>
-              <h3>推進工單 API、App 上傳與內訓</h3>
-              <p>我追蹤 API 擴充規格並執行 N-Ticket 測試，參與 NAPP 7.2.0 建置與雙平台上傳驗證。7/16 主講兩小時資安意識教育訓練，是否符合 KR 3.3 待確認。</p>
-              <p class="source"><a href="https://app.notion.com/p/gmchiu/2026-07-16-39f9dd732cdf8174a2e7c5a2b3a1a81e">7/16 工作日誌</a></p>
-            </article>
-            <article>
-              <p class="stage-tag">9 月</p>
-              <h3>修正工單資料遺失風險、設計推播資料表</h3>
-              <p>我推進工單 API 局部更新修正，部署至 2.86，通過資料保留測試並合併至 develop。另交付 NAPP 推播的裝置綁定、通知事件與發送紀錄三張資料表 SQL。</p>
-              <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/merge_requests/1084">動態欄位修正 MR</a></p>
-            </article>
-            <article>
-              <p class="stage-tag">10 月</p>
-              <h3>交付 ISO 功能並整理操作與教材</h3>
-              <p>我參與 6.69 的流程版本與 ISO 執行紀錄功能部署、驗收與歸檔。工作日誌記載 10 場會議、18 份檔案完成歸檔。N-Cloud Learning 月結記載建立 88 課地圖並發布前 18 課，教材的個人分工待確認。</p>
-              <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">10 月月結與 W44 週結</a></p>
-            </article>
-            <article>
-              <p class="stage-tag">11 月</p>
-              <h3>完成 API 發信選項與隔離還原驗證</h3>
-              <p>我推進工單發信選項部署並合併至 develop，參與 6.69 權限及表單版本功能交付，也完成 2.86 隔離還原驗證。11/23 提出可追查修改前後版本、修改人與時間的規劃。</p>
-              <p class="source"><a href="https://git.npartner.com/npartner/ncloud/-/merge_requests/1701">發信選項 MR</a> · <a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">11 月工作日誌</a></p>
-            </article>
-          </div></div></details></template>
-        </div>
-        <template class="speaker-script">
-          <p><strong>進頁・雙平台上傳驗證</strong>　七到八月我參與 N-APP 7.2.0 的 Android 和 iOS 上傳驗證，也主講資安意識內訓。</p>
-          <p><strong>點一次・工單資料保留</strong>　九月我修正工單 API 的局部更新，確認只改指定欄位時，其他資料會保留。也交付了 N-APP 推播用的資料表 SQL。</p>
-          <p><strong>再點一次・ISO 功能上線</strong>　十月我參與 N-Ticket 6.69 的 ISO 執行紀錄部署與驗收，也整理文件歸檔。</p>
-          <p><strong>再點一次・隔離還原驗證</strong>　十一月交付權限和表單版本功能，我也在隔離環境完成 2.86 還原驗證。</p>
-          <p class="speaker-cue"><strong>轉場提示</strong>　四張卡講完後，按一次右鍵進入「ISO 27001 取證」。可以接著說「接下來回到 ISO 這條主線，看看取證前做了哪些準備。」</p>
-        </template>
-      </section>
-
-      <section class="slide paper visual-slide" id="iso-goal" aria-labelledby="iso-goal-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2026 · ISO 27001 認證</p>
-            <h2 id="iso-goal-title" tabindex="-1">11/11 取得 ISO 27001 證書</h2>
-          </header>
-          <div class="key-cards visual-flow"><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></svg></span>2026/11/11</p><h3>公司取得證書</h3><p>ISO/IEC 27001:2022</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span>今年落地</p><h3>內訓・文件・簽核</h3><p>7/16 主講・N-Ticket 6.69</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>今年稽核準備</p><h3>10 場・18 份</h3><p>會議與檔案歸檔核對</p></article></div>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><article class="ai-case">
-              <header><h3>ISO 27001 認證與 ISMS 系統化</h3></header>
-              <dl>
-                <div><dt>年度目標</dt><dd>協助資安政策落實、推進內外稽與取證，並把 ISMS 四階文件、簽核與稽核證據導入 N-Ticket。</dd></div>
-                <div><dt>今年交付</dt><dd>主講資安意識教育訓練，參與 6.69 的 ISO 文件、簽核、權限與執行紀錄功能交付。10 月完成 <strong>10 場會議、18 份檔案</strong>的歸檔與核對。</dd></div>
-                <div><dt>認證成果</dt><dd><strong>2026/11/11</strong> 由 AFNOR ASIA 核發 ISO/IEC 27001:2022 證書。N-Ticket 軟體開發流程列在驗證範圍內。</dd></div>
-                <div><dt>待確認</dt><dd>ISMS 知識庫與 Chatbot 的交付狀態。</dd></div>
-              </dl>
-              <p class="case-evidence"><a href="https://app.notion.com/p/34a9dd732cdf806f8de5da95c288fab5">ISMS 啟動會議</a> · <a href="https://app.notion.com/p/2026-07-16-39f9dd732cdf8174a2e7c5a2b3a1a81e">7/16 訓練紀錄</a> · <a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">10 月工作日誌</a> · AFNOR ASIA 證書 TTI26269-00</p>
-            </article><p class="context-note">取證目標見 <a href="https://app.notion.com/p/3199dd732cdf800894fcefc7ad88f0c9">Notion 2026 自我設定年度目標</a>。</p></div></details></template>
-        </div>
-        <template class="speaker-script"><p>沿著剛才的時間軸，先看 ISO 取證。我在 7/16 主講資安意識訓練，也參與 N-Ticket 6.69 的文件、簽核、權限和執行紀錄交付。10 月完成 10 場會議、18 份檔案的歸檔核對。公司於 11/11 取得 ISO/IEC 27001:2022 證書。</p></template>
-      </section>
-
-      <section class="slide paper visual-slide" id="kickoff-follow-up" aria-labelledby="kickoff-follow-up-title">
-        <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">2026 · 並行交付 · N-APP</p>
-            <h2 id="kickoff-follow-up-title" tabindex="-1">N-APP 從登入整合到改版上架</h2>
-          </header>
-          <div class="key-cards visual-flow"><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" x2="3" y1="12" y2="12" /></svg></span>1–2 月</p><h3>登入整合</h3><p>登入・登出狀態</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg></span>7–8 月 · 7.2.0</p><h3>Android ＋ iOS</h3><p>建置・簽章・上傳</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></svg></span>今年交付</p><h3>3 張推播資料表</h3><p>建表 SQL 交付 DBA</p></article></div><p class="slide-takeaway">9–10 月改版上架。正式推播啟用待確認。</p>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><article class="ai-case">
-              <header><h3>N-APP 改版與相容性</h3></header>
-              <dl>
-                <div><dt>今年交付</dt><dd>完成登入／登出狀態整合，推進 7.2.0 的 Android／iOS 建置、簽章與雙平台上傳驗證。九到十月改版上架，另交付推播後端三張資料表的 SQL。</dd></div>
-                <div><dt>待確認</dt><dd>推播正式啟用、效能和裝置支援的完整驗收。</dd></div>
-              </dl>
-              <p class="case-evidence"><a href="https://git.npartner.com/npartner/ncloud/-/commit/e8a7302bc47b0af35018d0b5af8750ae4ab2f8a4">登入整合 GitLab 紀錄</a> · N-APP 7.2.0 發布與 DBA 交付紀錄</p>
-            </article></div></details></template>
-        </div>
-        <template class="speaker-script"><p>N-Ticket 與 ISO 推進期間，N-APP 也同步交付。一到二月整合登入與登出判斷，七到八月完成 7.2.0 的雙平台上傳驗證，九到十月改版上架。另把三張推播資料表的 SQL 交給 DBA，正式推播啟用待確認。</p></template>
       </section>
 
       <section class="slide paper visual-slide" id="nticket-product-demo" aria-labelledby="nticket-product-demo-title">
@@ -1985,10 +1817,6 @@
           </optgroup>
           <optgroup label="2026 現在｜執行與交付">
             <option value="annual-gantt">年度時間軸｜月度甘特圖</option>
-            <option value="first-half">上半年交付</option>
-            <option value="second-half">下半年交付</option>
-            <option value="iso-goal">ISO 27001 取證</option>
-            <option value="kickoff-follow-up">並行交付｜N-APP 改版</option>
           </optgroup>
           <optgroup label="2026 現在｜N-Ticket 產品">
             <option value="nticket-product-demo">N-Ticket 功能與賣點</option>
@@ -2031,7 +1859,7 @@
           </optgroup>
         </select>
         <span id="chapter-progress" class="chapter-progress" aria-hidden="true"></span>
-        <output id="progress" aria-live="polite">1 / 36</output>
+        <output id="progress" aria-live="polite">1 / 32</output>
       </div>
       <button type="button" id="next">下一頁</button>
     </nav>
