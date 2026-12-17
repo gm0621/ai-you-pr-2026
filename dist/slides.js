@@ -987,6 +987,13 @@ async function openProductPlanningFromIsms() {
 }
 
 async function returnToIsmsSettings(destination) {
+  const cards = [...slides[current].querySelectorAll('.key-cards > article')];
+  const ready = await pulseBeforeSlideAdvance(cards, [
+    { opacity: 1, transform: 'none' },
+    { opacity: 0, transform: 'translateY(8px) scale(.96)' }
+  ], 340, { fill: 'forwards' });
+  if (!ready) return;
+
   const slide = slides[destination];
   await navigate(destination, true, revealSequences[slide.id].steps.length);
   if (slides[current] !== slide) return;
