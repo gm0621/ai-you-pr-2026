@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=backup-retest-to-annual">
-  <script src="slides.js?v=annual-return-to-backup-retest" defer></script>
+  <link rel="stylesheet" href="slides.css?v=isms-control-map">
+  <script src="slides.js?v=isms-control-map" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -525,6 +525,7 @@
               <h2 id="nticket-isms-fit-title" tabindex="-1">讓 N-Ticket 相容不同的 ISMS 做法</h2>
             </div>
             <div class="reveal-controls launch-controls">
+              <button type="button" class="iso-map-link" id="open-iso-map" aria-controls="nticket-isms-map">看控制措施對應</button>
               <button type="button" class="reveal-next">上傳兩份原檔</button>
               <span class="reveal-status sr-only" role="status"></span>
             </div>
@@ -572,7 +573,69 @@
           <p class="speaker-cue"><strong>回看第 4 階證據</strong>　兩張卡亮完後，按一次左鍵，B、A 兩張卡會依序收回。第 10 頁會停在第 4 階證據，再輕亮「複查清冊」。可以接著說「各家複查方式可以不同，做完都要留下能回查的紀錄。」</p>
           <p><strong>一次右鍵・依序上傳原檔</strong>　A 公司的原檔先滑到自己的設定，沿用系統別複查與權限清冊。接著是 B 公司的原檔，沿用部門別盤點與盤點紀錄。兩組播完會停住，可以指著兩邊說「在同一套 N-Ticket，兩家公司各自沿用自己的文件、欄位和流程。」</p>
           <p class="speaker-cue"><strong>從設定回看文件</strong>　兩份原檔上傳完後，按一次左鍵，B 的原檔先滑回 B 的文件卡，接著是 A。畫面停在原本的兩張文件卡，再按一次左鍵才回到第 10 頁。</p>
+          <p class="speaker-cue"><strong>有人問到控制措施時</strong>　點「看控制措施對應」開啟備用頁 11A。平常照原本的節奏按右鍵即可跳過。</p>
           <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，兩個設定一起輕亮，再進入「產品規劃從第一線工作開始」。可以接著說「要知道哪些欄位和流程需要留彈性，我們得先看第一線每天怎麼做。」</p>
+        </template>
+      </section>
+
+      <section class="slide paper visual-slide" id="nticket-isms-map" data-supplement="A" aria-labelledby="nticket-isms-map-title">
+        <div class="slide-content">
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">N-Ticket × ISO 27001</p>
+              <h2 id="nticket-isms-map-title" tabindex="-1">不同文件，如何對應<span>同一項控制措施？</span></h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="iso-map-link" id="close-iso-map">回看兩家公司</button>
+              <button type="button" class="reveal-next">看產品規劃</button>
+            </div>
+          </header>
+          <div class="iso-file-demo iso-control-map">
+            <div class="iso-file-grid">
+              <article class="iso-file-example">
+                <span class="iso-file-icon" aria-hidden="true"></span>
+                <div>
+                  <p>A 公司<span>按系統複查</span></p>
+                  <strong>帳號權限複查<span>作業指引</span></strong>
+                  <p class="iso-file-definition">系統負責人核對帳號，<wbr>留下權限清冊。</p>
+                </div>
+              </article>
+              <article class="iso-file-example">
+                <span class="iso-file-icon" aria-hidden="true"></span>
+                <div>
+                  <p>B 公司<span>按部門盤點</span></p>
+                  <strong>使用者權限盤點<span>操作手冊</span></strong>
+                  <p class="iso-file-definition">部門主管核對權限，<wbr>留下盤點紀錄。</p>
+                </div>
+              </article>
+            </div>
+            <div class="iso-control-join" aria-hidden="true"></div>
+            <div class="iso-control-shared">
+              <strong>A.5.18 存取權限</strong>
+              <p>兩家公司每季都要確認哪些權限該保留、調整或移除。</p>
+            </div>
+            <section class="iso-control-plan" aria-labelledby="iso-control-plan-title">
+              <div>
+                <p>N-Ticket 未來規劃</p>
+                <h3 id="iso-control-plan-title">串起附錄 A 的 93 項控制措施</h3>
+              </div>
+              <div>
+                <p>依各公司的《適用性聲明書》，將適用項目連到文件與工單。</p>
+                <p>點選 <strong>A.5.18</strong>，就能查到上季誰複查、誰簽核、哪些權限有異動。</p>
+              </div>
+            </section>
+          </div>
+        </div>
+        <template class="speaker-script">
+          <p><strong>兩份文件怎麼對應到同一項？</strong>　假設有人從業務部調到財務部，原本的客戶資料權限還要留嗎？A 公司從系統的帳號清冊查，B 公司從部門的人員名單查。兩家都在確認權限是否符合現在的工作需要，所以這段複查作業都對應 A.5.18。</p>
+          <p><strong>怎麼延伸到 93 項？</strong>　我們規劃從各公司的適用性聲明書開始，請企業和顧問確認適用項目及對應文件。一份文件可以對應多項控制。將來稽核抽查 A.5.18，就可以從這項控制找到當季工單、簽核和調整紀錄，查出調職後的權限是否真的移除了。</p>
+          <p class="speaker-cue"><strong>接回主線</strong>　按右鍵直接看產品規劃。要回到剛才的文件畫面，按左鍵或點「回看兩家公司」。</p>
+        </template>
+        <template class="speaker-reference">
+          <details class="slide-notes"><summary>適用性與查核依據</summary><div class="slide-notes-body">
+            <p>ISO/IEC 27001:2022 附錄 A 列出 93 項參考控制措施。企業依風險決定必要措施，再與附錄 A 比對。季度是本例的複查頻率。審查紀錄只佐證 A.5.18 的一部分，控制是否有效仍須查核。</p>
+            <p><a href="https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IECJTC1-SC27-WG1_N3298_Auditing%20Practices%20Note%20-%20SoA.pdf#page=3" target="_blank" rel="noopener">ISO 稽核實務指引，適用性聲明書</a>、<a href="https://www.bsigroup.com/siteassets/pdf/en/insights-and-media/insights/brochures/27001-iso-client-guide.pdf#page=9" target="_blank" rel="noopener">BSI 指南，附錄 A 的 93 項控制措施</a>、<a href="https://www.bsigroup.com/globalassets/localfiles/en-gb/iso-27001/pdf/iso-27001-roadshow-slides-session-1.pdf#page=15" target="_blank" rel="noopener">BSI 控制措施對照，A.5.18 存取權限</a></p>
+          </div></details>
         </template>
       </section>
 
@@ -1850,6 +1913,7 @@
             <option value="nticket-risk-follow-through">告警結案後的風險追蹤</option>
             <option value="nticket-iso-dispatch">ISO 27001 自動化流程派單</option>
             <option value="nticket-isms-fit">ISMS 相容性｜兩家公司做法</option>
+            <option value="nticket-isms-map">11A 備用｜93 項控制措施對應</option>
             <option value="nticket-product">產品規劃從第一線工作開始</option>
             <option value="nticket-product-advantages">N-Cloud 告警與 ISO 場景</option>
             <option value="nticket-completed">42 項功能開發成果</option>
@@ -1888,7 +1952,7 @@
           </optgroup>
         </select>
         <span id="chapter-progress" class="chapter-progress" aria-hidden="true"></span>
-        <output id="progress" aria-live="polite">1 / 32</output>
+        <output id="progress" aria-live="polite">1 / 34</output>
       </div>
       <button type="button" id="next">下一頁</button>
     </nav>
