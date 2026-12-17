@@ -1706,6 +1706,17 @@ h3 { font-size: 1.22rem; }
   padding: clamp(12px, 2.5vh, 28px) 4% 12px;
 }
 #nticket-product-demo h2 { font-size: clamp(1.6rem, 3.4vw, 3.15rem); }
+#nticket-product-demo .product-overview-question {
+  margin-top: .35em;
+  color: #483479;
+  font-size: clamp(1rem, 1.75vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .product-overview-question:not([hidden]) { animation: slide-enter 260ms ease-out both; }
+}
 .product-overview-controls {
   display: flex;
   flex-wrap: wrap;

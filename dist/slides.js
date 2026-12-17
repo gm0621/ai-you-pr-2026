@@ -100,6 +100,7 @@ const revealSequences = {
   },
   'annual-gantt': {
     replay: replayAnnualTrack,
+    continueTo: openProductOverviewFromAnnualGantt,
     pauseAtEnd: true,
     steps: [
       ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
@@ -111,6 +112,7 @@ const revealSequences = {
   'nticket-product-demo': {
     render: renderProductOverview,
     replay: replayProductOverview,
+    pauseAtStep: 1,
     steps: [
       ['看建檔', 'ISO 文件建檔、簽核與留證'],
       ['匯入場景機制', 'N-Cloud 告警和 ISO 文件匯入同一場景機制，可依工作設定角色、流程與表單'],
@@ -463,6 +465,10 @@ function isMarkdownEntryFromModuleAudit() {
   return slides[current].id === 'ai-precision' && history.state?.fromModuleAudit === true;
 }
 
+function isProductEntryFromAnnualGantt() {
+  return slides[current].id === 'nticket-product-demo' && history.state?.fromAnnualGantt === true;
+}
+
 function renderReveal(incidentOrigin) {
   cancelAnnualTrackHighlights();
   const { steps, done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
@@ -483,6 +489,7 @@ function renderReveal(incidentOrigin) {
   if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
   if (revealed === 1 && isOkrEntryFromAiChecks()) previous.textContent = '回到 AI 協作';
   if (revealed === 1 && isMarkdownEntryFromModuleAudit()) previous.textContent = '回到開發工時';
+  if (revealed === 1 && isProductEntryFromAnnualGantt()) previous.textContent = '回到年度總表';
   previous.disabled = current === 0 && revealed === 0;
   if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
 }
@@ -544,7 +551,9 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   next.disabled = current === slides.length - 1;
   activeReveal = revealSequences[slides[current].id];
   if (startingStep === undefined && returnedFromOkr) startingStep = activeReveal.steps.length;
-  revealed = startingStep ?? (isUpgradeRehearsalEntry() || isOkrEntryFromAiChecks() || isMarkdownEntryFromModuleAudit() ? 1 : 0);
+  const startsWithFirstStep = isUpgradeRehearsalEntry() || isOkrEntryFromAiChecks()
+    || isMarkdownEntryFromModuleAudit() || isProductEntryFromAnnualGantt();
+  revealed = startingStep ?? (startsWithFirstStep ? 1 : 0);
   if (activeReveal) {
     slides[current].querySelector('.reveal-status').textContent = activeReveal.steps[revealed - 1]?.[1] ?? '';
     renderReveal();
@@ -665,6 +674,7 @@ function renderProductOverview(slide, step) {
     ? iso.getBoundingClientRect()
     : null;
   renderRevealItems(slide, step);
+  slide.querySelector('.product-overview-question').hidden = step !== 1 || !isProductEntryFromAnnualGantt();
   if (origin) {
     const destination = iso.getBoundingClientRect();
     iso.animate([
@@ -835,6 +845,17 @@ async function openMarkdownFromModuleAudit(destination) {
     { outlineColor: '#8c79ad', outlineWidth: '2px', outlineOffset: '-2px' }
   ], 510);
   if (ready) await navigate(destination, true, 1, { fromModuleAudit: true });
+}
+
+async function openProductOverviewFromAnnualGantt() {
+  const destination = current + 1;
+  const ticket = slides[current].querySelector('.annual-track-results .track-ticket');
+  const ready = await pulseBeforeSlideAdvance(ticket, [
+    { boxShadow: 'inset 0 0 0 0 #825dbd00' },
+    { boxShadow: 'inset 0 0 0 3px #825dbd, 0 0 18px #825dbd55', backgroundColor: '#e9ddfb', offset: .45 },
+    { boxShadow: 'inset 0 0 0 2px #825dbd', backgroundColor: '#e9ddfb' }
+  ], 500);
+  if (ready) await navigate(destination, true, 1, { fromAnnualGantt: true });
 }
 
 async function openCompanySuggestionsFromLaunch() {
@@ -1617,6 +1638,10 @@ function move(direction, focusHeading = false) {
     }
     if (direction < 0 && revealed === 1 && isMarkdownEntryFromModuleAudit()) {
       navigate(current - 1, true, 0, { fromMarkdown: true });
+      return;
+    }
+    if (direction < 0 && revealed === 1 && isProductEntryFromAnnualGantt()) {
+      navigate(current - 1, true, revealSequences['annual-gantt'].steps.length);
       return;
     }
     if (direction > 0 && (revealed === 1 || revealed === 2) && slides[current].id === 'okr') {
