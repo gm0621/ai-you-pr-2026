@@ -112,6 +112,7 @@ const revealSequences = {
   'nticket-product-demo': {
     render: renderProductOverview,
     replay: replayProductOverview,
+    continueTo: openIsmsFitFromProductOverview,
     pauseAtSteps: [1, 2],
     pauseAtEnd: true,
     steps: [
@@ -227,6 +228,7 @@ const revealSequences = {
     done: '看今年已交付的成果'
   },
   'nticket-isms-fit': {
+    pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [
       ['上傳兩份原檔', '兩家公司各自上傳自己的三階文件，在同一套 N-Ticket 裡依原有 ISMS 做法設定欄位與流程']
@@ -890,6 +892,26 @@ async function openProductOverviewBenefits() {
     { boxShadow: 'inset 0 0 20px #a5b4f21f, 0 0 0 0 #b7b1ff00' }
   ], 420);
   if (ready) setRevealStep(3, activeReveal.steps[2][1]);
+}
+
+async function openIsmsFitFromProductOverview() {
+  const destination = current + 1;
+  const documentBenefit = slides[current].querySelector('.product-benefit-document');
+  const ready = await pulseBeforeSlideAdvance(documentBenefit, [
+    { boxShadow: '0 0 0 0 #abc7ff00' },
+    { boxShadow: '0 0 0 2px #abc7ff, 0 0 18px #abc7ff55', offset: .5 },
+    { boxShadow: '0 0 0 0 #abc7ff00' }
+  ], 440);
+  if (!ready) return;
+  await navigate(destination, true);
+  if (current !== destination || reducedMotion.matches) return;
+  for (const example of slides[destination].querySelectorAll('.iso-file-example')) {
+    example.animate([
+      { opacity: .45, transform: 'translateY(6px)', boxShadow: '0 0 0 0 transparent' },
+      { opacity: 1, transform: 'none', boxShadow: '0 0 0 2px var(--file-border)', offset: .68 },
+      { opacity: 1, transform: 'none', boxShadow: '0 0 0 0 transparent' }
+    ], { duration: 440, easing: 'ease-out' });
+  }
 }
 
 async function openCompanySuggestionsFromLaunch() {
