@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=isms-role-removal">
-  <script src="slides.js?v=isms-mapping-next" defer></script>
+  <link rel="stylesheet" href="slides.css?v=risk-follow-through">
+  <script src="slides.js?v=risk-follow-through" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -435,34 +435,48 @@
 
       <section class="slide paper visual-slide iso-story-slide" id="nticket-risk-follow-through" aria-labelledby="nticket-risk-follow-through-title">
         <div class="slide-content">
-          <header class="slide-header">
-            <p class="eyebrow">N-Ticket × ISO 27001</p>
-            <h2 id="nticket-risk-follow-through-title" tabindex="-1">告警結案後，風險怎麼繼續管？</h2>
+          <header class="slide-header gantt-reveal-header">
+            <div>
+              <p class="eyebrow">N-Ticket × ISO 27001</p>
+              <h2 id="nticket-risk-follow-through-title" tabindex="-1">告警結案後，風險怎麼繼續管？</h2>
+            </div>
+            <div class="reveal-controls">
+              <button type="button" class="reveal-next">看結案後要追什麼</button>
+              <span class="reveal-count" aria-hidden="true">1 / 3</span>
+              <span class="reveal-status sr-only" role="status"></span>
+            </div>
           </header>
-          <ol class="iso-story-flow iso-risk-flow">
-            <li>
-              <h3>告警有人接手</h3>
-              <p>N-Cloud 發出告警，N-Ticket 把事情交給對的人，依流程處理到結案。</p>
-            </li>
-            <li class="iso-story-gap">
-              <h3>同樣的問題會不會再發生？</h3>
-              <p>結案後，誰追蹤改善？<br>怎麼確認有效、證據留在哪裡？</p>
-            </li>
-            <li>
-              <h3>用 ISO 場景接續追蹤</h3>
-              <p>指派改善、安排複查，把執行過程和結果留下來。</p>
-            </li>
-          </ol>
-          <ul class="iso-product-outcomes" aria-label="對產品與公司資安的價值">
-            <li><strong>補齊 N-Ticket</strong><span>從告警處理延伸到結案後的風險管理。</span></li>
-            <li><strong>支援公司資安營運</strong><span>把 ISO 27001 取證後的例行工作落實到日常。</span></li>
-          </ul>
-          <p class="iso-product-next">保留場景設定彈性，未來可評估延伸到 ISO 27701 等管理需求。</p>
+          <div class="iso-risk-layout">
+            <ol class="iso-story-flow iso-risk-flow" aria-label="從告警到改善追蹤">
+              <li data-reveal-step="1">
+                <h3>告警有人接手</h3>
+                <p>N-Cloud 發出告警，N-Ticket 把工單交給負責人處理、驗收。</p>
+              </li>
+              <li class="iso-story-gap" data-reveal-step="2" data-reveal-from="2" hidden>
+                <h3>結案後，誰追改善？</h3>
+                <p>同樣的問題會不會再發生？<br>怎麼確認改善有效？</p>
+              </li>
+              <li class="iso-risk-followup" data-reveal-step="3" data-reveal-from="3" hidden>
+                <h3>用 ISO 場景接續追蹤</h3>
+                <ul class="iso-risk-actions">
+                  <li>指派改善</li>
+                  <li>安排複查</li>
+                  <li>留下證據</li>
+                </ul>
+              </li>
+            </ol>
+            <ul class="iso-product-outcomes" data-reveal-from="3" aria-label="對產品與公司資安的價值" hidden>
+              <li><strong>補齊 N-Ticket</strong><span>從告警處理延伸到結案後的風險管理。</span></li>
+              <li><strong>支援公司資安營運</strong><span>把 ISO 27001 取證後的例行工作落實到日常。</span></li>
+            </ul>
+            <p class="iso-product-next" data-reveal-from="3" hidden>保留場景設定彈性，未來可評估延伸到 ISO 27701 等管理需求。</p>
+          </div>
         </div>
         <template class="speaker-script">
-          <p><strong>原本的流程追到哪裡</strong>　N-Cloud 把告警送進來，我們用 N-Ticket 把事情對應到人與流程，讓人接手、處理、驗收。原本這條流程追到結案。做完以後，同樣的事會不會再發生？誰確認改善有效？到時候去哪裡找執行證據？這些是我們原本沒有接著管的事。</p>
-          <p><strong>一套機制做兩件事</strong>　加入 ISO 場景，可以把改善交給負責人，安排複查，再留下執行結果。對產品，能把結案後的追蹤補起來。對公司，也能把取證後的資安工作持續做下去。場景保留文件、欄位和流程的設定彈性，未來要評估 ISO 27701，也有同樣的機制可以延伸。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　下一頁我要講的是，怎麼讓這些工作到了時間就有人接，減少窗口記日期、提醒大家的負擔。</p>
+          <p><strong>第一拍｜告警有人接手</strong>　N-Cloud 偵測到異常後，N-Ticket 把工單交給負責人，依流程處理、驗收。這條線先處理當下的事件。</p>
+          <p><strong>第二拍｜結案後要追什麼</strong>　按一次右鍵。回想前面的備援案例，先把服務救回來之後，下一次切到備援能不能正常用？誰追改善、怎麼確認有效？這些要另外有人接手。</p>
+          <p><strong>第三拍｜用 ISO 場景接住後續</strong>　再按一次右鍵。把改善交給負責人，安排複查，最後把執行過程和結果留作證據。對 N-Ticket，這把追蹤延伸到工單結案以後。對公司，也能支援取證後的日常資安工作。場景保留設定彈性，未來可以評估延伸到 ISO 27701。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　兩個價值講完，按一次右鍵接到「ISO 27001 自動化流程派單」。接下來用季度帳號權限複查示範，怎麼讓這些工作到了時間就有人接。</p>
         </template>
       </section>
 
