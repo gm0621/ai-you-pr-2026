@@ -987,12 +987,14 @@ async function openProductPlanningFromIsms() {
   if (ready) await navigate(destination, true);
 }
 
+const productCardRetraction = [
+  { opacity: 1, transform: 'none' },
+  { opacity: 0, transform: 'translateY(8px) scale(.96)' }
+];
+
 async function returnToIsmsSettings(destination) {
   const cards = [...slides[current].querySelectorAll('.key-cards > article')];
-  const ready = await pulseBeforeSlideAdvance(cards, [
-    { opacity: 1, transform: 'none' },
-    { opacity: 0, transform: 'translateY(8px) scale(.96)' }
-  ], 340, { fill: 'forwards' });
+  const ready = await pulseBeforeSlideAdvance(cards, productCardRetraction, 340, { fill: 'forwards' });
   if (!ready) return;
 
   const slide = slides[destination];
@@ -1009,14 +1011,29 @@ async function returnToIsmsSettings(destination) {
   }
 }
 
+const firstLineTakeawayPulse = [
+  { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' },
+  { backgroundColor: '#dceef9', boxShadow: '0 0 0 4px #bcdef0, 0 0 14px #bcdef088', offset: .48 },
+  { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }
+];
+
 async function openProductScenesFromPlanning(destination) {
   const takeaway = slides[current].querySelector('.first-line-takeaway');
-  const ready = await pulseBeforeSlideAdvance(takeaway, [
-    { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' },
-    { backgroundColor: '#dceef9', boxShadow: '0 0 0 4px #bcdef0, 0 0 14px #bcdef088', offset: .48 },
-    { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }
-  ], 460);
+  const ready = await pulseBeforeSlideAdvance(takeaway, firstLineTakeawayPulse, 460);
   if (ready) await navigate(destination, true, 1);
+}
+
+async function returnToPlanningFromAlert() {
+  const destination = current - 1;
+  const alert = slides[current].querySelector('.product-scenes-inputs article[data-reveal-from="1"]');
+  const ready = await pulseBeforeSlideAdvance(alert, productCardRetraction, 340, { fill: 'forwards' });
+  if (!ready) return;
+
+  await navigate(destination, true, 0, { fromSceneAlert: true });
+  if (current === destination && !reducedMotion.matches) {
+    slides[current].querySelector('.first-line-takeaway')
+      .animate(firstLineTakeawayPulse, { duration: 460, easing: 'ease-in-out' });
+  }
 }
 
 async function openCompanySuggestionsFromLaunch() {
@@ -1789,6 +1806,10 @@ function move(direction, focusHeading = false) {
   }
   endStoryTransition();
   if (activeReveal) {
+    if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-product-advantages') {
+      returnToPlanningFromAlert();
+      return;
+    }
     if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-isms-fit') {
       returnIsmsFilesToExamples();
       return;
@@ -1945,6 +1966,7 @@ window.addEventListener('keydown', event => {
     if (event.repeat && slides[current] === openingSlide && revealed === 0) return;
     if (event.repeat && openingSlide.hasAttribute('data-year-paused')) return;
     if (event.repeat && activeReveal?.pauseAtSteps?.includes(revealed)) return;
+    if (event.repeat && slides[current].id === 'nticket-product' && history.state?.fromSceneAlert) return;
     if (event.repeat && slides[current].id === 'ai-precision' && revealed === 3) return;
     if (event.repeat && slides[current].id === 'okr' && revealed === 2) return;
     if (event.repeat && (activeReveal?.continueTo || activeReveal?.pauseAtEnd) && revealed === activeReveal.steps.length) return;
