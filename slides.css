@@ -1696,6 +1696,14 @@ h3 { font-size: 1.22rem; }
 }
 .product-scenes-actions dt { color: var(--purple); font-weight: 750; }
 .product-scenes-actions dd { margin: 2px 0 0; }
+@media screen and (max-height: 650px) {
+  #nticket-product-advantages .slide-content { padding-block: 12px 10px; }
+  #nticket-product-advantages h2 { font-size: clamp(1.55rem, 3.2vw, 2.45rem); }
+  .product-scenes { margin-top: 12px; line-height: 1.35; }
+  .product-scenes h3 { font-size: clamp(1.1rem, 2.1vw, 1.7rem); }
+  .product-scenes-merge { height: 14px; }
+  .product-scenes-actions { margin-top: 8px; }
+}
 .reveal-step-button:hover { border-color: var(--purple); }
 .reveal-step-button[aria-current="step"] {
   color: #fff;
