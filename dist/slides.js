@@ -112,7 +112,7 @@ const revealSequences = {
   'nticket-product-demo': {
     render: renderProductOverview,
     replay: replayProductOverview,
-    pauseAtStep: 1,
+    pauseAtSteps: [1, 2],
     steps: [
       ['看建檔', 'ISO 文件建檔、簽核與留證'],
       ['匯入場景機制', 'N-Cloud 告警和 ISO 文件匯入同一場景機制，可依工作設定角色、流程與表單'],
@@ -131,7 +131,7 @@ const revealSequences = {
   },
   'nticket-completed': {
     continueTo: openFeatureUpgrade,
-    pauseAtStep: 2,
+    pauseAtSteps: [2],
     pauseAtEnd: true,
     steps: [
       ['揭曉開發成果', '截至 2026 年 12 月 6 日，盤點 42 項功能開發成果'],
@@ -155,7 +155,7 @@ const revealSequences = {
   },
   'nticket-market-perspective': {
     continueTo: openBusinessFromMarket,
-    pauseAtStep: 0,
+    pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
@@ -165,7 +165,7 @@ const revealSequences = {
   },
   'ai-precision': {
     render: renderAiPrecision,
-    pauseAtStep: 1,
+    pauseAtSteps: [1],
     pauseAtEnd: true,
     steps: [
       ['看 Markdown 範例', '以工單編號搜尋為例，依序列出需求、可改範圍、保留的資料與權限，以及通過驗收的條件'],
@@ -203,7 +203,7 @@ const revealSequences = {
   'ai-collaboration-checks': {
     render: renderAiCollaborationChecks,
     continueTo: openOkrFromAiChecks,
-    pauseAtStep: 3,
+    pauseAtSteps: [3],
     pauseAtEnd: true,
     steps: [
       ['看開發卡點', '找出反覆出現的 Bug 為什麼重現，再走完整段工單流程'],
@@ -217,7 +217,7 @@ const revealSequences = {
     render: renderOkr,
     replay: replayOkr,
     continueTo: openOkrSummary,
-    pauseAtStep: 1,
+    pauseAtSteps: [1],
     steps: [
       ['亮起規範與流程', '小組統一排版與命名以利維護。Pre-Commit 搭配 Lint 在本機提交前檢查，GitLab CI 在合併前檢查。VS Code 或以它為基底的編輯器皆可使用'],
       ['播放 PHP 排版示範', '本機 Pre-Commit 呼叫 PHP CS Fixer 自動排版，GitLab MR 另有排版、測試與 OpenAPI 契約檢查'],
@@ -250,7 +250,7 @@ const revealSequences = {
     done: '看給公司的建議'
   },
   'future-plans': {
-    pauseAtStep: 1,
+    pauseAtSteps: [1],
     pauseAtEnd: true,
     steps: [
       ['亮出全 AI 架構重構', '以全 AI 架構重構 N-Ticket，先確認重構範圍和驗證方式'],
@@ -259,7 +259,7 @@ const revealSequences = {
     done: '看 N-Ticket 首發時程'
   },
   'company-support': {
-    pauseAtStep: 1,
+    pauseAtSteps: [1],
     pauseAtEnd: true,
     steps: [
       ['亮出固定學習時間', '保留固定學習時間，例如每月半天，讓同事在工作時間學習並實作'],
@@ -663,6 +663,10 @@ function selectRevealStep(step) {
     return;
   }
   endStoryTransition();
+  if (step === 2 && revealed === 1 && slides[current].id === 'nticket-product-demo') {
+    openProductOverviewScene();
+    return;
+  }
   setRevealStep(step, activeReveal.steps[step - 1]?.[1] ?? '回到 N-Cloud 告警起點');
   if (step === 0 && !reducedMotion.matches) activeReveal.replay?.(slides[current], step);
 }
@@ -677,8 +681,10 @@ function renderProductOverview(slide, step) {
   slide.querySelector('.product-overview-question').hidden = step !== 1 || !isProductEntryFromAnnualGantt();
   if (origin) {
     const destination = iso.getBoundingClientRect();
+    const x = origin.left + origin.width / 2 - destination.left - destination.width / 2;
+    const y = origin.top - destination.top;
     iso.animate([
-      { translate: `${origin.left - destination.left + (origin.width - destination.width) / 2}px 0` },
+      { translate: `${x}px ${y}px` },
       { translate: '0 0' }
     ], { duration: 340, easing: 'cubic-bezier(.2,.75,.3,1)' });
   }
@@ -856,6 +862,16 @@ async function openProductOverviewFromAnnualGantt() {
     { boxShadow: 'inset 0 0 0 2px #825dbd', backgroundColor: '#e9ddfb' }
   ], 500);
   if (ready) await navigate(destination, true, 1, { fromAnnualGantt: true });
+}
+
+async function openProductOverviewScene() {
+  const iso = slides[current].querySelector('.product-overview-iso');
+  const ready = await pulseBeforeSlideAdvance(iso, [
+    { boxShadow: '0 0 0 0 #8ce8ed00' },
+    { boxShadow: '0 0 0 2px #8ce8ed, 0 0 22px #8ce8ed55', offset: .5 },
+    { boxShadow: '0 0 0 0 #8ce8ed00' }
+  ], 440);
+  if (ready) setRevealStep(2, activeReveal.steps[1][1]);
 }
 
 async function openCompanySuggestionsFromLaunch() {
@@ -1644,6 +1660,14 @@ function move(direction, focusHeading = false) {
       navigate(current - 1, true, revealSequences['annual-gantt'].steps.length);
       return;
     }
+    if (direction > 0 && (revealed === 1 || revealed === 2) && slides[current].id === 'nticket-product-demo') {
+      if (revealed === 1) {
+        selectRevealStep(2);
+        return;
+      }
+      const hub = slides[current].querySelector('.product-overview-hub');
+      if (hub.getAnimations().some(animation => animation.playState === 'running')) return;
+    }
     if (direction > 0 && (revealed === 1 || revealed === 2) && slides[current].id === 'okr') {
       openOkrStep(revealed + 1);
       return;
@@ -1759,7 +1783,7 @@ window.addEventListener('keydown', event => {
     event.preventDefault();
     if (event.repeat && slides[current] === openingSlide && revealed === 0) return;
     if (event.repeat && openingSlide.hasAttribute('data-year-paused')) return;
-    if (event.repeat && activeReveal?.pauseAtStep === revealed) return;
+    if (event.repeat && activeReveal?.pauseAtSteps?.includes(revealed)) return;
     if (event.repeat && slides[current].id === 'ai-precision' && revealed === 3) return;
     if (event.repeat && slides[current].id === 'okr' && revealed === 2) return;
     if (event.repeat && (activeReveal?.continueTo || activeReveal?.pauseAtEnd) && revealed === activeReveal.steps.length) return;
