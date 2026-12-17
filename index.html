@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=post-certification-operations">
-  <script src="slides.js?v=isms-control-map" defer></script>
+  <link rel="stylesheet" href="slides.css?v=isms-coverage-reveal">
+  <script src="slides.js?v=isms-coverage-reveal" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -582,54 +582,54 @@
         <div class="slide-content">
           <header class="slide-header gantt-reveal-header">
             <div>
-              <p class="eyebrow">N-Ticket × ISO 27001</p>
-              <h2 id="nticket-isms-map-title" tabindex="-1">不同文件，如何對應<span>同一項控制措施？</span></h2>
+              <p class="eyebrow">N-Ticket × ISO 27001 · 11A 備用</p>
+              <h2 id="nticket-isms-map-title" tabindex="-1">怎麼確認涵蓋 93 項控制措施？</h2>
             </div>
             <div class="reveal-controls">
               <button type="button" class="iso-map-link" id="close-iso-map">回看兩家公司</button>
-              <button type="button" class="reveal-next">看產品規劃</button>
+              <button type="button" class="reveal-next">看 A.5.18 查證示例</button>
+              <span class="reveal-count" aria-hidden="true">1 / 2</span>
+              <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
-          <div class="iso-file-demo iso-control-map">
-            <div class="iso-file-grid">
-              <article class="iso-file-example">
-                <span class="iso-file-icon" aria-hidden="true"></span>
-                <div>
-                  <p>A 公司<span>按系統複查</span></p>
-                  <strong>帳號權限複查<span>作業指引</span></strong>
-                  <p class="iso-file-definition">系統負責人核對帳號，<wbr>留下權限清冊。</p>
-                </div>
-              </article>
-              <article class="iso-file-example">
-                <span class="iso-file-icon" aria-hidden="true"></span>
-                <div>
-                  <p>B 公司<span>按部門盤點</span></p>
-                  <strong>使用者權限盤點<span>操作手冊</span></strong>
-                  <p class="iso-file-definition">部門主管核對權限，<wbr>留下盤點紀錄。</p>
-                </div>
-              </article>
-            </div>
-            <div class="iso-control-join" aria-hidden="true"></div>
-            <div class="iso-control-shared">
-              <strong>A.5.18 存取權限</strong>
-              <p>兩家公司每季都要確認哪些權限該保留、調整或移除。</p>
-            </div>
-            <section class="iso-control-plan" aria-labelledby="iso-control-plan-title">
-              <div>
-                <p>N-Ticket 未來規劃</p>
-                <h3 id="iso-control-plan-title">串起附錄 A 的 93 項控制措施</h3>
+          <div class="iso-control-map">
+            <section class="iso-control-beat" data-reveal-from="1" data-reveal-until="2" aria-labelledby="iso-control-soa-title">
+              <div class="iso-control-focus">
+                <h3 id="iso-control-soa-title">適用性聲明書（SoA）</h3>
+                <p>從企業的 ISMS 範圍與風險評估出發。</p>
               </div>
-              <div>
-                <p>依各公司的《適用性聲明書》，將適用項目連到文件與工單。</p>
-                <p>點選 <strong>A.5.18</strong>，就能查到上季誰複查、誰簽核、哪些權限有異動。</p>
+              <ol class="iso-control-review">
+                <li><strong>逐項核對適用性</strong><p>比對附錄 A 的 93 項，記錄採用或排除的理由及實施狀態。</p></li>
+                <li><strong>對到文件與證據</strong><p>把適用項目連到負責人、作業文件及執行紀錄。</p></li>
+                <li><strong>標記支援範圍</strong><p>確認由 N-Ticket、其他系統或人員承接，標出待驗證項目。</p></li>
+              </ol>
+            </section>
+            <section class="iso-control-beat" data-reveal-from="2" aria-labelledby="iso-control-example-title" hidden>
+              <div class="iso-control-focus">
+                <h3 id="iso-control-example-title">A.5.18 存取權限</h3>
+                <p>季度複查示例 · 員工調職，原部門的權限需要移除。</p>
               </div>
+              <div class="iso-control-evidence">
+                <article class="iso-control-ticket">
+                  <p class="iso-control-label">N-Ticket 支援</p>
+                  <h4>查看複查工單與簽核</h4>
+                  <p>核對複查人、簽核人、日期，以及哪個帳號的權限應移除。</p>
+                </article>
+                <span class="iso-control-arrow" aria-hidden="true">→</span>
+                <article class="iso-control-source">
+                  <p class="iso-control-label">來源系統 · 結果待查證</p>
+                  <h4>確認權限真的已移除</h4>
+                  <p>比對同一帳號調整前後的角色清單，確認原部門權限已移除。</p>
+                </article>
+              </div>
+              <p class="iso-control-status"><strong>待驗證</strong> 各項控制與工單的對應，以及 93 項的整體支援範圍。</p>
             </section>
           </div>
         </div>
         <template class="speaker-script">
-          <p><strong>兩份文件怎麼對應到同一項？</strong>　假設有人從業務部調到財務部，原本的客戶資料權限還要留嗎？A 公司從系統的帳號清冊查，B 公司從部門的人員名單查。兩家都在確認權限是否符合現在的工作需要，所以這段複查作業都對應 A.5.18。</p>
-          <p><strong>怎麼延伸到 93 項？</strong>　我們規劃從各公司的適用性聲明書開始，請企業和顧問確認適用項目及對應文件。一份文件可以對應多項控制。將來稽核抽查 A.5.18，就可以從這項控制找到當季工單、簽核和調整紀錄，查出調職後的權限是否真的移除了。</p>
-          <p class="speaker-cue"><strong>接回主線</strong>　按右鍵直接看產品規劃。要回到剛才的文件畫面，按左鍵或點「回看兩家公司」。</p>
+          <p><strong>第一拍｜用適用性聲明書逐項核對</strong>　從企業現行的適用性聲明書開始。依 ISMS 的範圍和風險，比對附錄 A 的 93 項，記下採用或排除的理由，以及目前的實施狀態。適用項目要能找到負責人、作業文件和執行紀錄，也要寫清楚哪段由 N-Ticket 支援，哪段交給其他系統或人員。找不到對應或還沒實跑的，就標為待驗證。</p>
+          <p><strong>第二拍｜用 A.5.18 查到實際結果</strong>　假設同仁調職，季度複查發現舊部門權限應移除。先在 N-Ticket 找到這次複查的工單，確認誰查的、誰簽核、日期和要調整的帳號。接著回到真正管理該權限的來源系統，比對同一帳號調整前後的角色清單。有來源紀錄能證明舊角色已移除，才算確認這個查核項目。這一拍是示例，目前整體涵蓋範圍仍待逐項驗證。</p>
+          <p class="speaker-cue"><strong>播放與返回</strong>　進頁先亮適用性聲明書，按一次右鍵或點「看 A.5.18 查證示例」，先亮工單，再亮來源系統，停在這一拍。再按右鍵接產品規劃。左鍵可回看上一拍，點「回看兩家公司」可直接回到原本的文件畫面。</p>
         </template>
         <template class="speaker-reference">
           <details class="slide-notes"><summary>適用性與查核依據</summary><div class="slide-notes-body">
