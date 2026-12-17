@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=isms-coverage-reveal">
-  <script src="slides.js?v=isms-coverage-reveal" defer></script>
+  <link rel="stylesheet" href="slides.css?v=isms-role-removal">
+  <script src="slides.js?v=isms-role-removal" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -607,29 +607,44 @@
             <section class="iso-control-beat" data-reveal-from="2" aria-labelledby="iso-control-example-title" hidden>
               <div class="iso-control-focus">
                 <h3 id="iso-control-example-title">A.5.18 存取權限</h3>
-                <p>季度複查示例 · 員工調職，原部門的權限需要移除。</p>
+                <p>季度複查示例 · <strong>demo-u017</strong> 從業務部調到財務部</p>
               </div>
               <div class="iso-control-evidence">
                 <article class="iso-control-ticket">
-                  <p class="iso-control-label">N-Ticket 支援</p>
-                  <h4>查看複查工單與簽核</h4>
-                  <p>核對複查人、簽核人、日期，以及哪個帳號的權限應移除。</p>
+                  <p class="iso-control-label">N-Ticket 支援 · 複查工單</p>
+                  <h4>應移除舊部門權限</h4>
+                  <p class="iso-control-account">帳號 <strong>demo-u017</strong></p>
+                  <p class="iso-control-request">業務部 · 客戶資料查閱</p>
+                  <p>保留複查與簽核紀錄。</p>
                 </article>
                 <span class="iso-control-arrow" aria-hidden="true">→</span>
                 <article class="iso-control-source">
-                  <p class="iso-control-label">來源系統 · 結果待查證</p>
-                  <h4>確認權限真的已移除</h4>
-                  <p>比對同一帳號調整前後的角色清單，確認原部門權限已移除。</p>
+                  <p class="iso-control-label">來源系統 · 角色清單示意</p>
+                  <h4>比對同一帳號 <span class="iso-control-account">demo-u017</span></h4>
+                  <div class="iso-control-roles">
+                    <div class="iso-role-snapshot iso-roles-before">
+                      <h5>移除前</h5>
+                      <ul>
+                        <li class="iso-role-target">業務部 · 客戶資料查閱</li>
+                        <li>財務部 · 費用報表查閱</li>
+                      </ul>
+                    </div>
+                    <div class="iso-role-snapshot iso-roles-after">
+                      <h5>移除後</h5>
+                      <ul><li>財務部 · 費用報表查閱</li></ul>
+                      <p class="iso-role-removed"><strong>已移除</strong> <s>業務部 · 客戶資料查閱</s></p>
+                    </div>
+                  </div>
                 </article>
               </div>
-              <p class="iso-control-status"><strong>待驗證</strong> 各項控制與工單的對應，以及 93 項的整體支援範圍。</p>
+              <p class="iso-control-status"><strong>待驗證</strong> 實際帳號的移除結果、控制與工單對應，以及 93 項的整體支援範圍。</p>
             </section>
           </div>
         </div>
         <template class="speaker-script">
           <p><strong>第一拍｜用適用性聲明書逐項核對</strong>　從企業現行的適用性聲明書開始。依 ISMS 的範圍和風險，比對附錄 A 的 93 項，記下採用或排除的理由，以及目前的實施狀態。適用項目要能找到負責人、作業文件和執行紀錄，也要寫清楚哪段由 N-Ticket 支援，哪段交給其他系統或人員。找不到對應或還沒實跑的，就標為待驗證。</p>
-          <p><strong>第二拍｜用 A.5.18 查到實際結果</strong>　假設同仁調職，季度複查發現舊部門權限應移除。先在 N-Ticket 找到這次複查的工單，確認誰查的、誰簽核、日期和要調整的帳號。接著回到真正管理該權限的來源系統，比對同一帳號調整前後的角色清單。有來源紀錄能證明舊角色已移除，才算確認這個查核項目。這一拍是示例，目前整體涵蓋範圍仍待逐項驗證。</p>
-          <p class="speaker-cue"><strong>播放與返回</strong>　進頁先亮適用性聲明書，按一次右鍵或點「看 A.5.18 查證示例」，先亮工單，再亮來源系統，停在這一拍。再按右鍵接產品規劃。左鍵可回看上一拍，點「回看兩家公司」可直接回到原本的文件畫面。</p>
+          <p><strong>第二拍｜用 A.5.18 查到移除結果</strong>　以示例帳號 demo-u017 為例，這位同仁從業務部調到財務部。先看 N-Ticket 工單，複查後簽核要求移除「業務部・客戶資料查閱」。再回到來源系統，比對同一帳號的角色清單。移除前有業務部和財務部角色，移除後只剩「財務部・費用報表查閱」。正式查核時，用來源系統的紀錄確認實際異動結果。</p>
+          <p class="speaker-cue"><strong>播放與返回</strong>　進頁先亮適用性聲明書。按一次右鍵或點「看 A.5.18 查證示例」，依序亮工單要求、移除前、移除後，演示會停在第二拍。再按右鍵接產品規劃。左鍵可回看上一拍，點「回看兩家公司」可直接回到原本的文件畫面。</p>
         </template>
         <template class="speaker-reference">
           <details class="slide-notes"><summary>適用性與查核依據</summary><div class="slide-notes-body">
