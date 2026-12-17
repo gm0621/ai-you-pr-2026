@@ -242,7 +242,7 @@ const revealSequences = {
     pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [
-      ['上傳兩份原檔', '兩家公司各自上傳自己的三階文件，在同一套 N-Ticket 裡依原有 ISMS 做法設定欄位與流程']
+      ['上傳兩份原檔', 'A 公司的原檔先進入 A 公司設定，再播放 B 公司的原檔和設定，停住比較各自的 ISMS 做法']
     ],
     done: '看產品規劃'
   },
