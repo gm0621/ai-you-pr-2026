@@ -520,7 +520,7 @@ function renderReveal(incidentOrigin) {
   if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
   if (revealed === 1 && isOkrEntryFromAiChecks()) previous.textContent = '回到 AI 協作';
   if (revealed === 1 && isMarkdownEntryFromModuleAudit()) previous.textContent = '回到開發工時';
-  if (revealed === 1 && isProductEntryFromAnnualGantt()) previous.textContent = '回到年度總表';
+  if (revealed === 0 && isProductEntryFromAnnualGantt()) previous.textContent = '回到年度總表';
   previous.disabled = current === 0 && revealed === 0;
   if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
 }
@@ -590,8 +590,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   next.disabled = current === slides.length - 1;
   activeReveal = revealSequences[slides[current].id];
   if (startingStep === undefined && returnedFromOkr) startingStep = activeReveal.steps.length;
-  const startsWithFirstStep = isUpgradeRehearsalEntry() || isOkrEntryFromAiChecks()
-    || isMarkdownEntryFromModuleAudit() || isProductEntryFromAnnualGantt();
+  const startsWithFirstStep = isUpgradeRehearsalEntry() || isOkrEntryFromAiChecks() || isMarkdownEntryFromModuleAudit();
   revealed = Math.max(activeReveal?.minimumStep ?? 0, startingStep ?? (startsWithFirstStep ? 1 : 0));
   if (activeReveal) {
     slides[current].querySelector('.reveal-status').textContent = activeReveal.steps[revealed - 1]?.[1] ?? '';
@@ -734,7 +733,7 @@ function renderProductOverview(slide, step) {
     ? cloud.getBoundingClientRect()
     : null;
   renderRevealItems(slide, step);
-  slide.querySelector('.product-overview-question').hidden = step !== 1 || !isProductEntryFromAnnualGantt();
+  slide.querySelector('.product-overview-prompt').hidden = step !== 1 || !isProductEntryFromAnnualGantt();
   if (origin) {
     const destination = cloud.getBoundingClientRect();
     const x = origin.left + origin.width / 2 - destination.left - destination.width / 2;
@@ -920,7 +919,7 @@ async function openProductOverviewFromAnnualGantt() {
     { boxShadow: 'inset 0 0 0 3px #825dbd, 0 0 18px #825dbd55', backgroundColor: '#e9ddfb', offset: .45 },
     { boxShadow: 'inset 0 0 0 2px #825dbd', backgroundColor: '#e9ddfb' }
   ], 500);
-  if (ready) await navigate(destination, true, 1, { fromAnnualGantt: true });
+  if (ready) await navigate(destination, true, 0, { fromAnnualGantt: true });
 }
 
 async function openProductOverviewScene() {
@@ -1807,7 +1806,7 @@ function move(direction, focusHeading = false) {
       navigate(current - 1, true, 0, { fromMarkdown: true });
       return;
     }
-    if (direction < 0 && revealed === 1 && isProductEntryFromAnnualGantt()) {
+    if (direction < 0 && revealed === 0 && isProductEntryFromAnnualGantt()) {
       navigate(current - 1, true, revealSequences['annual-gantt'].steps.length);
       return;
     }

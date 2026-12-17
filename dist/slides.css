@@ -1679,6 +1679,68 @@ h3 { font-size: 1.22rem; }
 }
 .product-overview-controls .reveal-controls { margin: 0; }
 .product-overview-controls .reveal-controls button { padding: 4px 9px; }
+.product-overview-controls [hidden] { display: none; }
+.product-overview-controls:has(.reveal-step-list[hidden]) { justify-content: flex-end; }
+@media screen {
+  .product-agenda:not([hidden]) + .product-overview { display: none; }
+}
+.product-agenda:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 24px);
+  margin: clamp(8px, 2vh, 24px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.product-agenda li {
+  --agenda-accent: #285487;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(10px, 1.5vw, 22px);
+  padding: clamp(13px, 3.7vh, 36px) clamp(14px, 2.35vw, 36px);
+  border: 1px solid color-mix(in srgb, var(--agenda-accent) 36%, white);
+  border-inline-start: 4px solid var(--agenda-accent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--agenda-accent) 6%, white);
+}
+.product-agenda li:nth-child(2) { --agenda-accent: #176857; }
+.product-agenda li:nth-child(3) { --agenda-accent: #59408d; }
+.product-agenda li:nth-child(4) { --agenda-accent: #38606b; }
+.product-agenda-number {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  background: var(--agenda-accent);
+  font-size: clamp(.9rem, 1.45vw, 1.25rem);
+  font-weight: 750;
+}
+.product-agenda h3 {
+  margin: 0 0 .32em;
+  color: var(--agenda-accent);
+  font-size: clamp(1.05rem, 2.35vw, 2.15rem);
+  line-height: 1.26;
+}
+.product-agenda p {
+  margin: 0;
+  font-size: clamp(1rem, 1.62vw, 1.45rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .product-agenda:not([hidden]) { animation: slide-enter 260ms ease-out both; }
+}
+@media (max-height: 640px) and (min-width: 641px) {
+  .product-agenda:not([hidden]) { gap: 10px 16px; margin-top: 7px; }
+  .product-agenda li { padding-block: 12px; }
+  .product-agenda h3 { font-size: clamp(1.05rem, 2vw, 1.65rem); }
+}
+@media (max-width: 640px) {
+  .product-agenda:not([hidden]) { grid-template-columns: 1fr; }
+}
 #okr .slide-content { padding: clamp(10px, 2.4vh, 30px) 4% 10px; }
 #okr h2 { font-size: clamp(1.55rem, 3.15vw, 2.9rem); }
 .okr-playback {
