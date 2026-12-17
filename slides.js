@@ -138,11 +138,13 @@ const revealSequences = {
   },
   'nticket-iso-dispatch': {
     continueTo: openIsmsExamplesFromDispatch,
+    stepOffset: 1,
+    sequenceLength: 3,
     pauseAtSteps: [0, 1],
     pauseAtEnd: true,
     steps: [
       ['播放自動派單', '先亮每季首月 1 日，再亮系統負責人與複查帳號權限，組成 N-Ticket 工單'],
-      ['亮出執行證據', '第 4 階留下複查清冊、權限調整結果與完成日期']
+      ['看第 4 階留證', '第 4 階依序亮出複查清冊、權限調整結果與完成日期']
     ],
     done: '看 A、B 兩家公司的做法'
   },
