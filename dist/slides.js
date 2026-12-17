@@ -114,6 +114,16 @@ const revealSequences = {
     ],
     done: '看下半年交付'
   },
+  'second-half': {
+    pauseAtStep: 1,
+    pauseAtEnd: true,
+    steps: [
+      ['亮出工單資料保留', '九月修正工單 API 局部更新並驗證資料保留，也交付 N-APP 推播資料表 SQL'],
+      ['亮出 ISO 功能上線', '十月部署 ISO 執行紀錄功能，並整理文件歸檔'],
+      ['亮出隔離還原驗證', '十一月交付權限與表單版本，並完成 2.86 隔離還原驗證']
+    ],
+    done: '看 ISO 27001 取證'
+  },
   'nticket-product-demo': {
     render: renderProductOverview,
     replay: replayProductOverview,
