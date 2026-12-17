@@ -25,7 +25,7 @@ button { font: inherit; cursor: pointer; }
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
 }
-.presentation:has(:is(.cover, .goal-pair, .incident-slide, #nticket-isms-fit, #nticket-business)[data-active]) { grid-template-columns: minmax(0, 1fr); }
+.presentation:has(:is(.cover, .goal-pair, .incident-slide, #nticket-isms-fit, #nticket-isms-map, #nticket-business)[data-active]) { grid-template-columns: minmax(0, 1fr); }
 .toolbar, .controls, .label, .navigation { display: flex; align-items: center; }
 .toolbar { justify-content: space-between; gap: 16px; min-height: 38px; margin-bottom: 12px; }
 .toolbar-actions { display: flex; gap: 7px; flex-shrink: 0; }
@@ -2924,12 +2924,12 @@ h3 { font-size: 1.22rem; }
   #nticket-market-perspective .slide-header { align-items: flex-start; }
   :is(.market-audiences, .market-signals dl, .market-validation ol) { grid-template-columns: 1fr; }
 }
-:is(#nticket-isms-fit, #nticket-business) .slide-content {
+:is(#nticket-isms-fit, #nticket-isms-map, #nticket-business) .slide-content {
   padding: clamp(8px, 2vh, 28px) 4% 10px;
   font-size: clamp(.9rem, 1.11vw, 1.1rem);
   line-height: 1.35;
 }
-:is(#nticket-isms-fit, #nticket-business) h2 { font-size: clamp(1.55rem, 3.1vw, 3rem); }
+:is(#nticket-isms-fit, #nticket-isms-map, #nticket-business) h2 { font-size: clamp(1.55rem, 3.1vw, 3rem); }
 :is(#nticket-isms-fit, #nticket-business) h3 { color: #155d52; font-size: clamp(1rem, 1.5vw, 1.34rem); }
 #nticket-business h3 small { color: var(--muted); font-size: .8em; }
 .iso-story-slide .slide-content {
@@ -3204,6 +3204,83 @@ ul.iso-dispatch-records { padding-inline-start: 1.25em; }
   text-align: center;
 }
 .iso-file-platform > p strong { font-size: clamp(1.02rem, 1.7vw, 1.38rem); }
+.reveal-controls .iso-map-link {
+  color: var(--purple);
+  border-color: #b8a6db;
+  background: #fff;
+}
+.reveal-controls .iso-map-link:hover { background: #f1ecfb; }
+.iso-control-map {
+  --join-stem: clamp(12px, 2.3vh, 23px);
+  max-width: clamp(980px, 78vw, 1260px);
+  font-size: clamp(.9rem, 1.35vw, 1.35rem);
+  text-wrap: balance;
+}
+.iso-control-map .iso-file-example strong { font-size: clamp(1rem, 2vw, 1.95rem); }
+.iso-control-join {
+  width: calc(50% + var(--iso-file-gap) / 2);
+  height: clamp(16px, 3.3vh, 38px);
+  margin: 0 auto;
+  border: solid #775cc1;
+  border-width: 0 2px 2px;
+  border-right-color: #308777;
+  border-bottom-color: #407278;
+  border-radius: 0 0 12px 12px;
+}
+.iso-control-shared {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 2vw;
+  margin-top: var(--join-stem);
+  padding: clamp(10px, 2vh, 23px) 12px;
+  background: #153b38;
+  color: #fff;
+  border-radius: 9px;
+  text-align: center;
+}
+.iso-control-shared::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  height: var(--join-stem);
+  width: 2px;
+  background: #407278;
+}
+.iso-control-shared strong { font-size: clamp(1.3rem, 2.3vw, 2.6rem); }
+.iso-control-shared p { color: #d1eee6; font-size: 1.12em; }
+.iso-control-plan {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px clamp(18px, 3vw, 40px);
+  align-items: center;
+  margin-top: clamp(14px, 3.2vh, 36px);
+  line-height: 1.5;
+}
+.iso-control-plan > div:first-child p { font-weight: 750; color: #155d52; }
+.iso-control-plan h3 { margin: 4px 0 0; font-size: clamp(1.1rem, 1.85vw, 1.95rem); }
+.iso-control-plan p + p { margin-top: 6px; }
+@media (max-width: 960px) {
+  :is(#nticket-isms-fit, #nticket-isms-map) .reveal-controls { gap: 6px; flex-wrap: wrap; flex-shrink: 1; }
+  :is(#nticket-isms-fit, #nticket-isms-map) .reveal-controls button { padding: 6px 9px; white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  #nticket-isms-map .slide-content { padding-block: 8px; }
+  #nticket-isms-map h2 { font-size: 1.35rem; }
+  #nticket-isms-map h2 span, .iso-control-map .iso-file-example strong span { display: inline-block; }
+  #nticket-isms-map .slide-header { gap: 6px; }
+  .iso-control-map { --join-stem: 8px; margin-top: 8px; }
+  .iso-control-join { height: 12px; }
+  .iso-control-plan { grid-template-columns: 1fr; margin-top: 10px; gap: 5px; line-height: 1.35; }
+  .iso-control-plan h3 { margin: 0; }
+  .iso-control-shared { flex-direction: column; padding: 6px; }
+  .iso-control-shared p { font-size: 1em; }
+  .iso-control-map .iso-file-example { grid-template-columns: 1fr; align-content: start; padding: 6px; }
+  .iso-control-map .iso-file-definition, .iso-control-plan p { text-wrap: pretty; }
+  .iso-control-map .iso-file-icon { display: none; }
+  .iso-control-map .iso-file-example p span { margin-inline-start: .2em; }
+}
 @media screen and (max-height: 650px) {
   .iso-file-demo { margin-top: 10px; }
   .iso-file-lane { height: clamp(36px, 8vh, 55px); }
@@ -3750,7 +3827,7 @@ ul.iso-dispatch-records { padding-inline-start: 1.25em; }
 :is(:fullscreen, .presentation-fullscreen) .controls { margin-top: 7px; }
 @media (max-width: 920px) {
   .storyline a { gap: 4px; padding-inline: 7px; }
-  .presentation:has(:is(.cover, .goal-pair, .incident-slide, #nticket-isms-fit, #nticket-business)[data-active]) .storyline span { display: none; }
+  .presentation:has(:is(.cover, .goal-pair, .incident-slide, #nticket-isms-fit, #nticket-isms-map, #nticket-business)[data-active]) .storyline span { display: none; }
   .scroll-hint { display: block; margin-top: 15px; color: var(--muted); font-size: .875rem; }
   .timeline-scroll { margin-top: 5px; }
   .timeline th:first-child { position: sticky; left: 0; z-index: 1; background: white; }

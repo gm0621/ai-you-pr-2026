@@ -1,4 +1,12 @@
 const slides = [...document.querySelectorAll('.slide')];
+// A supplement follows its parent in the picker but has no slot in the main talk.
+const mainPageCount = end => slides.slice(0, end).filter(slide => !slide.dataset.supplement).length;
+const mainPageTotal = mainPageCount(slides.length);
+function adjacentSlideIndex(direction) {
+  let index = current + direction;
+  while (slides[index]?.dataset.supplement) index += direction;
+  return index;
+}
 const chapterLinks = [...document.querySelectorAll('.chapters a')];
 const chapterStarts = chapterLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
 const storyLinks = [...document.querySelectorAll('.storyline a')];
@@ -453,7 +461,7 @@ function renderLaunchMilestone(slide, position) {
 }
 
 function nextSlideLabel() {
-  const nextSlide = slides[current + 1];
+  const nextSlide = slides[adjacentSlideIndex(1)];
   const journey = nextSlide && Object.hasOwn(chapterJourneys, nextSlide.id) ? chapterJourneys[nextSlide.id] : null;
   return journey ? `前往 ${journey.to}` : '下一頁';
 }
@@ -530,6 +538,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   slides[current].toggleAttribute('data-markdown-return', returnedFromMarkdown);
   if (slides[current].id === 'nticket-isms-fit') {
     slides[current].toggleAttribute('data-iso-evidence-arrival', history.state?.fromDispatchEvidence === true);
+    startingStep ??= history.state?.ismsStep;
   }
   if (returnedFromMarkdown) finishModuleAuditDemo();
   slides.forEach((slide, slideIndex) => {
@@ -545,8 +554,11 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   });
   const chapterStart = chapter === 0 ? 0 : chapterStarts[chapter];
   const chapterEnd = chapterStarts[chapter + 1] ?? slides.length;
-  const chapterTotal = chapterEnd - chapterStart;
-  const chapterPage = current - chapterStart + 1;
+  const pagesBeforeChapter = mainPageCount(chapterStart);
+  const chapterTotal = mainPageCount(chapterEnd) - pagesBeforeChapter;
+  const page = mainPageCount(current + 1);
+  const suffix = slides[current].dataset.supplement ?? '';
+  const chapterPage = page - pagesBeforeChapter;
   chapterLinks.forEach((link, linkIndex) => {
     if (linkIndex === chapter) {
       link.setAttribute('aria-current', 'location');
@@ -570,9 +582,9 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
     previous.textContent = '上一頁';
     next.textContent = nextSlideLabel();
   }
-  progress.textContent = `${current + 1} / ${slides.length}`;
-  progress.setAttribute('aria-label', `${chapterLinks[chapter].textContent}，本章第 ${chapterPage} 頁，共 ${chapterTotal} 頁。簡報第 ${current + 1} 頁，共 ${slides.length} 頁。`);
-  chapterProgress.textContent = `本章 ${chapterPage} / ${chapterTotal}`;
+  progress.textContent = `${page}${suffix} / ${mainPageTotal}`;
+  progress.setAttribute('aria-label', `${chapterLinks[chapter].textContent}，本章第 ${chapterPage}${suffix} 頁，共 ${chapterTotal} 頁。簡報第 ${page}${suffix} 頁，共 ${mainPageTotal} 頁。`);
+  chapterProgress.textContent = `本章 ${chapterPage}${suffix} / ${chapterTotal}`;
   if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
 }
 
@@ -585,6 +597,10 @@ async function navigate(index, focusHeading = false, startingStep = 0, entryStat
   }
   if (openingSlide.hasAttribute('data-year-return')) resetOpeningRobot();
   const from = slides[current];
+  if (from.id === 'nticket-isms-fit' && destination.id === 'nticket-isms-map') {
+    entryState = { ismsStep: revealed };
+    history.replaceState({ ...history.state, ...entryState }, '');
+  }
   const playCoverTransition = from.id === 'cover' && destination === openingSlide && !reducedMotion.matches;
   const incidentOrigin = from.id === 'nticket-alert-handoff' && destination.id === 'nticket-iso-controls'
     && startingStep === 1 && !reducedMotion.matches ? getIncidentTransferOrigin(from) : undefined;
@@ -975,7 +991,7 @@ const ismsSettingsPulse = [
 ];
 
 async function openProductPlanningFromIsms() {
-  const destination = current + 1;
+  const destination = adjacentSlideIndex(1);
   const handoff = slides[current].querySelector('.iso-file-handoff');
   if (isIsmsFileHandoffPlaying(handoff)) return;
   const settings = [...handoff.querySelectorAll('.iso-file-org')];
@@ -1811,12 +1827,16 @@ function move(direction, focusHeading = false) {
   const returnToIncident = direction < 0 && slides[current].id === 'nticket-iso-controls';
   const startingStep = returnToIncident ? revealSequences['nticket-alert-handoff'].steps.length
     : direction > 0 && activeReveal?.advanceWithFirstStep ? 1 : 0;
-  const destination = current + direction;
+  const destination = adjacentSlideIndex(direction);
   const target = slides[destination];
   const returnQuestion = direction < 0 && slides[current].id === 'ai-work-overview'
     ? target?.querySelector('.market-ai-question')
     : null;
-  if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
+  if (direction < 0 && slides[current].id === 'nticket-isms-map') {
+    const step = history.state?.ismsStep ?? revealSequences[target.id].steps.length;
+    navigate(destination, true, step, { ismsStep: step });
+    for (const animation of target.querySelector('.iso-file-demo').getAnimations({ subtree: true })) animation.finish();
+  } else if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
     returnToIncidentRetest(destination);
   } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-fit') {
     returnToIsmsSettings(destination);
@@ -1837,6 +1857,10 @@ function move(direction, focusHeading = false) {
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
+document.querySelector('#open-iso-map').addEventListener('click', () => {
+  navigate(slides.findIndex(slide => slide.id === 'nticket-isms-map'), true);
+});
+document.querySelector('#close-iso-map').addEventListener('click', () => move(-1, true));
 moduleAuditDemoButton.addEventListener('click', playModuleAuditDemo);
 coverGatherArtwork.addEventListener('animationend', () => openingSlide.removeAttribute('data-cover-gathering'));
 openingSlide.querySelector('.cover-brand').addEventListener('click', event => {
