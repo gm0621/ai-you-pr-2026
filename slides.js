@@ -177,6 +177,18 @@ const revealSequences = {
     ],
     done: '回到產品規劃'
   },
+  'nticket-product': {
+    continueTo: openProductResultsFromPlanning,
+    minimumStep: 1,
+    pauseAtSteps: [1, 2],
+    pauseAtEnd: true,
+    steps: [
+      ['看第一線的做法', '從公司自己導入 ISO 27001 的經驗找出卡住和重複的步驟'],
+      ['看顧問觀察', '對照 ISO 顧問看過的企業案例，找出容易漏做的工作和證據缺口'],
+      ['亮出設計標準', '兩條經驗匯合，讓第一線容易上手、看得懂下一步，少做重複的事']
+    ],
+    done: '看 42 項開發成果'
+  },
   'nticket-completed': {
     continueTo: openFeatureUpgrade,
     pauseAtSteps: [2],
@@ -187,6 +199,13 @@ const revealSequences = {
       ['亮出新增 7 項', '42 項中的 7 項新增功能已展開，依工單操作、欄位與表單、流程與歷程排列']
     ],
     done: '查看功能交付與升級準備'
+  },
+  'nticket-product-verification': {
+    continueTo: openMarketFromVerification,
+    pauseAtSteps: [0],
+    pauseAtEnd: true,
+    steps: [['看 2.86 升級準備', '2.86 先做隔離還原預演，確認還原與切換風險']],
+    done: '看客群與市場驗證'
   },
   'nticket-product-launch': {
     replay: replayRenewalStep,
@@ -203,7 +222,7 @@ const revealSequences = {
   },
   'nticket-market-perspective': {
     continueTo: openBusinessFromMarket,
-    pauseAtSteps: [0],
+    pauseAtSteps: [0, 1],
     pauseAtEnd: true,
     steps: [
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
@@ -284,8 +303,9 @@ const revealSequences = {
   },
   'nticket-business': {
     continueTo: openAiFromMarket,
+    pauseAtSteps: [0],
     pauseAtEnd: true,
-    steps: [],
+    steps: [['看試用成效怎麼量', '先比較人工催辦工時，再比較到期工作未執行的比例。兩項均待實測']],
     done: '進入 AI 協作'
   },
   'nticket-gantt': {
@@ -562,6 +582,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   if (formerFuturePlanHashes.has(location.hash)) history.replaceState(history.state, '', '#future-plans');
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
+  slides[current].toggleAttribute('data-market-ai-return', history.state?.fromAiMarketReturn === true);
   const returnedFromOkr = slides[current].id === 'ai-collaboration-checks' && history.state?.fromOkr === true;
   const returnedFromMarkdown = slides[current].id === 'nticket-module-audit' && history.state?.fromMarkdown === true;
   slides[current].toggleAttribute('data-okr-return', returnedFromOkr);
@@ -704,6 +725,7 @@ function setRevealStep(step, status) {
   cancelSlideExitPulse();
   cancelAiOkrHandoff();
   slides[current].removeAttribute('data-okr-return');
+  slides[current].removeAttribute('data-market-ai-return');
   if (step === 0) slides[current].removeAttribute('data-iso-evidence-return');
   cancelMarketAiHandoff();
   cancelAudienceHandoff();
@@ -1077,7 +1099,7 @@ const productCardRetraction = [
 ];
 
 async function returnToControlMapping(destination) {
-  const cards = [...slides[current].querySelectorAll('.key-cards > article')];
+  const cards = [...slides[current].querySelectorAll('.product-planning-sources > article:not([hidden])')];
   const ready = await pulseBeforeSlideAdvance(cards, productCardRetraction, 340, { fill: 'forwards' });
   if (!ready) return;
 
@@ -1089,15 +1111,22 @@ async function returnToControlMapping(destination) {
 }
 
 const firstLineTakeawayPulse = [
-  { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' },
-  { backgroundColor: '#dceef9', boxShadow: '0 0 0 4px #bcdef0, 0 0 14px #bcdef088', offset: .48 },
-  { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }
+  { boxShadow: '0 0 0 0 transparent' },
+  { boxShadow: '0 0 0 3px #92c8e5, 0 0 20px #79bde08a', offset: .48 },
+  { boxShadow: '0 0 0 0 transparent' }
 ];
 
-async function openProductResultsFromPlanning(destination) {
+async function openProductResultsFromPlanning() {
+  const destination = current + 1;
   const takeaway = slides[current].querySelector('.first-line-takeaway');
   const ready = await pulseBeforeSlideAdvance(takeaway, firstLineTakeawayPulse, 460);
   if (ready) await navigate(destination, true, 1, { fromProductPlanning: true });
+}
+
+async function openMarketFromVerification() {
+  const destination = current + 1;
+  const ready = await pulseBeforeSlideAdvance(slides[current].querySelector('.delivery-complete'), firstLineTakeawayPulse, 400);
+  if (ready) await navigate(destination, true);
 }
 
 async function returnToPlanningFromAlert() {
@@ -1106,7 +1135,7 @@ async function returnToPlanningFromAlert() {
   const ready = await pulseBeforeSlideAdvance(alert, productCardRetraction, 340, { fill: 'forwards' });
   if (!ready) return;
 
-  await navigate(destination, true, 0, { fromSceneAlert: true });
+  await navigate(destination, true, revealSequences['nticket-product'].steps.length, { fromSceneAlert: true });
   if (current === destination && !reducedMotion.matches) {
     slides[current].querySelector('.first-line-takeaway')
       .animate(firstLineTakeawayPulse, { duration: 460, easing: 'ease-in-out' });
@@ -1367,8 +1396,12 @@ async function openAiFromMarket() {
     return;
   }
 
-  const question = slides[current].querySelector('.market-ai-question');
+  const source = slides[current];
+  const question = source.querySelector('.market-ai-question');
   const validation = question.parentElement;
+  const entrances = validation.querySelector('.launch-evidence').getAnimations({ subtree: true });
+  await Promise.allSettled(entrances.map(animation => animation.finished));
+  if (slides[current] !== source || revealed !== activeReveal.steps.length || marketAiHandoff || speakerDialog.open) return;
   const line = question.querySelector('span');
   const subtitle = target.querySelector('.ai-work-bridge');
   const handoff = { question, animation: validation.animate([
@@ -1395,8 +1428,9 @@ async function openAiFromMarket() {
 async function transferMarketSubtitle(destination, question, subtitle, returning = false) {
   const target = slides[destination];
   const startingStep = returning ? revealSequences[target.id].steps.length : 0;
+  const entryState = returning ? { fromAiMarketReturn: true } : null;
   if (reducedMotion.matches) {
-    await navigate(destination, true, startingStep);
+    await navigate(destination, true, startingStep, entryState);
     return;
   }
 
@@ -1408,7 +1442,7 @@ async function transferMarketSubtitle(destination, question, subtitle, returning
   flight.setAttribute('aria-hidden', 'true');
   Object.assign(flight.style, origin);
   presentation.append(flight);
-  await navigate(destination, true, startingStep);
+  await navigate(destination, true, startingStep, entryState);
   if (slides[current] !== target) {
     flight.remove();
     return;
@@ -1573,7 +1607,7 @@ async function returnToUpgradeCard() {
     flight.scrollTop = content.scrollTop;
   }
 
-  await navigate(slides.indexOf(slide));
+  await navigate(slides.indexOf(slide), true, revealSequences[slide.id].steps.length);
   if (slides[current] !== slide) {
     flight?.remove();
     return;
@@ -1704,7 +1738,7 @@ async function openFeatureUpgrade() {
 
   await navigate(destination, true);
   if (slides[current] !== target) return;
-  const landing = center(target.querySelector('.upgrade-preparation'));
+  const landing = center(target.querySelector('.delivery-complete'));
   presentation.append(light);
   const flight = light.animate([
     { transform: 'translate(-50%, -50%)', opacity: 1 },
@@ -1790,7 +1824,10 @@ async function returnToIncidentRetest(destination) {
 
 function move(direction, focusHeading = false) {
   if (workflowCardHandoff?.returning || marketAiHandoff?.returning || aiOkrHandoff?.returning) return;
-  if (direction > 0 && (featureUpgradeHandoff || marketAiHandoff || audienceHandoff || aiOkrHandoff)) return;
+  const slideId = slides[current].id;
+  if (direction > 0 && (marketAiHandoff || aiOkrHandoff
+    || (featureUpgradeHandoff && slideId !== 'nticket-product-verification')
+    || (audienceHandoff && slideId !== 'nticket-business'))) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (direction > 0 && current === mainSlideEnd - 1) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
@@ -1815,7 +1852,7 @@ function move(direction, focusHeading = false) {
   endStoryTransition();
   if (activeReveal) {
     if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-completed' && history.state?.fromProductPlanning) {
-      navigate(current - 1, true);
+      navigate(current - 1, true, revealSequences['nticket-product'].steps.length);
       return;
     }
     if (revealed === 1 && slides[current].id === 'nticket-product-advantages') {
@@ -1915,8 +1952,8 @@ function move(direction, focusHeading = false) {
     navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-map') {
     returnToControlMapping(destination);
-  } else if (direction > 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-completed') {
-    openProductResultsFromPlanning(destination);
+  } else if (direction < 0 && ['nticket-product-verification', 'nticket-market-perspective', 'nticket-business'].includes(slides[current].id)) {
+    navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
     openSlideFromCard(destination, slides[current].querySelector('.ai-work-development'));
   } else if (direction > 0 && slides[current].id === 'nticket-module-audit' && target?.id === 'ai-precision') {
