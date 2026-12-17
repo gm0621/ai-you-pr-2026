@@ -1,12 +1,7 @@
 const slides = [...document.querySelectorAll('.slide')];
-// A supplement follows its parent in the picker but has no slot in the main talk.
-const mainPageCount = end => slides.slice(0, end).filter(slide => !slide.dataset.supplement).length;
+// Lettered insertions participate in navigation and preserve the following page numbers.
+const mainPageCount = end => slides.slice(0, end).filter(slide => !slide.dataset.pageSuffix).length;
 const mainPageTotal = mainPageCount(slides.length);
-function adjacentSlideIndex(direction) {
-  let index = current + direction;
-  while (slides[index]?.dataset.supplement) index += direction;
-  return index;
-}
 const chapterLinks = [...document.querySelectorAll('.chapters a')];
 const chapterStarts = chapterLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
 const storyLinks = [...document.querySelectorAll('.storyline a')];
@@ -257,13 +252,13 @@ const revealSequences = {
     done: '看今年已交付的成果'
   },
   'nticket-isms-fit': {
-    continueTo: openProductPlanningFromIsms,
+    continueTo: openControlMappingFromIsms,
     pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [
       ['上傳兩份原檔', 'A 公司的原檔先進入 A 公司設定，再播放 B 公司的原檔和設定，停住比較各自的 ISMS 做法']
     ],
-    done: '看產品規劃'
+    done: '看控制措施對應'
   },
   'nticket-business': {
     continueTo: openAiFromMarket,
@@ -471,7 +466,7 @@ function renderLaunchMilestone(slide, position) {
 }
 
 function nextSlideLabel() {
-  const nextSlide = slides[adjacentSlideIndex(1)];
+  const nextSlide = slides[current + 1];
   const journey = nextSlide && Object.hasOwn(chapterJourneys, nextSlide.id) ? chapterJourneys[nextSlide.id] : null;
   return journey ? `前往 ${journey.to}` : '下一頁';
 }
@@ -567,7 +562,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   const pagesBeforeChapter = mainPageCount(chapterStart);
   const chapterTotal = mainPageCount(chapterEnd) - pagesBeforeChapter;
   const page = mainPageCount(current + 1);
-  const suffix = slides[current].dataset.supplement ?? '';
+  const suffix = slides[current].dataset.pageSuffix ?? '';
   const chapterPage = page - pagesBeforeChapter;
   chapterLinks.forEach((link, linkIndex) => {
     if (linkIndex === chapter) {
@@ -1001,15 +996,15 @@ const ismsSettingsPulse = [
 ];
 
 function returnFromIsmsMap() {
-  const destination = adjacentSlideIndex(-1);
+  const destination = current - 1;
   const target = slides[destination];
   const step = history.state?.ismsStep ?? revealSequences[target.id].steps.length;
   navigate(destination, true, step, { ismsStep: step });
   for (const animation of target.querySelector('.iso-file-demo').getAnimations({ subtree: true })) animation.finish();
 }
 
-async function openProductPlanningFromIsms() {
-  const destination = adjacentSlideIndex(1);
+async function openControlMappingFromIsms() {
+  const destination = current + 1;
   const handoff = slides[current].querySelector('.iso-file-handoff');
   if (isIsmsFileHandoffPlaying(handoff)) return;
   const settings = [...handoff.querySelectorAll('.iso-file-org')];
@@ -1022,23 +1017,16 @@ const productCardRetraction = [
   { opacity: 0, transform: 'translateY(8px) scale(.96)' }
 ];
 
-async function returnToIsmsSettings(destination) {
+async function returnToControlMapping(destination) {
   const cards = [...slides[current].querySelectorAll('.key-cards > article')];
   const ready = await pulseBeforeSlideAdvance(cards, productCardRetraction, 340, { fill: 'forwards' });
   if (!ready) return;
 
   const slide = slides[destination];
   await navigate(destination, true, revealSequences[slide.id].steps.length);
-  if (slides[current] !== slide) return;
-
-  slide.querySelector('.reveal-status').textContent = '已回到兩份原檔都已上傳的畫面，A、B 各自的設定已顯示';
-  if (reducedMotion.matches) return;
-  const demo = slide.querySelector('.iso-file-demo');
-  for (const animation of demo.getAnimations({ subtree: true })) animation.finish();
-  for (const setting of demo.querySelectorAll('.iso-file-org')) {
-    const highlight = setting.animate(ismsSettingsPulse, { duration: 450, easing: 'ease-in-out' });
-    highlight.id = 'iso-file-setting-return';
-  }
+  if (slides[current] !== slide || reducedMotion.matches) return;
+  const beat = slide.querySelector('.iso-control-beat:not([hidden])');
+  for (const animation of beat.getAnimations({ subtree: true })) animation.finish();
 }
 
 const firstLineTakeawayPulse = [
@@ -1845,7 +1833,7 @@ function move(direction, focusHeading = false) {
   const returnToIncident = direction < 0 && slides[current].id === 'nticket-iso-controls';
   const startingStep = returnToIncident ? revealSequences['nticket-alert-handoff'].steps.length
     : direction > 0 && activeReveal?.advanceWithFirstStep ? 1 : 0;
-  const destination = adjacentSlideIndex(direction);
+  const destination = current + direction;
   const target = slides[destination];
   const returnQuestion = direction < 0 && slides[current].id === 'ai-work-overview'
     ? target?.querySelector('.market-ai-question')
@@ -1854,8 +1842,8 @@ function move(direction, focusHeading = false) {
     returnFromIsmsMap();
   } else if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
     returnToIncidentRetest(destination);
-  } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-fit') {
-    returnToIsmsSettings(destination);
+  } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-map') {
+    returnToControlMapping(destination);
   } else if (direction > 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-product-advantages') {
     openProductScenesFromPlanning(destination);
   } else if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
@@ -1873,9 +1861,6 @@ function move(direction, focusHeading = false) {
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
-document.querySelector('#open-iso-map').addEventListener('click', () => {
-  navigate(slides.findIndex(slide => slide.id === 'nticket-isms-map'), true);
-});
 document.querySelector('#close-iso-map').addEventListener('click', returnFromIsmsMap);
 moduleAuditDemoButton.addEventListener('click', playModuleAuditDemo);
 coverGatherArtwork.addEventListener('animationend', () => openingSlide.removeAttribute('data-cover-gathering'));

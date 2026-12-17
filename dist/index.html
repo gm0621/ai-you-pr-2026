@@ -8,7 +8,7 @@
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
   <link rel="stylesheet" href="slides.css?v=isms-role-removal">
-  <script src="slides.js?v=isms-role-removal" defer></script>
+  <script src="slides.js?v=isms-mapping-next" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -525,7 +525,6 @@
               <h2 id="nticket-isms-fit-title" tabindex="-1">讓 N-Ticket 相容不同的 ISMS 做法</h2>
             </div>
             <div class="reveal-controls launch-controls">
-              <button type="button" class="iso-map-link" id="open-iso-map" aria-controls="nticket-isms-map">看控制措施對應</button>
               <button type="button" class="reveal-next">上傳兩份原檔</button>
               <span class="reveal-status sr-only" role="status"></span>
             </div>
@@ -573,16 +572,15 @@
           <p class="speaker-cue"><strong>回看第 4 階證據</strong>　兩張卡亮完後，按一次左鍵，B、A 兩張卡會依序收回。第 10 頁會停在第 4 階證據，再輕亮「複查清冊」。可以接著說「各家複查方式可以不同，做完都要留下能回查的紀錄。」</p>
           <p><strong>一次右鍵・依序上傳原檔</strong>　A 公司的原檔先滑到自己的設定，沿用系統別複查與權限清冊。接著是 B 公司的原檔，沿用部門別盤點與盤點紀錄。兩組播完會停住，可以指著兩邊說「在同一套 N-Ticket，兩家公司各自沿用自己的文件、欄位和流程。」</p>
           <p class="speaker-cue"><strong>從設定回看文件</strong>　兩份原檔上傳完後，按一次左鍵，B 的原檔先滑回 B 的文件卡，接著是 A。畫面停在原本的兩張文件卡，再按一次左鍵才回到第 10 頁。</p>
-          <p class="speaker-cue"><strong>有人問到控制措施時</strong>　點「看控制措施對應」開啟備用頁 11A。平常照原本的節奏按右鍵即可跳過。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，兩個設定一起輕亮，再進入「產品規劃從第一線工作開始」。可以接著說「要知道哪些欄位和流程需要留彈性，我們得先看第一線每天怎麼做。」</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，兩個設定一起輕亮，再到 11A 的適用性聲明書。可以接著問「兩家沿用自己的做法，那要怎麼確認每項控制都找得到對應的文件和證據？」</p>
         </template>
       </section>
 
-      <section class="slide paper visual-slide" id="nticket-isms-map" data-supplement="A" aria-labelledby="nticket-isms-map-title">
+      <section class="slide paper visual-slide" id="nticket-isms-map" data-page-suffix="A" aria-labelledby="nticket-isms-map-title">
         <div class="slide-content">
           <header class="slide-header gantt-reveal-header">
             <div>
-              <p class="eyebrow">N-Ticket × ISO 27001 · 11A 備用</p>
+              <p class="eyebrow">N-Ticket × ISO 27001 · 11A</p>
               <h2 id="nticket-isms-map-title" tabindex="-1">怎麼確認涵蓋 93 項控制措施？</h2>
             </div>
             <div class="reveal-controls">
@@ -668,7 +666,7 @@
         </div>
         <template class="speaker-script">
           <p>規劃 N-Ticket 時，我先跟第一線執行的人把工作走一遍。我們自己導入 ISO 27001，就知道建檔要填什麼、簽核卡在哪裡、證據要怎麼留才方便上手。我也持續和顧問討論，問他們企業導入時最常卡在哪裡，取證後哪段工作最容易斷。兩邊一起看，才知道哪些功能真的能減輕負擔。</p>
-          <p class="speaker-cue"><strong>回看兩家公司設定</strong>　按一次左鍵，這頁的兩張卡會先輕輕收回，再回到第 11 頁兩份原檔已上傳的畫面，A、B 的設定會一起輕亮。再按一次左鍵，B、A 的原檔才會依序滑回文件卡。</p>
+          <p class="speaker-cue"><strong>回看控制措施對應</strong>　按一次左鍵，這頁的兩張卡會輕輕收回，再停在 11A 的角色清單對照。要回看 A、B 的設定，可以點「回看兩家公司」。</p>
           <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，先輕亮「讓第一線容易上手」，再到第 13 頁亮起 N-Cloud 告警並停住。可以接著問「告警一來，第一線要怎麼知道誰接手、下一步做什麼？」</p>
         </template>
       </section>
@@ -1929,7 +1927,7 @@
             <option value="nticket-risk-follow-through">告警結案後的風險追蹤</option>
             <option value="nticket-iso-dispatch">ISO 27001 自動化流程派單</option>
             <option value="nticket-isms-fit">ISMS 相容性｜兩家公司做法</option>
-            <option value="nticket-isms-map">11A 備用｜93 項控制措施對應</option>
+            <option value="nticket-isms-map">11A｜93 項控制措施對應</option>
             <option value="nticket-product">產品規劃從第一線工作開始</option>
             <option value="nticket-product-advantages">N-Cloud 告警與 ISO 場景</option>
             <option value="nticket-completed">42 項功能開發成果</option>
