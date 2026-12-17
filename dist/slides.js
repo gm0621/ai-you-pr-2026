@@ -1674,14 +1674,18 @@ function renderIncidentControls(slide, step, origin) {
   incidentGuideTravel = landAt(slide.querySelector('.incident-control-guide'), origin.robot);
 }
 
-async function openAnnualTimeline() {
-  const destination = slides.findIndex(slide => slide.id === 'annual-gantt');
-  const criterion = slides[current].querySelector('.incident-control-check h4');
-  const ready = await pulseBeforeSlideAdvance(criterion, [
+function pulseIncidentRetest(slide) {
+  const criterion = slide.querySelector('.incident-control-check h4');
+  return pulseBeforeSlideAdvance(criterion, [
     { backgroundColor: 'transparent', boxShadow: '0 0 0 6px transparent' },
     { backgroundColor: '#c7ead8', boxShadow: '0 0 0 6px #c7ead8', offset: .45 },
     { backgroundColor: 'transparent', boxShadow: '0 0 0 6px transparent' }
   ], 530);
+}
+
+async function openAnnualTimeline() {
+  const destination = slides.findIndex(slide => slide.id === 'annual-gantt');
+  const ready = await pulseIncidentRetest(slides[current]);
   if (!ready) return;
   await navigate(destination, true);
   if (reducedMotion.matches) return;
@@ -1690,6 +1694,17 @@ async function openAnnualTimeline() {
     { clipPath: 'inset(0 100% 0 0)', opacity: .4 },
     { clipPath: 'inset(0 0 0 0)', opacity: 1 }
   ], { duration: 560, easing: 'cubic-bezier(.2,.7,.25,1)' });
+}
+
+async function returnToIncidentRetest(destination) {
+  const slide = slides[destination];
+  await navigate(destination, true, revealSequences[slide.id].steps.length);
+  if (slides[current] !== slide || reducedMotion.matches) return;
+
+  const beat = slide.querySelector('.incident-control-beat:not([hidden])');
+  // Show the complete retest beat before highlighting its pass condition.
+  for (const animation of beat.getAnimations({ subtree: true })) animation.finish();
+  await pulseIncidentRetest(slide);
 }
 
 function move(direction, focusHeading = false) {
@@ -1801,7 +1816,9 @@ function move(direction, focusHeading = false) {
   const returnQuestion = direction < 0 && slides[current].id === 'ai-work-overview'
     ? target?.querySelector('.market-ai-question')
     : null;
-  if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-fit') {
+  if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
+    returnToIncidentRetest(destination);
+  } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-fit') {
     returnToIsmsSettings(destination);
   } else if (direction > 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-product-advantages') {
     openProductScenesFromPlanning(destination);
