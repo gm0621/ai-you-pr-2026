@@ -140,6 +140,16 @@ const revealSequences = {
     ],
     done: '看 A、B 兩家公司的做法'
   },
+  'nticket-isms-map': {
+    minimumStep: 1,
+    pauseAtSteps: [1],
+    pauseAtEnd: true,
+    steps: [
+      ['看適用性聲明書', '以適用性聲明書比對附錄 A 的 93 項，查找適用項目的作業文件、執行證據與待驗證項目'],
+      ['看 A.5.18 查證示例', '先查看 N-Ticket 的複查工單與簽核，再比對來源系統的角色清單，確認權限是否已移除']
+    ],
+    done: '看產品規劃'
+  },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
     pauseAtSteps: [1, 2],
@@ -990,6 +1000,14 @@ const ismsSettingsPulse = [
   { boxShadow: 'inset 0 0 0 0 #d1eee600' }
 ];
 
+function returnFromIsmsMap() {
+  const destination = adjacentSlideIndex(-1);
+  const target = slides[destination];
+  const step = history.state?.ismsStep ?? revealSequences[target.id].steps.length;
+  navigate(destination, true, step, { ismsStep: step });
+  for (const animation of target.querySelector('.iso-file-demo').getAnimations({ subtree: true })) animation.finish();
+}
+
 async function openProductPlanningFromIsms() {
   const destination = adjacentSlideIndex(1);
   const handoff = slides[current].querySelector('.iso-file-handoff');
@@ -1833,9 +1851,7 @@ function move(direction, focusHeading = false) {
     ? target?.querySelector('.market-ai-question')
     : null;
   if (direction < 0 && slides[current].id === 'nticket-isms-map') {
-    const step = history.state?.ismsStep ?? revealSequences[target.id].steps.length;
-    navigate(destination, true, step, { ismsStep: step });
-    for (const animation of target.querySelector('.iso-file-demo').getAnimations({ subtree: true })) animation.finish();
+    returnFromIsmsMap();
   } else if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
     returnToIncidentRetest(destination);
   } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-fit') {
@@ -1860,7 +1876,7 @@ next.addEventListener('click', () => move(1));
 document.querySelector('#open-iso-map').addEventListener('click', () => {
   navigate(slides.findIndex(slide => slide.id === 'nticket-isms-map'), true);
 });
-document.querySelector('#close-iso-map').addEventListener('click', () => move(-1, true));
+document.querySelector('#close-iso-map').addEventListener('click', returnFromIsmsMap);
 moduleAuditDemoButton.addEventListener('click', playModuleAuditDemo);
 coverGatherArtwork.addEventListener('animationend', () => openingSlide.removeAttribute('data-cover-gathering'));
 openingSlide.querySelector('.cover-brand').addEventListener('click', event => {
