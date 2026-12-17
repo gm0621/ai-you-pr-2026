@@ -123,6 +123,7 @@ const revealSequences = {
     done: '看結案後怎麼管風險'
   },
   'nticket-iso-dispatch': {
+    continueTo: openIsmsExamplesFromDispatch,
     pauseAtSteps: [0, 1],
     pauseAtEnd: true,
     steps: [
@@ -535,6 +536,9 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   const returnedFromMarkdown = slides[current].id === 'nticket-module-audit' && history.state?.fromMarkdown === true;
   slides[current].toggleAttribute('data-okr-return', returnedFromOkr);
   slides[current].toggleAttribute('data-markdown-return', returnedFromMarkdown);
+  if (slides[current].id === 'nticket-isms-fit') {
+    slides[current].toggleAttribute('data-iso-evidence-arrival', history.state?.fromDispatchEvidence === true);
+  }
   if (returnedFromMarkdown) finishModuleAuditDemo();
   slides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== current;
@@ -914,6 +918,17 @@ async function openRiskFollowThroughFromProductOverview() {
     { boxShadow: '0 0 0 0 #abc7ff00' }
   ], 440);
   if (ready) await navigate(destination, true);
+}
+
+async function openIsmsExamplesFromDispatch() {
+  const destination = current + 1;
+  const checklist = slides[current].querySelector('.iso-dispatch-checklist');
+  const ready = await pulseBeforeSlideAdvance(checklist, [
+    { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' },
+    { backgroundColor: '#d3eee1', boxShadow: '0 0 0 4px #84bdac, 0 0 14px #84bdac66', offset: .48 },
+    { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }
+  ], 460);
+  if (ready) await navigate(destination, true, 0, { fromDispatchEvidence: true });
 }
 
 async function openProductPlanningFromIsms() {
