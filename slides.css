@@ -2085,10 +2085,12 @@ h3 { font-size: 1.22rem; }
 }
 .product-overview-ticket { --source-color: var(--product-cloud); }
 .product-overview-iso { --source-color: var(--product-iso); grid-column: 2; }
-.product-overview-inputs:not(:has(.product-overview-ticket:not([hidden]))) .product-overview-iso {
-  grid-column: 1 / -1;
-  width: min(100%, 540px);
-  justify-self: center;
+@media screen {
+  .product-overview-inputs:not(:has(.product-overview-iso:not([hidden]))) .product-overview-ticket {
+    grid-column: 1 / -1;
+    width: min(100%, 540px);
+    justify-self: center;
+  }
 }
 .product-overview article h3 {
   margin: 2px 0;
