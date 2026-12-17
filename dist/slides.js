@@ -15,6 +15,9 @@ const chapterJourneys = {
 const formerFuturePlanHashes = new Set([
   '#nticket-scope', '#launch-dependencies', '#product-roadmap', '#launch-acceptance', '#personal-growth'
 ]);
+const formerAnnualDeliveryHashes = new Set([
+  '#annual-gantt-details', '#timeline', '#annual', '#first-half', '#second-half', '#iso-goal', '#kickoff-follow-up'
+]);
 const presentation = document.querySelector('.presentation');
 const storyTransition = document.querySelector('.story-transition');
 const annualHandoff = document.querySelector('.annual-handoff');
@@ -104,25 +107,6 @@ const revealSequences = {
       ['亮起 ISO 27001', '4 月 22 日啟動，11 月 11 日取證，12 月持續維護 N-Ticket，辦理 ISO 文件簽核與留證'],
       ['亮起組織轉型／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練']
     ]
-  },
-  'first-half': {
-    pauseAtStep: 1,
-    pauseAtEnd: true,
-    steps: [
-      ['亮出工單動態篩選', '四月新增工單動態篩選，示範 PHP 提交前自動排版'],
-      ['亮出電子簽章', '五到六月推進電子簽章、單次簽署與待簽篩選']
-    ],
-    done: '看下半年交付'
-  },
-  'second-half': {
-    pauseAtStep: 1,
-    pauseAtEnd: true,
-    steps: [
-      ['亮出工單資料保留', '九月修正工單 API 局部更新並驗證資料保留，也交付 N-APP 推播資料表 SQL'],
-      ['亮出 ISO 功能上線', '十月部署 ISO 執行紀錄功能，並整理文件歸檔'],
-      ['亮出隔離還原驗證', '十一月交付權限與表單版本，並完成 2.86 隔離還原驗證']
-    ],
-    done: '看 ISO 27001 取證'
   },
   'nticket-product-demo': {
     render: renderProductOverview,
@@ -523,8 +507,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin) {
   openingSlide.removeAttribute('data-cover-gathering');
   if (!openingOrigin) resetOpeningRobot();
   if (speakerDialog.open) speakerDialog.close();
-  if (location.hash === '#annual-gantt-details') history.replaceState(history.state, '', '#annual-gantt');
-  if (location.hash === '#timeline' || location.hash === '#annual') history.replaceState(history.state, '', '#first-half');
+  if (formerAnnualDeliveryHashes.has(location.hash)) history.replaceState(history.state, '', '#annual-gantt');
   if (formerFuturePlanHashes.has(location.hash)) history.replaceState(history.state, '', '#future-plans');
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
