@@ -1655,9 +1655,25 @@ h3 { font-size: 1.22rem; }
   background: var(--purple);
 }
 #nticket-product-demo .slide-content {
-  padding: clamp(12px, 2.5vh, 28px) 4% 12px;
+  padding: clamp(9px, 1.7vh, 20px) 4% 10px;
 }
-#nticket-product-demo h2 { font-size: clamp(1.6rem, 3.4vw, 3.15rem); }
+@media screen {
+  #nticket-product-demo .slide-content { container-type: size; }
+}
+#nticket-product-demo h2 { font-size: clamp(1.6rem, min(3.4vw, 8cqh), 3.15rem); }
+#nticket-product-demo .slide-header { margin-bottom: clamp(5px, 1cqh, 12px); }
+.product-topic-label:not([hidden]) {
+  display: inline-block;
+  margin-inline-start: .45em;
+  padding: .1em .45em;
+  border: 1px solid #c2d2e6;
+  border-radius: 5px;
+  color: #285487;
+  background: #edf4fb;
+  font-size: .88em;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
 #nticket-product-demo .product-overview-question {
   margin-top: .35em;
   color: #483479;
@@ -1675,7 +1691,7 @@ h3 { font-size: 1.22rem; }
   align-items: center;
   justify-content: space-between;
   gap: 6px 12px;
-  margin: clamp(7px, 1.6vh, 16px) 0;
+  margin: clamp(5px, 1.5cqh, 13px) 0;
 }
 .product-overview-controls .reveal-controls { margin: 0; }
 .product-overview-controls .reveal-controls button { padding: 4px 9px; }
@@ -1694,16 +1710,26 @@ h3 { font-size: 1.22rem; }
 }
 .product-agenda li {
   --agenda-accent: #285487;
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: clamp(10px, 1.5vw, 22px);
-  padding: clamp(13px, 3.7vh, 36px) clamp(14px, 2.35vw, 36px);
+  padding: clamp(12px, 4cqh, 34px) clamp(14px, 2.35vw, 36px);
   border: 1px solid color-mix(in srgb, var(--agenda-accent) 36%, white);
   border-inline-start: 4px solid var(--agenda-accent);
   border-radius: 12px;
   background: color-mix(in srgb, var(--agenda-accent) 6%, white);
 }
+.product-agenda li[hidden] { visibility: hidden; }
+.product-agenda li:is([data-current], :hover, :focus-within) {
+  border-color: var(--agenda-accent);
+  background: color-mix(in srgb, var(--agenda-accent) 13%, white);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--agenda-accent) 24%, transparent);
+}
+.product-agenda a { color: inherit; text-decoration: none; }
+.product-agenda a:hover { text-decoration: underline; }
+.product-agenda a::after { position: absolute; inset: 0; content: ''; }
 .product-agenda li:nth-child(2) { --agenda-accent: #176857; }
 .product-agenda li:nth-child(3) { --agenda-accent: #59408d; }
 .product-agenda li:nth-child(4) { --agenda-accent: #38606b; }
@@ -1731,7 +1757,7 @@ h3 { font-size: 1.22rem; }
   text-wrap: pretty;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .product-agenda:not([hidden]) { animation: slide-enter 260ms ease-out both; }
+  .product-agenda:not([hidden]) li[data-current] { animation: slide-enter 280ms ease-out both; }
 }
 @media (max-height: 640px) and (min-width: 641px) {
   .product-agenda:not([hidden]) { gap: 10px 16px; margin-top: 7px; }
@@ -1740,6 +1766,7 @@ h3 { font-size: 1.22rem; }
 }
 @media (max-width: 640px) {
   .product-agenda:not([hidden]) { grid-template-columns: 1fr; }
+  .product-agenda li[hidden] { display: none; }
 }
 #okr .slide-content { padding: clamp(10px, 2.4vh, 30px) 4% 10px; }
 #okr h2 { font-size: clamp(1.55rem, 3.15vw, 2.9rem); }
@@ -2076,7 +2103,7 @@ h3 { font-size: 1.22rem; }
   --product-input-gap: clamp(8px, 2vw, 30px);
   max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(9px, 2vh, 24px) clamp(10px, 2.8vw, 40px);
+  padding: clamp(8px, 2cqh, 18px) clamp(10px, 2.8vw, 40px);
   border: 1px solid #39395f;
   border-radius: 16px;
   color: #f5f2ff;
@@ -2091,7 +2118,7 @@ h3 { font-size: 1.22rem; }
   gap: var(--product-input-gap);
 }
 .product-overview-inputs article {
-  padding: clamp(6px, 1.7vh, 20px) 8px;
+  padding: clamp(6px, 1.8cqh, 16px) 8px;
   border: 1px solid color-mix(in srgb, var(--source-color) 50%, transparent);
   border-top: 3px solid var(--source-color);
   border-radius: 9px;
@@ -2108,10 +2135,10 @@ h3 { font-size: 1.22rem; }
 }
 .product-overview article h3 {
   margin: 2px 0;
-  font-size: clamp(1.08rem, 2.25vw, 2.35rem);
+  font-size: clamp(1.08rem, min(2.25vw, 6cqh), 2.2rem);
   line-height: 1.2;
 }
-.product-overview article p { margin: 0; color: #e3e8fa; font-size: clamp(.86rem, 1.28vw, 1.34rem); }
+.product-overview article p { margin: 0; color: #e3e8fa; font-size: clamp(.86rem, min(1.28vw, 3.5cqh), 1.25rem); }
 .product-overview article .product-source-label {
   color: var(--source-color);
   font-size: clamp(.84rem, 1.1vw, 1rem);
@@ -2120,7 +2147,7 @@ h3 { font-size: 1.22rem; }
 .product-overview-connector {
   display: block;
   width: calc((100% + var(--product-input-gap)) / 2);
-  height: clamp(29px, 5vh, 57px);
+  height: clamp(20px, 5.8cqh, 45px);
   margin: 0 auto;
   overflow: visible;
 }
@@ -2136,24 +2163,13 @@ h3 { font-size: 1.22rem; }
 .product-flow-iso { --flow-color: var(--product-iso); }
 .product-flow-stem { --flow-color: #e2deff; }
 .product-overview-hub {
-  padding: clamp(6px, 1.5vh, 18px) 8px;
+  padding: clamp(6px, 1.7cqh, 15px) 8px;
   border: 1px solid #a6afee;
   border-radius: 10px;
   background: linear-gradient(105deg, #3d2d69, #20465f);
   box-shadow: inset 0 0 20px #a5b4f21f;
 }
-.product-overview-outcomes { margin-top: clamp(6px, 2.3vh, 27px); }
-.product-overview-outcomes > p {
-  margin: 0 0 clamp(5px, 1.25vh, 14px);
-  color: #ddd4ff;
-  font-size: clamp(.86rem, 1.5vw, 1.45rem);
-  font-weight: 750;
-}
-.product-overview-outcomes > p strong {
-  color: #f2eaff;
-  font-size: clamp(1.45rem, 3vw, 3.3rem);
-  line-height: 1;
-}
+.product-overview-outcomes { margin-top: clamp(7px, 2.8cqh, 20px); }
 .product-overview-benefits {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2168,23 +2184,23 @@ h3 { font-size: 1.22rem; }
   justify-items: center;
   align-content: start;
   gap: 1px;
-  padding: clamp(5px, 1.2vh, 14px) 4px;
+  padding: clamp(5px, 1.5cqh, 12px) 4px;
   border: 1px solid color-mix(in srgb, var(--benefit-color) 42%, #182645);
   border-top: 3px solid var(--benefit-color);
   border-radius: 9px;
   background: color-mix(in srgb, var(--benefit-color) 12%, #111c39);
-  font-size: clamp(.82rem, 1.5vw, 1.48rem);
+  font-size: clamp(.82rem, min(1.5vw, 4cqh), 1.35rem);
 }
 .product-overview-benefits li:nth-child(2) { --benefit-color: #abc7ff; }
 .product-overview-benefits li:nth-child(3) { --benefit-color: #8ce8ed; }
 .product-overview-benefits .card-icon {
-  width: clamp(21px, 3vw, 38px);
-  height: clamp(21px, 3vw, 38px);
+  width: clamp(21px, 6cqh, 36px);
+  height: clamp(21px, 6cqh, 36px);
   margin-bottom: 2px;
   color: var(--benefit-color);
   background: color-mix(in srgb, var(--benefit-color) 15%, transparent);
 }
-.product-benefit-detail { color: #dce6f9; font-size: clamp(.8rem, 1.18vw, 1.2rem); }
+.product-benefit-detail { color: #dce6f9; font-size: clamp(.8rem, min(1.18vw, 3.3cqh), 1.15rem); }
 @media (max-height: 800px) {
   #nticket-product-demo .slide-content { padding-block: 9px; }
   #nticket-product-demo h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
@@ -2193,8 +2209,15 @@ h3 { font-size: 1.22rem; }
   .product-overview-inputs article, .product-overview-hub { padding-block: 8px; }
   .product-overview-connector { height: 28px; }
   .product-overview-outcomes { margin-top: 8px; }
-  .product-overview-outcomes > p { margin-bottom: 6px; }
   .product-overview-benefits li { padding-block: 5px; }
+}
+@media (max-height: 640px) and (min-width: 641px) {
+  .product-overview:has(.product-overview-outcomes:not([hidden])) { padding-block: 5px; }
+  .product-overview:has(.product-overview-outcomes:not([hidden])) .product-source-label { display: none; }
+  .product-overview-inputs article, .product-overview-hub { padding-block: 5px; }
+  .product-overview-connector { height: 16px; }
+  .product-overview-outcomes { margin-top: 6px; }
+  .product-overview-benefits .card-icon { width: 19px; height: 19px; }
 }
 .product-launch-link { margin-top: 20px; }
 .product-launch-link a {
