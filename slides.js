@@ -122,6 +122,15 @@ const revealSequences = {
     ],
     done: '看結案後怎麼管風險'
   },
+  'nticket-iso-dispatch': {
+    pauseAtSteps: [0, 1],
+    pauseAtEnd: true,
+    steps: [
+      ['播放自動派單', '先亮每季首月 1 日，再亮系統負責人與複查帳號權限，組成 N-Ticket 工單'],
+      ['亮出執行證據', '第 4 階留下複查清冊、權限調整結果與完成日期']
+    ],
+    done: '看 A、B 兩家公司的做法'
+  },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
     steps: [
@@ -828,10 +837,10 @@ function renderAiPrecision(slide, step) {
   slide.toggleAttribute('data-markdown-scope-focus', step === 1 && isMarkdownEntryFromModuleAudit());
 }
 
-async function advanceAiPrecisionStep(step, lastItemSelector) {
+async function advanceAfterReveal(step, selector, animationName) {
   const slide = slides[current];
-  const lastItem = slide.querySelector(lastItemSelector);
-  const reveal = lastItem.getAnimations().find(animation => animation.animationName === 'ai-precision-item-reveal');
+  const item = slide.querySelector(selector);
+  const reveal = item.getAnimations().find(animation => animation.animationName === animationName);
   try {
     await reveal?.finished;
   } catch (error) {
@@ -1718,12 +1727,16 @@ function move(direction, focusHeading = false) {
       openOkrStep(revealed + 1);
       return;
     }
+    if (direction > 0 && revealed === 1 && slides[current].id === 'nticket-iso-dispatch') {
+      advanceAfterReveal(2, '.iso-dispatch-ticket', 'iso-dispatch-assemble');
+      return;
+    }
     if (direction > 0 && revealed === 1 && slides[current].id === 'ai-precision') {
-      advanceAiPrecisionStep(2, '.ai-precision-spec pre span:last-child');
+      advanceAfterReveal(2, '.ai-precision-spec pre span:last-child', 'ai-precision-item-reveal');
       return;
     }
     if (direction > 0 && revealed === 3 && slides[current].id === 'ai-precision') {
-      advanceAiPrecisionStep(4, '.ai-precision-retry');
+      advanceAfterReveal(4, '.ai-precision-retry', 'ai-precision-item-reveal');
       return;
     }
     const { steps, nextSlide, continueTo } = activeReveal;
