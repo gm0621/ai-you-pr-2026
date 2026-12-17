@@ -112,7 +112,7 @@ const revealSequences = {
   'nticket-product-demo': {
     render: renderProductOverview,
     replay: replayProductOverview,
-    continueTo: openIsmsFitFromProductOverview,
+    continueTo: openRiskFollowThroughFromProductOverview,
     pauseAtSteps: [1, 2],
     pauseAtEnd: true,
     steps: [
@@ -120,7 +120,7 @@ const revealSequences = {
       ['加入 ISO 文件', '加入 ISO 文件建檔、簽核與留證，兩種工作匯入場景機制，各自設定角色、流程與表單'],
       ['亮出產品賣點', '盤點 42 項功能開發成果，涵蓋多種工單流程、文件簽核與查找稽核證據']
     ],
-    done: '看 ISMS 相容性'
+    done: '看結案後怎麼管風險'
   },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
@@ -896,7 +896,7 @@ async function openProductOverviewBenefits() {
   if (ready) setRevealStep(3, activeReveal.steps[2][1]);
 }
 
-async function openIsmsFitFromProductOverview() {
+async function openRiskFollowThroughFromProductOverview() {
   const destination = current + 1;
   const documentBenefit = slides[current].querySelector('.product-benefit-document');
   const ready = await pulseBeforeSlideAdvance(documentBenefit, [
@@ -904,16 +904,7 @@ async function openIsmsFitFromProductOverview() {
     { boxShadow: '0 0 0 2px #abc7ff, 0 0 18px #abc7ff55', offset: .5 },
     { boxShadow: '0 0 0 0 #abc7ff00' }
   ], 440);
-  if (!ready) return;
-  await navigate(destination, true);
-  if (current !== destination || reducedMotion.matches) return;
-  for (const example of slides[destination].querySelectorAll('.iso-file-example')) {
-    example.animate([
-      { opacity: .45, transform: 'translateY(6px)', boxShadow: '0 0 0 0 transparent' },
-      { opacity: 1, transform: 'none', boxShadow: '0 0 0 2px var(--file-border)', offset: .68 },
-      { opacity: 1, transform: 'none', boxShadow: '0 0 0 0 transparent' }
-    ], { duration: 440, easing: 'ease-out' });
-  }
+  if (ready) await navigate(destination, true);
 }
 
 async function openProductPlanningFromIsms() {
