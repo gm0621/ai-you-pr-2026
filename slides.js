@@ -134,7 +134,7 @@ const revealSequences = {
   },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
-    pauseAtSteps: [1],
+    pauseAtSteps: [1, 2],
     steps: [
       ['亮起 N-Cloud 告警', 'N-Cloud 偵測異常，通知 N-Ticket'],
       ['亮起 ISO 27001', 'ISO 27001 包含文件改版、簽核與例行留證'],
@@ -683,6 +683,10 @@ function selectRevealStep(step) {
     return;
   }
   endStoryTransition();
+  if (slides[current].id === 'nticket-product-advantages' && revealed === 1 && step === 2) {
+    revealIsoFromAlert();
+    return;
+  }
   if (slides[current].id === 'nticket-product-demo' && step === revealed + 1) {
     if (step === 2) {
       openProductOverviewScene();
@@ -1025,7 +1029,7 @@ async function openProductScenesFromPlanning(destination) {
 
 async function returnToPlanningFromAlert() {
   const destination = current - 1;
-  const alert = slides[current].querySelector('.product-scenes-inputs article[data-reveal-from="1"]');
+  const alert = slides[current].querySelector('.product-scenes-alert');
   const ready = await pulseBeforeSlideAdvance(alert, productCardRetraction, 340, { fill: 'forwards' });
   if (!ready) return;
 
@@ -1034,6 +1038,16 @@ async function returnToPlanningFromAlert() {
     slides[current].querySelector('.first-line-takeaway')
       .animate(firstLineTakeawayPulse, { duration: 460, easing: 'ease-in-out' });
   }
+}
+
+async function revealIsoFromAlert() {
+  const alert = slides[current].querySelector('.product-scenes-alert');
+  const ready = await pulseBeforeSlideAdvance(alert, [
+    { boxShadow: '0 0 0 0 transparent' },
+    { backgroundColor: '#deecfb', boxShadow: '0 0 0 2px #87a9db, 0 0 15px #87a9db66', offset: .5 },
+    { boxShadow: '0 0 0 0 transparent' }
+  ], 440);
+  if (ready) setRevealStep(2, activeReveal.steps[1][1]);
 }
 
 async function openCompanySuggestionsFromLaunch() {
@@ -1806,8 +1820,9 @@ function move(direction, focusHeading = false) {
   }
   endStoryTransition();
   if (activeReveal) {
-    if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-product-advantages') {
-      returnToPlanningFromAlert();
+    if (revealed === 1 && slides[current].id === 'nticket-product-advantages') {
+      if (direction < 0) returnToPlanningFromAlert();
+      else selectRevealStep(2);
       return;
     }
     if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-isms-fit') {
