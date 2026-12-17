@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=first-line-to-alert">
-  <script src="slides.js?v=iso-scene-to-alert-return" defer></script>
+  <link rel="stylesheet" href="slides.css?v=incident-recovery-and-retest">
+  <script src="slides.js?v=incident-recovery-and-retest" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -178,7 +178,7 @@
             </div>
             <div class="reveal-controls">
               <button type="button" class="reveal-next">誰來處理？</button>
-              <span class="reveal-count" aria-hidden="true">0 / 7</span>
+              <span class="reveal-count" aria-hidden="true">0 / 6</span>
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
@@ -240,130 +240,72 @@
           <p><strong>第一下</strong>　先在這張告警停一下。誰接手？幾點前要回應？要做什麼？</p>
           <p><strong>第二、三下</strong>　同一筆告警接成工單，來源和時間都保留。工單先等人接手。值班工程師一接單，流程就進到處理中，他要確認影響、切換備援、驗證服務。</p>
           <p><strong>第四下</strong>　九點二十六分服務恢復，九點三十分主管驗收。從 N-Cloud 的原告警也查得到這張工單。機器人指向驗收紀錄時，停一拍問大家：「服務恢復了，但備援真的有用嗎？」</p>
-          <p><strong>轉場</strong>　問完再點「進入 ISO 控制檢視」或按右方向鍵。等機器人把 NT-0910 帶到下一頁，再講主線中斷和備援切換。全螢幕按 0 可從頭重播，再按 4 可重播結案和提問。</p>
+          <p><strong>轉場</strong>　問完再點「進入 ISO 控制檢視」或按右方向鍵。到下一頁接著講，切到備援後還是登入失敗，服務最後是怎麼救回來的。全螢幕按 0 可從頭重播，再按 4 可重播結案和提問。</p>
         </template>
       </section>
 
-      <section class="slide paper visual-slide incident-slide incident-evidence" id="nticket-iso-controls" aria-labelledby="nticket-iso-controls-title">
+      <section class="slide paper visual-slide incident-slide" id="nticket-iso-controls" aria-labelledby="nticket-iso-controls-title">
         <div class="slide-content">
           <header class="slide-header gantt-reveal-header">
             <div>
               <p class="eyebrow">2026 · 工作構思 · N-Ticket × ISO/IEC 27001｜流程概念示意</p>
-              <h2 id="nticket-iso-controls-title" tabindex="-1">事情做完了，風險控制有效嗎？</h2>
+              <h2 id="nticket-iso-controls-title" tabindex="-1">服務救回來了，備援有效嗎？</h2>
             </div>
             <div class="reveal-controls">
-              <button type="button" class="reveal-next">查看風險與控制</button>
-              <span class="reveal-count" aria-hidden="true">4 / 7</span>
+              <button type="button" class="reveal-next">看改善工單與複驗</button>
+              <span class="reveal-count" aria-hidden="true">5 / 6</span>
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
           <ol class="reveal-step-list incident-shortcuts" aria-label="控制效果檢視步驟">
             <li><a class="reveal-step-button incident-restart" href="#nticket-alert-handoff" data-reveal-key="0"><kbd aria-hidden="true">0</kbd>從頭</a></li>
-            <li><button type="button" class="reveal-step-button" data-reveal-step="1" data-reveal-key="5"><kbd aria-hidden="true">5</kbd>風險與控制</button></li>
-            <li><button type="button" class="reveal-step-button" data-reveal-step="2" data-reveal-key="6"><kbd aria-hidden="true">6</kbd>查看證據</button></li>
-            <li><button type="button" class="reveal-step-button" data-reveal-step="3" data-reveal-key="7"><kbd aria-hidden="true">7</kbd>指派改善</button></li>
+            <li><button type="button" class="reveal-step-button" data-reveal-step="1" data-reveal-key="5" aria-current="step"><kbd aria-hidden="true">5</kbd>這次怎麼救回來</button></li>
+            <li><button type="button" class="reveal-step-button" data-reveal-step="2" data-reveal-key="6"><kbd aria-hidden="true">6</kbd>下次怎麼驗證</button></li>
           </ol>
-          <div class="incident-stage">
-            <div class="incident-risk-scene" data-reveal-from="1" data-reveal-until="2" hidden>
-              <div class="incident-risk-header">
-                <article class="incident-risk-ticket">
-                  <p class="incident-role">N-Ticket 工單 · NT-0910</p>
-                  <p><time datetime="09:10">09:10</time>｜分點對外線路中斷</p>
-                  <p class="incident-risk-ticket-status">已驗收結案</p>
-                  <span class="incident-risk-ticket-dock" aria-hidden="true"></span>
+          <div class="incident-stage incident-control-stage">
+            <div class="incident-control-context">
+              <p class="incident-control-case"><strong>NT-0910</strong><span>分點線路中斷</span></p>
+              <img class="np-mascot incident-control-guide" src="assets/np-mascot.png" alt="">
+            </div>
+            <div class="incident-control-beat" data-reveal-from="1" data-reveal-until="2">
+              <h3>這次怎麼救回來？</h3>
+              <div class="incident-control-pair">
+                <article class="incident-control-card incident-control-failed">
+                  <p class="incident-control-label"><time datetime="09:12">09:12</time> 切換備援</p>
+                  <h4>切到備援，<wbr>仍無法登入</h4>
+                  <p>09:14 分點仍無法登入總部系統。</p>
                 </article>
-                <h3>線路斷了，分點無法登入總部系統</h3>
-              </div>
-              <div class="incident-risk-map">
-                <div class="incident-risk-endpoint"><strong>分點</strong></div>
-                <div class="incident-risk-paths">
-                  <div class="incident-risk-path incident-risk-primary"><strong>主線中斷</strong></div>
-                  <div class="incident-risk-path incident-risk-backup"><strong>控制措施 · 切換備援</strong></div>
-                </div>
-                <div class="incident-risk-endpoint"><strong>總部系統</strong></div>
-              </div>
-              <div class="incident-risk-guide">
-                <span class="incident-risk-dock" aria-hidden="true"></span>
-                <p>切到備援後，確認分點能否登入總部系統。</p>
+                <span class="incident-control-arrow" aria-hidden="true">→</span>
+                <article class="incident-control-card incident-control-recovered">
+                  <p class="incident-control-label"><time datetime="09:26">09:26</time> 服務恢復</p>
+                  <h4>工程師臨時處置後，<br>才恢復登入</h4>
+                  <p>09:30 值班主管驗收本次處置。</p>
+                </article>
               </div>
             </div>
-            <div class="incident-evidence-ticket">
-            <article class="incident-card">
-              <span class="incident-ticket-dock" aria-hidden="true"></span>
-              <p class="incident-role">N-Ticket 工單 · NT-0910 · 來源 N-Cloud</p>
-              <h3><time datetime="09:10">09:10</time>｜分點對外線路中斷</h3>
-              <div class="incident-flow">
-                <p class="incident-role">Process · 處理流程</p>
-                <ol aria-label="工單處理狀態">
-                  <li>待接單</li>
-                  <li>處理中</li>
-                  <li class="incident-review">待驗收</li>
-                  <li aria-current="step">結案</li>
-                </ol>
-              </div>
-              <div class="incident-resolution">
-                <p class="incident-role">People · 驗收完成</p>
-                <p><strong>09:26｜工程師完成臨時處置，服務恢復</strong></p>
-                <p>09:30｜值班主管驗收</p>
-              </div>
-            </article>
-              <div class="incident-evidence-detail">
-                <div class="incident-log" data-reveal-from="2" hidden>
-                  <p class="incident-proof-context">NT-0910 · 09:30 已驗收結案</p>
-                  <h3><span data-reveal-until="3">處理完了，還要確認兩件事</span><span data-reveal-from="3" hidden>從發現到指派改善</span></h3>
-                  <div class="incident-proof-grid incident-proof-pair">
-                    <div class="incident-proof-record-slot" data-reveal-until="3">
-                      <article class="incident-proof-record">
-                        <h4>證據留得夠嗎？</h4>
-                        <p class="incident-proof-result">查得到做了什麼</p>
-                        <ol aria-label="NT-0910 處置證據">
-                          <li><time datetime="09:12">09:12</time>切到備援線路</li>
-                          <li class="incident-proof-focus">
-                            <span><time datetime="09:14">09:14</time><strong>登入失敗</strong></span>
-                          </li>
-                          <li><time datetime="09:26">09:26</time>臨時處置後，登入成功</li>
-                        </ol>
-                      </article>
-                    </div>
-                    <article class="incident-proof-verdict">
-                      <h4><span data-reveal-until="3">風險控制有效嗎？</span><span data-reveal-from="3" hidden>改善工單 · 來源 NT-0910</span></h4>
-                      <p class="incident-proof-result">備援沒保住服務</p>
-                      <p class="incident-verdict-detail" data-reveal-until="3">切換後，分點仍無法登入總部系統，直到臨時處置後才恢復。</p>
-                      <div class="incident-improvement" data-reveal-from="3" hidden>
-                        <h4>修正備援切換後的連線設定</h4>
-                        <div class="incident-proof-grid">
-                          <article class="incident-improvement-owner">
-                            <h4>誰負責、何時完成</h4>
-                            <p class="incident-proof-result">網路維運負責人</p>
-                            <p><strong>7 天內</strong>完成修正<span class="incident-example">（示意）</span></p>
-                          </article>
-                          <article class="incident-improvement-verify">
-                            <h4>怎麼確認改善有效？</h4>
-                            <p class="incident-proof-result">切到備援後，分點能登入總部系統</p>
-                          </article>
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-                </div>
+            <div class="incident-control-beat" data-reveal-from="2" hidden>
+              <h3>下次怎麼驗證備援有效？</h3>
+              <div class="incident-control-pair">
+                <article class="incident-control-card incident-control-fix">
+                  <p class="incident-control-label">改善工單</p>
+                  <h4>修正備援切換後的<wbr>連線設定</h4>
+                  <p>網路維運負責人 · 7 天內完成（示意）</p>
+                </article>
+                <span class="incident-control-arrow" aria-hidden="true">→</span>
+                <article class="incident-control-card incident-control-check">
+                  <p class="incident-control-label">重新演練的通過條件</p>
+                  <h4>切到備援後，<br>分點能登入總部系統</h4>
+                  <p>模擬主線中斷，切換後立即測登入。</p>
+                </article>
               </div>
             </div>
-            <span class="incident-proof-pointer" data-reveal-from="1" aria-hidden="true" hidden>
-              <span class="incident-pointer-arrow">←</span>
-              <img class="np-mascot incident-robot" src="assets/np-mascot.png" alt="">
-            </span>
-          </div>
-          <div class="incident-conclusion" data-reveal-from="3" hidden>
-            <p>告警有人接手，處理有據可查，改善有人追。</p>
           </div>
         </div>
         <template class="speaker-script">
-          <p><strong>第五下</strong>　機器人帶進同一張結案工單。我們回看九點十分，分點線路中斷，無法登入總部系統。主線斷了就切備援，平常也定期演練。備援線亮起後，機器人會指向驗證重點。接下來用工單上的測試紀錄回答。</p>
-          <p><strong>第六下</strong>　跟著機器人從備援提示移到九點十四分的登入紀錄。備援已經切過去，分點卻還是無法登入總部系統，直到臨時處置後才恢復。工單保留了切換、測試和恢復的紀錄，因此我們能判斷這次備援沒保住服務。<strong>下一步就從這個發現開出改善工單。</strong></p>
-          <p><strong>第七下</strong>　這次備援沒保住服務，所以從原單指派改善，由網路維運負責人在七天內修正。到期再演練一次，切到備援後，分點能登入總部系統，才算複驗通過。告警有人接手，處理有據可查，改善有人追。這就是我在導入 ISO 時，想到讓 N-Ticket 把處理、驗證和改善接起來的原因。接下來回到實際紀錄，沿年度時間軸看兩條主線怎麼落地。</p>
-          <p><strong>備查</strong>　有需要簽核的文件，可透過數位簽章稽核憑證查到哪份文件、誰在何時簽署，以及文件是否遭改動。</p>
-          <p><strong>轉場</strong>　講完改善與複驗，點「進入年度轉場」。機器人會亮出「這些構想，今年做到了哪裡？」畫面停在這裡，留一拍給講者。再點一次畫面或按右方向鍵，才展開年度甘特圖。</p>
-          <p><strong>播放提示</strong>　全螢幕按 5 可重播機器人帶著 NT-0910 進場、主線中斷和備援亮起。按 6 或 7 跳到證據或改善，再按一次可重播。按 0 回到告警起點。</p>
+          <p><strong>第一拍｜這次怎麼救回來</strong>　這是流程示意。九點十二分切到備援，九點十四分，分點還是登入不了總部系統。到九點二十六分，工程師做了臨時處置，服務才恢復。九點三十分驗收的是這次的處置結果。這張工單讓我們看出，備援當時沒保住服務，下次再斷線，還可能要靠人臨時搶救。</p>
+          <p><strong>第二拍｜下次怎麼驗證備援有效</strong>　我會從 NT-0910 開改善工單，請網路維運負責人修正備援切換後的連線設定。修完後重做一次演練，模擬主線中斷，切到備援後，請分點直接登入總部系統。能登入才算通過，演練結果留在改善工單。這樣就能追到誰修、怎麼驗，以及下次還要不要靠工程師臨時處置。</p>
+          <p><strong>轉場</strong>　從告警接手、恢復服務，到驗證改善，這就是我想用 ISO 場景補上的一段。接下來回到年度總表，看這些構想今年做到了哪裡。按右鍵進入年度轉場，停一拍後再按右鍵展開年度甘特圖。</p>
+          <p><strong>播放提示</strong>　按右鍵從第一拍進入第二拍。全螢幕按 5 或 6 可跳到對應段落，再按一次重播。按 0 回到告警起點。</p>
         </template>
       </section>
 
