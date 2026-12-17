@@ -511,6 +511,7 @@ function renderReveal(incidentOrigin) {
 function showSlide(focusHeading = false, startingStep, openingOrigin) {
   slides[current].removeAttribute('data-audience-arrival');
   slides[current].removeAttribute('data-feature-upgrade-arrival');
+  slides[current].removeAttribute('data-iso-evidence-return');
   slides[current].removeAttribute('data-okr-checkpoint-arrival');
   slides[current].removeAttribute('data-okr-step-handoff');
   cancelWorkflowCardHandoff();
@@ -664,6 +665,7 @@ function setRevealStep(step, status, incidentOrigin) {
   cancelSlideExitPulse();
   cancelAiOkrHandoff();
   slides[current].removeAttribute('data-okr-return');
+  if (step === 0) slides[current].removeAttribute('data-iso-evidence-return');
   cancelMarketAiHandoff();
   cancelAudienceHandoff();
   cancelWorkflowResultExit();
@@ -920,15 +922,27 @@ async function openRiskFollowThroughFromProductOverview() {
   if (ready) await navigate(destination, true);
 }
 
-async function openIsmsExamplesFromDispatch() {
-  const destination = current + 1;
-  const checklist = slides[current].querySelector('.iso-dispatch-checklist');
-  const ready = await pulseBeforeSlideAdvance(checklist, [
+function pulseDispatchChecklist(slide) {
+  const checklist = slide.querySelector('.iso-dispatch-checklist');
+  return pulseBeforeSlideAdvance(checklist, [
     { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' },
     { backgroundColor: '#d3eee1', boxShadow: '0 0 0 4px #84bdac, 0 0 14px #84bdac66', offset: .48 },
     { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }
   ], 460);
+}
+
+async function openIsmsExamplesFromDispatch() {
+  const destination = current + 1;
+  const ready = await pulseDispatchChecklist(slides[current]);
   if (ready) await navigate(destination, true, 0, { fromDispatchEvidence: true });
+}
+
+async function returnToDispatchEvidence() {
+  const destination = current - 1;
+  const slide = slides[destination];
+  slide.setAttribute('data-iso-evidence-return', '');
+  await navigate(destination, true, revealSequences[slide.id].steps.length);
+  if (slides[current] === slide) await pulseDispatchChecklist(slide);
 }
 
 async function openProductPlanningFromIsms() {
@@ -1714,6 +1728,10 @@ function move(direction, focusHeading = false) {
   }
   endStoryTransition();
   if (activeReveal) {
+    if (direction < 0 && revealed === 0 && slides[current].id === 'nticket-isms-fit') {
+      returnToDispatchEvidence();
+      return;
+    }
     if (direction < 0 && revealed === 1 && isUpgradeRehearsalEntry()) {
       returnToUpgradeCard();
       return;
