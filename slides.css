@@ -3407,6 +3407,10 @@ ul.iso-dispatch-records { padding-inline-start: 1.25em; }
   .iso-dispatch-ticket dl div:nth-child(2) { --dispatch-delay: 360ms; }
   .iso-dispatch-ticket dl div:nth-child(3) { --dispatch-delay: 700ms; }
   .iso-dispatch-evidence:not([hidden]) { animation: launch-focus 460ms ease-out both; }
+  #nticket-iso-dispatch[data-iso-evidence-return]
+    :is(.iso-dispatch-ticket, .iso-dispatch-ticket-heading, .iso-dispatch-ticket dl div, .iso-dispatch-evidence) {
+    animation: none;
+  }
 }
 @keyframes iso-dispatch-field {
   from { opacity: 0; transform: translateX(-15px); }
