@@ -954,10 +954,14 @@ async function returnToDispatchEvidence() {
   if (slides[current] === slide) await pulseDispatchChecklist(slide);
 }
 
+function isIsmsFileHandoffPlaying(handoff) {
+  return handoff.getAnimations({ subtree: true }).some(animation =>
+    animation.playState === 'running' && animation.id !== 'iso-file-setting-return');
+}
+
 async function returnIsmsFilesToExamples() {
   const handoff = slides[current].querySelector('.iso-file-handoff');
-  if (handoff.getAnimations({ subtree: true }).some(animation => animation.playState === 'running')) return;
-
+  if (isIsmsFileHandoffPlaying(handoff)) return;
   const files = [...handoff.querySelectorAll('.iso-file-packet')].reverse();
   const ready = await pulseBeforeSlideAdvance(files, [
     { top: '100%', opacity: 1, transform: 'translate(-50%, calc(-100% - 4px))' },
@@ -967,17 +971,34 @@ async function returnIsmsFilesToExamples() {
   if (ready) setRevealStep(0, 'B 與 A 的原檔已依序回到各自的文件卡');
 }
 
+const ismsSettingsPulse = [
+  { boxShadow: 'inset 0 0 0 0 #d1eee600' },
+  { boxShadow: 'inset 0 0 0 2px #d1eee6', filter: 'brightness(1.16)', offset: .5 },
+  { boxShadow: 'inset 0 0 0 0 #d1eee600' }
+];
+
 async function openProductPlanningFromIsms() {
   const destination = current + 1;
   const handoff = slides[current].querySelector('.iso-file-handoff');
-  if (handoff.getAnimations({ subtree: true }).some(animation => animation.playState === 'running')) return;
+  if (isIsmsFileHandoffPlaying(handoff)) return;
   const settings = [...handoff.querySelectorAll('.iso-file-org')];
-  const ready = await pulseBeforeSlideAdvance(settings, [
-    { boxShadow: 'inset 0 0 0 0 #d1eee600' },
-    { boxShadow: 'inset 0 0 0 2px #d1eee6', filter: 'brightness(1.16)', offset: .5 },
-    { boxShadow: 'inset 0 0 0 0 #d1eee600' }
-  ], 450);
+  const ready = await pulseBeforeSlideAdvance(settings, ismsSettingsPulse, 450);
   if (ready) await navigate(destination, true);
+}
+
+async function returnToIsmsSettings(destination) {
+  const slide = slides[destination];
+  await navigate(destination, true, revealSequences[slide.id].steps.length);
+  if (slides[current] !== slide) return;
+
+  slide.querySelector('.reveal-status').textContent = '已回到兩份原檔都已上傳的畫面，A、B 各自的設定已顯示';
+  if (reducedMotion.matches) return;
+  const demo = slide.querySelector('.iso-file-demo');
+  for (const animation of demo.getAnimations({ subtree: true })) animation.finish();
+  for (const setting of demo.querySelectorAll('.iso-file-org')) {
+    const highlight = setting.animate(ismsSettingsPulse, { duration: 450, easing: 'ease-in-out' });
+    highlight.id = 'iso-file-setting-return';
+  }
 }
 
 async function openCompanySuggestionsFromLaunch() {
@@ -1823,7 +1844,9 @@ function move(direction, focusHeading = false) {
   const returnQuestion = direction < 0 && slides[current].id === 'ai-work-overview'
     ? target?.querySelector('.market-ai-question')
     : null;
-  if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
+  if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-fit') {
+    returnToIsmsSettings(destination);
+  } else if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
     openSlideFromCard(destination, slides[current].querySelector('.ai-work-development'));
   } else if (direction > 0 && slides[current].id === 'nticket-module-audit' && target?.id === 'ai-precision') {
     openMarkdownFromModuleAudit(destination);
