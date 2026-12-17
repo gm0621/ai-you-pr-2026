@@ -134,6 +134,7 @@ const revealSequences = {
   },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
+    pauseAtSteps: [1],
     steps: [
       ['亮起 N-Cloud 告警', 'N-Cloud 偵測異常，通知 N-Ticket'],
       ['亮起 ISO 27001', 'ISO 27001 包含文件改版、簽核與例行留證'],
@@ -1008,6 +1009,16 @@ async function returnToIsmsSettings(destination) {
   }
 }
 
+async function openProductScenesFromPlanning(destination) {
+  const takeaway = slides[current].querySelector('.first-line-takeaway');
+  const ready = await pulseBeforeSlideAdvance(takeaway, [
+    { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' },
+    { backgroundColor: '#dceef9', boxShadow: '0 0 0 4px #bcdef0, 0 0 14px #bcdef088', offset: .48 },
+    { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }
+  ], 460);
+  if (ready) await navigate(destination, true, 1);
+}
+
 async function openCompanySuggestionsFromLaunch() {
   const destination = current + 1;
   const march = slides[current].querySelector('.gantt-bar[data-launch-milestone="3"]');
@@ -1853,6 +1864,8 @@ function move(direction, focusHeading = false) {
     : null;
   if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-fit') {
     returnToIsmsSettings(destination);
+  } else if (direction > 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-product-advantages') {
+    openProductScenesFromPlanning(destination);
   } else if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
     openSlideFromCard(destination, slides[current].querySelector('.ai-work-development'));
   } else if (direction > 0 && slides[current].id === 'nticket-module-audit' && target?.id === 'ai-precision') {
