@@ -857,11 +857,13 @@ async function advanceAfterReveal(step, selector, animationName) {
   setRevealStep(step, activeReveal.steps[step - 1][1]);
 }
 
-async function pulseBeforeSlideAdvance(target, keyframes, duration) {
+async function pulseBeforeSlideAdvance(target, keyframes, duration, { stagger = 0, fill = 'none' } = {}) {
   if (slideExitPulses) return false;
   if (reducedMotion.matches) return true;
   const elements = Array.isArray(target) ? target : [target];
-  const pulses = elements.map(element => element.animate(keyframes, { duration, easing: 'ease-in-out' }));
+  const pulses = elements.map((element, index) => element.animate(keyframes, {
+    duration, delay: index * stagger, easing: 'ease-in-out', fill
+  }));
   slideExitPulses = pulses;
   await Promise.allSettled(pulses.map(animation => animation.finished));
   if (slideExitPulses !== pulses) return false;
@@ -939,6 +941,13 @@ async function openIsmsExamplesFromDispatch() {
 
 async function returnToDispatchEvidence() {
   const destination = current - 1;
+  const examples = [...slides[current].querySelectorAll('.iso-file-example')].reverse();
+  const ready = await pulseBeforeSlideAdvance(examples, [
+    { opacity: 1, transform: 'none' },
+    { opacity: 0, transform: 'translateY(10px) scale(.91)' }
+  ], 340, { stagger: 160, fill: 'forwards' });
+  if (!ready) return;
+
   const slide = slides[destination];
   slide.setAttribute('data-iso-evidence-return', '');
   await navigate(destination, true, revealSequences[slide.id].steps.length);
