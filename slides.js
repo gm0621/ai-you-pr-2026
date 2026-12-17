@@ -687,6 +687,10 @@ function selectRevealStep(step) {
     revealIsoFromAlert();
     return;
   }
+  if (slides[current].id === 'nticket-product-advantages' && revealed === 2 && step === 1) {
+    returnToAlertFromIso();
+    return;
+  }
   if (slides[current].id === 'nticket-product-demo' && step === revealed + 1) {
     if (step === 2) {
       openProductOverviewScene();
@@ -1040,14 +1044,29 @@ async function returnToPlanningFromAlert() {
   }
 }
 
+const sceneAlertPulse = [
+  { boxShadow: '0 0 0 0 transparent' },
+  { backgroundColor: '#deecfb', boxShadow: '0 0 0 2px #87a9db, 0 0 15px #87a9db66', offset: .5 },
+  { boxShadow: '0 0 0 0 transparent' }
+];
+
 async function revealIsoFromAlert() {
   const alert = slides[current].querySelector('.product-scenes-alert');
-  const ready = await pulseBeforeSlideAdvance(alert, [
-    { boxShadow: '0 0 0 0 transparent' },
-    { backgroundColor: '#deecfb', boxShadow: '0 0 0 2px #87a9db, 0 0 15px #87a9db66', offset: .5 },
-    { boxShadow: '0 0 0 0 transparent' }
-  ], 440);
+  const ready = await pulseBeforeSlideAdvance(alert, sceneAlertPulse, 440);
   if (ready) setRevealStep(2, activeReveal.steps[1][1]);
+}
+
+async function returnToAlertFromIso() {
+  const slide = slides[current];
+  const iso = slide.querySelector('.product-scenes-iso');
+  const ready = await pulseBeforeSlideAdvance(iso, productCardRetraction, 340, { fill: 'forwards' });
+  if (!ready) return;
+
+  setRevealStep(1, activeReveal.steps[0][1]);
+  if (!reducedMotion.matches) {
+    slide.querySelector('.product-scenes-alert')
+      .animate(sceneAlertPulse, { duration: 440, easing: 'ease-in-out' });
+  }
 }
 
 async function openCompanySuggestionsFromLaunch() {
@@ -1823,6 +1842,10 @@ function move(direction, focusHeading = false) {
     if (revealed === 1 && slides[current].id === 'nticket-product-advantages') {
       if (direction < 0) returnToPlanningFromAlert();
       else selectRevealStep(2);
+      return;
+    }
+    if (direction < 0 && revealed === 2 && slides[current].id === 'nticket-product-advantages') {
+      selectRevealStep(1);
       return;
     }
     if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-isms-fit') {
