@@ -125,6 +125,17 @@ const revealSequences = {
     ],
     done: '看結案後怎麼管風險'
   },
+  'nticket-risk-follow-through': {
+    continueTo: openDispatchFromRiskFollowThrough,
+    minimumStep: 1,
+    pauseAtSteps: [1, 2],
+    steps: [
+      ['看告警怎麼處理', 'N-Cloud 發出告警，N-Ticket 把工單交給負責人處理和驗收'],
+      ['看結案後要追什麼', '事件結案後，仍要有人追蹤風險並確認改善是否有效'],
+      ['看 ISO 場景怎麼接手', '指派改善、安排複查、留下證據，支援結案後風險管理和日常資安營運']
+    ],
+    done: '看 ISO 自動化派單'
+  },
   'nticket-iso-dispatch': {
     continueTo: openIsmsExamplesFromDispatch,
     pauseAtSteps: [0, 1],
@@ -939,6 +950,17 @@ async function openRiskFollowThroughFromProductOverview() {
     { boxShadow: '0 0 0 2px #abc7ff, 0 0 18px #abc7ff55', offset: .5 },
     { boxShadow: '0 0 0 0 #abc7ff00' }
   ], 440);
+  if (ready) await navigate(destination, true);
+}
+
+async function openDispatchFromRiskFollowThrough() {
+  const destination = current + 1;
+  const followup = slides[current].querySelector('.iso-risk-followup');
+  const ready = await pulseBeforeSlideAdvance(followup, [
+    { boxShadow: '0 0 0 0 #5a9d8a00' },
+    { boxShadow: '0 0 0 3px #5a9d8a, 0 0 18px #5a9d8a55', offset: .48 },
+    { boxShadow: '0 0 0 0 #5a9d8a00' }
+  ], 450);
   if (ready) await navigate(destination, true);
 }
 
@@ -1842,6 +1864,8 @@ function move(direction, focusHeading = false) {
     returnFromIsmsMap();
   } else if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
     returnToIncidentRetest(destination);
+  } else if (direction < 0 && target?.id === 'nticket-risk-follow-through') {
+    navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-map') {
     returnToControlMapping(destination);
   } else if (direction > 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-product-advantages') {
