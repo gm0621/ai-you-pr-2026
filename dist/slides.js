@@ -228,6 +228,7 @@ const revealSequences = {
     done: '看今年已交付的成果'
   },
   'nticket-isms-fit': {
+    continueTo: openProductPlanningFromIsms,
     pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [
@@ -290,7 +291,7 @@ let audienceHandoff;
 let workflowCardHandoff;
 let workflowResultExit;
 let featureUpgradeHandoff;
-let slideExitPulse;
+let slideExitPulses;
 let moduleAuditDemoAnimation;
 
 function cancelAnnualTrackHighlights() {
@@ -299,8 +300,8 @@ function cancelAnnualTrackHighlights() {
 }
 
 function cancelSlideExitPulse() {
-  slideExitPulse?.cancel();
-  slideExitPulse = undefined;
+  slideExitPulses?.forEach(animation => animation.cancel());
+  slideExitPulses = undefined;
 }
 
 function resetOpeningRobot() {
@@ -841,13 +842,14 @@ async function advanceAiPrecisionStep(step, lastItemSelector) {
   setRevealStep(step, activeReveal.steps[step - 1][1]);
 }
 
-async function pulseBeforeSlideAdvance(element, keyframes, duration) {
-  if (slideExitPulse) return false;
+async function pulseBeforeSlideAdvance(target, keyframes, duration) {
+  if (slideExitPulses) return false;
   if (reducedMotion.matches) return true;
-  const pulse = element.animate(keyframes, { duration, easing: 'ease-in-out' });
-  slideExitPulse = pulse;
-  await pulse.finished.catch(() => {});
-  if (slideExitPulse !== pulse) return false;
+  const elements = Array.isArray(target) ? target : [target];
+  const pulses = elements.map(element => element.animate(keyframes, { duration, easing: 'ease-in-out' }));
+  slideExitPulses = pulses;
+  await Promise.allSettled(pulses.map(animation => animation.finished));
+  if (slideExitPulses !== pulses) return false;
   cancelSlideExitPulse();
   return !speakerDialog.open;
 }
@@ -912,6 +914,19 @@ async function openIsmsFitFromProductOverview() {
       { opacity: 1, transform: 'none', boxShadow: '0 0 0 0 transparent' }
     ], { duration: 440, easing: 'ease-out' });
   }
+}
+
+async function openProductPlanningFromIsms() {
+  const destination = current + 1;
+  const handoff = slides[current].querySelector('.iso-file-handoff');
+  if (handoff.getAnimations({ subtree: true }).some(animation => animation.playState === 'running')) return;
+  const settings = [...handoff.querySelectorAll('.iso-file-org')];
+  const ready = await pulseBeforeSlideAdvance(settings, [
+    { boxShadow: 'inset 0 0 0 0 #d1eee600' },
+    { boxShadow: 'inset 0 0 0 2px #d1eee6', filter: 'brightness(1.16)', offset: .5 },
+    { boxShadow: 'inset 0 0 0 0 #d1eee600' }
+  ], 450);
+  if (ready) await navigate(destination, true);
 }
 
 async function openCompanySuggestionsFromLaunch() {
