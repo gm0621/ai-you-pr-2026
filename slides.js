@@ -52,6 +52,9 @@ const moduleAuditDemoIntro = moduleAuditDemo.querySelector('.module-audit-demo-i
 const moduleAuditDemoView = moduleAuditDemo.querySelector('.module-audit-demo-view');
 const moduleAuditDemoField = moduleAuditDemoView.querySelector('.module-audit-demo-field');
 const moduleAuditDemoResult = { page: '表單設定', status: '繼續編輯', showField: true };
+const productAgenda = document.querySelector('.product-agenda');
+const productTopicLinks = [...productAgenda.querySelectorAll('a')];
+const productDemo = { alert: 4, scene: 5, benefits: 6 };
 const revealSequences = {
   'ai-opening': {
     steps: [
@@ -116,12 +119,17 @@ const revealSequences = {
     render: renderProductOverview,
     replay: replayProductOverview,
     continueTo: openRiskFollowThroughFromProductOverview,
-    pauseAtSteps: [1, 2],
+    stepOffset: 1 - productDemo.alert,
+    sequenceLength: 3,
+    pauseAtSteps: [0, 1, 2, 3, productDemo.alert, productDemo.scene],
     pauseAtEnd: true,
     steps: [
+      ['亮起 ISO 日常維運', '第二個面向，ISO 27001 日常維運'],
+      ['亮起開發成果與交付', '第三個面向，開發成果與交付'],
+      ['亮起客群與市場驗證', '第四個面向，客群與市場驗證。四個面向已全部亮起'],
       ['看告警派工', 'N-Cloud 告警轉成工單，經過接手、處理與驗收'],
       ['加入 ISO 文件', '加入 ISO 文件建檔、簽核與留證，兩種工作匯入場景機制，各自設定角色、流程與表單'],
-      ['亮出產品賣點', '盤點 42 項功能開發成果，涵蓋多種工單流程、文件簽核與查找稽核證據']
+      ['亮出產品賣點', '一套工單支援多種流程，文件版本和簽核可追蹤，稽核證據找得到來源']
     ],
     done: '看結案後怎麼管風險'
   },
@@ -713,27 +721,34 @@ function selectRevealStep(step) {
     return;
   }
   if (slides[current].id === 'nticket-product-demo' && step === revealed + 1) {
-    if (step === 2) {
+    if (step === productDemo.alert) {
+      openProductAlertFromAgenda();
+      return;
+    }
+    if (step === productDemo.scene) {
       openProductOverviewScene();
       return;
     }
-    if (step === 3) {
+    if (step === productDemo.benefits) {
       openProductOverviewBenefits();
       return;
     }
   }
-  setRevealStep(step, activeReveal.steps[step - 1]?.[1] ?? '回到 N-Cloud 告警起點');
+  setRevealStep(step, activeReveal.steps[step - 1]?.[1] ?? '回到產品總覽');
   if (step === 0 && !reducedMotion.matches) activeReveal.replay?.(slides[current], step);
 }
 
 function renderProductOverview(slide, step) {
   const iso = slide.querySelector('.product-overview-iso');
   const cloud = slide.querySelector('.product-overview-ticket');
-  const origin = step === 2 && !cloud.hidden && iso.hidden && !reducedMotion.matches
+  const origin = step === productDemo.scene && !cloud.hidden && iso.hidden && !reducedMotion.matches
     ? cloud.getBoundingClientRect()
     : null;
   renderRevealItems(slide, step);
-  slide.querySelector('.product-overview-prompt').hidden = step !== 1 || !isProductEntryFromAnnualGantt();
+  slide.querySelector('.product-overview-prompt').hidden = step !== productDemo.alert || !isProductEntryFromAnnualGantt();
+  for (const [index, card] of [...productAgenda.children].entries()) {
+    card.toggleAttribute('data-current', index === step);
+  }
   if (origin) {
     const destination = cloud.getBoundingClientRect();
     const x = origin.left + origin.width / 2 - destination.left - destination.width / 2;
@@ -748,7 +763,7 @@ function renderProductOverview(slide, step) {
 function replayProductOverview(slide, step) {
   const group = slide.querySelector([
     '.product-overview-ticket', '.product-overview-convergence', '.product-overview-outcomes'
-  ][step - 1]);
+  ][step - productDemo.alert] ?? '.product-agenda [data-current]');
   for (const animation of group?.getAnimations({ subtree: true }) ?? []) {
     animation.currentTime = 0;
     animation.play();
@@ -922,6 +937,19 @@ async function openProductOverviewFromAnnualGantt() {
   if (ready) await navigate(destination, true, 0, { fromAnnualGantt: true });
 }
 
+async function openProductAlertFromAgenda() {
+  const card = productAgenda.firstElementChild;
+  const ready = await pulseBeforeSlideAdvance(card, [
+    { boxShadow: '0 0 0 0 #28548700' },
+    { boxShadow: '0 0 0 2px #597fb9, 0 0 18px #597fb955', offset: .5 },
+    { boxShadow: '0 0 0 0 #28548700' }
+  ], 440);
+  if (!ready) return;
+  const restoreFocus = productAgenda.contains(document.activeElement);
+  setRevealStep(productDemo.alert, activeReveal.steps[productDemo.alert - 1][1]);
+  if (restoreFocus) slides[current].querySelector('h2').focus({ preventScroll: true });
+}
+
 async function openProductOverviewScene() {
   const cloud = slides[current].querySelector('.product-overview-ticket');
   const ready = await pulseBeforeSlideAdvance(cloud, [
@@ -929,7 +957,7 @@ async function openProductOverviewScene() {
     { boxShadow: '0 0 0 2px #bc9cff, 0 0 22px #bc9cff55', offset: .5 },
     { boxShadow: '0 0 0 0 #bc9cff00' }
   ], 440);
-  if (ready) setRevealStep(2, activeReveal.steps[1][1]);
+  if (ready) setRevealStep(productDemo.scene, activeReveal.steps[productDemo.scene - 1][1]);
 }
 
 async function openProductOverviewBenefits() {
@@ -940,7 +968,7 @@ async function openProductOverviewBenefits() {
     { boxShadow: 'inset 0 0 20px #a5b4f255, 0 0 0 2px #b7b1ff, 0 0 18px #b7b1ff55', offset: .5 },
     { boxShadow: 'inset 0 0 20px #a5b4f21f, 0 0 0 0 #b7b1ff00' }
   ], 420);
-  if (ready) setRevealStep(3, activeReveal.steps[2][1]);
+  if (ready) setRevealStep(productDemo.benefits, activeReveal.steps[productDemo.benefits - 1][1]);
 }
 
 async function openRiskFollowThroughFromProductOverview() {
@@ -1810,7 +1838,7 @@ function move(direction, focusHeading = false) {
       navigate(current - 1, true, revealSequences['annual-gantt'].steps.length);
       return;
     }
-    if (direction > 0 && revealed > 0 && slides[current].id === 'nticket-product-demo') {
+    if (direction > 0 && slides[current].id === 'nticket-product-demo') {
       if (revealed < activeReveal.steps.length) {
         selectRevealStep(revealed + 1);
         return;
@@ -1915,6 +1943,24 @@ for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda
     navigate(slides.findIndex(slide => '#' + slide.id === link.hash), true);
   });
 }
+const productTopicStarts = productTopicLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
+for (const [index, link] of productTopicLinks.entries()) {
+  const start = productTopicStarts[index];
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (index === 0) openProductAlertFromAgenda();
+    else navigate(start, true);
+  });
+  if (index === 0) continue;
+  const end = productTopicStarts[index + 1] ?? slides.findIndex(slide => slide.id === 'ai-work-overview');
+  for (const slide of slides.slice(start, end)) {
+    const label = document.createElement('span');
+    label.className = 'product-topic-label';
+    label.textContent = `${index + 1} / ${productTopicLinks.length} · ${link.dataset.topicLabel}`;
+    slide.querySelector('.slide-header .eyebrow')?.append(' ', label);
+  }
+}
 upgradePreflightLink.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -1935,8 +1981,7 @@ window.addEventListener('keydown', event => {
   if (fullscreen.getAttribute('aria-pressed') === 'true' && /^[0-9]$/.test(event.key)) {
     const shortcut = slides[current].querySelector(`[data-reveal-key="${event.key}"]`);
     const step = slides[current].querySelector(`button[data-reveal-step="${event.key}"]:not([data-reveal-key])`);
-    const yearIsHidden = shortcut?.closest('.cover-years[hidden]');
-    const control = (yearIsHidden ? null : shortcut) ?? (step?.closest('[hidden]') ? null : step);
+    const control = (shortcut?.closest('[hidden]') ? null : shortcut) ?? (step?.closest('[hidden]') ? null : step);
     if (control) {
       event.preventDefault();
       if (!event.repeat && !event.isComposing) control.click();
