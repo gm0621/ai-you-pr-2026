@@ -1,7 +1,8 @@
 const slides = [...document.querySelectorAll('.slide')];
 // Lettered insertions participate in navigation and preserve the following page numbers.
-const mainPageCount = end => slides.slice(0, end).filter(slide => !slide.dataset.pageSuffix).length;
-const mainPageTotal = mainPageCount(slides.length);
+const mainSlideEnd = slides.filter(slide => !slide.dataset.backupReturn).length;
+const mainPageCount = end => slides.slice(0, Math.min(end, mainSlideEnd)).filter(slide => !slide.dataset.pageSuffix).length;
+const mainPageTotal = mainPageCount(mainSlideEnd);
 const chapterLinks = [...document.querySelectorAll('.chapters a')];
 const chapterStarts = chapterLinks.map(link => slides.findIndex(slide => '#' + slide.id === link.hash));
 const storyLinks = [...document.querySelectorAll('.storyline a')];
@@ -174,7 +175,7 @@ const revealSequences = {
       ['亮起 ISO 27001', 'ISO 27001 包含文件改版、簽核與例行留證'],
       ['匯入 N-Ticket 場景機制', '兩條工作線匯入 N-Ticket，決定什麼時候、什麼人、做什麼事']
     ],
-    done: '查看已交付功能'
+    done: '回到產品規劃'
   },
   'nticket-completed': {
     continueTo: openFeatureUpgrade,
@@ -198,7 +199,7 @@ const revealSequences = {
       ['亮出工作內容', '核對帳號、角色和權限，處理已無需要或過度授權的項目'],
       ['亮出證據與追蹤', '留下權限複核清單、處置結果與完成日期。試點要驗證能否減少催辦，形成可銷售的場景']
     ],
-    done: '看客戶與市場需求'
+    done: '回到客戶與市場需求'
   },
   'nticket-market-perspective': {
     continueTo: openBusinessFromMarket,
@@ -487,6 +488,7 @@ function renderLaunchMilestone(slide, position) {
 }
 
 function nextSlideLabel() {
+  if (slides[current].dataset.backupReturn) return '回主線';
   const nextSlide = slides[current + 1];
   const journey = nextSlide && Object.hasOwn(chapterJourneys, nextSlide.id) ? chapterJourneys[nextSlide.id] : null;
   return journey ? `前往 ${journey.to}` : '下一頁';
@@ -513,7 +515,7 @@ function renderReveal(incidentOrigin) {
   const { steps, done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
   const slide = slides[current];
   const step = steps[revealed];
-  const atEnd = current === slides.length - 1 && !step;
+  const atEnd = current === mainSlideEnd - 1 && !step;
   const revealNext = slide.querySelector('.reveal-next');
   const advanceHadFocus = document.activeElement === next || document.activeElement === revealNext;
   render(slide, revealed, incidentOrigin);
@@ -524,11 +526,13 @@ function renderReveal(incidentOrigin) {
   }
   next.textContent = step ? '下一步' : nextSlideLabel();
   next.disabled = atEnd;
-  previous.textContent = revealed > (activeReveal.minimumStep ?? 0) ? '上一步' : '上一頁';
+  previous.textContent = revealed > (activeReveal.minimumStep ?? 0) ? '上一步'
+    : slide.dataset.backupReturn ? '回主線' : '上一頁';
   if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
   if (revealed === 1 && isOkrEntryFromAiChecks()) previous.textContent = '回到 AI 協作';
   if (revealed === 1 && isMarkdownEntryFromModuleAudit()) previous.textContent = '回到開發工時';
   if (revealed === 0 && isProductEntryFromAnnualGantt()) previous.textContent = '回到年度總表';
+  if (revealed === 1 && slide.id === 'nticket-completed' && history.state?.fromProductPlanning) previous.textContent = '回到產品規劃';
   previous.disabled = current === 0 && revealed === 0;
   if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
 }
@@ -571,18 +575,20 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
     slide.hidden = slideIndex !== current;
     slide.toggleAttribute('data-active', slideIndex === current);
   });
-  const chapter = Math.max(0, chapterStarts.findLastIndex(start => start <= current));
-  const story = storyStarts.findLastIndex(start => start <= current);
+  const backupReturn = slides[current].dataset.backupReturn;
+  const chapterPosition = backupReturn ? slides.findIndex(slide => slide.id === backupReturn) : current;
+  const chapter = Math.max(0, chapterStarts.findLastIndex(start => start <= chapterPosition));
+  const story = storyStarts.findLastIndex(start => start <= chapterPosition);
   updateStory(storyChapters[story], openingOrigin);
   storyLinks.forEach((link, index) => {
     if (index === story) link.setAttribute('aria-current', 'step');
     else link.removeAttribute('aria-current');
   });
   const chapterStart = chapter === 0 ? 0 : chapterStarts[chapter];
-  const chapterEnd = chapterStarts[chapter + 1] ?? slides.length;
+  const chapterEnd = chapterStarts[chapter + 1] ?? mainSlideEnd;
   const pagesBeforeChapter = mainPageCount(chapterStart);
   const chapterTotal = mainPageCount(chapterEnd) - pagesBeforeChapter;
-  const page = mainPageCount(current + 1);
+  const page = mainPageCount(chapterPosition + 1);
   const suffix = slides[current].dataset.pageSuffix ?? '';
   const chapterPage = page - pagesBeforeChapter;
   chapterLinks.forEach((link, linkIndex) => {
@@ -595,7 +601,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   });
   slidePicker.value = slides[current].id;
   previous.disabled = current === 0;
-  next.disabled = current === slides.length - 1;
+  next.disabled = current === mainSlideEnd - 1;
   activeReveal = revealSequences[slides[current].id];
   if (startingStep === undefined && returnedFromOkr) startingStep = activeReveal.steps.length;
   const startsWithFirstStep = isUpgradeRehearsalEntry() || isOkrEntryFromAiChecks() || isMarkdownEntryFromModuleAudit();
@@ -607,9 +613,11 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
     previous.textContent = '上一頁';
     next.textContent = nextSlideLabel();
   }
-  progress.textContent = `${page}${suffix} / ${mainPageTotal}`;
-  progress.setAttribute('aria-label', `${chapterLinks[chapter].textContent}，本章第 ${chapterPage}${suffix} 頁，共 ${chapterTotal} 頁。簡報第 ${page}${suffix} 頁，共 ${mainPageTotal} 頁。`);
-  chapterProgress.textContent = `本章 ${chapterPage}${suffix} / ${chapterTotal}`;
+  const backupProgress = `備查 ${current - mainSlideEnd + 1} / ${slides.length - mainSlideEnd}`;
+  progress.textContent = backupReturn ? backupProgress : `${page}${suffix} / ${mainPageTotal}`;
+  progress.setAttribute('aria-label', backupReturn ? backupProgress
+    : `${chapterLinks[chapter].textContent}，本章第 ${chapterPage}${suffix} 頁，共 ${chapterTotal} 頁。簡報第 ${page}${suffix} 頁，共 ${mainPageTotal} 頁。`);
+  chapterProgress.textContent = backupReturn ? '' : `本章 ${chapterPage}${suffix} / ${chapterTotal}`;
   if (focusHeading) slides[current].querySelector('h1, h2').focus({ preventScroll: true });
 }
 
@@ -1086,14 +1094,14 @@ const firstLineTakeawayPulse = [
   { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }
 ];
 
-async function openProductScenesFromPlanning(destination) {
+async function openProductResultsFromPlanning(destination) {
   const takeaway = slides[current].querySelector('.first-line-takeaway');
   const ready = await pulseBeforeSlideAdvance(takeaway, firstLineTakeawayPulse, 460);
-  if (ready) await navigate(destination, true, 1);
+  if (ready) await navigate(destination, true, 1, { fromProductPlanning: true });
 }
 
 async function returnToPlanningFromAlert() {
-  const destination = current - 1;
+  const destination = slides.findIndex(slide => slide.id === slides[current].dataset.backupReturn);
   const alert = slides[current].querySelector('.product-scenes-alert');
   const ready = await pulseBeforeSlideAdvance(alert, productCardRetraction, 340, { fill: 'forwards' });
   if (!ready) return;
@@ -1784,6 +1792,7 @@ function move(direction, focusHeading = false) {
   if (workflowCardHandoff?.returning || marketAiHandoff?.returning || aiOkrHandoff?.returning) return;
   if (direction > 0 && (featureUpgradeHandoff || marketAiHandoff || audienceHandoff || aiOkrHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
+  if (direction > 0 && current === mainSlideEnd - 1) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
     if (direction < 0) {
       if (chapterJourneySource) {
@@ -1805,6 +1814,10 @@ function move(direction, focusHeading = false) {
   openingSlide.removeAttribute('data-cover-gathering');
   endStoryTransition();
   if (activeReveal) {
+    if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-completed' && history.state?.fromProductPlanning) {
+      navigate(current - 1, true);
+      return;
+    }
     if (revealed === 1 && slides[current].id === 'nticket-product-advantages') {
       if (direction < 0) returnToPlanningFromAlert();
       else selectRevealStep(2);
@@ -1881,6 +1894,11 @@ function move(direction, focusHeading = false) {
       return;
     }
   }
+  const backupReturn = slides[current].dataset.backupReturn;
+  if (backupReturn) {
+    navigate(slides.findIndex(slide => slide.id === backupReturn), true);
+    return;
+  }
   const returnToIncident = direction < 0 && slides[current].id === 'nticket-iso-controls';
   const startingStep = returnToIncident ? revealSequences['nticket-alert-handoff'].steps.length
     : direction > 0 && activeReveal?.advanceWithFirstStep ? 1 : 0;
@@ -1897,8 +1915,8 @@ function move(direction, focusHeading = false) {
     navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-map') {
     returnToControlMapping(destination);
-  } else if (direction > 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-product-advantages') {
-    openProductScenesFromPlanning(destination);
+  } else if (direction > 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-completed') {
+    openProductResultsFromPlanning(destination);
   } else if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
     openSlideFromCard(destination, slides[current].querySelector('.ai-work-development'));
   } else if (direction > 0 && slides[current].id === 'nticket-module-audit' && target?.id === 'ai-precision') {
@@ -2002,7 +2020,7 @@ window.addEventListener('keydown', event => {
     move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1, true);
   } else if (event.key === 'Home' || event.key === 'End') {
     event.preventDefault();
-    navigate(event.key === 'Home' ? 0 : slides.length - 1, true);
+    navigate(event.key === 'Home' ? 0 : mainSlideEnd - 1, true);
   }
 });
 
