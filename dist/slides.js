@@ -954,6 +954,19 @@ async function returnToDispatchEvidence() {
   if (slides[current] === slide) await pulseDispatchChecklist(slide);
 }
 
+async function returnIsmsFilesToExamples() {
+  const handoff = slides[current].querySelector('.iso-file-handoff');
+  if (handoff.getAnimations({ subtree: true }).some(animation => animation.playState === 'running')) return;
+
+  const files = [...handoff.querySelectorAll('.iso-file-packet')].reverse();
+  const ready = await pulseBeforeSlideAdvance(files, [
+    { top: '100%', opacity: 1, transform: 'translate(-50%, calc(-100% - 4px))' },
+    { opacity: 1, offset: .82 },
+    { top: '0%', opacity: 0, transform: 'translate(-50%, -65%) scale(.88)' }
+  ], 530, { stagger: 650, fill: 'forwards' });
+  if (ready) setRevealStep(0, 'B 與 A 的原檔已依序回到各自的文件卡');
+}
+
 async function openProductPlanningFromIsms() {
   const destination = current + 1;
   const handoff = slides[current].querySelector('.iso-file-handoff');
@@ -1737,6 +1750,10 @@ function move(direction, focusHeading = false) {
   }
   endStoryTransition();
   if (activeReveal) {
+    if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-isms-fit') {
+      returnIsmsFilesToExamples();
+      return;
+    }
     if (direction < 0 && revealed === 0 && slides[current].id === 'nticket-isms-fit') {
       returnToDispatchEvidence();
       return;
