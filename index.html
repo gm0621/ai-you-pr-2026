@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=incident-recovery-and-retest">
-  <script src="slides.js?v=incident-recovery-and-retest" defer></script>
+  <link rel="stylesheet" href="slides.css?v=backup-retest-to-annual">
+  <script src="slides.js?v=backup-retest-to-annual" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -50,13 +50,6 @@
           <p id="transition-summary" class="transition-summary"></p>
         </div>
       </div>
-      <button type="button" class="annual-handoff" aria-labelledby="annual-handoff-question annual-handoff-action" hidden>
-        <span class="annual-handoff-copy">
-          <img class="annual-handoff-mascot" src="assets/np-mascot.png" alt="">
-          <span class="annual-handoff-question" id="annual-handoff-question">這些構想，今年做到了哪裡？</span>
-          <span class="annual-handoff-action" id="annual-handoff-action">點一下或按右方向鍵，展開年度甘特圖</span>
-        </span>
-      </button>
       <section class="slide cover" id="cover" aria-labelledby="cover-title">
         <div class="cover-brand">
           <div class="cover-artwork" aria-hidden="true"></div>
@@ -294,8 +287,8 @@
                 <span class="incident-control-arrow" aria-hidden="true">→</span>
                 <article class="incident-control-card incident-control-check">
                   <p class="incident-control-label">重新演練的通過條件</p>
-                  <h4>切到備援後，<br>分點能登入總部系統</h4>
-                  <p>模擬主線中斷，切換後立即測登入。</p>
+                  <h4>不用工程師臨時處置，<br>分點同仁就能登入總部系統</h4>
+                  <p>模擬主線中斷，切到備援後測試登入。</p>
                 </article>
               </div>
             </div>
@@ -303,8 +296,8 @@
         </div>
         <template class="speaker-script">
           <p><strong>第一拍｜這次怎麼救回來</strong>　這是流程示意。九點十二分切到備援，九點十四分，分點還是登入不了總部系統。到九點二十六分，工程師做了臨時處置，服務才恢復。九點三十分驗收的是這次的處置結果。這張工單讓我們看出，備援當時沒保住服務，下次再斷線，還可能要靠人臨時搶救。</p>
-          <p><strong>第二拍｜下次怎麼驗證備援有效</strong>　我會從 NT-0910 開改善工單，請網路維運負責人修正備援切換後的連線設定。修完後重做一次演練，模擬主線中斷，切到備援後，請分點直接登入總部系統。能登入才算通過，演練結果留在改善工單。這樣就能追到誰修、怎麼驗，以及下次還要不要靠工程師臨時處置。</p>
-          <p><strong>轉場</strong>　從告警接手、恢復服務，到驗證改善，這就是我想用 ISO 場景補上的一段。接下來回到年度總表，看這些構想今年做到了哪裡。按右鍵進入年度轉場，停一拍後再按右鍵展開年度甘特圖。</p>
+          <p><strong>第二拍｜下次怎麼驗證備援有效</strong>　我會從 NT-0910 開改善工單，請網路維運負責人修正備援切換後的連線設定。修完後模擬主線中斷，切到備援。請分點同仁在自己的辦公室，用平常的電腦和帳號登入總部系統。工程師不用再做臨時處置，同仁就能登入，才算通過。把演練結果留在改善工單。</p>
+          <p><strong>轉場</strong>　從告警接手、恢復服務，到驗證改善，這就是我想用 ISO 場景補上的一段。接下來回到年度總表，看這些構想今年做到了哪裡。按一次右鍵，先亮起複驗的通過條件，再直接進入第 7 頁年度總表。</p>
           <p><strong>播放提示</strong>　按右鍵從第一拍進入第二拍。全螢幕按 5 或 6 可跳到對應段落，再按一次重播。按 0 回到告警起點。</p>
         </template>
       </section>

@@ -20,7 +20,6 @@ const formerAnnualDeliveryHashes = new Set([
 ]);
 const presentation = document.querySelector('.presentation');
 const storyTransition = document.querySelector('.story-transition');
-const annualHandoff = document.querySelector('.annual-handoff');
 const openingSlide = document.querySelector('#ai-opening');
 const openingRobot = openingSlide.querySelector('.cover-robot');
 const coverGatherArtwork = openingSlide.querySelector('.cover-gather-artwork');
@@ -88,16 +87,16 @@ const revealSequences = {
   'nticket-iso-controls': {
     replay: replayIncidentStep,
     render: renderIncidentControls,
-    continueTo: playAnnualHandoff,
+    continueTo: openAnnualTimeline,
     minimumStep: 1,
     pauseAtSteps: [1],
     stepOffset: 4,
     sequenceLength: 6,
     steps: [
       ['這次怎麼救回來', '09:12 切到備援，09:14 分點仍無法登入。09:26 工程師臨時處置後，才恢復登入。'],
-      ['看改善工單與複驗', '指派修正連線設定。重演主線中斷，切到備援後分點能登入總部系統，才算通過。']
+      ['看改善工單與複驗', '指派修正連線設定。切到備援後，不用工程師臨時處置，分點同仁就能登入總部系統，才算通過。']
     ],
-    done: '進入年度轉場'
+    done: '前往年度總表'
   },
   'annual-gantt': {
     replay: replayAnnualTrack,
@@ -293,8 +292,6 @@ let openingRobotTravel;
 let chapterJourneySource;
 let incidentGuideTravel;
 let incidentTicketTravel;
-let annualHandoffTravel;
-let annualHandoffSource;
 let annualTrackHighlights = [];
 let aiOkrHandoff;
 let okrSummaryExit;
@@ -376,14 +373,6 @@ function endStoryTransition() {
     openingSlide.hidden = slides[current] !== openingSlide;
     openingSlide.inert = false;
     resetOpeningRobot();
-  }
-  annualHandoffTravel?.cancel();
-  annualHandoffTravel = undefined;
-  if (annualHandoffSource) {
-    annualHandoffSource.inert = false;
-    annualHandoffSource = undefined;
-    annualHandoff.hidden = true;
-    next.textContent = '下一頁';
   }
   storyAnimation?.cancel();
   storyAnimation = undefined;
@@ -677,7 +666,6 @@ function setRevealStep(step, status) {
 }
 
 function selectRevealStep(step) {
-  if (!annualHandoff.hidden) endStoryTransition();
   if (step === revealed) {
     if (!reducedMotion.matches) activeReveal.replay?.(slides[current], step);
     return;
@@ -1686,29 +1674,15 @@ function renderIncidentControls(slide, step, origin) {
   incidentGuideTravel = landAt(slide.querySelector('.incident-control-guide'), origin.robot);
 }
 
-function playAnnualHandoff() {
-  const slide = slides[current];
-  const origin = slide.querySelector('.incident-control-guide').getBoundingClientRect();
-  const mascot = annualHandoff.querySelector('img');
-  annualHandoffSource = slide;
-  annualHandoff.hidden = false;
-  slide.inert = true;
-  next.textContent = '展開年度甘特圖';
-  annualHandoff.focus({ preventScroll: true });
-  if (!reducedMotion.matches) {
-    const destination = mascot.getBoundingClientRect();
-    const x = origin.left + origin.width / 2 - (destination.left + destination.width / 2);
-    const y = origin.top + origin.height / 2 - (destination.top + destination.height / 2);
-    annualHandoffTravel = mascot.animate([
-      { transform: `translate(${x}px, ${y}px) scale(${origin.width / destination.width})` },
-      { transform: 'none' }
-    ], { duration: 620, easing: 'cubic-bezier(.2,.7,.25,1)' });
-  }
-}
-
 async function openAnnualTimeline() {
-  if (annualHandoff.hidden) return;
   const destination = slides.findIndex(slide => slide.id === 'annual-gantt');
+  const criterion = slides[current].querySelector('.incident-control-check h4');
+  const ready = await pulseBeforeSlideAdvance(criterion, [
+    { backgroundColor: 'transparent', boxShadow: '0 0 0 6px transparent' },
+    { backgroundColor: '#c7ead8', boxShadow: '0 0 0 6px #c7ead8', offset: .45 },
+    { backgroundColor: 'transparent', boxShadow: '0 0 0 6px transparent' }
+  ], 530);
+  if (!ready) return;
   await navigate(destination, true);
   if (reducedMotion.matches) return;
   const timeline = slides[destination].querySelector('.gantt-scroll');
@@ -1741,15 +1715,6 @@ function move(direction, focusHeading = false) {
     resetOpeningRobot();
   }
   openingSlide.removeAttribute('data-cover-gathering');
-  if (!annualHandoff.hidden) {
-    if (direction > 0) {
-      openAnnualTimeline();
-    } else {
-      endStoryTransition();
-      slides[current].querySelector('.reveal-next').focus({ preventScroll: true });
-    }
-    return;
-  }
   endStoryTransition();
   if (activeReveal) {
     if (revealed === 1 && slides[current].id === 'nticket-product-advantages') {
@@ -1860,7 +1825,6 @@ coverGatherArtwork.addEventListener('animationend', () => openingSlide.removeAtt
 openingSlide.querySelector('.cover-brand').addEventListener('click', event => {
   if (!event.target.closest('a')) expandPausedYear();
 });
-annualHandoff.addEventListener('click', openAnnualTimeline);
 for (const button of document.querySelectorAll('button[data-reveal-step]')) {
   button.addEventListener('click', () => selectRevealStep(Number(button.dataset.revealStep)));
 }
@@ -1994,7 +1958,7 @@ speakerButton.addEventListener('click', () => {
   cancelWorkflowResultExit();
   cancelFeatureUpgrade();
   if (slides[current] === openingSlide && !openingSlide.matches('[data-year-return], [data-year-paused]')) resetOpeningRobot();
-  if (annualHandoff.hidden) endStoryTransition();
+  endStoryTransition();
   const slide = slides[current];
   const script = slide === openingSlide && openingSlide.hasAttribute('data-year-paused')
     ? slide.querySelector(`.speaker-year-pause[data-year="${openingSlide.dataset.yearPaused}"]`)
