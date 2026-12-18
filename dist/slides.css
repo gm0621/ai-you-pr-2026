@@ -4206,14 +4206,17 @@ h3 { font-size: 1.22rem; }
   .product-scenes-actions:not([hidden]) > div:nth-child(2) { animation-delay: 690ms; }
   .product-scenes-actions:not([hidden]) > div:nth-child(3) { animation-delay: 900ms; }
 
+  .product-overview-iso.reveal-detail:not([hidden]) {
+    animation: product-iso-arrival 260ms cubic-bezier(.2,.74,.3,1) 310ms both;
+  }
   .product-overview-convergence:not([hidden]) .product-flow-branch {
-    animation: product-trace 500ms cubic-bezier(.34,.08,.35,1) 340ms both;
+    animation: product-trace 355ms cubic-bezier(.34,.08,.35,1) 570ms both;
   }
   .product-overview-convergence:not([hidden]) .product-flow-stem {
-    animation: product-trace 140ms ease-out 825ms both;
+    animation: product-trace 130ms ease-out 920ms both;
   }
   .product-overview-convergence:not([hidden]) .product-overview-hub {
-    animation: product-hub-arrival 385ms ease-out 940ms both;
+    animation: product-hub-arrival 270ms ease-out 1040ms both;
   }
   .product-overview-outcomes:not([hidden]) li {
     animation: product-benefit-arrival 330ms ease-out var(--benefit-delay, 140ms) both;
@@ -4221,6 +4224,10 @@ h3 { font-size: 1.22rem; }
   .product-overview-outcomes:not([hidden]) li:nth-child(2) { --benefit-delay: 405ms; }
   .product-overview-outcomes:not([hidden]) li:nth-child(3) { --benefit-delay: 670ms; }
   .reveal-result .reveal-detail:not([hidden]) { animation-duration: 380ms; }
+}
+@keyframes product-iso-arrival {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
 }
 @media screen {
   [data-story="past"] { --story-accent: #59418c; --story-tint: #f3eefe; }
