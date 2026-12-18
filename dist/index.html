@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=module-audit-spaced-rows">
-  <script src="slides.js?v=module-audit-spaced-rows" defer></script>
+  <link rel="stylesheet" href="slides.css?v=module-markdown-handoff">
+  <script src="slides.js?v=module-markdown-handoff" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1383,17 +1383,9 @@
             <h3 id="module-audit-savings">AI 怎麼節省開發時間？</h3>
             <dl class="module-audit-work">
               <div><dt>少翻舊程式</dt><dd>AI 先找出功能入口和可沿用的元件。</dd></div>
-              <div><dt>少從頭寫</dt><dd>用既有元件，把簽核流程與表單接起來。</dd></div>
+              <div class="module-audit-reuse"><dt>少從頭寫</dt><dd>用既有元件，把簽核流程與表單接起來。</dd></div>
               <div><dt>少重複手測</dt><dd>AI 協助補上可重跑的測試，我核對結果。</dd></div>
             </dl>
-            <div class="module-audit-comparison">
-              <p>8/31 同範圍比較 <span>場景、流程與表單串接</span></p>
-              <dl>
-                <div><dt>純人工估算</dt><dd>7 小時</dd></div>
-                <div><dt>AI 協作實錄</dt><dd>2 小時 50 分</dd></div>
-                <div><dt>推估省下</dt><dd>4 小時 10 分</dd></div>
-              </dl>
-            </div>
           </section>
           <template class="speaker-reference"><details class="slide-notes"><summary>純人工怎麼估算？</summary><div class="slide-notes-body">
             <p>左欄沿用 2026/10/13 的事後估算。假設一位熟悉 PHP、JavaScript、PostgreSQL 的工程師接手既有系統，以一人工作一天為一人日。估算把需求釐清、設計、實作、測試、文件、部署與一輪返工算入，審批和跨部門等待另計。</p>
@@ -1409,8 +1401,7 @@
         <template class="speaker-script">
           <p>兩欄亮完後會框住動態欄位這一列，停著讓我講。左邊的 15–25 人日估的是整個模組，包含動態欄位、編輯器、簽章和資料保護，從需求到部署都算進去。右邊的 1 小時 40 分只加總日誌有記到的協作時段。兩邊涵蓋的工作範圍不同。</p>
           <p>人工時間主要花在讀舊程式、實作和反覆驗證。AI 先協助找到舊入口和可沿用的元件，我就能從既有程式接上流程與表單。像是去另一頁修改流程，存完要回到原來的分類，規則由我定，AI 協助實作。工單 API 的回歸案例也可以先請 AI 補，我再核對結果。</p>
-          <p><strong>用同一段實作說明省時</strong>　八月三十一日的場景、流程與表單串接，純人工採用含一輪局部修正與複驗的估算，抓七小時。協作日誌記錄兩小時五十分，所以推估省四小時十分。這是同範圍的總工時比較，日誌沒有分別計時。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　講完省時原因和同範圍案例，按一次右方向鍵。動態欄位那一列會再亮一下，接到工單搜尋的 Markdown 範例。「我交給 AI 實作前，會先寫清楚哪些地方可以改、哪些要保留。」</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完工時表和三個省時原因，按一次右鍵。「少從頭寫」會先輕亮，再滑成「工單搜尋.md」，停在 Markdown 範例的第一拍。「我交給 AI 實作前，會先寫清楚哪些地方可以改、哪些要保留。」</p>
         </template>
       </section>
 
@@ -1506,7 +1497,7 @@
         </div>
         <template class="speaker-script">
           <p><strong>進頁・先討論，再寫規格</strong>　我先跟 AI 討論誰要用這個產品、要幫他完成什麼，以及第一版的重點。我請 AI 把需求、待確認的問題和驗收條件整理成 Markdown，再由我確認。</p>
-          <p><strong>Markdown 範例・看交給 AI 的規格</strong>　拿工單搜尋當示意。我要用編號查工單，只開放修改搜尋欄和查詢條件，原有資料和查看權限要保留。驗收時，同一個編號要分別用有權限和無權限的帳號測。有權限要查得到，無權限的結果不能出現。從工時頁進到這一拍時，按一次左鍵就會回到原本的表單欄位。</p>
+          <p><strong>Markdown 範例・看交給 AI 的規格</strong>　拿工單搜尋當示意。我要用編號查工單，只開放修改搜尋欄和查詢條件，原有資料和查看權限要保留。驗收時，同一個編號要分別用有權限和無權限的帳號測。有權限要查得到，無權限的結果不能出現。從工時頁進來，範例亮完會停在第一拍。停在這一拍時，按左鍵會把 Markdown 收回「少從頭寫」，回到七個模組的工時表。講完再按右鍵，就接到分段實作。</p>
           <p><strong>第二下・照規格分段做</strong>　我確認這四項後，才讓 AI 按範圍開始。可以先完成編號搜尋，再補上有權限和無權限的測試。每段都說明改了什麼、測了什麼，改動分批進 Git。有跨模組或影響既有資料的變更，就先提出來確認。</p>
           <p><strong>第三下・看 AI 改了什麼，再照 Markdown 驗收</strong>　這輪 AI 加了編號搜尋。對照剛才的規格，我用有權限和無權限的帳號各查一次 T-042。前者查得到、後者查不到，才算通過。兩種結果亮完後先停住，講一下什麼情況要退回。</p>
           <p><strong>第四下・退回修正、重測，再判斷上線</strong>　我把「無權限仍查得到」的測試步驟、預期和結果交回 AI，請它修正查詢的權限條件。用同一個無權限帳號重查 T-042，確認這次查不到，也再確認有權限的帳號還能查到。功能驗收後，由人決定何時上線，先演練部署和回退，再監看上線後的結果。最後把設計理由、部署步驟、驗證結果和待辦補回 Markdown。</p>
