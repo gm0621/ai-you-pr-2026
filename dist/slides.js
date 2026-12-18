@@ -1446,6 +1446,10 @@ async function openProductResultsFromPlanning() {
 
   const total = slides[destination].querySelector('.feature-total');
   await morphProductCard(takeaway, total, () => navigate(destination, true, 1, { fromProductPlanning: true }));
+  if (!reducedMotion.matches && current === destination && revealed === 1) {
+    const tally = total.querySelector('strong').getAnimations().find(animation => animation.animationName === 'feature-total-focus');
+    if (tally?.playState === 'finished') tally.play();
+  }
 }
 
 async function openMarketAgendaFromVerification() {
@@ -2315,6 +2319,16 @@ function move(direction, focusHeading = false) {
       }
       if (direction < 0 && revealed === 2) {
         returnToConsultantFromSignals();
+        return;
+      }
+    }
+    if (direction > 0 && slideId === 'nticket-completed') {
+      if (revealed === 1) {
+        advanceAfterReveal(2, '.feature-total strong', 'feature-total-focus');
+        return;
+      }
+      if (revealed === 2) {
+        advanceAfterReveal(3, '.feature-bars > div:last-child b', 'feature-number-pop');
         return;
       }
     }

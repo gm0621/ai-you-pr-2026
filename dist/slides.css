@@ -4010,7 +4010,7 @@ h3 { font-size: 1.22rem; }
 .delivery-board-tracks .product-stage-card {
   padding: clamp(16px, 3.3vh, 36px) clamp(13px, 2.2vw, 29px);
   align-content: start;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto 1fr auto;
   gap: clamp(6px, 1.2vh, 13px);
   border-radius: 13px;
 }
@@ -4035,9 +4035,40 @@ h3 { font-size: 1.22rem; }
   color: white;
   font-size: clamp(1.55rem, min(4.2vw, 7.6vh), 3.4rem);
 }
-.delivery-board-tracks .product-stage-card > p:not(.product-stage-label) {
-  font-size: clamp(.85rem, 1.34vw, 1.12rem);
+.delivery-task-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(9px, 1.25vw, 19px);
+  max-width: 1200px;
+  margin: clamp(8px, 1.4vh, 15px) auto 0;
+  padding: clamp(8px, 1.2vh, 14px) clamp(12px, 1.8vw, 24px);
+  border: 1px solid #cad7e7;
+  border-radius: 10px;
+  background: #eff5fc;
+  font-size: clamp(.84rem, 1.3vw, 1.1rem);
+  line-height: 1.38;
 }
+.delivery-task-summary[hidden] { display: none; }
+.delivery-task-summary h3 { margin: 0; color: var(--navy); font-size: 1em; white-space: nowrap; }
+.delivery-task-summary dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px clamp(11px, 1.8vw, 28px);
+  margin: 0;
+}
+.delivery-task-summary dl > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .55em;
+}
+.delivery-task-summary :is(dt, dd) { margin: 0; }
+.delivery-task-summary dt { color: #285574; font-weight: 800; }
+.delivery-task-summary dl > div + div dt { color: #5c4098; }
+@media (max-width: 680px) {
+  :is(.delivery-task-summary, .delivery-task-summary dl) { grid-template-columns: minmax(0, 1fr); }
+}
+@media print { .delivery-task-summary[hidden] { display: grid; } }
 .delivery-board-list {
   display: flex;
   flex-wrap: wrap;
@@ -4256,11 +4287,11 @@ h3 { font-size: 1.22rem; }
 @media (max-height: 650px) {
   .product-stage-card { padding-block: 13px; }
   .product-planning, .product-delivery { margin-top: 11px; }
-  .product-delivery { padding-block: 11px; }
+  .product-delivery { padding-block: 9px; }
   .delivery-board-tracks { margin-top: 18px; }
   .delivery-board-tracks::before { height: 11px; }
   .delivery-board-tracks::after { bottom: calc(100% + 11px); height: 7px; }
-  .delivery-board-tracks .product-stage-card { padding-block: 12px; }
+  .delivery-board-tracks .product-stage-card { padding-block: 9px; }
 }
 
 .launch-sales {
@@ -5036,7 +5067,7 @@ h3 { font-size: 1.22rem; }
 #nticket-completed h2 { font-size: clamp(1.6rem, 3vw, 2.7rem); }
 .feature-reveal {
   display: grid;
-  grid-template-columns: minmax(8rem, .65fr) minmax(0, 2fr);
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
   align-items: center;
   gap: clamp(16px, 3vw, 48px);
   max-width: 1180px;
@@ -5061,31 +5092,51 @@ h3 { font-size: 1.22rem; }
   font-variant-numeric: tabular-nums;
 }
 .feature-total small { display: block; margin-top: 3px; color: var(--muted); font-size: .875rem; }
-.feature-reveal:not(:has(.feature-bars:not([hidden]))) .feature-total { grid-column: 1 / -1; }
 .feature-reveal .feature-bars {
   gap: clamp(3px, .56vh, 8px);
   margin: 0;
 }
 .feature-reveal .feature-bars[hidden] { display: none; }
 .feature-reveal .feature-bars > div { position: relative; padding: 3px 8px; }
+@media screen and (min-width: 681px) {
+  .feature-reveal:has(.feature-bars[hidden]) {
+    grid-template-columns: minmax(8rem, 1fr) minmax(0, 0fr);
+    column-gap: 0;
+  }
+}
+@media screen and (min-width: 681px) and (prefers-reduced-motion: no-preference) {
+  .feature-reveal { transition: grid-template-columns 340ms ease-out, column-gap 340ms ease-out; }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
   .feature-total:not([hidden]) strong { animation: feature-total-focus 460ms cubic-bezier(.2,.75,.3,1) both; }
-  .feature-reveal .feature-bars:not([hidden]) dd span {
-    transform-origin: left center;
-    animation: feature-bar-grow 380ms ease-out var(--feature-bar-delay, 0ms) both;
+  #nticket-completed[data-active] .feature-reveal .feature-bars:not([hidden]) > div {
+    --feature-bar-delay: calc(310ms + var(--feature-bar-index, 0) * 120ms);
+    animation: slide-enter 220ms ease-out var(--feature-bar-delay) both;
   }
-  .feature-reveal .feature-bars > div:nth-child(2) { --feature-bar-delay: 80ms; }
-  .feature-reveal .feature-bars > div:nth-child(3) { --feature-bar-delay: 160ms; }
-  .feature-reveal .feature-bars > div:nth-child(4) { --feature-bar-delay: 240ms; }
-  .feature-reveal .feature-bars > div:nth-child(5) { --feature-bar-delay: 320ms; }
-  .feature-reveal .feature-bars > div:nth-child(6) { --feature-bar-delay: 400ms; }
+  .feature-reveal .feature-bars:not([hidden]) dd span {
+    animation: feature-bar-grow 410ms cubic-bezier(.22,.7,.3,1) var(--feature-bar-delay) both;
+  }
+  .feature-reveal .feature-bars:not([hidden]) dd b {
+    animation: feature-number-pop 530ms ease-out var(--feature-bar-delay) both;
+  }
+  .feature-reveal .feature-bars > div:nth-child(2) { --feature-bar-index: 1; }
+  .feature-reveal .feature-bars > div:nth-child(3) { --feature-bar-index: 2; }
+  .feature-reveal .feature-bars > div:nth-child(4) { --feature-bar-index: 3; }
+  .feature-reveal .feature-bars > div:nth-child(5) { --feature-bar-index: 4; }
+  .feature-reveal .feature-bars > div:nth-child(6) { --feature-bar-index: 5; }
 }
 @keyframes feature-total-focus {
-  from { opacity: .3; transform: scale(.87); }
-  65% { opacity: 1; transform: scale(1.045); }
+  from { opacity: .35; transform: translateY(7px) scale(.86); }
+  65% { opacity: 1; transform: translateY(-3px) scale(1.055); }
   to { opacity: 1; transform: none; }
 }
-@keyframes feature-bar-grow { from { transform: scaleX(.025); } to { transform: none; } }
+@keyframes feature-bar-grow { from { width: 0; } to { width: var(--bar-size); } }
+@keyframes feature-number-pop {
+  from, 24% { opacity: 0; transform: translateY(4px) scale(.86); }
+  65% { opacity: 1; transform: none; }
+  78% { opacity: 1; transform: translateY(-2px) scale(1.17); }
+  to { opacity: 1; transform: none; }
+}
 .feature-reveal [data-feature-category] {
   padding: 0;
   border: 0;
