@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-delivery-171">
-  <script src="slides.js?v=ai-delivery-171" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-module-savings">
+  <script src="slides.js?v=ai-module-savings" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1365,8 +1365,8 @@
             <thead>
               <tr>
                 <th scope="col">開發模組</th>
-                <th scope="col" class="module-audit-estimate">純人工估算<span>整個模組的人工估算</span></th>
-                <th scope="col" class="module-audit-log">AI 協作日誌<span>日誌有記到的協作時間</span></th>
+                <th scope="col" class="module-audit-estimate">純人工估算<span>整個模組</span></th>
+                <th scope="col" class="module-audit-log">AI 協作日誌<span>日誌記錄的時段</span></th>
               </tr>
             </thead>
             <tbody>
@@ -1380,25 +1380,25 @@
             </tbody>
           </table>
           <section class="module-audit-effort" aria-labelledby="module-audit-savings">
-            <h3 id="module-audit-savings">AI 主要省在哪裡？</h3>
-            <dl>
-              <div><dt>定位舊程式</dt><dd>找出入口與可沿用的元件。</dd></div>
-              <div class="module-audit-demo">
-                <dt><button type="button" aria-controls="module-audit-demo-screen">改完接著做<span class="module-audit-demo-action">播放示範</span></button></dt>
-                <dd id="module-audit-demo-screen" aria-live="polite" aria-atomic="true">
-                  <span class="module-audit-demo-intro">改完簽核流程，回到原本的表單設定繼續。</span>
-                  <span class="module-audit-demo-view" hidden>
-                    <strong></strong><span class="module-audit-demo-field" hidden>帳號名稱欄位</span><span class="module-audit-demo-status"></span>
-                  </span>
-                </dd>
-              </div>
-              <div><dt>補回歸測試</dt><dd>確認原有功能仍正常運作。</dd></div>
+            <h3 id="module-audit-savings">AI 怎麼節省開發時間？</h3>
+            <dl class="module-audit-work">
+              <div><dt>少翻舊程式</dt><dd>AI 先找出功能入口和可沿用的元件。</dd></div>
+              <div><dt>少從頭寫</dt><dd>用既有元件，把簽核流程與表單接起來。</dd></div>
+              <div><dt>少重複手測</dt><dd>AI 協助補上可重跑的測試，我核對結果。</dd></div>
             </dl>
+            <div class="module-audit-comparison">
+              <p>8/31 同範圍比較 <span>場景、流程與表單串接</span></p>
+              <dl>
+                <div><dt>純人工估算</dt><dd>7 小時</dd></div>
+                <div><dt>AI 協作實錄</dt><dd>2 小時 50 分</dd></div>
+                <div><dt>推估省下</dt><dd>4 小時 10 分</dd></div>
+              </dl>
+            </div>
           </section>
           <template class="speaker-reference"><details class="slide-notes"><summary>純人工怎麼估算？</summary><div class="slide-notes-body">
             <p>左欄沿用 2026/10/13 的事後估算。假設一位熟悉 PHP、JavaScript、PostgreSQL 的工程師接手既有系統，以一人工作一天為一人日。估算把需求釐清、設計、實作、測試、文件、部署與一輪返工算入，審批和跨部門等待另計。</p>
             <p>表上的數字是模組級區間。例如工單 API 的 20–35 人日涵蓋 API、權限、歷程與 OpenAPI。現有備查表沒有各子工作的人日明細。右欄 7 小時 45 分只加總能歸給這個模組的日誌區間，兩欄範圍不同。</p>
-            <p>8/31 的場景與表單串接有逐項估算：釐清 45–75 分、實作 120–180 分、整合與驗證 105–165 分，合計 270–420 分。AI 協作日誌記載同一段工作的工時為 170 分。</p>
+            <p>8/31 的場景、流程與表單串接採含一輪局部修正與複驗的純人工估算。釐清採 75 分、實作採 180 分、整合與驗證採 165 分，合計 420 分。AI 協作日誌記載同一段工作為 170 分，推估省 250 分。</p>
           </div></details><details class="slide-notes"><summary>39 段原始時段與分配依據</summary><div class="slide-notes-body">
             <p>P44 首頁先選場景再選分類為 13 分鐘，P72 工單分類設定頁為 2 小時 55 分，10/6 首頁場景整理為 1 小時 05 分。找到這些子功能的日誌與開發紀錄，但原人工估算只給整個模組。P45–51 與組織優先的實作同時涉及範圍防護和介面，合計 4 小時 06 分留在兩個場景模組共用。未按項目數或提交數分攤。</p>
             <p>10/7 時段是事後依提交與部署紀錄重建。人工估算涵蓋整個模組的開發、測試、文件、部署與一輪返工，日誌紀錄包含協作中的人工作業。</p>
@@ -1408,8 +1408,9 @@
         </div>
         <template class="speaker-script">
           <p>兩欄亮完後會框住動態欄位這一列，停著讓我講。左邊的 15–25 人日估的是整個模組，包含動態欄位、編輯器、簽章和資料保護，從需求到部署都算進去。右邊的 1 小時 40 分只加總日誌有記到的協作時段。兩邊涵蓋的工作範圍不同。</p>
-          <p>AI 幫我省下的，主要是翻舊程式、接功能和補測試。點「改完接著做」，示範從表單設定去改簽核流程，儲存後回到原本的表單設定。我先定好改完要回哪裡，AI 協助接回原本的表單設定，省下我逐頁修改和核對返回位置的時間。工單 API 修正時，AI 也幫忙補回歸案例，我再確認結果。日誌記的是該段協作總時間，各步驟沒有拆開計時。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　講完動態欄位這一列，按一次右方向鍵。這列會再亮一下，接到工單搜尋的 Markdown 範例。「我交給 AI 實作前，會先寫清楚哪些地方可以改、哪些要保留。」</p>
+          <p>人工時間主要花在讀舊程式、實作和反覆驗證。AI 先協助找到舊入口和可沿用的元件，我就能從既有程式接上流程與表單。像是去另一頁修改流程，存完要回到原來的分類，規則由我定，AI 協助實作。工單 API 的回歸案例也可以先請 AI 補，我再核對結果。</p>
+          <p><strong>用同一段實作說明省時</strong>　八月三十一日的場景、流程與表單串接，純人工採用含一輪局部修正與複驗的估算，抓七小時。協作日誌記錄兩小時五十分，所以推估省四小時十分。這是同範圍的總工時比較，日誌沒有分別計時。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完省時原因和同範圍案例，按一次右方向鍵。動態欄位那一列會再亮一下，接到工單搜尋的 Markdown 範例。「我交給 AI 實作前，會先寫清楚哪些地方可以改、哪些要保留。」</p>
         </template>
       </section>
 
