@@ -359,7 +359,7 @@ let workflowCardHandoff;
 let workflowResultExit;
 let featureUpgradeHandoff;
 let slideExitPulses;
-let productAlertMorph;
+let productCardMorph;
 let productSceneMotion;
 let moduleAuditDemoAnimation;
 
@@ -574,7 +574,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   cancelWorkflowResultExit();
   cancelFeatureUpgrade();
   cancelSlideExitPulse();
-  cancelProductAlertMorph();
+  cancelProductCardMorph();
   cancelProductSceneMotion();
   if (slides[current].id === 'nticket-module-audit') resetModuleAuditDemo();
   cancelAnnualTrackHighlights();
@@ -728,7 +728,7 @@ function expandPausedYear() {
 
 function setRevealStep(step, status) {
   cancelSlideExitPulse();
-  cancelProductAlertMorph();
+  cancelProductCardMorph();
   cancelProductSceneMotion();
   cancelAiOkrHandoff();
   slides[current].removeAttribute('data-okr-return');
@@ -743,7 +743,7 @@ function setRevealStep(step, status) {
 }
 
 function selectRevealStep(step) {
-  if (productAlertMorph || productSceneMotion) return;
+  if (productCardMorph || productSceneMotion) return;
   if (step === revealed) {
     if (!reducedMotion.matches) activeReveal.replay?.(slides[current], step);
     return;
@@ -953,7 +953,7 @@ async function openProductOverviewFromAnnualGantt() {
 }
 
 async function openProductAlertFromAgenda() {
-  if (productAlertMorph) return;
+  if (productCardMorph) return;
   const card = productAgenda.firstElementChild;
   const ready = await pulseBeforeSlideAdvance(card, [
     { boxShadow: '0 0 0 0 #28548700' },
@@ -966,21 +966,21 @@ async function openProductAlertFromAgenda() {
   if (restoreFocus) slides[current].querySelector('h2').focus({ preventScroll: true });
 }
 
-function cancelProductAlertMorph() {
-  if (!productAlertMorph) return;
-  const { flight, target, animations } = productAlertMorph;
-  productAlertMorph = undefined;
+function cancelProductCardMorph() {
+  if (!productCardMorph) return;
+  const { flight, target, animations } = productCardMorph;
+  productCardMorph = undefined;
   flight.remove();
-  target.classList.remove('product-alert-landing');
+  target.classList.remove('product-card-landing');
   animations.forEach(animation => animation.cancel());
 }
 
-function makeProductAlertFace(card) {
-  const isAgenda = card.matches('li');
-  const face = document.createElement(isAgenda ? 'ol' : 'div');
-  face.className = isAgenda
-    ? 'product-alert-face product-agenda'
-    : 'product-alert-face product-overview product-overview-inputs';
+function makeProductCardFace(card) {
+  const face = document.createElement(card.matches('li') ? 'ol' : 'div');
+  face.classList.add('product-card-face', ...card.parentElement.classList);
+  if (card.matches('.product-overview-ticket')) face.classList.add('product-overview');
+  const { fontSize, lineHeight } = getComputedStyle(card);
+  Object.assign(face.style, { fontSize, lineHeight });
   const copy = card.cloneNode(true);
   copy.classList.remove('reveal-detail');
   copy.removeAttribute('data-current');
@@ -988,37 +988,43 @@ function makeProductAlertFace(card) {
   return face;
 }
 
-async function morphProductAlert(step) {
+function morphProductAlert(step) {
   const slide = slides[current];
   const opening = step === productDemo.alert;
   const agendaCard = productAgenda.firstElementChild;
   const alertCard = slide.querySelector('.product-overview-ticket');
   const status = step === productDemo.alert - 1 ? '回到完整工單，四個面向都已展開'
     : activeReveal.steps[step - 1][1];
+  const source = opening ? agendaCard : alertCard;
+  const target = opening ? alertCard : agendaCard;
+  return morphProductCard(source, target, () => setRevealStep(step, status));
+}
+
+async function morphProductCard(source, target, showDestination) {
   if (reducedMotion.matches) {
-    setRevealStep(step, status);
+    await showDestination();
     return;
   }
 
-  const source = opening ? agendaCard : alertCard;
-  const target = opening ? alertCard : agendaCard;
   const origin = source.getBoundingClientRect();
-  const sourceFace = makeProductAlertFace(source);
-  setRevealStep(step, status);
-  const landingGroup = opening ? target : productTicket;
+  const sourceFace = makeProductCardFace(source);
+  await showDestination();
+  const slide = target.closest('.slide');
+  if (slides[current] !== slide) return;
+  const landingGroup = target.closest('.product-ticket') ?? target;
   for (const animation of landingGroup.getAnimations({ subtree: true })) {
     if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
   }
   const destination = target.getBoundingClientRect();
   if (!origin.width || !destination.width) return;
 
-  const targetFace = makeProductAlertFace(target);
+  const targetFace = makeProductCardFace(target);
   const flight = document.createElement('div');
-  flight.className = 'product-alert-flight';
+  flight.className = 'product-card-flight';
   flight.inert = true;
   flight.setAttribute('aria-hidden', 'true');
   flight.append(sourceFace, targetFace);
-  target.classList.add('product-alert-landing');
+  target.classList.add('product-card-landing');
   slide.querySelector('.slide-content').append(flight);
 
   const box = ({ left, top, width, height }) => ({
@@ -1031,9 +1037,9 @@ async function morphProductAlert(step) {
     targetFace.animate([{ opacity: 0 }, { opacity: 0, offset: .28 }, { opacity: 1, offset: .82 }, { opacity: 1 }], timing)
   ];
   const morph = { flight, target, animations };
-  productAlertMorph = morph;
+  productCardMorph = morph;
   await Promise.allSettled(animations.map(animation => animation.finished));
-  if (productAlertMorph === morph) cancelProductAlertMorph();
+  if (productCardMorph === morph) cancelProductCardMorph();
 }
 
 async function openProductOverviewScene() {
@@ -1128,15 +1134,24 @@ async function returnToProductAgenda() {
 }
 
 async function openRiskFollowThroughFromProductOverview() {
-  if (productAlertMorph) return;
-  const destination = current + 1;
+  if (productCardMorph) return;
+  const destination = productTopicStarts[1];
   const topic = productTopicLinks[1].closest('li');
   const ready = await pulseBeforeSlideAdvance(topic, [
     { boxShadow: 'inset 0 0 0 0 #17685700' },
     { boxShadow: 'inset 0 0 0 3px #398776, 0 0 18px #39877655', offset: .5 },
     { boxShadow: 'inset 0 0 0 0 #17685700' }
   ], 400);
-  if (ready) await navigate(destination, true);
+  if (ready) {
+    const openingCard = slides[destination].querySelector('.iso-risk-flow > li');
+    await morphProductCard(topic, openingCard, () => navigate(destination, true, 1));
+  }
+}
+
+function returnToProductAgendaFromRisk(destination) {
+  const openingCard = slides[current].querySelector('.iso-risk-flow > li');
+  const topic = productTopicLinks[1].closest('li');
+  return morphProductCard(openingCard, topic, () => navigate(destination, true, productDemo.agenda));
 }
 
 async function openDispatchFromRiskFollowThrough() {
@@ -2026,7 +2041,7 @@ async function returnToIncidentRetest(destination) {
 }
 
 function move(direction, focusHeading = false) {
-  if (productAlertMorph || productSceneMotion || workflowCardHandoff?.returning
+  if (productCardMorph || productSceneMotion || workflowCardHandoff?.returning
     || marketAiHandoff?.returning || aiOkrHandoff?.returning) return;
   const slideId = slides[current].id;
   if (direction > 0 && (marketAiHandoff || aiOkrHandoff
@@ -2179,7 +2194,7 @@ function move(direction, focusHeading = false) {
   } else if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
     returnToIncidentRetest(destination);
   } else if (direction < 0 && slideId === 'nticket-risk-follow-through') {
-    navigate(destination, true, productDemo.agenda);
+    returnToProductAgendaFromRisk(destination);
   } else if (direction < 0 && target?.id === 'nticket-risk-follow-through') {
     navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-map') {
@@ -2241,7 +2256,7 @@ for (const [index, link] of productTopicLinks.entries()) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (index === 0) openProductAlertFromAgenda();
-    else if (index === 1 && revealed === productDemo.agenda) openRiskFollowThroughFromProductOverview();
+    else if (index === 1) openRiskFollowThroughFromProductOverview();
     else navigate(start, true);
   });
   if (index === 0) continue;
