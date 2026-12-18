@@ -221,7 +221,7 @@ const revealSequences = {
   },
   'ai-precision': {
     render: renderAiPrecision,
-    pauseAtSteps: [1],
+    pauseAtSteps: [1, 2],
     pauseAtEnd: true,
     steps: [
       ['看 Markdown 範例', '以工單編號搜尋為例，依序列出需求、可改範圍、保留的資料與權限，以及通過驗收的條件'],
@@ -910,6 +910,8 @@ function replayRenewalStep(slide, step) {
 
 function renderAiPrecision(slide, step) {
   renderRevealItems(slide, step);
+  slide.dataset.precisionStep = step;
+  slide.removeAttribute('data-markdown-spec-return');
   slide.toggleAttribute('data-markdown-scope-focus', step === 1 && isMarkdownEntryFromModuleAudit());
 }
 
@@ -947,22 +949,46 @@ async function pulseBeforeSlideAdvance(target, keyframes, duration, { stagger = 
   return !speakerDialog.open;
 }
 
+async function transferMarkdownToImplementation(step) {
+  const slide = slides[current];
+  const spec = slide.querySelector('.ai-precision-spec');
+  const implementation = slide.querySelector('.ai-precision-assist');
+  const forward = step === 2;
+  if (forward) {
+    if (!await waitForRevealAnimation('.ai-precision-spec pre span:last-child', 'ai-precision-item-reveal')) return;
+    const scope = [...spec.querySelectorAll('.ai-precision-scope')];
+    const ready = await pulseBeforeSlideAdvance(scope, [
+      { boxShadow: '0 0 0 0 #bdacf900' },
+      { boxShadow: '0 0 0 2px #bba8f1, 0 0 14px #ab94ed7a', backgroundColor: '#68548f', offset: .55 },
+      { boxShadow: '0 0 0 0 #bdacf900' }
+    ], 360);
+    if (!ready) return;
+  }
+
+  const source = forward ? spec : implementation;
+  const target = forward ? implementation : spec;
+  await morphProductCard(source, target, () => {
+    setRevealStep(step, activeReveal.steps[step - 1][1]);
+    slide.toggleAttribute('data-markdown-spec-return', !forward);
+  });
+}
+
 async function openMarkdownFromModuleAudit(destination) {
-  const reuse = slides[current].querySelector('.module-audit-reuse');
+  const specSummary = slides[current].querySelector('.module-audit-spec');
   const spec = slides[destination].querySelector('.ai-precision-spec');
-  const ready = await pulseBeforeSlideAdvance(reuse, [
+  const ready = await pulseBeforeSlideAdvance(specSummary, [
     { boxShadow: '0 0 0 0 #47a68f00' },
     { boxShadow: '0 0 0 2px #47a68f, 0 0 16px #57b49c65', backgroundColor: '#ceeee3', offset: .58 },
     { boxShadow: '0 0 0 0 #47a68f00' }
   ], 360);
-  if (ready) await morphProductCard(reuse, spec, () => navigate(destination, true, 1, { fromModuleAudit: true }));
+  if (ready) await morphProductCard(specSummary, spec, () => navigate(destination, true, 1, { fromModuleAudit: true }));
 }
 
 function returnToModuleAudit() {
   const destination = current - 1;
   const spec = slides[current].querySelector('.ai-precision-spec');
-  const reuse = slides[destination].querySelector('.module-audit-reuse');
-  return morphProductCard(spec, reuse, () => navigate(destination, true, 0, { fromMarkdown: true }));
+  const specSummary = slides[destination].querySelector('.module-audit-spec');
+  return morphProductCard(spec, specSummary, () => navigate(destination, true, 0, { fromMarkdown: true }));
 }
 
 async function openProductOverviewFromAnnualGantt() {
@@ -2449,8 +2475,8 @@ function move(direction, focusHeading = false) {
       transferDispatchedPaper(true);
       return;
     }
-    if (direction > 0 && revealed === 1 && slides[current].id === 'ai-precision') {
-      advanceAfterReveal(2, '.ai-precision-spec pre span:last-child', 'ai-precision-item-reveal');
+    if (slideId === 'ai-precision' && ((direction > 0 && revealed === 1) || (direction < 0 && revealed === 2))) {
+      transferMarkdownToImplementation(revealed + direction);
       return;
     }
     if (direction > 0 && revealed === 3 && slides[current].id === 'ai-precision') {
