@@ -238,6 +238,19 @@ const revealSequences = {
     ],
     done: '看 AI 開發的限制'
   },
+  'ai-work-overview': {
+    continueTo: openAiDevelopmentFromRobot,
+    initialStatus: '胸口：2.86 升級預演',
+    pauseAtSteps: [0, 1, 2, 3, 4],
+    pauseAtEnd: true,
+    steps: [
+      ['組裝頭部', '頭部：會議與方案規劃'],
+      ['組裝左臂', '左臂：程式開發'],
+      ['組裝右臂', '右臂：測試與結果比對'],
+      ['組裝左腳', '左腳：文件與交接'],
+      ['組裝右腳', '右腳：簡報與講稿。機器人組裝完成，我來驗證']
+    ]
+  },
   'nticket-feature-comparison': {
     pauseAtEnd: true,
     steps: [
@@ -566,6 +579,7 @@ function renderReveal(incidentOrigin) {
   if (revealed === 1 && slide.id === 'nticket-completed' && history.state?.fromProductPlanning) previous.textContent = '回到產品規劃';
   if (revealed === 0 && isDeliveryEntryFromFeatures()) previous.textContent = '回到三項特色';
   if (revealed === 0 && slide.id === 'nticket-market-perspective') previous.textContent = '回到總覽';
+  if (revealed === 0 && slide.id === 'nticket-feature-comparison') previous.textContent = '回到完整機器人';
   previous.disabled = current === 0 && revealed === 0;
   if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
 }
@@ -643,7 +657,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   const startsWithFirstStep = isUpgradeRehearsalEntry() || isOkrEntryFromAiChecks() || isMarkdownEntryFromModuleAudit();
   revealed = Math.max(activeReveal?.minimumStep ?? 0, startingStep ?? (startsWithFirstStep ? 1 : 0));
   if (activeReveal) {
-    slides[current].querySelector('.reveal-status').textContent = activeReveal.steps[revealed - 1]?.[1] ?? '';
+    slides[current].querySelector('.reveal-status').textContent = activeReveal.steps[revealed - 1]?.[1] ?? activeReveal.initialStatus ?? '';
     renderReveal(incidentOrigin);
   } else {
     previous.textContent = '上一頁';
@@ -993,6 +1007,8 @@ function makeProductCardFace(card) {
   const { fontSize, lineHeight, padding } = getComputedStyle(card);
   Object.assign(face.style, { fontSize, lineHeight });
   const copy = card.cloneNode(true);
+  copy.removeAttribute('id');
+  for (const element of copy.querySelectorAll('[id]')) element.removeAttribute('id');
   copy.style.padding = padding;
   copy.classList.remove('reveal-detail');
   copy.removeAttribute('data-current');
@@ -1913,6 +1929,33 @@ async function openAiOverviewFromCover(destination) {
   }
 }
 
+async function openAiDevelopmentFromRobot() {
+  const arm = slides[current].querySelector('.ai-work-development');
+  const destination = current + 1;
+  const cases = slides[destination].querySelector('.ai-development-cases');
+  if (await pulseBeforeSlideAdvance(arm, [
+    { filter: 'brightness(1)', boxShadow: '0 0 0 0 #79decd00' },
+    { filter: 'brightness(1.2)', boxShadow: '0 0 0 3px #79decd, 0 0 20px #79decd88', offset: .55 },
+    { filter: 'brightness(1.04)', boxShadow: '0 0 0 0 #79decd00' }
+  ], 330)) {
+    await morphProductCard(arm, cases, () => navigate(destination, true));
+  }
+}
+
+async function returnToAiRobot(destination) {
+  const overview = slides[destination];
+  const cases = slides[current].querySelector('.ai-development-cases');
+  const arm = overview.querySelector('.ai-work-development');
+  await morphProductCard(cases, arm, async () => {
+    await navigate(destination, true, revealSequences[overview.id].steps.length);
+    if (slides[current] !== overview) return;
+    // The reverse flight lands on the assembled robot without replaying its entrance.
+    for (const animation of overview.querySelector('.slide-content').getAnimations({ subtree: true })) {
+      if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
+    }
+  });
+}
+
 function cancelOkrSummaryExit() {
   okrSummaryExit?.cancel();
   okrSummaryExit = undefined;
@@ -2270,7 +2313,7 @@ function move(direction, focusHeading = false) {
     || marketAiHandoff?.returning || aiOkrHandoff?.returning || featureUpgradeHandoff) return;
   const slideId = slides[current].id;
   const topicIndex = productTopicStarts.indexOf(current);
-  if (direction > 0 && (marketAiHandoff || aiOkrHandoff)) return;
+  if (direction > 0 && (marketAiHandoff || aiOkrHandoff || (slideId === 'ai-work-overview' && slideExitPulses))) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (direction > 0 && current === mainSlideEnd - 1) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
@@ -2480,8 +2523,8 @@ function move(direction, focusHeading = false) {
     navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction > 0 && slideId === 'ai-validation-cover') {
     openAiOverviewFromCover(destination);
-  } else if (direction > 0 && slideId === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
-    openSlideFromCard(destination, slides[current].querySelector('.ai-work-development'));
+  } else if (direction < 0 && slideId === 'nticket-feature-comparison' && target?.id === 'ai-work-overview') {
+    returnToAiRobot(destination);
   } else if (direction > 0 && slides[current].id === 'nticket-module-audit' && target?.id === 'ai-precision') {
     openMarkdownFromModuleAudit(destination);
   } else if (returnQuestion) {
