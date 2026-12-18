@@ -138,9 +138,10 @@ const revealSequences = {
     done: productAgendaNextLabel
   },
   'nticket-risk-follow-through': {
+    render: renderRiskFollowThrough,
     continueTo: openDispatchFromRiskFollowThrough,
     minimumStep: 1,
-    pauseAtSteps: [1, 2],
+    pauseAtSteps: [1, 2, 3],
     steps: [
       ['看告警怎麼處理', 'N-Cloud 發出告警，N-Ticket 把工單交給負責人處理和驗收'],
       ['看結案後要追什麼', '事件結案後，仍要有人追蹤風險並確認改善是否有效'],
@@ -505,6 +506,11 @@ function renderRevealItems(slide, position) {
     if (position >= start && position <= end) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
   }
+}
+
+function renderRiskFollowThrough(slide, step) {
+  renderRevealItems(slide, step);
+  slide.querySelector('.iso-risk-board').dataset.riskStep = step;
 }
 
 function renderLaunchMilestone(slide, position) {
@@ -1275,16 +1281,13 @@ const firstLineTakeawayPulse = [
   { boxShadow: '0 0 0 0 transparent' }
 ];
 
-async function moveProductOpeningBeat(direction, firstStep) {
-  const slide = slides[current];
-  const first = slide.querySelector('[data-product-opening="first"]');
+async function moveProductCardBeat(direction, firstStep, first, second) {
   if (direction > 0) {
     if (await pulseBeforeSlideAdvance(first, firstLineTakeawayPulse, 400)) {
       setRevealStep(firstStep + 1, activeReveal.steps[firstStep][1]);
     }
     return;
   }
-  const second = slide.querySelector('[data-product-opening="second"]');
   if (!await pulseBeforeSlideAdvance(second, productCardRetraction, 300, { fill: 'forwards' })) return;
   setRevealStep(firstStep, `回到${first.querySelector('h3').textContent}`);
   if (!reducedMotion.matches) {
@@ -2088,7 +2091,16 @@ function move(direction, focusHeading = false) {
         return;
       }
       if ((direction > 0 && revealed === firstStep) || (direction < 0 && revealed === firstStep + 1)) {
-        moveProductOpeningBeat(direction, firstStep);
+        const slide = slides[current];
+        moveProductCardBeat(direction, firstStep,
+          slide.querySelector('[data-product-opening="first"]'),
+          slide.querySelector('[data-product-opening="second"]'));
+        return;
+      }
+      if (slideId === 'nticket-risk-follow-through'
+        && ((direction > 0 && revealed === 2) || (direction < 0 && revealed === 3))) {
+        const slide = slides[current];
+        moveProductCardBeat(direction, 2, slide.querySelector('.iso-story-gap'), slide.querySelector('.iso-risk-followup'));
         return;
       }
     }
