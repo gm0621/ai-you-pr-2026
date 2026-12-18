@@ -199,7 +199,7 @@ const revealSequences = {
     continueTo: openMarketAgendaFromVerification,
     pauseAtSteps: [0],
     pauseAtEnd: true,
-    steps: [['看 2.86 升級準備', '2.86 先做隔離還原預演，確認還原與切換風險']],
+    steps: [['看 2.86 升級準備', '2.86 依序亮出隔離還原、資料比對和腳本測試']],
     done: '回到總覽 · 客群與市場'
   },
   'nticket-product-launch': {
@@ -538,7 +538,7 @@ function isProductEntryFromAnnualGantt() {
 }
 
 function isDeliveryEntryFromFeatures() {
-  return slides[current].id === 'nticket-product-verification' && revealed === 1 && history.state?.fromFeatureHighlights;
+  return slides[current].id === 'nticket-product-verification' && history.state?.fromFeatureHighlights === true;
 }
 
 function renderReveal(incidentOrigin) {
@@ -564,7 +564,7 @@ function renderReveal(incidentOrigin) {
   if (revealed === 1 && isMarkdownEntryFromModuleAudit()) previous.textContent = '回到開發工時';
   if (revealed === 0 && isProductEntryFromAnnualGantt()) previous.textContent = '回到年度總表';
   if (revealed === 1 && slide.id === 'nticket-completed' && history.state?.fromProductPlanning) previous.textContent = '回到產品規劃';
-  if (isDeliveryEntryFromFeatures()) previous.textContent = '回到三項特色';
+  if (revealed === 0 && isDeliveryEntryFromFeatures()) previous.textContent = '回到三項特色';
   if (revealed === 0 && slide.id === 'nticket-market-perspective') previous.textContent = '回到總覽';
   previous.disabled = current === 0 && revealed === 0;
   if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
@@ -1453,12 +1453,24 @@ async function openProductResultsFromPlanning() {
 }
 
 async function openMarketAgendaFromVerification() {
+  if (!await waitForRevealAnimation('.delivery-task-summary li:last-child', 'delivery-check-enter')) return;
+
   const delivery = slides[current].querySelector('.delivery-complete');
   const fromFeatureHighlights = isDeliveryEntryFromFeatures();
   if (!await pulseBeforeSlideAdvance(delivery, firstLineTakeawayPulse, 400)) return;
 
   const topic = productTopicLinks[3].closest('li');
   await morphProductCard(delivery, topic, () => showProductAgenda(3, { fromDeliveryBoard: true, fromFeatureHighlights }));
+}
+
+async function returnToDeliveryDeployment() {
+  const slide = slides[current];
+  const upgrade = slide.querySelector('.upgrade-preparation');
+  const tasks = slide.querySelector('.delivery-task-summary dl > div:last-child');
+  if (!await pulseBeforeSlideAdvance([upgrade, tasks], productCardRetraction, 300, { fill: 'forwards' })) return;
+
+  setRevealStep(0, '回到 6.69 部署查核');
+  await pulseBeforeSlideAdvance(slide.querySelector('.delivery-task-summary dl > div:first-child'), firstLineTakeawayPulse, 380);
 }
 
 const consultantPulse = [
@@ -1932,7 +1944,8 @@ function cancelWorkflowCardHandoff() {
 
 async function openSlideFromCard(destination, card, startingStep = 0) {
   if (workflowCardHandoff) return;
-  const entryState = card.contains(upgradePreflightLink) ? { fromUpgradeCard: true } : null;
+  const entryState = card.contains(upgradePreflightLink)
+    ? { fromUpgradeCard: true, fromFeatureHighlights: isDeliveryEntryFromFeatures() } : null;
   if (reducedMotion.matches) {
     await navigate(destination, true, startingStep, entryState);
     return;
@@ -2008,7 +2021,8 @@ async function returnToUpgradeCard() {
     flight.scrollTop = content.scrollTop;
   }
 
-  await navigate(slides.indexOf(slide), true, revealSequences[slide.id].steps.length);
+  const { fromFeatureHighlights } = history.state ?? {};
+  await navigate(slides.indexOf(slide), true, revealSequences[slide.id].steps.length, { fromFeatureHighlights });
   if (slides[current] !== slide) {
     flight?.remove();
     return;
@@ -2141,10 +2155,10 @@ async function transferFeatureDelivery(returning) {
   const results = slides[returning ? destination : current];
   const delivery = slides[returning ? current : destination];
   const grid = results.querySelector('.feature-highlights-grid');
-  const card = delivery.querySelector('.upgrade-preparation');
+  const card = delivery.querySelector('.delivery-complete');
   const navigateToBeat = () => returning
     ? navigate(destination, true, revealSequences[results.id].steps.length, { fromProductPlanning: true })
-    : navigate(destination, true, 1, { fromFeatureHighlights: true });
+    : navigate(destination, true, 0, { fromFeatureHighlights: true });
   if (reducedMotion.matches) {
     await navigateToBeat();
     return;
@@ -2405,9 +2419,15 @@ function move(direction, focusHeading = false) {
       advanceAfterReveal(4, '.ai-precision-retry', 'ai-precision-item-reveal');
       return;
     }
-    if (direction < 0 && isDeliveryEntryFromFeatures()) {
-      transferFeatureDelivery(true);
-      return;
+    if (direction < 0 && slideId === 'nticket-product-verification') {
+      if (revealed === 1) {
+        returnToDeliveryDeployment();
+        return;
+      }
+      if (isDeliveryEntryFromFeatures()) {
+        transferFeatureDelivery(true);
+        return;
+      }
     }
     const { steps, nextSlide, continueTo } = activeReveal;
     const step = revealed + direction;
