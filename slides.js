@@ -220,7 +220,7 @@ const revealSequences = {
     pauseAtSteps: [0, 1, 2],
     pauseAtEnd: true,
     steps: [
-      ['看 ISO 顧問公司', 'ISO 顧問公司可引介取證後仍常催辦或漏做例行工作的企業'],
+      ['看 ISO 顧問公司', '請 ISO 27001 顧問引介有相同問題的企業，確認不同公司是否也能採用這套做法'],
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
       ['看我怎麼用回饋改產品', '依序亮出釐清客戶卡點、決定先改什麼、確認修改有用']
     ],
@@ -565,6 +565,7 @@ function renderReveal(incidentOrigin) {
   if (revealed === 0 && isProductEntryFromAnnualGantt()) previous.textContent = '回到年度總表';
   if (revealed === 1 && slide.id === 'nticket-completed' && history.state?.fromProductPlanning) previous.textContent = '回到產品規劃';
   if (isDeliveryEntryFromFeatures()) previous.textContent = '回到三項特色';
+  if (revealed === 0 && slide.id === 'nticket-market-perspective') previous.textContent = '回到總覽';
   previous.disabled = current === 0 && revealed === 0;
   if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
 }
@@ -1159,8 +1160,8 @@ function productAgendaNextLabel() {
   return `展開 0${topic + 1}｜${productTopicLinks[topic].textContent}`;
 }
 
-function showProductAgenda(topic) {
-  return navigate(productTopicStarts[0], true, productDemo.agenda, { productAgendaTopic: topic });
+function showProductAgenda(topic, entryState) {
+  return navigate(productTopicStarts[0], true, productDemo.agenda, { ...entryState, productAgendaTopic: topic });
 }
 
 function openSelectedProductTopic() {
@@ -1180,14 +1181,16 @@ async function openProductTopic(index) {
   ], 400);
   if (ready) {
     const openingCard = slide.querySelector('[data-product-opening="first"]');
-    await morphProductCard(topic, openingCard, () => navigate(destination, true));
+    const entryState = index === 3 && history.state?.fromDeliveryBoard ? history.state : null;
+    await morphProductCard(topic, openingCard, () => navigate(destination, true, undefined, entryState));
   }
 }
 
 function returnToProductAgendaFromTopic(index) {
   const openingCard = slides[current].querySelector('[data-product-opening="first"]');
   const topic = productTopicLinks[index].closest('li');
-  return morphProductCard(openingCard, topic, () => showProductAgenda(index));
+  const entryState = index === 3 ? history.state : null;
+  return morphProductCard(openingCard, topic, () => showProductAgenda(index, entryState));
 }
 
 async function openDispatchFromRiskFollowThrough() {
@@ -1453,9 +1456,7 @@ async function openMarketAgendaFromVerification() {
   if (!await pulseBeforeSlideAdvance(delivery, firstLineTakeawayPulse, 400)) return;
 
   const topic = productTopicLinks[3].closest('li');
-  await morphProductCard(delivery, topic, () => navigate(productTopicStarts[0], true, productDemo.agenda, {
-    productAgendaTopic: 3, fromDeliveryBoard: true, fromFeatureHighlights
-  }));
+  await morphProductCard(delivery, topic, () => showProductAgenda(3, { fromDeliveryBoard: true, fromFeatureHighlights }));
 }
 
 const consultantPulse = [
