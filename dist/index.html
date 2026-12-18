@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=nticket-feature-highlights">
-  <script src="slides.js?v=nticket-feature-highlights" defer></script>
+  <link rel="stylesheet" href="slides.css?v=nticket-delivery-board">
+  <script src="slides.js?v=nticket-delivery-board" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -852,7 +852,7 @@
           <p><strong>進頁・42 項</strong>　截至 12/6，N-Ticket 盤點出 42 項功能開發成果。這些功能都會納入新 kernel 獨立版的回歸驗收。</p>
           <p><strong>第一下・六類成果</strong>　長條會依序展開。先講兩條綠色的 ISO 文件管理 10 項和執行紀錄 5 項，再帶過角色與權限、工單操作、欄位表單及流程歷程。點分類可看細項。關閉後會留在這一拍，再按右鍵亮出三項特色。</p>
           <p><strong>第二下・三項特色</strong>　第一，表單改了，新單用新版，回頭查舊工單時還能看到當時用的表單。第二，ISO 文件從制定、審核到核准，三個環節各自留簽章，歷次改版也查得到。第三，有人改工單時，可以看出誰改了哪個欄位，以及原本和後來的值。點卡片可看功能簡介，關閉後停在這一拍。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，三張特色卡收攏，接到「2.86 升級準備」。可以接著說「接下來看這些功能要交到客戶手上，升級還有哪些地方要驗。」</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，先輕亮「工單異動前後可比對」，三張卡會收成一張交付工單，滑到「2.86 升級準備」並停住。可以接著說「工單記得每次改了什麼，交付時也要說清楚哪些功能已交付、哪些升級還在驗證。」</p>
         </template>
       </section>
 
@@ -868,24 +868,45 @@
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
-          <div class="product-stage-grid product-delivery">
-            <article class="product-stage-card delivery-complete">
-              <p class="product-stage-label"><strong>6.69</strong> 功能交付</p>
-              <h3>ISO 與流程功能</h3>
-              <p>分批交付文件、流程、權限與表單版本功能。</p>
-            </article>
-            <article class="product-stage-card upgrade-preparation" data-reveal-from="1" hidden>
-              <p class="product-stage-label"><strong>2.86</strong> 升級準備</p>
-              <h3><a class="upgrade-preflight-link" href="#workflow" aria-label="2.86 升級準備：前往 N-Ticket 隔離預演">隔離還原預演</a></h3>
-              <p>先在隔離環境驗證還原與切換風險。</p>
-            </article>
+          <div class="product-delivery">
+            <div class="delivery-board-heading">
+              <span>N-Ticket</span>
+              <strong>交付看板</strong>
+            </div>
+            <div class="product-stage-grid delivery-board-tracks">
+              <article class="product-stage-card delivery-complete">
+                <p class="product-stage-label"><strong>6.69</strong> 功能交付</p>
+                <h3>ISO 與流程功能</h3>
+                <p>分批交付，涵蓋四類功能。</p>
+                <ul class="delivery-board-list" aria-label="已交付範圍">
+                  <li>ISO 文件</li><li>工單流程</li><li>角色權限</li><li>表單版本</li>
+                </ul>
+              </article>
+              <article class="product-stage-card upgrade-preparation" data-reveal-from="1" hidden>
+                <p class="product-stage-label"><strong>2.86</strong> 升級準備</p>
+                <h3><a class="upgrade-preflight-link" href="#workflow" aria-label="2.86 升級準備：前往 N-Ticket 隔離預演">隔離還原預演</a></h3>
+                <p>先在隔離環境還原，再評估正式切換風險。</p>
+                <ol class="delivery-board-list delivery-board-checks" aria-label="升級檢查順序">
+                  <li>準備備份</li><li>隔離還原</li><li>核對結果</li>
+                </ol>
+              </article>
+            </div>
           </div>
+          <template class="delivery-ticket-template">
+            <div class="delivery-ticket-anchor" aria-hidden="true" inert>
+              <article class="feature-delivery-ticket">
+                <span>N-Ticket</span>
+                <strong>交付工單</strong>
+                <small>2.86 · 升級準備</small>
+              </article>
+            </div>
+          </template>
         </div>
         <template class="speaker-script">
-          <p><strong>進頁・6.69 功能交付</strong>　前面是今年盤點的成果。這裡講交付，我分批把 ISO 和流程相關功能放進 6.69。</p>
-          <p><strong>按一次・2.86 升級準備</strong>　同時也在準備 2.86。我請 AI 協助盤點和起草腳本，自己做隔離還原並核對結果。技術細節到 AI 段再講。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　可以接著問「6.69 的功能交付了，那誰最可能先用起來？」按一次右鍵，6.69 先輕亮，再回到四塊工單總覽並停在 04「客群與市場」。再按一次才滑入「N-Cloud 既有客戶」。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　點「2.86 升級準備」可直接從隔離預演第 1 步開講。從預演第 1 步按左鍵會回到本頁並亮起那張卡片。</p>
+          <p><strong>進頁・交付工單落在 2.86</strong>　同時講這兩條工作線。6.69 分批交付 ISO 文件、工單流程、角色權限和表單版本。2.86 還在準備升級，我請 AI 協助盤點和起草腳本，自己在隔離環境還原備份並核對結果，再評估正式切換的風險。技術細節在 AI 協作段再講。若直接跳到本頁，可按一下展開 2.86。</p>
+          <p class="speaker-cue"><strong>左鍵回看</strong>　從成果頁進來後按一次左鍵，2.86 收回成交付工單，滑回上一頁，再展開原本亮著的三張卡。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　可以接著問「6.69 的功能交付了，那誰最可能先用起來？」按一次右鍵，6.69 輕亮後滑進四塊工單總覽，停在 04「客群與市場」。再按一次才滑入「N-Cloud 既有客戶」。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　點「隔離還原預演」可直接從隔離預演第 1 步開講。從預演第 1 步按左鍵會回到本頁並亮起那張卡片。</p>
         </template>
       </section>
 

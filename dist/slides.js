@@ -537,6 +537,10 @@ function isProductEntryFromAnnualGantt() {
   return slides[current].id === 'nticket-product-demo' && history.state?.fromAnnualGantt === true;
 }
 
+function isDeliveryEntryFromFeatures() {
+  return slides[current].id === 'nticket-product-verification' && revealed === 1 && history.state?.fromFeatureHighlights;
+}
+
 function renderReveal(incidentOrigin) {
   cancelAnnualTrackHighlights();
   const { steps, done, stepOffset = 0, sequenceLength = steps.length, render = renderRevealItems } = activeReveal;
@@ -560,12 +564,12 @@ function renderReveal(incidentOrigin) {
   if (revealed === 1 && isMarkdownEntryFromModuleAudit()) previous.textContent = '回到開發工時';
   if (revealed === 0 && isProductEntryFromAnnualGantt()) previous.textContent = '回到年度總表';
   if (revealed === 1 && slide.id === 'nticket-completed' && history.state?.fromProductPlanning) previous.textContent = '回到產品規劃';
+  if (isDeliveryEntryFromFeatures()) previous.textContent = '回到三項特色';
   previous.disabled = current === 0 && revealed === 0;
   if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
 }
 
 function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOrigin) {
-  slides[current].removeAttribute('data-feature-upgrade-arrival');
   slides[current].removeAttribute('data-iso-evidence-return');
   slides[current].removeAttribute('data-okr-checkpoint-arrival');
   slides[current].removeAttribute('data-okr-step-handoff');
@@ -1444,8 +1448,14 @@ async function openProductResultsFromPlanning() {
 }
 
 async function openMarketAgendaFromVerification() {
-  const ready = await pulseBeforeSlideAdvance(slides[current].querySelector('.delivery-complete'), firstLineTakeawayPulse, 400);
-  if (ready) await showProductAgenda(3);
+  const delivery = slides[current].querySelector('.delivery-complete');
+  const fromFeatureHighlights = isDeliveryEntryFromFeatures();
+  if (!await pulseBeforeSlideAdvance(delivery, firstLineTakeawayPulse, 400)) return;
+
+  const topic = productTopicLinks[3].closest('li');
+  await morphProductCard(delivery, topic, () => navigate(productTopicStarts[0], true, productDemo.agenda, {
+    productAgendaTopic: 3, fromDeliveryBoard: true, fromFeatureHighlights
+  }));
 }
 
 const consultantPulse = [
@@ -2002,7 +2012,6 @@ async function returnToUpgradeCard() {
     cancelWorkflowCardHandoff();
   }
 
-  slide.setAttribute('data-feature-upgrade-arrival', '');
   upgradePreflightLink.focus({ preventScroll: true });
   if (flight) {
     card.animate([
@@ -2056,69 +2065,89 @@ async function openWorkflowDelivery() {
 
 function cancelFeatureUpgrade() {
   if (!featureUpgradeHandoff) return;
-  for (const animation of featureUpgradeHandoff.animations) animation.cancel();
-  featureUpgradeHandoff.light.remove();
+  const { anchor, grid, animations } = featureUpgradeHandoff;
   featureUpgradeHandoff = undefined;
+  anchor.remove();
+  grid.removeAttribute('data-feature-gathered');
+  animations.forEach(animation => animation.cancel());
 }
 
-async function openFeatureUpgrade() {
-  const destination = current + 1;
-  const target = slides[destination];
-  if (target?.id !== 'nticket-product-verification') {
-    await navigate(destination, true);
-    return;
-  }
-  if (reducedMotion.matches) {
-    await navigate(destination, true);
-    target.setAttribute('data-feature-upgrade-arrival', '');
-    return;
-  }
+function stageFeatureDeliveryTicket(grid, anchor) {
+  const bounds = grid.getBoundingClientRect();
+  Object.assign(anchor.style, {
+    top: `${bounds.top + bounds.height / 2}px`,
+    left: `${bounds.left + bounds.width / 2}px`
+  });
+  grid.parentElement.append(anchor);
+  const handoff = { anchor, grid, animations: [] };
+  featureUpgradeHandoff = handoff;
+  return handoff;
+}
 
-  const grid = slides[current].querySelector('.feature-highlights-grid');
-  const center = element => {
-    const { left, top, width, height } = element.getBoundingClientRect();
-    return { x: left + width / 2, y: top + height / 2 };
-  };
-  const hub = center(grid);
-  const light = document.createElement('span');
-  light.className = 'feature-upgrade-light';
-  light.setAttribute('aria-hidden', 'true');
-  light.style.left = `${hub.x}px`;
-  light.style.top = `${hub.y}px`;
-  presentation.append(light);
-  const cards = [...grid.querySelectorAll('li')];
-  const animations = cards.map((card, index) => {
-    const start = center(card);
+async function animateFeatureAssembly(handoff, returning) {
+  const { grid, anchor } = handoff;
+  const hub = anchor.firstElementChild.getBoundingClientRect();
+  const cards = [...grid.children];
+  const timing = { duration: 380, easing: 'cubic-bezier(.35,.05,.35,1)', fill: 'both',
+    direction: returning ? 'reverse' : 'normal' };
+  handoff.animations = cards.map(card => {
+    const { left, top, width, height } = card.getBoundingClientRect();
+    const x = hub.left + hub.width / 2 - left - width / 2;
+    const y = hub.top + hub.height / 2 - top - height / 2;
     return card.animate([
       { transform: 'none', opacity: 1 },
-      { opacity: .85, backgroundColor: '#ded0fc', offset: .55 },
-      { transform: `translate(${hub.x - start.x}px, ${hub.y - start.y}px) scale(.08)`, opacity: 0 }
-    ], { duration: 470, delay: 35 * index, easing: 'cubic-bezier(.35,.05,.42,1)', fill: 'both' });
+      { opacity: 1, offset: .42 },
+      { transform: `translate(${x}px, ${y}px) scale(.32)`, opacity: 0 }
+    ], timing);
   });
-  animations.push(light.animate([
-    { opacity: 0, scale: .55 },
-    { opacity: 1, scale: 1.18, offset: .7 },
+  handoff.animations.push(anchor.firstElementChild.animate([
+    { opacity: 0, scale: .75 },
+    { opacity: 0, scale: .75, offset: .35 },
     { opacity: 1, scale: 1 }
-  ], { delay: 350, duration: 350, fill: 'both' }));
-  const departure = { light, animations };
-  featureUpgradeHandoff = departure;
-  await Promise.allSettled(animations.map(animation => animation.finished));
-  if (featureUpgradeHandoff !== departure) return;
+  ], timing));
+  grid.removeAttribute('data-feature-gathered');
+  await Promise.allSettled(handoff.animations.map(animation => animation.finished));
+  return featureUpgradeHandoff === handoff;
+}
 
-  await navigate(destination, true);
-  if (slides[current] !== target) return;
-  const landing = center(target.querySelector('.delivery-complete'));
-  presentation.append(light);
-  const flight = light.animate([
-    { transform: 'translate(-50%, -50%)', opacity: 1 },
-    { transform: `translate(-50%, -50%) translate(${landing.x - hub.x}px, ${landing.y - hub.y}px) scale(.6)`, opacity: .8 }
-  ], { duration: 370, easing: 'cubic-bezier(.22,.7,.23,1)', fill: 'both' });
-  const arrival = { light, animations: [flight] };
-  featureUpgradeHandoff = arrival;
-  await flight.finished.catch(() => {});
-  if (featureUpgradeHandoff !== arrival) return;
-  cancelFeatureUpgrade();
-  target.setAttribute('data-feature-upgrade-arrival', '');
+function openFeatureUpgrade() {
+  return transferFeatureDelivery(false);
+}
+
+async function transferFeatureDelivery(returning) {
+  const destination = current + (returning ? -1 : 1);
+  const results = slides[returning ? destination : current];
+  const delivery = slides[returning ? current : destination];
+  const grid = results.querySelector('.feature-highlights-grid');
+  const card = delivery.querySelector('.upgrade-preparation');
+  const navigateToBeat = () => returning
+    ? navigate(destination, true, revealSequences[results.id].steps.length, { fromProductPlanning: true })
+    : navigate(destination, true, 1, { fromFeatureHighlights: true });
+  if (reducedMotion.matches) {
+    await navigateToBeat();
+    return;
+  }
+
+  const anchor = delivery.querySelector('.delivery-ticket-template').content.firstElementChild.cloneNode(true);
+  const ticket = anchor.firstElementChild;
+  if (returning) {
+    let handoff;
+    await morphProductCard(card, ticket, async () => {
+      await navigateToBeat();
+      for (const animation of grid.parentElement.getAnimations({ subtree: true })) animation.finish();
+      handoff = stageFeatureDeliveryTicket(grid, anchor);
+      grid.setAttribute('data-feature-gathered', '');
+    });
+    if (handoff && featureUpgradeHandoff === handoff && await animateFeatureAssembly(handoff, true)) {
+      cancelFeatureUpgrade();
+    }
+    return;
+  }
+
+  if (!await waitForRevealAnimation('.feature-highlights-grid li:last-child', 'feature-highlight-enter')) return;
+  if (!await pulseBeforeSlideAdvance(grid.lastElementChild, firstLineTakeawayPulse, 400)) return;
+  const handoff = stageFeatureDeliveryTicket(grid, anchor);
+  if (await animateFeatureAssembly(handoff, false)) await morphProductCard(ticket, card, navigateToBeat);
 }
 
 function replayIncidentStep(slide, step) {
@@ -2193,11 +2222,10 @@ async function returnToIncidentRetest(destination) {
 
 function move(direction, focusHeading = false) {
   if (productCardMorph || productSceneMotion || workflowCardHandoff?.returning
-    || marketAiHandoff?.returning || aiOkrHandoff?.returning) return;
+    || marketAiHandoff?.returning || aiOkrHandoff?.returning || featureUpgradeHandoff) return;
   const slideId = slides[current].id;
   const topicIndex = productTopicStarts.indexOf(current);
-  if (direction > 0 && (marketAiHandoff || aiOkrHandoff
-    || (featureUpgradeHandoff && slideId !== 'nticket-product-verification'))) return;
+  if (direction > 0 && (marketAiHandoff || aiOkrHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (direction > 0 && current === mainSlideEnd - 1) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
@@ -2243,7 +2271,15 @@ function move(direction, focusHeading = false) {
     }
     if (direction < 0 && topicIndex === 0 && revealed === productDemo.agenda && selectedProductTopic() > 1) {
       const previousTopicEnd = productTopicStarts[selectedProductTopic()] - 1;
-      navigate(previousTopicEnd, true, revealSequences[slides[previousTopicEnd].id].steps.length);
+      const lastBeat = revealSequences[slides[previousTopicEnd].id].steps.length;
+      if (history.state?.fromDeliveryBoard) {
+        const topic = productTopicLinks[3].closest('li');
+        const delivered = slides[previousTopicEnd].querySelector('.delivery-complete');
+        const { fromFeatureHighlights } = history.state;
+        morphProductCard(topic, delivered, () => navigate(previousTopicEnd, true, lastBeat, { fromFeatureHighlights }));
+      } else {
+        navigate(previousTopicEnd, true, lastBeat);
+      }
       return;
     }
     if (slideId === 'nticket-market-perspective') {
@@ -2335,6 +2371,10 @@ function move(direction, focusHeading = false) {
     }
     if (direction > 0 && revealed === 3 && slides[current].id === 'ai-precision') {
       advanceAfterReveal(4, '.ai-precision-retry', 'ai-precision-item-reveal');
+      return;
+    }
+    if (direction < 0 && isDeliveryEntryFromFeatures()) {
+      transferFeatureDelivery(true);
       return;
     }
     const { steps, nextSlide, continueTo } = activeReveal;
