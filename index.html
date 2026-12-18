@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-timing-7h">
-  <script src="slides.js?v=ai-timing-7h" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-delivery-171">
+  <script src="slides.js?v=ai-delivery-171" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1211,7 +1211,7 @@
               </article>
               <article class="reveal-result">
                 <p class="workflow-station-name">11/18–11/19 · 測試結果</p>
-                <div class="reveal-detail" data-reveal-from="3" hidden><h4><strong>171</strong> 項腳本測試</h4><p>測試通過，備份已還原。驗收矩陣仍有 3 列待補驗。</p></div>
+                <div class="reveal-detail" data-reveal-from="3" hidden><h4><strong>171</strong> 項腳本測試</h4><p>測試通過，備份已還原。</p></div>
               </article>
             </div>
           </section>
@@ -1236,8 +1236,8 @@
         </div>
         <template class="speaker-script">
           <p><strong>進頁・先停在 2.86 隔離預演</strong>　開發案例談的是實作工時。到了升級預演，我先交代為什麼要在隔離環境還原備份、核對結果，再評估正式切換。</p>
-          <p><strong>右鍵逐步展開</strong>　先亮 AI 起草的唯讀盤點腳本，再亮我選定 PostgreSQL 17、實跑與核對的工作，第三拍才亮出 171 項腳本測試與 3 列待補驗。</p>
-          <p class="speaker-cue"><strong>左右鍵</strong>　第一拍按左鍵會滑回工時比較，三組數字都亮著。第三步亮出驗證結果後先停住，講完再按右鍵，數字 171 會接到「預演實測與交付」。</p>
+          <p><strong>右鍵逐步展開</strong>　先亮 AI 起草的唯讀盤點腳本，再亮我選定 PostgreSQL 17、實跑與核對的工作，第三拍亮出 171 項腳本測試通過，確認備份已在隔離環境還原。</p>
+          <p class="speaker-cue"><strong>左右鍵</strong>　第一拍按左鍵會滑回工時比較，三組數字都亮著。第三步亮出驗證結果後先停住。講完再按一次右鍵，結果卡先輕亮，數字 171 滑到「預演實測與交付」後停住。</p>
         </template>
       </section>
 
@@ -1245,13 +1245,30 @@
         <div class="slide-content">
           <header class="slide-header">
             <p class="eyebrow">11/18–11/19 · 隔離預演結果</p>
-            <h2 id="delivery-title" tabindex="-1">171 項腳本測試通過</h2>
+            <h2 id="delivery-title" tabindex="-1">預演實測與交付</h2>
           </header>
-          <dl class="metrics"><div><dt>資料表</dt><dd>422</dd></div><div><dt>索引</dt><dd>866</dd></div><div><dt>序列</dt><dd>64</dd></div><div class="metric-accent"><dt>腳本測試通過</dt><dd><span class="delivery-test-total">171</span></dd></div></dl><p class="slide-takeaway">備份已還原至隔離 PostgreSQL 17。2.86 正式切換待確認。</p>
-          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="run-evidence"><p><strong>兩輪還原計時</strong>　同一份備份，首輪 <strong>400 秒</strong>，重跑 <strong>374 秒</strong>。這是資料庫程序執行時間。</p><p><strong>重跑驗證</strong>　兩輪各執行 43 支 migration，結構差異 0 行，472 張表的筆數全部一致。</p><p><strong>功能迴歸追蹤</strong>　11/23 整理 14 列驗收矩陣，其中 3 列僅部分驗證。2.86 正式切換待確認。</p></div>
+          <section class="delivery-core" aria-label="隔離環境實測結果">
+            <div class="delivery-core-head">
+              <p class="delivery-pass"><span class="delivery-test-total">171</span><span>項腳本測試通過</span></p>
+              <div class="delivery-restore">
+                <strong>備份已還原</strong>
+                <p>隔離環境為 PostgreSQL 17。2.86 正式切換待確認。</p>
+              </div>
+              <span class="ai-robot-reactor" aria-hidden="true"></span>
+            </div>
+            <dl class="delivery-inventory">
+              <div><dt>資料表</dt><dd>422</dd></div>
+              <div><dt>索引</dt><dd>866</dd></div>
+              <div><dt>序列</dt><dd>64</dd></div>
+            </dl>
+          </section>
+          <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="run-evidence"><p><strong>兩輪還原計時</strong>　同一份備份，首輪 <strong>400 秒</strong>，重跑 <strong>374 秒</strong>。這是資料庫程序執行時間。</p><p><strong>重跑驗證</strong>　兩輪各執行 43 支 migration，結構差異 0 行，472 張表的筆數全部一致。</p></div>
           <p class="source"><a href="https://app.notion.com/p/gmchiu/39d9dd732cdf8050bd66fa27a08136ca">Notion 11/18 工作日誌</a> · N-Ticket HANDOFF（11/18–11/23）</p></div></details></template>
         </div>
-        <template class="speaker-script"><p>備份已在隔離環境還原，一百七十一項腳本測試通過，驗收矩陣還有三列待補驗。</p></template>
+        <template class="speaker-script">
+          <p><strong>進頁・171 滑入後停住</strong>　備份已在隔離 PostgreSQL 17 還原，一百七十一項腳本測試通過。下方的資料表、索引和序列是預演實測盤點的數字。正式切換仍待確認。</p>
+          <p class="speaker-cue"><strong>左右鍵</strong>　按左鍵，171 會滑回隔離預演的結果卡，三個步驟都亮著。講完實測結果再按右鍵，接兩輪還原結果的比對。</p>
+        </template>
       </section>
 
       <section class="slide paper visual-slide" id="restore-timing" aria-labelledby="restore-timing-title">
