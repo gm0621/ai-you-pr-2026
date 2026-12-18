@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=module-markdown-handoff">
-  <script src="slides.js?v=module-markdown-handoff" defer></script>
+  <link rel="stylesheet" href="slides.css?v=markdown-to-small-steps">
+  <script src="slides.js?v=markdown-to-small-steps" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1382,9 +1382,9 @@
           <section class="module-audit-effort" aria-labelledby="module-audit-savings">
             <h3 id="module-audit-savings">AI 怎麼節省開發時間？</h3>
             <dl class="module-audit-work">
-              <div><dt>少翻舊程式</dt><dd>AI 先找出功能入口和可沿用的元件。</dd></div>
-              <div class="module-audit-reuse"><dt>少從頭寫</dt><dd>用既有元件，把簽核流程與表單接起來。</dd></div>
-              <div><dt>少重複手測</dt><dd>AI 協助補上可重跑的測試，我核對結果。</dd></div>
+              <div class="module-audit-spec"><dt>規格先寫清楚</dt><dd>AI 協助整理可改範圍和驗收條件，減少來回確認與返工。</dd></div>
+              <div><dt>沿用元件實作</dt><dd>用既有元件串接簽核流程與表單，少寫重複程式。</dd></div>
+              <div><dt>補可重跑的測試</dt><dd>AI 協助補回歸測試，修改後重跑，我核對結果。</dd></div>
             </dl>
           </section>
           <template class="speaker-reference"><details class="slide-notes"><summary>純人工怎麼估算？</summary><div class="slide-notes-body">
@@ -1400,8 +1400,8 @@
         </div>
         <template class="speaker-script">
           <p>兩欄亮完後會框住動態欄位這一列，停著讓我講。左邊的 15–25 人日估的是整個模組，包含動態欄位、編輯器、簽章和資料保護，從需求到部署都算進去。右邊的 1 小時 40 分只加總日誌有記到的協作時段。兩邊涵蓋的工作範圍不同。</p>
-          <p>人工時間主要花在讀舊程式、實作和反覆驗證。AI 先協助找到舊入口和可沿用的元件，我就能從既有程式接上流程與表單。像是去另一頁修改流程，存完要回到原來的分類，規則由我定，AI 協助實作。工單 API 的回歸案例也可以先請 AI 補，我再核對結果。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　講完工時表和三個省時原因，按一次右鍵。「少從頭寫」會先輕亮，再滑成「工單搜尋.md」，停在 Markdown 範例的第一拍。「我交給 AI 實作前，會先寫清楚哪些地方可以改、哪些要保留。」</p>
+          <p>省時主要在三個地方。先請 AI 整理哪些能改、哪些要保留，以及怎麼驗收，由我確認，減少來回確認和返工。實作時沿用既有元件，把簽核流程和表單接起來。最後請 AI 協助補工單 API 的回歸測試，之後改完重跑同一組案例，我只要核對結果。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完工時表和三個省時原因，按一次右鍵。「規格先寫清楚」會先輕亮，再滑成「工單搜尋.md」，停在 Markdown 範例的第一拍。「我交給 AI 實作前，會先寫清楚哪些地方可以改、哪些要保留。」</p>
         </template>
       </section>
 
@@ -1439,6 +1439,7 @@
                 <span>AI 協助</span>
                 <h3>小步實作</h3>
                 <p>每輪做一個可測的功能，改動分批進 Git。</p>
+                <p class="reveal-detail ai-precision-implementation-example" data-reveal-from="2" data-reveal-until="3" hidden>先做工單編號搜尋，再補有權限與無權限兩種測試。</p>
               </li>
               <li class="reveal-detail ai-precision-verify" data-reveal-from="3" hidden>
                 <span>我驗證</span>
@@ -1447,7 +1448,7 @@
               </li>
             </ol>
           </div>
-          <figure class="ai-precision-spec reveal-detail" data-reveal-from="1" data-reveal-until="3" hidden>
+          <figure class="ai-precision-spec reveal-detail" data-reveal-from="1" data-reveal-until="2" hidden>
             <figcaption><code>工單搜尋.md</code><span>開發規格示意</span></figcaption>
             <pre><code><span><b>- 需求</b>：在工單清單用編號搜尋。</span>
 <span class="ai-precision-scope"><b>- 可改</b>：搜尋欄與查詢條件。</span>
@@ -1497,8 +1498,8 @@
         </div>
         <template class="speaker-script">
           <p><strong>進頁・先討論，再寫規格</strong>　我先跟 AI 討論誰要用這個產品、要幫他完成什麼，以及第一版的重點。我請 AI 把需求、待確認的問題和驗收條件整理成 Markdown，再由我確認。</p>
-          <p><strong>Markdown 範例・看交給 AI 的規格</strong>　拿工單搜尋當示意。我要用編號查工單，只開放修改搜尋欄和查詢條件，原有資料和查看權限要保留。驗收時，同一個編號要分別用有權限和無權限的帳號測。有權限要查得到，無權限的結果不能出現。從工時頁進來，範例亮完會停在第一拍。停在這一拍時，按左鍵會把 Markdown 收回「少從頭寫」，回到七個模組的工時表。講完再按右鍵，就接到分段實作。</p>
-          <p><strong>第二下・照規格分段做</strong>　我確認這四項後，才讓 AI 按範圍開始。可以先完成編號搜尋，再補上有權限和無權限的測試。每段都說明改了什麼、測了什麼，改動分批進 Git。有跨模組或影響既有資料的變更，就先提出來確認。</p>
+          <p><strong>Markdown 範例・看交給 AI 的規格</strong>　拿工單搜尋當示意。我要用編號查工單，只開放修改搜尋欄和查詢條件，原有資料和查看權限要保留。驗收時，同一個編號要分別用有權限和無權限的帳號測。有權限要查得到，無權限的結果不能出現。從工時頁進來，範例亮完會停在第一拍。停在這一拍時，按左鍵會把 Markdown 收回「規格先寫清楚」，回到七個模組的工時表。講完再按一次右鍵，「可改」和「保留」會一起輕亮，接到「小步實作」後先停住。</p>
+          <p><strong>小步實作・照規格分段做</strong>　我確認可改的搜尋欄和查詢條件，以及要保留的資料和權限，再讓 AI 分段做。先完成編號搜尋，再補有權限和無權限的測試。每段都說明改了什麼、測了什麼，改動分批進 Git。講完再按右鍵看驗收，按左鍵會反向滑回工單搜尋範例。</p>
           <p><strong>第三下・看 AI 改了什麼，再照 Markdown 驗收</strong>　這輪 AI 加了編號搜尋。對照剛才的規格，我用有權限和無權限的帳號各查一次 T-042。前者查得到、後者查不到，才算通過。兩種結果亮完後先停住，講一下什麼情況要退回。</p>
           <p><strong>第四下・退回修正、重測，再判斷上線</strong>　我把「無權限仍查得到」的測試步驟、預期和結果交回 AI，請它修正查詢的權限條件。用同一個無權限帳號重查 T-042，確認這次查不到，也再確認有權限的帳號還能查到。功能驗收後，由人決定何時上線，先演練部署和回退，再監看上線後的結果。最後把設計理由、部署步驟、驗證結果和待辦補回 Markdown。</p>
           <p class="speaker-cue"><strong>轉場</strong>　接下來看用 AI 開發的六個限制，以及哪些結果還要人親自確認。</p>
