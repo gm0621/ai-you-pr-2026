@@ -150,6 +150,7 @@ const revealSequences = {
     done: '看 ISO 自動化派單'
   },
   'nticket-iso-dispatch': {
+    render: renderIsoDispatch,
     continueTo: openIsmsExamplesFromDispatch,
     stepOffset: 1,
     sequenceLength: 3,
@@ -160,17 +161,6 @@ const revealSequences = {
       ['看第 4 階留證', '第 4 階依序亮出複查清冊、權限調整結果與完成日期']
     ],
     done: '看 A、B 兩家公司的做法'
-  },
-  'nticket-isms-map': {
-    continueTo: openDevelopmentAgenda,
-    minimumStep: 1,
-    pauseAtSteps: [1],
-    pauseAtEnd: true,
-    steps: [
-      ['看適用性聲明書', '以適用性聲明書比對附錄 A 的 93 項，查找適用項目的作業文件、執行證據與待驗證項目'],
-      ['看 A.5.18 查證示例', '以示例帳號 demo-u017 比對工單和來源系統。移除後的清單只剩財務部角色，原業務部的客戶資料查閱角色已移除']
-    ],
-    done: '回到總覽 · 開發成果與交付'
   },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
@@ -299,13 +289,13 @@ const revealSequences = {
     done: '看今年已交付的成果'
   },
   'nticket-isms-fit': {
-    continueTo: openControlMappingFromIsms,
+    continueTo: openDevelopmentAgenda,
     pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [
       ['上傳兩份原檔', 'A 公司的原檔先進入 A 公司設定，再播放 B 公司的原檔和設定，停住比較各自的 ISMS 做法']
     ],
-    done: '看控制措施對應'
+    done: '回到總覽 · 開發成果與交付'
   },
   'nticket-business': {
     continueTo: openAiFromMarket,
@@ -513,6 +503,11 @@ function renderRiskFollowThrough(slide, step) {
   slide.querySelector('.iso-risk-board').dataset.riskStep = step;
 }
 
+function renderIsoDispatch(slide, step) {
+  renderRevealItems(slide, step);
+  slide.querySelector('.iso-dispatch-studio').dataset.dispatchStep = step;
+}
+
 function renderLaunchMilestone(slide, position) {
   for (const milestone of slide.querySelectorAll('[data-launch-milestone]')) {
     milestone.toggleAttribute('data-launch-active', Number(milestone.dataset.launchMilestone) === position);
@@ -592,6 +587,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   if (speakerDialog.open) speakerDialog.close();
   if (formerAnnualDeliveryHashes.has(location.hash)) history.replaceState(history.state, '', '#annual-gantt');
   if (formerFuturePlanHashes.has(location.hash)) history.replaceState(history.state, '', '#future-plans');
+  if (location.hash === '#nticket-isms-map') history.replaceState(null, '', '#nticket-isms-fit');
   const index = slides.findIndex(slide => '#' + slide.id === location.hash);
   current = Math.max(0, index);
   slides[current].toggleAttribute('data-market-ai-return', history.state?.fromAiMarketReturn === true);
@@ -601,7 +597,6 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   slides[current].toggleAttribute('data-markdown-return', returnedFromMarkdown);
   if (slides[current].id === 'nticket-isms-fit') {
     slides[current].toggleAttribute('data-iso-evidence-arrival', history.state?.fromDispatchEvidence === true);
-    startingStep ??= history.state?.ismsStep;
   }
   if (returnedFromMarkdown) finishModuleAuditDemo();
   slides.forEach((slide, slideIndex) => {
@@ -666,10 +661,6 @@ async function navigate(index, focusHeading = false, startingStep = 0, entryStat
   }
   if (openingSlide.hasAttribute('data-year-return')) resetOpeningRobot();
   const from = slides[current];
-  if (from.id === 'nticket-isms-fit' && destination.id === 'nticket-isms-map') {
-    entryState = { ismsStep: revealed };
-    history.replaceState({ ...history.state, ...entryState }, '');
-  }
   const playCoverTransition = from.id === 'cover' && destination === openingSlide && !reducedMotion.matches;
   const incidentOrigin = from.id === 'nticket-alert-handoff' && destination.id === 'nticket-iso-controls'
     && startingStep === 1 && !reducedMotion.matches ? getIncidentTransferOrigin(from) : undefined;
@@ -1052,6 +1043,10 @@ async function morphProductCard(source, target, showDestination) {
     sourceFace.animate([{ opacity: 1 }, { opacity: 1, offset: .18 }, { opacity: 0, offset: .66 }, { opacity: 0 }], timing),
     targetFace.animate([{ opacity: 0 }, { opacity: 0, offset: .28 }, { opacity: 1, offset: .82 }, { opacity: 1 }], timing)
   ];
+  await finishProductCardFlight(flight, target, animations);
+}
+
+async function finishProductCardFlight(flight, target, animations) {
   const morph = { flight, target, animations };
   productCardMorph = morph;
   await Promise.allSettled(animations.map(animation => animation.finished));
@@ -1191,13 +1186,46 @@ function returnToProductAgendaFromTopic(index) {
 
 async function openDispatchFromRiskFollowThrough() {
   const destination = current + 1;
-  const followup = slides[current].querySelector('.iso-risk-followup');
-  const ready = await pulseBeforeSlideAdvance(followup, [
-    { boxShadow: '0 0 0 0 #5a9d8a00' },
-    { boxShadow: '0 0 0 3px #5a9d8a, 0 0 18px #5a9d8a55', offset: .48 },
-    { boxShadow: '0 0 0 0 #5a9d8a00' }
-  ], 450);
-  if (ready) await navigate(destination, true);
+  const review = slides[current].querySelector('.iso-risk-review-action');
+  const ready = await pulseBeforeSlideAdvance(review, [
+    { boxShadow: 'none' },
+    { backgroundColor: '#f5fffa', boxShadow: '0 0 0 2px #52b49b, 0 0 14px #52b49b7a', offset: .5 },
+    { boxShadow: 'none' }
+  ], 440);
+  if (ready) await transferDispatchTicket(destination, false);
+}
+
+async function transferDispatchTicket(destination, returning) {
+  const slide = slides[destination];
+  const from = slides[current].querySelector(returning ? '.iso-dispatch-dock' : '.iso-risk-token');
+  const target = slide.querySelector(returning ? '.iso-risk-token' : '.iso-dispatch-dock');
+  const origin = from.getBoundingClientRect();
+  const sourceTone = getComputedStyle(from).backgroundColor;
+  const step = returning ? revealSequences[slide.id].steps.length : 0;
+  await navigate(destination, true, step);
+  if (slides[current] !== slide || reducedMotion.matches || !origin.width) return;
+
+  const stage = slide.querySelector(returning ? '.iso-risk-layout' : '.iso-dispatch-studio');
+  for (const animation of stage.getAnimations({ subtree: true })) {
+    if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
+  }
+  const landing = target.getBoundingClientRect();
+  if (!landing.width) return;
+  const targetTone = getComputedStyle(target).backgroundColor;
+  const flight = document.createElement('span');
+  flight.className = 'iso-risk-token iso-dispatch-flight';
+  flight.style.setProperty('--risk-token-tone', sourceTone);
+  flight.setAttribute('aria-hidden', 'true');
+  slide.querySelector('.slide-content').append(flight);
+  target.classList.add('product-card-landing');
+
+  const frame = (rect, backgroundColor) => ({
+    top: `${rect.top}px`, left: `${rect.left}px`,
+    width: `${rect.width}px`, height: `${rect.height}px`, backgroundColor
+  });
+  const travel = flight.animate([frame(origin, sourceTone), frame(landing, targetTone)],
+    { duration: 610, easing: 'cubic-bezier(.27,.74,.29,1)', fill: 'both' });
+  await finishProductCardFlight(flight, target, [travel]);
 }
 
 function pulseDispatchChecklist(slide) {
@@ -1253,21 +1281,12 @@ const ismsSettingsPulse = [
   { boxShadow: 'inset 0 0 0 0 #d1eee600' }
 ];
 
-function returnFromIsmsMap() {
-  const destination = current - 1;
-  const target = slides[destination];
-  const step = history.state?.ismsStep ?? revealSequences[target.id].steps.length;
-  navigate(destination, true, step, { ismsStep: step });
-  for (const animation of target.querySelector('.iso-file-demo').getAnimations({ subtree: true })) animation.finish();
-}
-
-async function openControlMappingFromIsms() {
-  const destination = current + 1;
+async function openDevelopmentAgenda() {
   const handoff = slides[current].querySelector('.iso-file-handoff');
   if (isIsmsFileHandoffPlaying(handoff)) return;
   const settings = [...handoff.querySelectorAll('.iso-file-org')];
   const ready = await pulseBeforeSlideAdvance(settings, ismsSettingsPulse, 450);
-  if (ready) await navigate(destination, true);
+  if (ready) await showProductAgenda(2);
 }
 
 const productCardRetraction = [
@@ -1300,10 +1319,6 @@ async function openProductResultsFromPlanning() {
   const takeaway = slides[current].querySelector('.first-line-takeaway');
   const ready = await pulseBeforeSlideAdvance(takeaway, firstLineTakeawayPulse, 460);
   if (ready) await navigate(destination, true, 1, { fromProductPlanning: true });
-}
-
-function openDevelopmentAgenda() {
-  return showProductAgenda(2);
 }
 
 async function openMarketAgendaFromVerification() {
@@ -2225,12 +2240,10 @@ function move(direction, focusHeading = false) {
   const returnQuestion = direction < 0 && slides[current].id === 'ai-work-overview'
     ? target?.querySelector('.market-ai-question')
     : null;
-  if (direction < 0 && slides[current].id === 'nticket-isms-map') {
-    returnFromIsmsMap();
-  } else if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
+  if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
     returnToIncidentRetest(destination);
   } else if (direction < 0 && target?.id === 'nticket-risk-follow-through') {
-    navigate(destination, true, revealSequences[target.id].steps.length);
+    transferDispatchTicket(destination, true);
   } else if (direction < 0 && slideId === 'nticket-business') {
     returnToMarketFeedback(destination);
   } else if (direction < 0 && slideId === 'nticket-product-verification') {
@@ -2250,7 +2263,6 @@ function move(direction, focusHeading = false) {
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
-document.querySelector('#close-iso-map').addEventListener('click', returnFromIsmsMap);
 moduleAuditDemoButton.addEventListener('click', playModuleAuditDemo);
 coverGatherArtwork.addEventListener('animationend', () => openingSlide.removeAttribute('data-cover-gathering'));
 openingSlide.querySelector('.cover-brand').addEventListener('click', event => {
