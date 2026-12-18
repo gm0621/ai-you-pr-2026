@@ -54,6 +54,8 @@ const moduleAuditDemoView = moduleAuditDemo.querySelector('.module-audit-demo-vi
 const moduleAuditDemoField = moduleAuditDemoView.querySelector('.module-audit-demo-field');
 const moduleAuditDemoResult = { page: '表單設定', status: '繼續編輯', showField: true };
 const productAgenda = document.querySelector('.product-agenda');
+const productTicket = productAgenda.closest('.product-ticket');
+const productTicketCount = productTicket.querySelector('.product-ticket-count');
 const productTopicLinks = [...productAgenda.querySelectorAll('a')];
 const productDemo = { alert: 4, scene: 5, benefits: 6 };
 const revealSequences = {
@@ -127,7 +129,7 @@ const revealSequences = {
     steps: [
       ['亮起 ISO 日常維運', '第二個面向，ISO 27001 日常維運'],
       ['亮起開發成果與交付', '第三個面向，開發成果與交付'],
-      ['亮起客群與市場驗證', '第四個面向，客群與市場驗證。四個面向已全部亮起'],
+      ['亮起客群與市場', '第四個面向，客群與市場。四個面向已拼成一張工單'],
       ['看告警派工', 'N-Cloud 告警轉成工單，經過接手、處理與驗收'],
       ['加入 ISO 文件', '加入 ISO 文件建檔、簽核與留證，兩種工作匯入場景機制，各自設定角色、流程與表單'],
       ['亮出產品賣點', '一套工單支援多種流程，文件版本和簽核可追蹤，稽核證據找得到來源']
@@ -776,6 +778,10 @@ function renderProductOverview(slide, step) {
   for (const [index, card] of [...productAgenda.children].entries()) {
     card.toggleAttribute('data-current', index === step);
   }
+  const shownTopics = Math.min(step + 1, productTopicLinks.length);
+  productTicketCount.textContent = String(shownTopics);
+  productTicket.style.setProperty('--ticket-progress', `${shownTopics / productTopicLinks.length * 100}%`);
+  productTicket.toggleAttribute('data-complete', step === productTopicLinks.length - 1);
   if (origin) {
     const destination = cloud.getBoundingClientRect();
     const x = origin.left + origin.width / 2 - destination.left - destination.width / 2;
