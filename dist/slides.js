@@ -315,7 +315,9 @@ const revealSequences = {
   },
   'nticket-gantt': {
     render: renderLaunchMilestone,
+    initialStatus: '12/14 至 12/18 啟動與定案',
     continueTo: openCompanySuggestionsFromLaunch,
+    pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [
       ['亮出 1 月底候選版', '1 月底交候選版，完成首發功能整合與自測後交版'],
@@ -325,6 +327,7 @@ const revealSequences = {
     done: '看給公司的建議'
   },
   'future-plans': {
+    continueTo: openLaunchTimelineFromFuturePlans,
     pauseAtSteps: [1],
     pauseAtEnd: true,
     steps: [
@@ -517,7 +520,12 @@ function renderIsoDispatch(slide, step) {
 
 function renderLaunchMilestone(slide, position) {
   for (const milestone of slide.querySelectorAll('[data-launch-milestone]')) {
-    milestone.toggleAttribute('data-launch-active', Number(milestone.dataset.launchMilestone) === position);
+    const active = Number(milestone.dataset.launchMilestone) === position;
+    milestone.toggleAttribute('data-launch-active', active);
+    if (milestone.matches('.launch-station')) {
+      if (active) milestone.setAttribute('aria-current', 'step');
+      else milestone.removeAttribute('aria-current');
+    }
   }
 }
 
@@ -567,6 +575,7 @@ function renderReveal(incidentOrigin) {
   previous.textContent = revealed > (activeReveal.minimumStep ?? 0) ? '上一步'
     : slide.dataset.backupReturn ? '回主線' : '上一頁';
   if (revealed === 0 && slide.id === 'workflow') previous.textContent = '回到工時比較';
+  if (revealed === 0 && slide.id === 'nticket-gantt') previous.textContent = '回到三個目標';
   if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
   if (revealed === 1 && isOkrEntryFromAiChecks()) previous.textContent = '回到 AI 協作';
   if (revealed === 1 && isMarkdownEntryFromModuleAudit()) previous.textContent = '回到開發工時';
@@ -607,6 +616,9 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   const returnedFromMarkdown = slides[current].id === 'nticket-module-audit' && history.state?.fromMarkdown === true;
   slides[current].toggleAttribute('data-okr-return', returnedFromOkr);
   slides[current].toggleAttribute('data-markdown-return', returnedFromMarkdown);
+  if (slides[current].id === 'future-plans') {
+    slides[current].toggleAttribute('data-future-return', history.state?.fromLaunchTimeline === true);
+  }
   if (slides[current].id === 'nticket-isms-fit') {
     slides[current].toggleAttribute('data-iso-evidence-arrival', history.state?.fromDispatchEvidence === true);
   }
@@ -1053,7 +1065,7 @@ function morphProductAlert(step) {
   return morphProductCard(source, target, () => setRevealStep(step, status));
 }
 
-async function morphProductCard(source, target, showDestination) {
+async function morphProductCard(source, target, showDestination, waypoint) {
   if (reducedMotion.matches) {
     await showDestination();
     return;
@@ -1084,8 +1096,10 @@ async function morphProductCard(source, target, showDestination) {
     left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`
   });
   const timing = { duration: 560, fill: 'both' };
+  const route = [box(origin), box(destination)];
+  if (waypoint) route.splice(1, 0, { ...box(waypoint(destination)), offset: .43 });
   const animations = [
-    flight.animate([box(origin), box(destination)], { ...timing, easing: 'cubic-bezier(.25,.75,.3,1)' }),
+    flight.animate(route, { ...timing, easing: 'cubic-bezier(.25,.75,.3,1)' }),
     sourceFace.animate([{ opacity: 1 }, { opacity: 1, offset: .18 }, { opacity: 0, offset: .66 }, { opacity: 0 }], timing),
     targetFace.animate([{ opacity: 0 }, { opacity: 0, offset: .28 }, { opacity: 1, offset: .82 }, { opacity: 1 }], timing)
   ];
@@ -1621,6 +1635,65 @@ async function returnToAlertFromIso() {
     slide.querySelector('.product-scenes-alert')
       .animate(sceneAlertPulse, { duration: 440, easing: 'ease-in-out' });
   }
+}
+
+function futurePortalWaypoint(card, portal) {
+  const width = card.width * .4;
+  return {
+    left: portal.left + (portal.width - width) / 2,
+    top: portal.top + portal.height / 2,
+    width,
+    height: card.height * .4
+  };
+}
+
+async function openLaunchTimelineFromFuturePlans() {
+  const source = slides[current];
+  const destination = current + 1;
+  const goal = source.querySelector('.future-goal');
+  const station = slides[destination].querySelector('.launch-station');
+  const showTimeline = () => navigate(destination, true, 0);
+  if (reducedMotion.matches) {
+    await showTimeline();
+    return;
+  }
+
+  if (!await waitForRevealAnimation('.future-goal:last-child', 'future-goal-arrive')) return;
+  const ready = await pulseBeforeSlideAdvance(goal, [
+    { boxShadow: '0 0 0 0 #58bea100' },
+    { boxShadow: '0 0 0 3px #57bba4, 0 0 22px #60c9b47a', offset: .52 },
+    { boxShadow: '0 0 0 0 #58bea100' }
+  ], 390);
+  if (!ready) return;
+
+  const box = goal.getBoundingClientRect();
+  const portal = source.querySelector('.future-portal').getBoundingClientRect();
+  const waypoint = futurePortalWaypoint(box, portal);
+  const dx = portal.left + portal.width / 2 - box.left - box.width / 2;
+  const dy = waypoint.top - box.top;
+  const travel = goal.animate([
+    { transformOrigin: 'top center', transform: 'none' },
+    { transformOrigin: 'top center', transform: `translate(${dx}px, ${dy}px) scale(${waypoint.width / box.width})` }
+  ], { duration: 410, easing: 'cubic-bezier(.3,.1,.28,1)', fill: 'forwards' });
+  source.setAttribute('data-future-handoff', '');
+  try {
+    if (await finishProductSceneMotion([travel]) && !speakerDialog.open) {
+      await morphProductCard(goal, station, showTimeline);
+    }
+  } finally {
+    travel.cancel();
+    source.removeAttribute('data-future-handoff');
+  }
+}
+
+function returnToFuturePlansFromLaunch() {
+  const destination = current - 1;
+  const slide = slides[destination];
+  const station = slides[current].querySelector('.launch-station');
+  const goal = slide.querySelector('.future-goal');
+  const showGoals = () => navigate(destination, true, revealSequences[slide.id].steps.length, { fromLaunchTimeline: true });
+  return morphProductCard(station, goal, showGoals,
+    box => futurePortalWaypoint(box, slide.querySelector('.future-portal').getBoundingClientRect()));
 }
 
 async function openCompanySuggestionsFromLaunch() {
@@ -2481,6 +2554,10 @@ function move(direction, focusHeading = false) {
     }
     if (direction > 0 && revealed === 3 && slides[current].id === 'ai-precision') {
       advanceAfterReveal(4, '.ai-precision-retry', 'ai-precision-item-reveal');
+      return;
+    }
+    if (direction < 0 && slideId === 'nticket-gantt' && revealed === 0) {
+      returnToFuturePlansFromLaunch();
       return;
     }
     if (direction < 0 && slideId === 'nticket-product-verification') {
