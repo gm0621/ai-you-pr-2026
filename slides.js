@@ -1023,7 +1023,7 @@ async function morphProductCard(source, target, showDestination) {
   await showDestination();
   const slide = target.closest('.slide');
   if (slides[current] !== slide) return;
-  const landingGroup = target.closest('.product-ticket') ?? target;
+  const landingGroup = target.closest('.product-ticket, .delivery-task-summary') ?? target;
   for (const animation of landingGroup.getAnimations({ subtree: true })) {
     if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
   }
@@ -1452,15 +1452,17 @@ async function openProductResultsFromPlanning() {
   }
 }
 
-async function openMarketAgendaFromVerification() {
-  if (!await waitForRevealAnimation('.delivery-task-summary li:last-child', 'delivery-check-enter')) return;
+const deliveryScriptTest = '.delivery-upgrade-tasks li:last-child';
 
-  const delivery = slides[current].querySelector('.delivery-complete');
+async function openMarketAgendaFromVerification() {
+  if (!await waitForRevealAnimation(deliveryScriptTest, 'delivery-check-enter')) return;
+
+  const task = slides[current].querySelector(deliveryScriptTest);
   const fromFeatureHighlights = isDeliveryEntryFromFeatures();
-  if (!await pulseBeforeSlideAdvance(delivery, firstLineTakeawayPulse, 400)) return;
+  if (!await pulseBeforeSlideAdvance(task, firstLineTakeawayPulse, 400)) return;
 
   const topic = productTopicLinks[3].closest('li');
-  await morphProductCard(delivery, topic, () => showProductAgenda(3, { fromDeliveryBoard: true, fromFeatureHighlights }));
+  await morphProductCard(task, topic, () => showProductAgenda(3, { fromDeliveryBoard: true, fromFeatureHighlights }));
 }
 
 async function returnToDeliveryDeployment() {
@@ -2310,9 +2312,9 @@ function move(direction, focusHeading = false) {
       const lastBeat = revealSequences[slides[previousTopicEnd].id].steps.length;
       if (history.state?.fromDeliveryBoard) {
         const topic = productTopicLinks[3].closest('li');
-        const delivered = slides[previousTopicEnd].querySelector('.delivery-complete');
+        const task = slides[previousTopicEnd].querySelector(deliveryScriptTest);
         const { fromFeatureHighlights } = history.state;
-        morphProductCard(topic, delivered, () => navigate(previousTopicEnd, true, lastBeat, { fromFeatureHighlights }));
+        morphProductCard(topic, task, () => navigate(previousTopicEnd, true, lastBeat, { fromFeatureHighlights }));
       } else {
         navigate(previousTopicEnd, true, lastBeat);
       }
