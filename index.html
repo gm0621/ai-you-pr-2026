@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-collaboration-robot">
-  <script src="slides.js?v=ai-collaboration-robot" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-robot-step-assembly">
+  <script src="slides.js?v=ai-robot-step-assembly" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1069,7 +1069,7 @@
         </div>
         <template class="speaker-script">
           <p><strong>章節轉場</strong>　市場需求要從客戶試用看成效。接下來換到技術現場，我用 AI 協助準備初稿，實際操作與結果核對由我負責。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　封面停住後，按右鍵進入 AI 協作總覽，先看程式開發和升級預演。按左鍵可回到商業切入視角，停在兩項試用指標都亮著的畫面。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　封面停住後，按右鍵進入 AI 協作總覽，先亮起胸口的 2.86 升級預演，接著一塊一塊組裝。按左鍵可回到商業切入視角，停在兩項試用指標都亮著的畫面。</p>
         </template>
       </section>
 
@@ -1080,18 +1080,10 @@
               <p class="eyebrow">2026 · AI 協作</p>
               <h2 id="ai-work-overview-title" tabindex="-1">AI 幫我做了什麼</h2>
             </div>
-            <p class="ai-robot-review"><strong>我來驗證</strong><span>跑回歸測試、做隔離還原，再核對結果。</span></p>
+            <p class="ai-robot-review" data-reveal-from="5" hidden><strong>我來驗證</strong><span>跑回歸測試、做隔離還原，再核對結果。</span></p>
           </header>
+          <span class="reveal-status sr-only" role="status"></span>
           <div class="ai-work-cards ai-robot" role="group" aria-label="用機器人的六個部位呈現 AI 協作">
-            <article class="ai-robot-head">
-              <span class="ai-robot-visor" aria-hidden="true"><i></i><i></i></span>
-              <div><h3>會議與方案規劃</h3><p>整理決議、待辦與版本差異，追蹤升級與驗收。</p></div>
-            </article>
-            <article class="ai-robot-arm ai-robot-build ai-work-development">
-              <h3>程式開發</h3>
-              <p>追查程式、協助實作、補回歸測試。</p>
-              <p class="ai-work-result">流程與表單、工單分類、電子簽章、工單 API</p>
-            </article>
             <article class="ai-robot-core">
               <div class="ai-robot-core-copy">
                 <h3>2.86 升級預演</h3>
@@ -1100,15 +1092,24 @@
               </div>
               <span class="ai-robot-reactor" aria-hidden="true"></span>
             </article>
-            <article class="ai-robot-arm ai-robot-test">
+            <article class="ai-robot-head" data-reveal-from="1" hidden>
+              <span class="ai-robot-visor" aria-hidden="true"><i></i><i></i></span>
+              <div><h3>會議與方案規劃</h3><p>整理決議、待辦與版本差異，追蹤升級與驗收。</p></div>
+            </article>
+            <article class="ai-robot-arm ai-robot-build ai-work-development" data-reveal-from="2" hidden>
+              <h3>程式開發</h3>
+              <p>追查程式、協助實作、補回歸測試。</p>
+              <p class="ai-work-result">流程與表單、工單分類、電子簽章、工單 API</p>
+            </article>
+            <article class="ai-robot-arm ai-robot-test" data-reveal-from="3" hidden>
               <h3>測試與結果比對</h3>
               <p>補回歸案例、比對查詢，再確認 PostgreSQL 17 的時間邊界。</p>
             </article>
-            <article class="ai-robot-foot ai-robot-docs">
+            <article class="ai-robot-foot ai-robot-docs" data-reveal-from="4" hidden>
               <h3>文件與交接</h3>
               <p>GitLab 24 個檔案整理成 4 份主紀錄。</p>
             </article>
-            <article class="ai-robot-foot ai-robot-talk">
+            <article class="ai-robot-foot ai-robot-talk" data-reveal-from="5" hidden>
               <h3>簡報與講稿</h3>
               <p>整合年度素材，做成互動簡報與 5 分鐘講稿。</p>
             </article>
@@ -1116,8 +1117,10 @@
           <template class="speaker-reference"><p class="source"><a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">N-Ticket 預演、GitLab 盤點與年度 PR 交付紀錄</a></p></template>
         </div>
         <template class="speaker-script">
-          <p>頭部是規劃，雙臂是開發與測試，核心是 2.86 升級預演，雙腳是文件交接與簡報。這裡先講左臂和核心兩個案例。我用 AI 追查程式、補回歸測試，也請它起草唯讀盤點和預演腳本。實際跑測試、做隔離還原與結果核對由我負責。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　按右鍵會亮起「程式開發」，接到 N-Ticket 的開發案例與工時。按左鍵回「AI 與驗證」封面。</p>
+          <p><strong>進頁・胸口</strong>　2.86 升級預演時，我用 AI 起草唯讀盤點、預檢和預演腳本，為隔離環境的實測做準備。</p>
+          <p><strong>每按一次右鍵，組裝一塊</strong>　先裝頭部，講 AI 怎麼整理會議決議和版本差異。接著裝左臂「程式開發」、右臂「測試與結果比對」，再裝雙腳「文件與交接」、「簡報與講稿」。</p>
+          <p><strong>組裝完成先停住</strong>　「我來驗證」亮起時，收在跑回歸測試、隔離還原與核對結果。講完再按一次右鍵，左臂會輕亮並滑成下一頁的四個開發案例。</p>
+          <p class="speaker-cue"><strong>返回</strong>　在開發案例第一拍按左鍵，案例會收回左臂並停在完整機器人。組裝中按左鍵會退回上一塊，退到只剩胸口後再按，就回到「AI 與驗證」封面。</p>
         </template>
       </section>
 
@@ -1169,7 +1172,7 @@
         <template class="speaker-script">
           <p><strong>進頁・先講四個開發案例</strong>　四十二項功能裡，我挑幾個有協作紀錄的例子。最難的是把場景、分類、流程和表單接起來。你在同一分類要先設定流程，再管理多張表單樣板。去別頁改流程，回來還要留在剛剛的分類。其他像工單分類設定頁、電子簽章和工單 API，也各有可核對的開發紀錄。</p>
           <p><strong>點一次・亮出工時比較</strong>　我先定操作順序和怎麼才算做對，AI 幫我把設定拆成六步、整理目前流程版本，並把跨頁的分類和返回位置接起來。八月三十一日這段協作，日誌記的是兩小時五十分。同樣範圍由熟悉系統的工程師純人工做，事後估四個半到七小時，推估省一小時四十分到四小時十分。完整驗收和四十二項合計的工時另外算。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　工時比較講完，再按一次右方向鍵進入 2.86 隔離預演，說明 AI 怎麼協助準備升級查核。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　工時比較講完，再按一次右方向鍵進入 2.86 隔離預演，說明 AI 怎麼協助準備升級查核。在案例第一拍按左鍵，可反向滑回完整機器人。</p>
         </template>
       </section>
 
