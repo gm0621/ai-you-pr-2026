@@ -808,10 +808,10 @@ function renderProductOverview(slide, step) {
     card.toggleAttribute('data-current', index === activeTopic);
     card.toggleAttribute('data-topic-complete', returnedToAgenda && index < activeTopic);
   }
-  const shownTopics = Math.min(step + 1, productTopicLinks.length);
-  productTicketCount.textContent = String(shownTopics);
-  productTicket.style.setProperty('--ticket-progress', `${shownTopics / productTopicLinks.length * 100}%`);
-  productTicket.toggleAttribute('data-complete', !showingDemo && shownTopics === productTopicLinks.length);
+  const topicPosition = Math.min(activeTopic + 1, productTopicLinks.length);
+  productTicketCount.textContent = String(topicPosition);
+  productTicket.style.setProperty('--ticket-progress', `${topicPosition / productTopicLinks.length * 100}%`);
+  productTicket.toggleAttribute('data-complete', !showingDemo && topicPosition === productTopicLinks.length);
 }
 
 function replayProductOverview(slide, step) {
