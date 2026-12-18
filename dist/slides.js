@@ -154,7 +154,7 @@ const revealSequences = {
     continueTo: openIsmsExamplesFromDispatch,
     stepOffset: 1,
     sequenceLength: 3,
-    pauseAtSteps: [0, 1],
+    pauseAtSteps: [0, 1, 2],
     pauseAtEnd: true,
     steps: [
       ['播放自動派單', '先亮每季首月 1 日，再亮系統負責人與複查帳號權限，組成 N-Ticket 工單'],
@@ -1237,9 +1237,69 @@ function pulseDispatchChecklist(slide) {
   ], 460);
 }
 
+async function fileDispatchedWorkOrder() {
+  const slide = slides[current];
+  const ticket = slide.querySelector('.iso-dispatch-ticket');
+  if (ticket.getAnimations({ subtree: true }).some(animation => animation.playState === 'running')) return;
+  const paper = ticket.querySelector('.iso-dispatch-sheet');
+  const ready = await pulseBeforeSlideAdvance(paper, [
+    { boxShadow: 'none' },
+    { boxShadow: '0 0 0 3px #64b8c3, 0 0 22px #64b8c366', offset: .48 },
+    { boxShadow: 'none' }
+  ], 400);
+  if (ready) await transferDispatchedPaper(false);
+}
+
+async function transferDispatchedPaper(returning) {
+  const slide = slides[current];
+  const studio = slide.querySelector('.iso-dispatch-studio');
+  const sheet = studio.querySelector('.iso-dispatch-sheet');
+  const archive = studio.querySelector('.iso-dispatch-archive-slot');
+  const step = returning ? 1 : 2;
+  const updateStep = () => setRevealStep(step, activeReveal.steps[step - 1][1]);
+  if (reducedMotion.matches) {
+    updateStep();
+    return;
+  }
+
+  const paper = sheet.getBoundingClientRect();
+  studio.toggleAttribute('data-filing', !returning);
+  const source = returning ? archive : sheet;
+  const target = returning ? sheet : archive;
+  const origin = source.getBoundingClientRect();
+  updateStep();
+  const landing = target.getBoundingClientRect();
+  if (!origin.width || !landing.width) {
+    studio.removeAttribute('data-filing');
+    return;
+  }
+
+  const flight = sheet.cloneNode(true);
+  flight.classList.add('iso-dispatch-paper-flight');
+  flight.inert = true;
+  flight.setAttribute('aria-hidden', 'true');
+  Object.assign(flight.style, {
+    left: `${paper.left}px`, top: `${paper.top}px`, width: `${paper.width}px`, height: `${paper.height}px`
+  });
+  slide.querySelector('.slide-content').append(flight);
+  target.classList.add('product-card-landing');
+
+  const frame = (rect, opacity) => ({
+    transform: `translate(${rect.left - paper.left}px, ${rect.top - paper.top}px) scale(${rect.width / paper.width}, ${rect.height / paper.height})`,
+    opacity
+  });
+  const motion = flight.animate([frame(origin, returning ? .55 : 1), frame(landing, returning ? 1 : .55)],
+    { duration: 600, easing: 'cubic-bezier(.24,.74,.3,1)', fill: 'both' });
+  await finishProductCardFlight(flight, target, [motion]);
+  studio.removeAttribute('data-filing');
+}
+
 async function openIsmsExamplesFromDispatch() {
   const destination = current + 1;
-  const ready = await pulseDispatchChecklist(slides[current]);
+  const slide = slides[current];
+  const evidence = slide.querySelector('.iso-dispatch-evidence');
+  if (evidence.getAnimations({ subtree: true }).some(animation => animation.playState === 'running')) return;
+  const ready = await pulseDispatchChecklist(slide);
   if (ready) await navigate(destination, true, 0, { fromDispatchEvidence: true });
 }
 
@@ -2197,7 +2257,11 @@ function move(direction, focusHeading = false) {
       return;
     }
     if (direction > 0 && revealed === 1 && slides[current].id === 'nticket-iso-dispatch') {
-      advanceAfterReveal(2, '.iso-dispatch-ticket', 'iso-dispatch-assemble');
+      fileDispatchedWorkOrder();
+      return;
+    }
+    if (direction < 0 && revealed === 2 && slides[current].id === 'nticket-iso-dispatch') {
+      transferDispatchedPaper(true);
       return;
     }
     if (direction > 0 && revealed === 1 && slides[current].id === 'ai-precision') {
