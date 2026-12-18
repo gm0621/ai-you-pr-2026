@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=nticket-pilot-handoff">
-  <script src="slides.js?v=nticket-pilot-handoff" defer></script>
+  <link rel="stylesheet" href="slides.css?v=nticket-ticket-overview">
+  <script src="slides.js?v=nticket-ticket-overview" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -365,7 +365,7 @@
       <section class="slide paper visual-slide" id="nticket-product-demo" aria-labelledby="nticket-product-demo-title">
         <div class="slide-content">
           <header class="slide-header">
-            <p class="eyebrow">2026 · 產品主線 <span class="product-topic-label" data-reveal-from="4" hidden>1 / 4 · 告警與 ISO 整合</span></p>
+            <p class="eyebrow">2026 · 產品主線 <span class="product-topic-label" data-reveal-from="4" hidden>1 / 4 · 完整工單流程</span></p>
             <h2 id="nticket-product-demo-title" tabindex="-1">N-Ticket 功能與賣點</h2>
             <p class="product-overview-question" data-reveal-until="4">從告警派工到 ISO 日常維運，讓工作有人接手、改善有人追蹤、結果有證據可查。</p>
             <p class="product-overview-question product-overview-prompt" hidden>工作交出去後，誰接手、怎麼追進度、怎麼留紀錄？</p>
@@ -382,24 +382,34 @@
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </div>
-          <ol class="product-agenda" aria-label="N-Ticket 產品篇的四個面向" data-reveal-until="4">
-            <li data-reveal-from="0">
-              <span class="product-agenda-number" aria-hidden="true">1</span>
-              <div><h3><a href="#nticket-product-demo">告警派工與 ISO 27001 整合</a></h3><p>用同一套 N-Ticket 承接 N-Cloud 告警與 ISO 文件簽核。</p></div>
-            </li>
-            <li data-reveal-from="1" hidden>
-              <span class="product-agenda-number" aria-hidden="true">2</span>
-              <div><h3><a href="#nticket-risk-follow-through" data-topic-label="ISO 日常維運">ISO 27001 日常維運</a></h3><p>結案後怎麼追改善？例行工作怎麼派單、留證？</p></div>
-            </li>
-            <li data-reveal-from="2" hidden>
-              <span class="product-agenda-number" aria-hidden="true">3</span>
-              <div><h3><a href="#nticket-product" data-topic-label="開發與交付">開發成果與交付</a></h3><p>第一線需求怎麼變成功能？獨立版還要驗收什麼？</p></div>
-            </li>
-            <li data-reveal-from="3" hidden>
-              <span class="product-agenda-number" aria-hidden="true">4</span>
-              <div><h3><a href="#nticket-market-perspective" data-topic-label="客群與市場驗證">客群與市場驗證</a></h3><p>先找誰試用？怎麼確認有沒有少催辦、少漏做？</p></div>
-            </li>
-          </ol>
+          <div class="product-ticket" data-reveal-until="4">
+            <div class="product-ticket-stub">
+              <strong class="product-ticket-brand">N-Ticket</strong>
+              <div class="product-ticket-progress">
+                <span>導覽進度</span>
+                <p><strong class="product-ticket-count">1</strong> / 4</p>
+                <div class="product-ticket-track" aria-hidden="true"></div>
+              </div>
+            </div>
+            <ol class="product-agenda" aria-label="N-Ticket 產品篇的四個面向">
+              <li data-reveal-from="0">
+                <span class="product-agenda-number" aria-hidden="true">01</span>
+                <div><h3><a href="#nticket-product-demo">完整工單流程</a></h3><p>串起接手、處理、驗收與留證，涵蓋 N-Cloud 告警與 ISO 文件簽核。</p></div>
+              </li>
+              <li data-reveal-from="1" hidden>
+                <span class="product-agenda-number" aria-hidden="true">02</span>
+                <div><h3><a href="#nticket-risk-follow-through" data-topic-label="ISO 日常維運">ISO 27001 日常維運</a></h3><p>結案後怎麼追改善？例行工作怎麼派單、留證？</p></div>
+              </li>
+              <li data-reveal-from="2" hidden>
+                <span class="product-agenda-number" aria-hidden="true">03</span>
+                <div><h3><a href="#nticket-product" data-topic-label="開發與交付">開發成果與交付</a></h3><p>第一線需求怎麼變成功能？獨立版還要驗收什麼？</p></div>
+              </li>
+              <li data-reveal-from="3" hidden>
+                <span class="product-agenda-number" aria-hidden="true">04</span>
+                <div><h3><a href="#nticket-market-perspective" data-topic-label="客群與市場">客群與市場</a></h3><p>先找誰試用？怎麼確認有沒有少催辦、少漏做？</p></div>
+              </li>
+            </ol>
+          </div>
           <div class="product-overview">
             <div class="product-overview-inputs">
               <article class="product-overview-ticket reveal-detail" data-reveal-from="4" hidden>
@@ -443,14 +453,14 @@
           </div>
         </div>
         <template class="speaker-script">
-          <p><strong>進頁・告警派工與 ISO 27001 整合</strong>　先看兩種工作怎麼接進同一套 N-Ticket。</p>
+          <p><strong>進頁・完整工單流程</strong>　先看 N-Ticket 怎麼把接手、處理、驗收和留證串起來。N-Cloud 告警和 ISO 文件簽核，都能沿用這套工單機制。</p>
           <p><strong>第一下・ISO 27001 日常維運</strong>　接著看結案後怎麼追改善，以及取證後的例行工作怎麼持續做。</p>
           <p><strong>第二下・開發成果與交付</strong>　再看今年做到了哪裡，獨立版還有哪些驗收要完成。</p>
-          <p><strong>第三下・客群與市場驗證</strong>　最後講先找誰試用，以及怎麼比較試用前後有沒有少催辦、少漏做。</p>
+          <p><strong>第三下・客群與市場</strong>　最後講先找誰試用，以及怎麼比較試用前後有沒有少催辦、少漏做。</p>
           <p><strong>第一步・N-Cloud 告警派工</strong>　N-Ticket 原本就能接住 N-Cloud 的告警。監控發現異常，告警就能轉成工單，讓人接手、處理，最後驗收。</p>
           <p><strong>第二步・加入 ISO 與場景機制</strong>　我們導入 ISO 27001 時，需要把文件建檔、簽核也接進來。告警由維運人員接手，ISO 文件由指定角色簽核，所以同一套 N-Ticket 可以依場景設定負責人、流程和表單。</p>
           <p><strong>第三步・產品賣點</strong>　同一套工單可運用在研發、測試、發版和維運。ISO 文件能追蹤版本、簽核和簽章，稽核時也能依權限回查執行紀錄與來源。</p>
-          <p class="speaker-cue"><strong>播放提示</strong>　進頁先亮「告警派工與 ISO 27001 整合」，之後每按一次右鍵亮一張。四張全亮先停一下，再按一次右鍵，第一張會輕亮並接到 N-Cloud 告警派工。也可以點已亮的卡片前往對應內容。進入示範後，右鍵依次帶出 ISO 文件與場景機制、三個產品賣點。可用 1、2、3 回看示範步驟。</p>
+          <p class="speaker-cue"><strong>播放提示</strong>　進頁先拼上「完整工單流程」，之後每按一次右鍵拼上一塊。四塊拼成一張工單後會停住。再按一次，第一塊會輕亮並接到 N-Cloud 告警派工。也可以點已拼上的區塊前往對應內容。示範可用 1、2、3 回看。</p>
           <p class="speaker-cue"><strong>轉場</strong>　三個賣點講完按一次右鍵，先亮「文件版本與簽核可追蹤」，再帶到「告警結案後，風險怎麼繼續管？」。可以接著問「告警有人接手了。那結案以後，誰來確認同樣的事會不會再發生？」</p>
         </template>
       </section>
