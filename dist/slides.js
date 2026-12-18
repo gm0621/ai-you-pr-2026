@@ -222,9 +222,10 @@ const revealSequences = {
   },
   'nticket-market-perspective': {
     continueTo: openBusinessFromMarket,
-    pauseAtSteps: [0, 1],
+    pauseAtSteps: [0, 1, 2],
     pauseAtEnd: true,
     steps: [
+      ['看 ISO 顧問公司', 'ISO 顧問公司可引介取證後仍常催辦或漏做例行工作的企業'],
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
       ['看我怎麼用回饋改產品', '從 NP 業務帶回的案例找出卡點，評估設定或改版，再照客戶原本的做法試一次']
     ],
@@ -1129,6 +1130,32 @@ async function openMarketFromVerification() {
   if (ready) await navigate(destination, true);
 }
 
+async function returnToVerificationFromMarket(destination) {
+  const cloud = slides[current].querySelector('[data-product-audience="cloud"]');
+  const ready = await pulseBeforeSlideAdvance(cloud, productCardRetraction, 300, { fill: 'forwards' });
+  if (!ready) return;
+
+  const verification = slides[destination];
+  await navigate(destination, true, revealSequences[verification.id].steps.length);
+  if (slides[current] === verification && !reducedMotion.matches) {
+    verification.querySelector('.delivery-complete')
+      .animate(firstLineTakeawayPulse, { duration: 400, easing: 'ease-in-out' });
+  }
+}
+
+async function returnToCloudFromConsultant() {
+  const market = slides[current];
+  const consultant = market.querySelector('[data-product-audience="iso"]');
+  const ready = await pulseBeforeSlideAdvance(consultant, productCardRetraction, 280, { fill: 'forwards' });
+  if (!ready) return;
+
+  setRevealStep(0, '回到 N-Cloud 既有客戶');
+  if (!reducedMotion.matches) {
+    market.querySelector('[data-product-audience="cloud"]')
+      .animate(firstLineTakeawayPulse, { duration: 360, easing: 'ease-in-out' });
+  }
+}
+
 async function returnToPlanningFromAlert() {
   const destination = slides.findIndex(slide => slide.id === slides[current].dataset.backupReturn);
   const alert = slides[current].querySelector('.product-scenes-alert');
@@ -1851,6 +1878,10 @@ function move(direction, focusHeading = false) {
   openingSlide.removeAttribute('data-cover-gathering');
   endStoryTransition();
   if (activeReveal) {
+    if (direction < 0 && slideId === 'nticket-market-perspective' && revealed === 1) {
+      returnToCloudFromConsultant();
+      return;
+    }
     if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-completed' && history.state?.fromProductPlanning) {
       navigate(current - 1, true, revealSequences['nticket-product'].steps.length);
       return;
@@ -1952,7 +1983,9 @@ function move(direction, focusHeading = false) {
     navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-map') {
     returnToControlMapping(destination);
-  } else if (direction < 0 && ['nticket-product-verification', 'nticket-market-perspective', 'nticket-business'].includes(slides[current].id)) {
+  } else if (direction < 0 && slideId === 'nticket-market-perspective') {
+    returnToVerificationFromMarket(destination);
+  } else if (direction < 0 && ['nticket-product-verification', 'nticket-business'].includes(slideId)) {
     navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
     openSlideFromCard(destination, slides[current].querySelector('.ai-work-development'));
