@@ -252,6 +252,7 @@ const revealSequences = {
     ]
   },
   'nticket-feature-comparison': {
+    continueTo: openRehearsalFromDevelopment,
     pauseAtEnd: true,
     steps: [
       ['亮出工時比較', '場景、流程與表單串接。AI 協作日誌記錄 2 小時 50 分，純人工事後估算 4 小時 30 分至 7 小時，推估省 1 小時 40 分至 4 小時 10 分']
@@ -260,6 +261,8 @@ const revealSequences = {
   },
   workflow: {
     continueTo: openWorkflowDelivery,
+    pauseAtSteps: [0, 1, 2],
+    pauseAtEnd: true,
     steps: [
       ['看 AI 交出的腳本', 'AI 起草唯讀盤點腳本並整理待驗風險'],
       ['看我如何執行', '我選定 PostgreSQL 17，執行盤點、核對輸出並還原備份'],
@@ -572,6 +575,7 @@ function renderReveal(incidentOrigin) {
   next.disabled = atEnd;
   previous.textContent = revealed > (activeReveal.minimumStep ?? 0) ? '上一步'
     : slide.dataset.backupReturn ? '回主線' : '上一頁';
+  if (revealed === 0 && slide.id === 'workflow') previous.textContent = '回到工時比較';
   if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
   if (revealed === 1 && isOkrEntryFromAiChecks()) previous.textContent = '回到 AI 協作';
   if (revealed === 1 && isMarkdownEntryFromModuleAudit()) previous.textContent = '回到開發工時';
@@ -1956,6 +1960,33 @@ async function returnToAiRobot(destination) {
   });
 }
 
+async function openRehearsalFromDevelopment() {
+  const timePanel = slides[current].querySelector('.ai-development-time');
+  const savings = timePanel.querySelector('.ai-development-saving');
+  const destination = current + 1;
+  const core = slides[destination].querySelector('.workflow-rehearsal');
+  const ready = await pulseBeforeSlideAdvance(savings, [
+    { boxShadow: '0 0 0 0 #a291ff00' },
+    { boxShadow: '0 0 0 2px #bcabff, 0 0 22px #a291ff70', filter: 'brightness(1.15)', offset: .55 },
+    { boxShadow: '0 0 0 0 #a291ff00' }
+  ], 350);
+  if (ready) await morphProductCard(timePanel, core, () => navigate(destination, true));
+}
+
+async function returnToDevelopmentTiming(destination) {
+  const core = slides[current].querySelector('.workflow-rehearsal');
+  const comparison = slides[destination];
+  const timePanel = comparison.querySelector('.ai-development-time');
+  await morphProductCard(core, timePanel, async () => {
+    await navigate(destination, true, revealSequences[comparison.id].steps.length);
+    if (slides[current] !== comparison) return;
+    // Both the summary and all three values are already visible at the landing.
+    for (const animation of comparison.querySelector('.slide-content').getAnimations({ subtree: true })) {
+      if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
+    }
+  });
+}
+
 function cancelOkrSummaryExit() {
   okrSummaryExit?.cancel();
   okrSummaryExit = undefined;
@@ -2127,8 +2158,8 @@ async function openWorkflowDelivery() {
   const result = slides[current].querySelector('.reveal-result');
   const pulse = result.animate([
     { boxShadow: '0 0 0 0 #38a77b00' },
-    { boxShadow: '0 0 0 3px #38a77bc2, 0 0 26px #38a77b6b', backgroundColor: '#cef2df', offset: .6 },
-    { boxShadow: '0 0 0 2px #38a77b80', backgroundColor: '#ddf5e8' }
+    { boxShadow: '0 0 0 3px #84d8bb, 0 0 26px #67cfaf6b', backgroundColor: '#285856', offset: .6 },
+    { boxShadow: '0 0 0 2px #84d8bb80', backgroundColor: '#21474a' }
   ], { id: 'workflow-result-spotlight', duration: 430, easing: 'ease-out', fill: 'forwards' });
   workflowResultExit = pulse;
   await pulse.finished.catch(() => {});
@@ -2523,6 +2554,8 @@ function move(direction, focusHeading = false) {
     navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction > 0 && slideId === 'ai-validation-cover') {
     openAiOverviewFromCover(destination);
+  } else if (direction < 0 && slideId === 'workflow' && target?.id === 'nticket-feature-comparison') {
+    returnToDevelopmentTiming(destination);
   } else if (direction < 0 && slideId === 'nticket-feature-comparison' && target?.id === 'ai-work-overview') {
     returnToAiRobot(destination);
   } else if (direction > 0 && slides[current].id === 'nticket-module-audit' && target?.id === 'ai-precision') {
