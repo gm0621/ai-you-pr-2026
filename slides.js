@@ -1156,6 +1156,31 @@ async function returnToCloudFromConsultant() {
   }
 }
 
+const consultantPulse = [
+  { boxShadow: '0 0 0 0 transparent' },
+  { boxShadow: '0 0 0 2px #dbc5ff, 0 0 18px #ac89ee80', offset: .5 },
+  { boxShadow: '0 0 0 0 transparent' }
+];
+
+async function revealMarketSignals() {
+  const consultant = slides[current].querySelector('[data-product-audience="iso"]');
+  const ready = await pulseBeforeSlideAdvance(consultant, consultantPulse, 420);
+  if (ready) setRevealStep(2, activeReveal.steps[1][1]);
+}
+
+async function returnToConsultantFromSignals() {
+  const market = slides[current];
+  const signals = market.querySelector('.market-signals');
+  const ready = await pulseBeforeSlideAdvance(signals, productCardRetraction, 300, { fill: 'forwards' });
+  if (!ready) return;
+
+  setRevealStep(1, activeReveal.steps[0][1]);
+  if (!reducedMotion.matches) {
+    market.querySelector('[data-product-audience="iso"]')
+      .animate(consultantPulse, { duration: 380, easing: 'ease-in-out' });
+  }
+}
+
 async function returnToPlanningFromAlert() {
   const destination = slides.findIndex(slide => slide.id === slides[current].dataset.backupReturn);
   const alert = slides[current].querySelector('.product-scenes-alert');
@@ -1878,9 +1903,23 @@ function move(direction, focusHeading = false) {
   openingSlide.removeAttribute('data-cover-gathering');
   endStoryTransition();
   if (activeReveal) {
-    if (direction < 0 && slideId === 'nticket-market-perspective' && revealed === 1) {
-      returnToCloudFromConsultant();
-      return;
+    if (slideId === 'nticket-market-perspective') {
+      if (direction > 0 && revealed === 1) {
+        revealMarketSignals();
+        return;
+      }
+      if (direction > 0 && revealed === 2) {
+        advanceAfterReveal(3, '.market-signals dl > div:last-child', 'market-signal-arrive');
+        return;
+      }
+      if (direction < 0 && revealed === 2) {
+        returnToConsultantFromSignals();
+        return;
+      }
+      if (direction < 0 && revealed === 1) {
+        returnToCloudFromConsultant();
+        return;
+      }
     }
     if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-completed' && history.state?.fromProductPlanning) {
       navigate(current - 1, true, revealSequences['nticket-product'].steps.length);
