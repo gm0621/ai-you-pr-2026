@@ -191,7 +191,7 @@ const revealSequences = {
     steps: [
       ['揭曉開發成果', '截至 2026 年 12 月 6 日，盤點 42 項功能開發成果'],
       ['展開六類功能', 'ISO 文件管理 10 項、ISO 執行紀錄 5 項、角色與權限 6 項、場景與工單操作 8 項、欄位與表單 7 項、流程與歷程 6 項'],
-      ['亮出新增 7 項', '42 項中的 7 項新增功能已展開，依工單操作、欄位與表單、流程與歷程排列']
+      ['亮出三項特色', '三項特色已展開：舊單保留原表單、ISO 文件三方簽章、工單異動前後可比對']
     ],
     done: '查看功能交付與升級準備'
   },
@@ -1437,7 +1437,10 @@ async function openProductResultsFromPlanning() {
   const destination = current + 1;
   const takeaway = slides[current].querySelector('.first-line-takeaway');
   const ready = await pulseBeforeSlideAdvance(takeaway, firstLineTakeawayPulse, 460);
-  if (ready) await navigate(destination, true, 1, { fromProductPlanning: true });
+  if (!ready) return;
+
+  const total = slides[destination].querySelector('.feature-total');
+  await morphProductCard(takeaway, total, () => navigate(destination, true, 1, { fromProductPlanning: true }));
 }
 
 async function openMarketAgendaFromVerification() {
@@ -2071,7 +2074,7 @@ async function openFeatureUpgrade() {
     return;
   }
 
-  const grid = slides[current].querySelector('.feature-additions-grid');
+  const grid = slides[current].querySelector('.feature-highlights-grid');
   const center = element => {
     const { left, top, width, height } = element.getBoundingClientRect();
     return { x: left + width / 2, y: top + height / 2 };
@@ -2262,7 +2265,10 @@ function move(direction, focusHeading = false) {
       }
     }
     if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-completed' && history.state?.fromProductPlanning) {
-      navigate(current - 1, true, revealSequences['nticket-product'].steps.length);
+      const destination = current - 1;
+      const total = slides[current].querySelector('.feature-total');
+      const takeaway = slides[destination].querySelector('.first-line-takeaway');
+      morphProductCard(total, takeaway, () => navigate(destination, true, revealSequences['nticket-product'].steps.length));
       return;
     }
     if (revealed === 1 && slides[current].id === 'nticket-product-advantages') {

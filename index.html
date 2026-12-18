@@ -708,7 +708,7 @@
           <p><strong>第一下・看顧問觀察</strong>　按一次右鍵，先輕亮「跟第一線走一遍」，再亮出「對照企業維運情境」並停住。我再拿這些情境去問顧問，確認不同企業是不是也會漏做同樣的工作、缺同樣的證據。</p>
           <p><strong>第二下・把觀察寫成需求工單</strong>　兩張觀察卡匯入右側的需求工單。以季度帳號權限複查為例，工單要帶出範圍、負責人與期限。驗收時用一筆工單實際走完複查、送審與結案，確認結果能回查。第一線接到工作就知道下一步，也能少填一次重複資料。</p>
           <p class="speaker-cue"><strong>左鍵回看</strong>　從第二拍按左鍵，顧問卡先收回，第一線的卡再輕亮。再按一次，第一張卡滑回總覽，停在 03「開發成果與交付」。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，先輕亮「讓第一線容易上手」，再亮出 42 項開發成果。可以接著說「有了這些第一線的需求，我們把它做成哪些功能？接下來看今年做到哪裡。」兩種場景的完整動畫可從投影片選單的「備查」回看。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，先輕亮需求工單，讓工單滑入下一頁，停在 42 項開發成果。可以接著說「把第一線遇到的問題寫成規格，做完再逐一驗收。接下來看今年做了哪些功能，再挑三個最能看出差異的例子。」兩種場景的完整動畫可從投影片選單的「備查」回看。</p>
         </template>
       </section>
 
@@ -737,32 +737,31 @@
               <div><dt><button type="button" data-feature-category="workflow-history" aria-haspopup="dialog" aria-controls="speaker-dialog">流程與歷程</button></dt><dd><span aria-hidden="true" style="--bar-size:60%"></span><b>6</b></dd></div>
             </dl>
           </div>
-          <section class="feature-additions reveal-detail" data-reveal-from="3" aria-labelledby="feature-additions-title" hidden>
-            <h3 id="feature-additions-title">42 項中的 7 項新增功能</h3>
-            <div class="feature-additions-grid">
-              <div>
-                <h4>場景與工單操作</h4>
-                <ul>
-                  <li style="--reveal-index:0"><button type="button" data-feature-item="category-pinning" aria-haspopup="dialog" aria-controls="speaker-dialog">分類釘選與拖曳排序</button></li>
-                  <li style="--reveal-index:1"><button type="button" data-feature-item="ticket-followers" aria-haspopup="dialog" aria-controls="speaker-dialog">工單關注人</button></li>
-                  <li style="--reveal-index:2"><button type="button" data-feature-item="bulk-ticket-edit" aria-haspopup="dialog" aria-controls="speaker-dialog">工單批次修改</button></li>
-                </ul>
-              </div>
-              <div>
-                <h4>欄位與表單</h4>
-                <ul>
-                  <li style="--reveal-index:3"><button type="button" data-feature-item="form-layout" aria-haspopup="dialog" aria-controls="speaker-dialog">視覺化表單版面設計</button></li>
-                  <li style="--reveal-index:4"><button type="button" data-feature-item="legacy-field-import" aria-haspopup="dialog" aria-controls="speaker-dialog">舊動態欄位預覽與匯入</button></li>
-                </ul>
-              </div>
-              <div>
-                <h4>流程與歷程</h4>
-                <ul>
-                  <li style="--reveal-index:5"><button type="button" data-feature-item="stage-history" aria-haspopup="dialog" aria-controls="speaker-dialog">處置歷程依關卡查閱</button></li>
-                  <li style="--reveal-index:6"><button type="button" data-feature-item="ticket-value-diff" aria-haspopup="dialog" aria-controls="speaker-dialog">工單編輯前後值比對</button></li>
-                </ul>
-              </div>
-            </div>
+          <section class="feature-highlights reveal-detail" data-reveal-from="3" aria-labelledby="feature-highlights-title" hidden>
+            <h3 id="feature-highlights-title">N-Ticket 的三項特色</h3>
+            <ul class="feature-highlights-grid">
+              <li>
+                <button type="button" data-feature-item="form-version-isolation" aria-haspopup="dialog" aria-controls="speaker-dialog">
+                  <span>欄位與表單</span>
+                  <strong>表單改版，舊單照原樣查</strong>
+                  <span>新單套用新版，舊單保留當時填寫的表單版本。</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-feature-item="iso-three-party-signatures" aria-haspopup="dialog" aria-controls="speaker-dialog">
+                  <span>ISO 文件管理</span>
+                  <strong>ISO 文件三方簽章</strong>
+                  <span>制定、審核、核准各自留簽章，歷次改版有紀錄可查。</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-feature-item="ticket-value-diff" aria-haspopup="dialog" aria-controls="speaker-dialog">
+                  <span>流程與歷程</span>
+                  <strong>工單異動前後可比對</strong>
+                  <span>查得到誰改了哪些欄位，以及改前、改後的值。</span>
+                </button>
+              </li>
+            </ul>
           </section>
           <template class="feature-guide-layout">
             <div class="feature-guide">
@@ -777,7 +776,7 @@
               <dl class="feature-guide-list">
                 <div><dt>文件一覽與版本歷程</dt><dd>查閱現行文件與歷次改版紀錄。</dd></div>
                 <div><dt>建檔／改版精靈</dt><dd>引導使用者建立文件或送出改版申請。</dd></div>
-                <div><dt>三方簽名</dt><dd>在制定、審核、核准三個環節留下簽章。</dd></div>
+                <div data-feature-item="iso-three-party-signatures"><dt>三方簽名</dt><dd>在制定、審核、核准三個環節留下簽章。</dd></div>
                 <div><dt>分階核准人</dt><dd>依文件階層指定對應的核准人。</dd></div>
                 <div><dt>取消申請</dt><dd>撤回不再需要的文件申請。</dd></div>
                 <div><dt>退回原因</dt><dd>讓送件人知道文件被退回的原因。</dd></div>
@@ -828,7 +827,7 @@
                 <div><dt>場景欄位</dt><dd>讓同一場景下的多個分類共用欄位。</dd></div>
                 <div><dt>分類欄位</dt><dd>為特定工單分類設定專用欄位。</dd></div>
                 <div><dt>依場景授權欄位維護</dt><dd>指定可在各場景維護欄位的人員。</dd></div>
-                <div><dt>新舊工單表單版本隔離（含 ISO）</dt><dd>保留舊單的原表單版本，新單可用新版。</dd></div>
+                <div data-feature-item="form-version-isolation"><dt>新舊工單表單版本隔離（含 ISO）</dt><dd>保留舊單的原表單版本，新單可用新版。</dd></div>
                 <div data-feature-item="form-layout"><dt>視覺化表單版面設計 <span class="feature-guide-new">新增</span></dt><dd>用拖曳安排表單區塊、欄位順序及寬度。</dd></div>
                 <div data-feature-item="legacy-field-import"><dt>舊動態欄位預覽與匯入 <span class="feature-guide-new">新增</span></dt><dd>先預覽舊欄位，再將選定欄位匯入分類。</dd></div>
               </dl>
@@ -850,9 +849,10 @@
           </div></details></template>
         </div>
         <template class="speaker-script">
-          <p><strong>第一下・42 項</strong>　截至 12/6，N-Ticket 盤點出 42 項功能開發成果。這些功能都會納入新 kernel 獨立版的回歸驗收。</p>
-          <p><strong>第二下・六類成果</strong>　長條會依序展開。先講兩條綠色的 ISO 文件管理 10 項和執行紀錄 5 項，再帶過角色與權限、工單操作、欄位表單及流程歷程。點分類可看細項。關閉後會留在這一拍，再按右鍵亮出新增項目。</p>
-          <p><strong>第三下・新增 7 項</strong>　再點一次或按右方向鍵，依序亮出分類釘選與拖曳排序、工單關注人、工單批次修改、視覺化表單版面設計、舊動態欄位預覽與匯入、處置歷程依關卡查閱、工單編輯前後值比對。這 7 項已計入 42 項。亮完可點一項開啟對應分類，簡介會標亮該項。關閉後停在第三步。按一次右方向鍵，讓 7 項新功能匯在一起，接到下一頁亮起「2.86 升級準備」。</p>
+          <p><strong>進頁・42 項</strong>　截至 12/6，N-Ticket 盤點出 42 項功能開發成果。這些功能都會納入新 kernel 獨立版的回歸驗收。</p>
+          <p><strong>第一下・六類成果</strong>　長條會依序展開。先講兩條綠色的 ISO 文件管理 10 項和執行紀錄 5 項，再帶過角色與權限、工單操作、欄位表單及流程歷程。點分類可看細項。關閉後會留在這一拍，再按右鍵亮出三項特色。</p>
+          <p><strong>第二下・三項特色</strong>　第一，表單改了，新單用新版，回頭查舊工單時還能看到當時用的表單。第二，ISO 文件從制定、審核到核准，三個環節各自留簽章，歷次改版也查得到。第三，有人改工單時，可以看出誰改了哪個欄位，以及原本和後來的值。點卡片可看功能簡介，關閉後停在這一拍。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，三張特色卡收攏，接到「2.86 升級準備」。可以接著說「接下來看這些功能要交到客戶手上，升級還有哪些地方要驗。」</p>
         </template>
       </section>
 
