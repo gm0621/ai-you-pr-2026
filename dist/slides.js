@@ -227,7 +227,7 @@ const revealSequences = {
     steps: [
       ['看 ISO 顧問公司', 'ISO 顧問公司可引介取證後仍常催辦或漏做例行工作的企業'],
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
-      ['看我怎麼用回饋改產品', '從 NP 業務帶回的案例找出卡點，評估設定或改版，再照客戶原本的做法試一次']
+      ['看我怎麼用回饋改產品', '依序亮出釐清客戶卡點、決定先改什麼、確認修改有用']
     ],
     done: '看商業切入視角'
   },
@@ -817,6 +817,8 @@ async function openBusinessFromMarket() {
   }
 
   const source = slides[current];
+  const ready = await waitForRevealAnimation('.market-validation li:last-child', 'market-feedback-arrive');
+  if (!ready || audienceHandoff) return;
   const routes = [...source.querySelectorAll('[data-product-audience]')].map(card => {
     const salesRoute = target.querySelector(`[data-market-route="${card.dataset.productAudience}"]`);
     const color = getComputedStyle(card).getPropertyValue('--market-accent').trim();
@@ -919,17 +921,22 @@ function renderAiPrecision(slide, step) {
   slide.toggleAttribute('data-markdown-scope-focus', step === 1 && isMarkdownEntryFromModuleAudit());
 }
 
-async function advanceAfterReveal(step, selector, animationName) {
+async function waitForRevealAnimation(selector, animationName) {
   const slide = slides[current];
+  const step = revealed;
   const item = slide.querySelector(selector);
   const reveal = item.getAnimations().find(animation => animation.animationName === animationName);
   try {
     await reveal?.finished;
   } catch (error) {
     if (error.name !== 'AbortError') throw error;
-    return;
+    return false;
   }
-  if (slides[current] !== slide || revealed !== step - 1 || speakerDialog.open) return;
+  return slides[current] === slide && revealed === step && !speakerDialog.open;
+}
+
+async function advanceAfterReveal(step, selector, animationName) {
+  if (!await waitForRevealAnimation(selector, animationName) || revealed !== step - 1) return;
   setRevealStep(step, activeReveal.steps[step - 1][1]);
 }
 
@@ -1178,6 +1185,31 @@ async function returnToConsultantFromSignals() {
   if (!reducedMotion.matches) {
     market.querySelector('[data-product-audience="iso"]')
       .animate(consultantPulse, { duration: 380, easing: 'ease-in-out' });
+  }
+}
+
+async function revealMarketFeedback() {
+  const market = slides[current];
+  const ready = await waitForRevealAnimation('.market-signals dl > div:last-child', 'market-signal-arrive');
+  if (!ready || revealed !== 2) return;
+
+  const cards = [...market.querySelectorAll('.market-signals dl > div')];
+  if (await pulseBeforeSlideAdvance(cards, firstLineTakeawayPulse, 390)) {
+    setRevealStep(3, activeReveal.steps[2][1]);
+  }
+}
+
+async function returnToMarketSignalsFromFeedback() {
+  const market = slides[current];
+  const feedback = market.querySelector('.market-validation');
+  const ready = await pulseBeforeSlideAdvance(feedback, productCardRetraction, 300, { fill: 'forwards' });
+  if (!ready) return;
+
+  setRevealStep(2, activeReveal.steps[1][1]);
+  if (!reducedMotion.matches) {
+    for (const card of market.querySelectorAll('.market-signals dl > div')) {
+      card.animate(firstLineTakeawayPulse, { duration: 380, easing: 'ease-in-out' });
+    }
   }
 }
 
@@ -1909,7 +1941,11 @@ function move(direction, focusHeading = false) {
         return;
       }
       if (direction > 0 && revealed === 2) {
-        advanceAfterReveal(3, '.market-signals dl > div:last-child', 'market-signal-arrive');
+        revealMarketFeedback();
+        return;
+      }
+      if (direction < 0 && revealed === 3) {
+        returnToMarketSignalsFromFeedback();
         return;
       }
       if (direction < 0 && revealed === 2) {

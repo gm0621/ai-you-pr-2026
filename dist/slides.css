@@ -2997,8 +2997,8 @@ h3 { font-size: 1.22rem; }
   }
   .market-signals dl > div:nth-child(2) { --market-reveal-delay: 220ms; }
   .market-signals dl > div:nth-child(3) { --market-reveal-delay: 440ms; }
-  .market-validation li:nth-child(2) { --market-reveal-delay: 130ms; }
-  .market-validation li:nth-child(3) { --market-reveal-delay: 260ms; }
+  .market-validation li:nth-child(2) { --market-reveal-delay: 220ms; }
+  .market-validation li:nth-child(3) { --market-reveal-delay: 440ms; }
 }
 @keyframes market-audience-arrive {
   from { opacity: 0; transform: translateY(9px); }
@@ -3012,6 +3012,7 @@ h3 { font-size: 1.22rem; }
 }
 @keyframes market-feedback-arrive {
   from { opacity: 0; transform: translateX(-8px); }
+  64% { opacity: 1; background-color: #bfe9d8; }
   to { opacity: 1; transform: none; }
 }
 @media (max-height: 840px) and (min-width: 761px) {
