@@ -57,7 +57,7 @@ const productAgenda = document.querySelector('.product-agenda');
 const productTicket = productAgenda.closest('.product-ticket');
 const productTicketCount = productTicket.querySelector('.product-ticket-count');
 const productTopicLinks = [...productAgenda.querySelectorAll('a')];
-const productDemo = { alert: 4, scene: 5, benefits: 6 };
+const productDemo = { alert: 4, scene: 5, benefits: 6, agenda: 7 };
 const revealSequences = {
   'ai-opening': {
     steps: [
@@ -124,7 +124,7 @@ const revealSequences = {
     continueTo: openRiskFollowThroughFromProductOverview,
     stepOffset: 1 - productDemo.alert,
     sequenceLength: 3,
-    pauseAtSteps: [0, 1, 2, 3, productDemo.alert, productDemo.scene],
+    pauseAtSteps: [0, 1, 2, 3, productDemo.alert, productDemo.scene, productDemo.benefits],
     pauseAtEnd: true,
     steps: [
       ['亮起 ISO 日常維運', '第二個面向，ISO 27001 日常維運'],
@@ -132,9 +132,10 @@ const revealSequences = {
       ['亮起客群與市場', '第四個面向，客群與市場。四個面向已拼成一張工單'],
       ['看告警派工', 'N-Cloud 告警轉成工單，經過接手、處理與驗收'],
       ['加入 ISO 文件', '加入 ISO 文件建檔、簽核與留證，兩種工作匯入場景機制，各自設定角色、流程與表單'],
-      ['亮出產品賣點', '一套工單支援多種流程，文件版本和簽核可追蹤，稽核證據找得到來源']
+      ['亮出產品賣點', '一套工單支援多種流程，文件版本和簽核可追蹤，稽核證據找得到來源'],
+      ['回到四個面向', '回到完整工單，準備展開第二個面向，ISO 27001 日常維運']
     ],
-    done: '看結案後怎麼管風險'
+    done: '展開 02｜ISO 27001 日常維運'
   },
   'nticket-risk-follow-through': {
     continueTo: openDispatchFromRiskFollowThrough,
@@ -769,6 +770,10 @@ function selectRevealStep(step) {
       openProductOverviewBenefits();
       return;
     }
+    if (step === productDemo.agenda) {
+      returnToProductAgenda();
+      return;
+    }
   }
   if (slides[current].id === 'nticket-product-demo'
     && step === revealed - 1) {
@@ -787,14 +792,18 @@ function selectRevealStep(step) {
 
 function renderProductOverview(slide, step) {
   renderRevealItems(slide, step);
+  const returnedToAgenda = step === productDemo.agenda;
+  const showingDemo = step >= productDemo.alert && !returnedToAgenda;
+  productTicket.hidden = showingDemo;
+  slide.querySelector('.product-overview-question').hidden = showingDemo;
   slide.querySelector('.product-overview-prompt').hidden = step !== productDemo.alert || !isProductEntryFromAnnualGantt();
   for (const [index, card] of [...productAgenda.children].entries()) {
-    card.toggleAttribute('data-current', index === step);
+    card.toggleAttribute('data-current', index === (returnedToAgenda ? 1 : step));
   }
   const shownTopics = Math.min(step + 1, productTopicLinks.length);
   productTicketCount.textContent = String(shownTopics);
   productTicket.style.setProperty('--ticket-progress', `${shownTopics / productTopicLinks.length * 100}%`);
-  productTicket.toggleAttribute('data-complete', step === productTopicLinks.length - 1);
+  productTicket.toggleAttribute('data-complete', !showingDemo && shownTopics === productTopicLinks.length);
 }
 
 function replayProductOverview(slide, step) {
@@ -984,7 +993,8 @@ async function morphProductAlert(step) {
   const opening = step === productDemo.alert;
   const agendaCard = productAgenda.firstElementChild;
   const alertCard = slide.querySelector('.product-overview-ticket');
-  const status = opening ? activeReveal.steps[step - 1][1] : '回到完整工單，四個面向都已展開';
+  const status = step === productDemo.alert - 1 ? '回到完整工單，四個面向都已展開'
+    : activeReveal.steps[step - 1][1];
   if (reducedMotion.matches) {
     setRevealStep(step, status);
     return;
@@ -1107,14 +1117,25 @@ async function openProductOverviewBenefits() {
   if (ready) setRevealStep(productDemo.benefits, activeReveal.steps[productDemo.benefits - 1][1]);
 }
 
-async function openRiskFollowThroughFromProductOverview() {
-  const destination = current + 1;
+async function returnToProductAgenda() {
   const documentBenefit = slides[current].querySelector('.product-benefit-document');
   const ready = await pulseBeforeSlideAdvance(documentBenefit, [
     { boxShadow: '0 0 0 0 #abc7ff00' },
     { boxShadow: '0 0 0 2px #abc7ff, 0 0 18px #abc7ff55', offset: .5 },
     { boxShadow: '0 0 0 0 #abc7ff00' }
   ], 440);
+  if (ready) await morphProductAlert(productDemo.agenda);
+}
+
+async function openRiskFollowThroughFromProductOverview() {
+  if (productAlertMorph) return;
+  const destination = current + 1;
+  const topic = productTopicLinks[1].closest('li');
+  const ready = await pulseBeforeSlideAdvance(topic, [
+    { boxShadow: 'inset 0 0 0 0 #17685700' },
+    { boxShadow: 'inset 0 0 0 3px #398776, 0 0 18px #39877655', offset: .5 },
+    { boxShadow: 'inset 0 0 0 0 #17685700' }
+  ], 400);
   if (ready) await navigate(destination, true);
 }
 
@@ -2157,6 +2178,8 @@ function move(direction, focusHeading = false) {
     returnFromIsmsMap();
   } else if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
     returnToIncidentRetest(destination);
+  } else if (direction < 0 && slideId === 'nticket-risk-follow-through') {
+    navigate(destination, true, productDemo.agenda);
   } else if (direction < 0 && target?.id === 'nticket-risk-follow-through') {
     navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-map') {
@@ -2218,6 +2241,7 @@ for (const [index, link] of productTopicLinks.entries()) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (index === 0) openProductAlertFromAgenda();
+    else if (index === 1 && revealed === productDemo.agenda) openRiskFollowThroughFromProductOverview();
     else navigate(start, true);
   });
   if (index === 0) continue;
