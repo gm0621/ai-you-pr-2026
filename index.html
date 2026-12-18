@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-validation-cover">
-  <script src="slides.js?v=ai-validation-cover" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-collaboration-chat">
+  <script src="slides.js?v=ai-collaboration-chat" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1079,18 +1079,43 @@
             <p class="eyebrow">2026 · AI 協作</p>
             <h2 id="ai-work-overview-title" tabindex="-1">AI 幫我做了什麼</h2>
           </header>
-          <div class="ai-work-cards">
-            <article class="ai-work-main ai-work-development"><h3>程式開發</h3><p>追查程式、協助實作、補回歸測試。</p><p class="ai-work-result">流程與表單・工單分類設定頁・電子簽章・工單 API</p></article>
-            <article class="ai-work-main"><h3>2.86 升級預演</h3><p>起草唯讀盤點、預檢與預演腳本。</p><p class="ai-work-result">在隔離環境驗證切換前的升級風險</p></article>
-            <article><h3>會議與方案規劃</h3><p>整理決議、待辦、版本差異與前置條件。</p><p class="ai-work-result">追蹤下一步，安排升級與驗收</p></article>
-            <article><h3>測試與結果比對</h3><p>補回歸案例，列出查詢結果差異。</p><p class="ai-work-result">確認 PostgreSQL 17 的時間邊界</p></article>
-            <article><h3>文件與交接</h3><p>依產品與工單整理版本、部署與驗證紀錄。</p><p class="ai-work-result">GitLab 24 個檔案整理成 4 份主紀錄</p></article>
-            <article><h3>簡報與講稿</h3><p>整合年度素材、調整架構並製作互動頁面。</p><p class="ai-work-result">交付 PR 互動簡報與 5 分鐘講稿</p></article>
-          </div>
+          <section class="ai-conversation" aria-label="AI 協作對話示意">
+            <div class="ai-chat-prompt">
+              <p><strong>我交代的任務</strong><span>協助開發 N-Ticket，並準備 2.86 的隔離預演。</span></p>
+              <span class="ai-chat-role" aria-hidden="true">我</span>
+            </div>
+            <div class="ai-chat-reply">
+              <span class="ai-chat-role" aria-hidden="true">AI</span>
+              <div class="ai-chat-content">
+                <div class="ai-chat-typing" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="ai-chat-answer">
+                  <div class="ai-work-cards" aria-label="AI 協助的兩個主要案例">
+                    <article class="ai-work-development">
+                      <h3>程式開發</h3>
+                      <p>追查程式、協助實作、補回歸測試。</p>
+                      <p class="ai-work-result">流程與表單、工單分類、電子簽章、工單 API</p>
+                    </article>
+                    <article>
+                      <h3>2.86 升級預演</h3>
+                      <p>起草唯讀盤點、預檢與預演腳本。</p>
+                      <p class="ai-work-result">在隔離環境驗證正式切換前的風險</p>
+                    </article>
+                  </div>
+                  <dl class="ai-chat-more" aria-label="其他協作">
+                    <div><dt>會議與方案規劃</dt><dd>整理決議、待辦與版本差異，追蹤升級與驗收。</dd></div>
+                    <div><dt>測試與結果比對</dt><dd>補回歸案例、比對查詢，確認 PostgreSQL 17 的時間邊界。</dd></div>
+                    <div><dt>文件與交接</dt><dd>把 GitLab 24 個檔案整理成 4 份版本、部署與驗證紀錄。</dd></div>
+                    <div><dt>簡報與講稿</dt><dd>整合年度素材，做成互動簡報與 5 分鐘講稿。</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <p class="ai-chat-review"><strong>我來驗證</strong><span>跑回歸測試、做隔離還原，再核對結果。</span></p>
+          </section>
           <template class="speaker-reference"><p class="source"><a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">N-Ticket 預演、GitLab 盤點與年度 PR 交付紀錄</a></p></template>
         </div>
         <template class="speaker-script">
-          <p>先講畫面上方兩個案例。開發時，讓它協助追程式、寫功能和補測試。升級時，讓它起草盤點和預演腳本，再由我實跑和核對。再帶過下方的規劃、比對、交接和簡報。接下來先看 N-Ticket 的開發成果，以及其中一個有工時紀錄的案例。</p>
+          <p>用畫面上的示意對話開場。我先交代要開發什麼、升級前要驗什麼，AI 幫我追程式、補測試，也起草盤點和預演腳本。收尾指向「我來驗證」。回歸測試、隔離還原和結果核對由我負責。規劃、比對、交接和簡報四項可帶過，再接有工時紀錄的開發案例。</p>
           <p class="speaker-cue"><strong>播放提示</strong>　按右鍵會亮起「程式開發」，接到 N-Ticket 的開發案例與工時。按左鍵回「AI 與驗證」封面。</p>
         </template>
       </section>
