@@ -3945,7 +3945,111 @@ h3 { font-size: 1.22rem; }
   font-size: clamp(1.6rem, min(3.2vw, 5.7vh), 3rem);
 }
 .product-planning, .product-delivery { max-width: 1200px; margin: clamp(9px, 2.55vh, 28px) auto 0; }
-.product-delivery { position: relative; }
+.product-delivery {
+  padding: clamp(14px, 3.1vh, 30px) clamp(13px, 2.4vw, 30px);
+  border: 1px solid #2d4164;
+  border-radius: 19px;
+  background:
+    radial-gradient(circle, #e2f0ff28 1px, transparent 1.5px) 0 0 / 19px 19px,
+    linear-gradient(115deg, #1a3050, #181e36 62%, #2e2447);
+}
+.delivery-board-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .65em;
+  color: #f5f7ff;
+  font-size: clamp(1rem, 2vw, 1.55rem);
+}
+.delivery-board-heading span { color: #b5cdfa; font-weight: 750; }
+.delivery-board-tracks {
+  position: relative;
+  margin-top: clamp(18px, 4.4vh, 42px);
+}
+.delivery-board-tracks::before {
+  position: absolute;
+  inset: auto 25% 100%;
+  height: clamp(10px, 2.5vh, 24px);
+  border: 1px solid #8194ba;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  content: "";
+}
+.delivery-board-tracks::after {
+  position: absolute;
+  bottom: calc(100% + clamp(10px, 2.5vh, 24px));
+  left: 50%;
+  height: clamp(7px, 1.9vh, 17px);
+  border-left: 1px solid #8194ba;
+  content: "";
+}
+.delivery-board-tracks .product-stage-card {
+  padding: clamp(16px, 3.3vh, 36px) clamp(13px, 2.2vw, 29px);
+  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
+  gap: clamp(6px, 1.2vh, 13px);
+  border-radius: 13px;
+}
+.delivery-board-tracks .delivery-complete {
+  --stage-tone: #285574;
+  --stage-surface: #e6f4fb;
+  border-top-color: #67bad6;
+}
+.delivery-board-tracks .upgrade-preparation { border-top-color: #9c7bde; }
+.delivery-board-tracks .product-stage-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4em;
+  font-size: clamp(.82rem, 1.4vw, 1.15rem);
+}
+.delivery-board-tracks .product-stage-label strong {
+  margin: 0;
+  padding: .14em .25em;
+  border-radius: 7px;
+  background: var(--stage-tone);
+  color: white;
+  font-size: clamp(1.55rem, min(4.2vw, 7.6vh), 3.4rem);
+}
+.delivery-board-tracks .product-stage-card > p:not(.product-stage-label) {
+  font-size: clamp(.85rem, 1.34vw, 1.12rem);
+}
+.delivery-board-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: clamp(7px, 1.25vh, 14px) 0 0;
+  border-top: 1px dashed color-mix(in srgb, var(--stage-tone) 35%, transparent);
+  color: var(--stage-tone);
+  font-size: clamp(.76rem, 1.14vw, .98rem);
+  line-height: 1.35;
+  font-weight: 700;
+  list-style: none;
+}
+.delivery-board-list li {
+  padding: .32em .62em;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--stage-tone) 9%, white);
+}
+.delivery-board-checks li:not(:last-child)::after {
+  margin-inline-start: .55em;
+  content: "→";
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .delivery-board-tracks .upgrade-preparation:not([hidden]) .delivery-board-checks li {
+    animation: delivery-check-enter 290ms ease-out var(--delivery-check-delay, 0ms) both;
+  }
+  .delivery-board-checks li:nth-child(2) { --delivery-check-delay: 100ms; }
+  .delivery-board-checks li:nth-child(3) { --delivery-check-delay: 200ms; }
+}
+@keyframes delivery-check-enter {
+  from { opacity: 0; transform: translateX(-5px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 680px) {
+  .delivery-board-tracks::before, .delivery-board-tracks::after { display: none; }
+}
 .product-stage-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4128,6 +4232,11 @@ h3 { font-size: 1.22rem; }
 @media (max-height: 650px) {
   .product-stage-card { padding-block: 13px; }
   .product-planning, .product-delivery { margin-top: 11px; }
+  .product-delivery { padding-block: 11px; }
+  .delivery-board-tracks { margin-top: 18px; }
+  .delivery-board-tracks::before { height: 11px; }
+  .delivery-board-tracks::after { bottom: calc(100% + 11px); height: 7px; }
+  .delivery-board-tracks .product-stage-card { padding-block: 12px; }
 }
 
 .launch-sales {
@@ -5050,19 +5159,41 @@ h3 { font-size: 1.22rem; }
   65% { opacity: 1; box-shadow: 0 0 0 2px var(--feature-accent); }
   to { opacity: 1; transform: none; box-shadow: 0 0 0 0 transparent; }
 }
-.feature-upgrade-light {
+.feature-highlights-grid[data-feature-gathered] { visibility: hidden; }
+.delivery-ticket-anchor:not(.product-card-face) {
   position: fixed;
   z-index: 8;
-  width: 20px;
-  height: 20px;
-  border: 2px solid #8055d2;
-  border-radius: 50%;
-  background: #faf6ff;
-  box-shadow: 0 0 12px 5px #a880edb0, 0 0 28px 10px #9160e353;
-  opacity: 0;
+  width: min(260px, 68vw);
   pointer-events: none;
   transform: translate(-50%, -50%);
 }
+.feature-delivery-ticket {
+  display: grid;
+  grid-template: auto auto / minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 1px 10px;
+  padding: 9px 12px;
+  border: 1px solid #a895d4;
+  border-inline-start: 5px solid #bca2f5;
+  border-radius: 9px;
+  background: linear-gradient(132deg, #382c63, #251f42);
+  color: #fff;
+  line-height: 1.25;
+  box-shadow: 0 5px 16px #16234340;
+}
+.feature-delivery-ticket span { color: #ded1ff; font-size: .72rem; font-weight: 750; }
+.feature-delivery-ticket strong { grid-area: 2 / 1; font-size: 1.05rem; }
+.feature-delivery-ticket small {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  padding-inline-start: 9px;
+  border-inline-start: 1px dashed #9f90cf;
+  color: #e7ddff;
+  font-weight: 700;
+}
+.product-card-flight:has(.feature-delivery-ticket, .delivery-complete) { overflow: clip; }
+.product-card-flight .product-card-face.delivery-board-tracks::before,
+.product-card-flight .product-card-face.delivery-board-tracks::after { display: none; }
 .upgrade-preflight-link {
   color: inherit;
   text-decoration: underline;
@@ -5089,9 +5220,6 @@ h3 { font-size: 1.22rem; }
   transform-origin: top left;
 }
 .workflow-return-flight .reveal-detail { animation: none; }
-@media screen and (prefers-reduced-motion: no-preference) {
-  #nticket-product-verification[data-feature-upgrade-arrival] .delivery-complete { animation: product-stage-reveal 430ms ease-out both; }
-}
 @media (max-height: 650px) and (min-width: 681px) {
   #nticket-completed .slide-content { padding-block: 10px; }
   #nticket-completed h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
