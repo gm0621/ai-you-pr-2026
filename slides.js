@@ -358,6 +358,7 @@ let workflowCardHandoff;
 let workflowResultExit;
 let featureUpgradeHandoff;
 let slideExitPulses;
+let productAlertMorph;
 let moduleAuditDemoAnimation;
 
 function cancelAnnualTrackHighlights() {
@@ -571,6 +572,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   cancelWorkflowResultExit();
   cancelFeatureUpgrade();
   cancelSlideExitPulse();
+  cancelProductAlertMorph();
   if (slides[current].id === 'nticket-module-audit') resetModuleAuditDemo();
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
@@ -723,6 +725,7 @@ function expandPausedYear() {
 
 function setRevealStep(step, status) {
   cancelSlideExitPulse();
+  cancelProductAlertMorph();
   cancelAiOkrHandoff();
   slides[current].removeAttribute('data-okr-return');
   slides[current].removeAttribute('data-market-ai-return');
@@ -736,6 +739,7 @@ function setRevealStep(step, status) {
 }
 
 function selectRevealStep(step) {
+  if (productAlertMorph) return;
   if (step === revealed) {
     if (!reducedMotion.matches) activeReveal.replay?.(slides[current], step);
     return;
@@ -762,6 +766,11 @@ function selectRevealStep(step) {
       openProductOverviewBenefits();
       return;
     }
+  }
+  if (slides[current].id === 'nticket-product-demo'
+    && revealed === productDemo.alert && step === productDemo.alert - 1) {
+    morphProductAlert(step);
+    return;
   }
   setRevealStep(step, activeReveal.steps[step - 1]?.[1] ?? '回到產品總覽');
   if (step === 0 && !reducedMotion.matches) activeReveal.replay?.(slides[current], step);
@@ -940,6 +949,7 @@ async function openProductOverviewFromAnnualGantt() {
 }
 
 async function openProductAlertFromAgenda() {
+  if (productAlertMorph) return;
   const card = productAgenda.firstElementChild;
   const ready = await pulseBeforeSlideAdvance(card, [
     { boxShadow: '0 0 0 0 #28548700' },
@@ -948,8 +958,77 @@ async function openProductAlertFromAgenda() {
   ], 440);
   if (!ready) return;
   const restoreFocus = productAgenda.contains(document.activeElement);
-  setRevealStep(productDemo.alert, activeReveal.steps[productDemo.alert - 1][1]);
+  morphProductAlert(productDemo.alert);
   if (restoreFocus) slides[current].querySelector('h2').focus({ preventScroll: true });
+}
+
+function cancelProductAlertMorph() {
+  if (!productAlertMorph) return;
+  const { flight, target, animations } = productAlertMorph;
+  productAlertMorph = undefined;
+  flight.remove();
+  target.classList.remove('product-alert-landing');
+  animations.forEach(animation => animation.cancel());
+}
+
+function makeProductAlertFace(card) {
+  const isAgenda = card.matches('li');
+  const face = document.createElement(isAgenda ? 'ol' : 'div');
+  face.className = isAgenda
+    ? 'product-alert-face product-agenda'
+    : 'product-alert-face product-overview product-overview-inputs';
+  const copy = card.cloneNode(true);
+  copy.classList.remove('reveal-detail');
+  copy.removeAttribute('data-current');
+  face.append(copy);
+  return face;
+}
+
+async function morphProductAlert(step) {
+  const slide = slides[current];
+  const opening = step === productDemo.alert;
+  const agendaCard = productAgenda.firstElementChild;
+  const alertCard = slide.querySelector('.product-overview-ticket');
+  const status = opening ? activeReveal.steps[step - 1][1] : '回到完整工單，四個面向都已展開';
+  if (reducedMotion.matches) {
+    setRevealStep(step, status);
+    return;
+  }
+
+  const source = opening ? agendaCard : alertCard;
+  const target = opening ? alertCard : agendaCard;
+  const origin = source.getBoundingClientRect();
+  const sourceFace = makeProductAlertFace(source);
+  setRevealStep(step, status);
+  const landingGroup = opening ? target : productTicket;
+  for (const animation of landingGroup.getAnimations({ subtree: true })) {
+    if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
+  }
+  const destination = target.getBoundingClientRect();
+  if (!origin.width || !destination.width) return;
+
+  const targetFace = makeProductAlertFace(target);
+  const flight = document.createElement('div');
+  flight.className = 'product-alert-flight';
+  flight.inert = true;
+  flight.setAttribute('aria-hidden', 'true');
+  flight.append(sourceFace, targetFace);
+  target.classList.add('product-alert-landing');
+  slide.querySelector('.slide-content').append(flight);
+
+  const box = ({ left, top, width, height }) => ({
+    left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`
+  });
+  const timing = { duration: 560, fill: 'both' };
+  const animations = [
+    flight.animate([box(origin), box(destination)], { ...timing, easing: 'cubic-bezier(.25,.75,.3,1)' }),
+    sourceFace.animate([{ opacity: 1 }, { opacity: 1, offset: .18 }, { opacity: 0, offset: .66 }, { opacity: 0 }], timing),
+    targetFace.animate([{ opacity: 0 }, { opacity: 0, offset: .28 }, { opacity: 1, offset: .82 }, { opacity: 1 }], timing)
+  ];
+  const morph = { flight, target, animations };
+  productAlertMorph = morph;
+  await Promise.allSettled(animations.map(animation => animation.finished));
+  if (productAlertMorph === morph) cancelProductAlertMorph();
 }
 
 async function openProductOverviewScene() {
@@ -1871,7 +1950,7 @@ async function returnToIncidentRetest(destination) {
 }
 
 function move(direction, focusHeading = false) {
-  if (workflowCardHandoff?.returning || marketAiHandoff?.returning || aiOkrHandoff?.returning) return;
+  if (productAlertMorph || workflowCardHandoff?.returning || marketAiHandoff?.returning || aiOkrHandoff?.returning) return;
   const slideId = slides[current].id;
   if (direction > 0 && (marketAiHandoff || aiOkrHandoff
     || (featureUpgradeHandoff && slideId !== 'nticket-product-verification'))) return;
@@ -1957,7 +2036,11 @@ function move(direction, focusHeading = false) {
       navigate(current - 1, true, revealSequences['annual-gantt'].steps.length);
       return;
     }
-    if (direction > 0 && slides[current].id === 'nticket-product-demo') {
+    if (direction < 0 && slideId === 'nticket-product-demo' && revealed === productDemo.alert) {
+      selectRevealStep(productDemo.alert - 1);
+      return;
+    }
+    if (direction > 0 && slideId === 'nticket-product-demo') {
       if (revealed < activeReveal.steps.length) {
         selectRevealStep(revealed + 1);
         return;
