@@ -364,7 +364,6 @@ let aiOkrHandoff;
 let okrSummaryExit;
 let marketAiHandoff;
 let workflowCardHandoff;
-let workflowResultExit;
 let featureUpgradeHandoff;
 let slideExitPulses;
 let productCardMorph;
@@ -596,7 +595,6 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   cancelAiOkrHandoff();
   cancelOkrSummaryExit();
   cancelMarketAiHandoff();
-  cancelWorkflowResultExit();
   cancelFeatureUpgrade();
   cancelSlideExitPulse();
   cancelProductCardMorph();
@@ -759,7 +757,6 @@ function setRevealStep(step, status) {
   slides[current].removeAttribute('data-market-ai-return');
   if (step === 0) slides[current].removeAttribute('data-iso-evidence-return');
   cancelMarketAiHandoff();
-  cancelWorkflowResultExit();
   cancelFeatureUpgrade();
   if (slides[current].id === 'nticket-product-demo') {
     const { productAgendaTopic, ...state } = history.state ?? {};
@@ -2141,45 +2138,64 @@ async function returnToUpgradeCard() {
   }
 }
 
-function cancelWorkflowResultExit() {
-  workflowResultExit?.cancel();
-  workflowResultExit = undefined;
+async function openWorkflowDelivery() {
+  const result = slides[current].querySelector('.reveal-result');
+  const destination = current + 1;
+  const total = slides[destination].querySelector('.delivery-test-total');
+  const ready = await pulseBeforeSlideAdvance(result, [
+    { boxShadow: '0 0 0 0 #84d8bb00' },
+    { boxShadow: '0 0 0 2px #84d8bb, 0 0 22px #67cfaf6b', backgroundColor: '#285856', offset: .6 },
+    { boxShadow: '0 0 0 0 #84d8bb00' }
+  ], 360);
+  if (ready) await transferDeliveryTotal(result.querySelector('strong'), total, destination);
 }
 
-async function openWorkflowDelivery() {
-  if (workflowResultExit) return;
-  const destination = current + 1;
-  const target = slides[destination];
-  if (target?.id !== 'delivery' || reducedMotion.matches) {
-    await navigate(destination, true);
+function returnToWorkflowResult(destination) {
+  const workflow = slides[destination];
+  const result = workflow.querySelector('.reveal-result strong');
+  return transferDeliveryTotal(
+    slides[current].querySelector('.delivery-test-total'), result, destination, revealSequences[workflow.id].steps.length
+  );
+}
+
+async function transferDeliveryTotal(source, target, destination, startingStep = 0) {
+  if (reducedMotion.matches) {
+    await navigate(destination, true, startingStep);
     return;
   }
+  const origin = source.getBoundingClientRect();
+  const originColor = getComputedStyle(source).color;
+  await navigate(destination, true, startingStep);
+  const slide = slides[destination];
+  if (slides[current] !== slide || !origin.width) return;
 
-  const result = slides[current].querySelector('.reveal-result');
-  const pulse = result.animate([
-    { boxShadow: '0 0 0 0 #38a77b00' },
-    { boxShadow: '0 0 0 3px #84d8bb, 0 0 26px #67cfaf6b', backgroundColor: '#285856', offset: .6 },
-    { boxShadow: '0 0 0 2px #84d8bb80', backgroundColor: '#21474a' }
-  ], { id: 'workflow-result-spotlight', duration: 430, easing: 'ease-out', fill: 'forwards' });
-  workflowResultExit = pulse;
-  await pulse.finished.catch(() => {});
-  if (workflowResultExit !== pulse) return;
+  // Show all three workflow steps before the number lands on the return trip.
+  for (const animation of slide.querySelector('.workflow-reveal')?.getAnimations({ subtree: true }) ?? []) {
+    if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
+  }
+  const landing = target.getBoundingClientRect();
+  if (!landing.width || !landing.height) return;
 
-  const origin = result.querySelector('strong').getBoundingClientRect();
-  await navigate(destination, true);
-  if (slides[current] !== target || reducedMotion.matches) return;
-
-  const total = target.querySelector('.delivery-test-total');
-  const landing = total.getBoundingClientRect();
-  const scale = origin.height / landing.height;
-  total.animate([
-    { transform: `translate(${origin.left - landing.left}px, ${origin.top - landing.top}px) scale(${scale})`, color: '#176348' },
-    { transform: 'none' }
-  ], { id: 'workflow-result-landing', duration: 450, easing: 'cubic-bezier(.25,.75,.25,1)' });
-  target.querySelector('.slide-header').animate([
-    { opacity: .25, transform: 'translateY(5px)' },
-    { opacity: 1, transform: 'none' }
-  ], { duration: 360, easing: 'ease-out' });
+  const { color, fontFamily, fontSize, fontWeight, fontVariantNumeric, lineHeight, letterSpacing } = getComputedStyle(target);
+  const flight = document.createElement('span');
+  flight.className = 'delivery-number-flight';
+  flight.setAttribute('aria-hidden', 'true');
+  flight.textContent = target.textContent;
+  Object.assign(flight.style, {
+    top: `${landing.top}px`, left: `${landing.left}px`,
+    fontFamily, fontSize, fontWeight, fontVariantNumeric, lineHeight, letterSpacing
+  });
+  target.classList.add('product-card-landing');
+  slide.querySelector('.slide-content').append(flight);
+  const dx = origin.left - landing.left;
+  const dy = origin.top - landing.top;
+  const sx = origin.width / landing.width;
+  const sy = origin.height / landing.height;
+  const animation = flight.animate([
+    { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, color: originColor },
+    { transform: 'none', color }
+  ], { duration: 540, easing: 'cubic-bezier(.25,.75,.25,1)', fill: 'both' });
+  await finishProductCardFlight(flight, target, [animation]);
 }
 
 function cancelFeatureUpgrade() {
@@ -2554,6 +2570,8 @@ function move(direction, focusHeading = false) {
     navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction > 0 && slideId === 'ai-validation-cover') {
     openAiOverviewFromCover(destination);
+  } else if (direction < 0 && slideId === 'delivery' && target?.id === 'workflow') {
+    returnToWorkflowResult(destination);
   } else if (direction < 0 && slideId === 'workflow' && target?.id === 'nticket-feature-comparison') {
     returnToDevelopmentTiming(destination);
   } else if (direction < 0 && slideId === 'nticket-feature-comparison' && target?.id === 'ai-work-overview') {
@@ -2724,7 +2742,6 @@ speakerButton.addEventListener('click', () => {
   cancelAiOkrHandoff();
   slides[current].removeAttribute('data-okr-step-handoff');
   cancelMarketAiHandoff();
-  cancelWorkflowResultExit();
   cancelFeatureUpgrade();
   if (slides[current] === openingSlide && !openingSlide.matches('[data-year-return], [data-year-paused]')) resetOpeningRobot();
   endStoryTransition();
