@@ -255,7 +255,7 @@ const revealSequences = {
     continueTo: openRehearsalFromDevelopment,
     pauseAtEnd: true,
     steps: [
-      ['亮出工時比較', '場景、流程與表單串接。AI 協作日誌記錄 2 小時 50 分，純人工事後估算 4 小時 30 分至 7 小時，推估省 1 小時 40 分至 4 小時 10 分']
+      ['亮出工時比較', '場景、流程與表單串接。AI 協作日誌記錄 2 小時 50 分，純人工採含一輪局部修正與複驗的事後估算 7 小時，推估省下 4 小時 10 分']
     ],
     done: '看 2.86 隔離預演'
   },

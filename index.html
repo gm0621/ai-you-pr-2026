@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-rehearsal-core">
-  <script src="slides.js?v=ai-rehearsal-core" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-timing-7h">
+  <script src="slides.js?v=ai-timing-7h" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1154,17 +1154,17 @@
               <p class="ai-development-role">場景、流程與表單串接</p>
               <dl>
                 <div class="ai-development-record"><dt>AI 協作 · 日誌實際記錄</dt><dd>2 小時 50 分</dd></div>
-                <div class="ai-development-estimate"><dt>純人工 · 同範圍事後估算</dt><dd>4 小時 30 分–7 小時</dd></div>
-                <div class="ai-development-saving"><dt>推估省下</dt><dd><strong>1 小時 40 分–4 小時 10 分</strong></dd></div>
+                <div class="ai-development-estimate"><dt>純人工 · 同範圍事後估算</dt><dd>7 小時</dd></div>
+                <div class="ai-development-saving"><dt>推估省下</dt><dd><strong>4 小時 10 分</strong></dd></div>
               </dl>
-              <p class="ai-development-scope">限 8/31 這段實作。人工為事後估算，以熟悉 N-Ticket 的工程師為基準。</p>
+              <p class="ai-development-scope">限 8/31 同範圍實作。純人工採用含一輪局部修正與複驗的事後估算。</p>
             </section>
           </div>
           <template class="speaker-reference"><details class="slide-notes"><summary>開發案例、工時口徑與證據</summary><div class="slide-notes-body">
             <p><strong>可核對的開發案例</strong>　電子簽章與待簽篩選有本機提交及 4 項語法檢查；圖片預覽有上傳驗證，單張樣本預覽檔縮小 6.4%，載入時間待確認；工單 API 修正已合併並部署到 2.86，冒煙測試通過，正式整合驗收待確認。</p>
-            <p><strong>估算假設</strong>　假設由一位熟悉 N-Ticket 的工程師，沿用同一版程式及既有元件。低值為改動順利，高值含一輪局部修正與複驗。日誌記的是協作時段，包含我在過程中的操作，未細分各階段時間。</p>
+            <p><strong>估算假設</strong>　假設由一位熟悉 N-Ticket 的工程師，沿用同一版程式及既有元件。本頁採用含一輪局部修正與複驗的估算情境。日誌記的是協作時段，包含我在過程中的操作，未細分各階段時間。</p>
             <p><strong>P45–P51｜8/31 15:00–17:50（170 分）</strong>　從 P44 基線延伸。AI 協助把場景設定拆成六步、整理分類的流程狀態和目前版本、先設流程再管理多張表單樣板，並讓流程編輯頁返回原場景、原分類和原設定區塊，避免跨頁編輯跑錯位置。</p>
-            <p><strong>P45–P51 純人工估算</strong>　釐清既有入口、流程版本及設定順序 45–75 分；改六步設定、流程總覽與多表單樣板管理 120–180 分；接上場景及分類限制、保留返回位置並核對 105–165 分。合計 270–420 分，減去日誌記錄的 170 分，推估省 100–250 分。只比較當段實作，正式部署與完整驗收另計。</p>
+            <p><strong>P45–P51 純人工估算</strong>　釐清既有入口、流程版本及設定順序採 75 分，改六步設定、流程總覽與多表單樣板管理採 180 分，接上場景及分類限制、保留返回位置並核對採 165 分。合計 420 分（7 小時），減去日誌記錄的 170 分，推估省 250 分（4 小時 10 分）。只比較當段實作，正式部署與完整驗收另計。</p>
             <p><strong>P44｜8/31 14:47–15:00（13 分）</strong>　從 P35–P43 後的基線出發，沿用既有工單列表路徑。工單管理先按權限列場景，再列分類；管理者設定保持原入口。日誌在該段記載實作，改版紀錄的部署備份時間為 14:57:49，落在區間內。改版紀錄另證實 RED／GREEN、聚焦回歸、語法檢查、部署標記、雜湊及登入頁連通，未標出各驗證的結束時間。僅靠 13 分的日誌區間，無法確認涵蓋完整技術驗收。</p>
             <p><strong>P44 純人工推估</strong>　實作 75–135 分（定位與沿用既有入口 15–30；場景、分類及狀態 45–75；權限與舊路徑核對 15–30）。測試 30–60 分（聚焦回歸和語法）。技術驗收 15–30 分（備份、部署、標記、雜湊與入口）。</p>
             <p><strong>P72｜9/2 11:10–14:05（175 分）</strong>　從 P68–P71 已有的入口／樣板定位出發，新增工單分類設定頁摘要和五項導覽，沿用既有 API／欄位／Layout 元件。改版紀錄列出既有樣板、無樣板、首張樣板建立後的狀態，以及通過的聚焦驗證；日誌同段記載 6.69 部署與權限、雜湊、HTTP 核對，備份時間 14:03:44。P73 起的 Sticky Tabs 與欄位庫改動屬後續時窗。</p>
@@ -1174,7 +1174,7 @@
         </div>
         <template class="speaker-script">
           <p><strong>進頁・先講四個開發案例</strong>　上一頁的程式開發左臂會滑到這裡，四個案例依序亮起後停住。從四十二項功能裡，我挑幾個有協作紀錄的例子。最難的是把場景、分類、流程和表單接起來。你在同一分類要先設定流程，再管理多張表單樣板。去別頁改流程，回來還要留在剛剛的分類。其他像工單分類設定頁、電子簽章和工單 API，也各有可核對的開發紀錄。</p>
-          <p><strong>按右鍵・展開工時比較</strong>　四個案例收成標題，讓工時成為主角。依序講協作日誌、人工估算和推估省時。我先定操作順序和怎麼才算做對，AI 幫我把設定拆成六步、整理目前流程版本，並把跨頁的分類和返回位置接起來。八月三十一日這段協作，日誌記的是兩小時五十分。同樣範圍由熟悉系統的工程師純人工做，事後估四個半到七小時，推估省一小時四十分到四小時十分。完整驗收和四十二項合計的工時另外算。</p>
+          <p><strong>按右鍵・展開工時比較</strong>　四個案例收成標題，讓工時成為主角。依序講協作日誌、人工估算和推估省時。我先定操作順序和怎麼才算做對，AI 幫我把設定拆成六步、整理目前流程版本，並把跨頁的分類和返回位置接起來。八月三十一日這段協作，日誌記的是兩小時五十分。純人工採用包含一輪局部修正和複驗的估算，抓七小時。扣掉日誌記錄的兩小時五十分，推估省下四小時十分。完整驗收和四十二項合計的工時另外算。</p>
           <p class="speaker-cue"><strong>轉場</strong>　工時比較講完再按一次右鍵，「推估省下」先輕亮，工時面板會滑成「2.86 隔離預演」並停在第一拍。從隔離預演第一拍按左鍵，就回到三組工時都亮著的畫面。</p>
         </template>
       </section>

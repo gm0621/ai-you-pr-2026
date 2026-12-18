@@ -1394,6 +1394,7 @@ h3 { font-size: 1.22rem; }
   .ai-development-cases dd[hidden] { display: block; }
 }
 .ai-development-time {
+  --timing-space: clamp(0px, calc((100vh - 620px) * .095), 54px);
   border: 1px solid #9187be;
   border-bottom: 4px solid #7265a9;
   border-radius: 12px 12px 23px 23px;
@@ -1405,18 +1406,22 @@ h3 { font-size: 1.22rem; }
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: baseline;
-  gap: clamp(7px, 1.45vh, 20px) clamp(10px, 1.75vw, 24px);
+  gap: calc(8px + var(--timing-space) * .35) clamp(10px, 1.75vw, 24px);
+}
+.ai-development-grid .ai-development-time {
+  padding-block: calc(10px + var(--timing-space) * .52);
 }
 .ai-development-time dl {
   display: grid;
   grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: clamp(5px, 1vw, 14px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 24px);
 }
 .ai-development-time dl > div {
   display: grid;
-  align-content: start;
-  padding: clamp(8px, 2vh, 24px) clamp(9px, 1.4vw, 23px);
+  align-content: center;
+  min-height: calc(68px + var(--timing-space) * 1.65);
+  padding: 8px clamp(9px, 1.55vw, 26px);
   border-inline-start: 3px solid #8ed6c3;
   border-radius: 6px;
   background: #a4e2d914;
@@ -1428,8 +1433,8 @@ h3 { font-size: 1.22rem; }
 .ai-development-time dt { color: #c8e9e3; }
 .ai-development-time .ai-development-estimate dt { color: #e3dcff; }
 .ai-development-time dd {
-  margin: .12em 0 0;
-  font-size: clamp(.98rem, 2vw, 1.95rem);
+  margin: .22em 0 0;
+  font-size: clamp(1rem, 2.27vw, 2.35rem);
   font-weight: 750;
   font-variant-numeric: tabular-nums;
   line-height: 1.22;
@@ -1481,8 +1486,6 @@ h3 { font-size: 1.22rem; }
   .ai-development-board-head { padding-block-end: 5px; }
   .ai-development-cases dl { gap: 6px var(--development-channel); padding-top: 6px; }
   .ai-development-cases dl > div { min-height: clamp(60px, 10vh, 90px); padding-block: 8px; }
-  .ai-development-time:not([hidden]) { gap: 4px 12px; }
-  .ai-development-time dl > div { padding-block: clamp(7px, 1.7vh, 15px); }
 }
 @media (max-width: 680px) {
   :is(#nticket-feature-comparison, #workflow) .gantt-reveal-header {
@@ -1499,8 +1502,10 @@ h3 { font-size: 1.22rem; }
   .ai-development-cases dl > div { min-height: 0; padding: 4px 6px; }
   .ai-development-grid:has(.ai-development-time:not([hidden])) .ai-development-cases dl,
   .ai-development-time dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-development-time { --timing-space: 0px; }
   .ai-development-time .ai-development-saving {
     grid-column: 1 / -1;
+    min-height: 46px;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: baseline;
     gap: 5px;
