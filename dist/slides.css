@@ -2229,6 +2229,32 @@ h3 { font-size: 1.22rem; }
   font-size: clamp(.84rem, 1.1vw, 1rem);
   font-weight: 750;
 }
+.product-alert-flight {
+  position: fixed;
+  z-index: 8;
+  pointer-events: none;
+  border-radius: 9px;
+  box-shadow: 0 9px 26px #1e386332;
+}
+.product-alert-flight .product-alert-face {
+  position: absolute;
+  inset: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+}
+.product-alert-flight .product-alert-face > :is(li, article) {
+  width: 100%;
+  border-radius: inherit;
+}
+.product-alert-flight .product-agenda > li { border: 1px solid #9babca; }
+.product-alert-flight .product-overview-ticket { align-content: center; }
+.product-alert-landing { visibility: hidden; }
 .product-overview-connector {
   display: block;
   width: calc((100% + var(--product-input-gap)) / 2);
