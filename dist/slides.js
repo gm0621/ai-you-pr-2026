@@ -121,7 +121,7 @@ const revealSequences = {
   'nticket-product-demo': {
     render: renderProductOverview,
     replay: replayProductOverview,
-    continueTo: openRiskFollowThroughFromProductOverview,
+    continueTo: openSelectedProductTopic,
     stepOffset: 1 - productDemo.alert,
     sequenceLength: 3,
     pauseAtSteps: [0, 1, 2, 3, productDemo.alert, productDemo.scene, productDemo.benefits],
@@ -133,9 +133,9 @@ const revealSequences = {
       ['看告警派工', 'N-Cloud 告警轉成工單，經過接手、處理與驗收'],
       ['加入 ISO 文件', '加入 ISO 文件建檔、簽核與留證，兩種工作匯入場景機制，各自設定角色、流程與表單'],
       ['亮出產品賣點', '一套工單支援多種流程，文件版本和簽核可追蹤，稽核證據找得到來源'],
-      ['回到四個面向', '回到完整工單，準備展開第二個面向，ISO 27001 日常維運']
+      ['回到四個面向', '回到四個面向的工單總覽']
     ],
-    done: '展開 02｜ISO 27001 日常維運'
+    done: productAgendaNextLabel
   },
   'nticket-risk-follow-through': {
     continueTo: openDispatchFromRiskFollowThrough,
@@ -161,6 +161,7 @@ const revealSequences = {
     done: '看 A、B 兩家公司的做法'
   },
   'nticket-isms-map': {
+    continueTo: openDevelopmentAgenda,
     minimumStep: 1,
     pauseAtSteps: [1],
     pauseAtEnd: true,
@@ -168,7 +169,7 @@ const revealSequences = {
       ['看適用性聲明書', '以適用性聲明書比對附錄 A 的 93 項，查找適用項目的作業文件、執行證據與待驗證項目'],
       ['看 A.5.18 查證示例', '以示例帳號 demo-u017 比對工單和來源系統。移除後的清單只剩財務部角色，原業務部的客戶資料查閱角色已移除']
     ],
-    done: '看產品規劃'
+    done: '回到總覽 · 開發成果與交付'
   },
   'nticket-product-advantages': {
     replay: replaySceneMerge,
@@ -204,11 +205,11 @@ const revealSequences = {
     done: '查看功能交付與升級準備'
   },
   'nticket-product-verification': {
-    continueTo: openMarketFromVerification,
+    continueTo: openMarketAgendaFromVerification,
     pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [['看 2.86 升級準備', '2.86 先做隔離還原預演，確認還原與切換風險']],
-    done: '看客群與市場驗證'
+    done: '回到總覽 · 客群與市場'
   },
   'nticket-product-launch': {
     replay: replayRenewalStep,
@@ -547,7 +548,7 @@ function renderReveal(incidentOrigin) {
   slide.querySelector('.reveal-count')?.replaceChildren(`${revealed + stepOffset} / ${sequenceLength}`);
   if (revealNext) {
     revealNext.hidden = atEnd;
-    revealNext.replaceChildren(step?.[0] ?? done ?? '');
+    revealNext.replaceChildren(step?.[0] ?? (typeof done === 'function' ? done() : done) ?? '');
   }
   next.textContent = step ? '下一步' : nextSlideLabel();
   next.disabled = atEnd;
@@ -629,6 +630,9 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   previous.disabled = current === 0;
   next.disabled = current === mainSlideEnd - 1;
   activeReveal = revealSequences[slides[current].id];
+  if (slides[current].id === 'nticket-product-demo' && history.state?.productAgendaTopic) {
+    startingStep ??= productDemo.agenda;
+  }
   if (startingStep === undefined && returnedFromOkr) startingStep = activeReveal.steps.length;
   const startsWithFirstStep = isUpgradeRehearsalEntry() || isOkrEntryFromAiChecks() || isMarkdownEntryFromModuleAudit();
   revealed = Math.max(activeReveal?.minimumStep ?? 0, startingStep ?? (startsWithFirstStep ? 1 : 0));
@@ -737,6 +741,11 @@ function setRevealStep(step, status) {
   cancelMarketAiHandoff();
   cancelWorkflowResultExit();
   cancelFeatureUpgrade();
+  if (slides[current].id === 'nticket-product-demo') {
+    const { productAgendaTopic, ...state } = history.state ?? {};
+    if (step === productDemo.agenda) history.replaceState({ ...state, productAgendaTopic: 1 }, '');
+    else if (productAgendaTopic) history.replaceState(state, '');
+  }
   revealed = step;
   renderReveal();
   slides[current].querySelector('.reveal-status').textContent = status;
@@ -798,7 +807,7 @@ function renderProductOverview(slide, step) {
   slide.querySelector('.product-overview-question').hidden = showingDemo;
   slide.querySelector('.product-overview-prompt').hidden = step !== productDemo.alert || !isProductEntryFromAnnualGantt();
   for (const [index, card] of [...productAgenda.children].entries()) {
-    card.toggleAttribute('data-current', index === (returnedToAgenda ? 1 : step));
+    card.toggleAttribute('data-current', index === (returnedToAgenda ? selectedProductTopic() : step));
   }
   const shownTopics = Math.min(step + 1, productTopicLinks.length);
   productTicketCount.textContent = String(shownTopics);
@@ -979,9 +988,10 @@ function makeProductCardFace(card) {
   const face = document.createElement(card.matches('li') ? 'ol' : 'div');
   face.classList.add('product-card-face', ...card.parentElement.classList);
   if (card.matches('.product-overview-ticket')) face.classList.add('product-overview');
-  const { fontSize, lineHeight } = getComputedStyle(card);
+  const { fontSize, lineHeight, padding } = getComputedStyle(card);
   Object.assign(face.style, { fontSize, lineHeight });
   const copy = card.cloneNode(true);
+  copy.style.padding = padding;
   copy.classList.remove('reveal-detail');
   copy.removeAttribute('data-current');
   face.append(copy);
@@ -1133,25 +1143,44 @@ async function returnToProductAgenda() {
   if (ready) await morphProductAlert(productDemo.agenda);
 }
 
-async function openRiskFollowThroughFromProductOverview() {
+function selectedProductTopic() {
+  return history.state?.productAgendaTopic ?? 1;
+}
+
+function productAgendaNextLabel() {
+  const topic = selectedProductTopic();
+  return `展開 0${topic + 1}｜${productTopicLinks[topic].textContent}`;
+}
+
+function showProductAgenda(topic) {
+  return navigate(productTopicStarts[0], true, productDemo.agenda, { productAgendaTopic: topic });
+}
+
+function openSelectedProductTopic() {
+  return openProductTopic(selectedProductTopic());
+}
+
+async function openProductTopic(index) {
   if (productCardMorph) return;
-  const destination = productTopicStarts[1];
-  const topic = productTopicLinks[1].closest('li');
+  const destination = productTopicStarts[index];
+  const slide = slides[destination];
+  const topic = productTopicLinks[index].closest('li');
+  const accent = getComputedStyle(topic).getPropertyValue('--agenda-accent').trim();
   const ready = await pulseBeforeSlideAdvance(topic, [
-    { boxShadow: 'inset 0 0 0 0 #17685700' },
-    { boxShadow: 'inset 0 0 0 3px #398776, 0 0 18px #39877655', offset: .5 },
-    { boxShadow: 'inset 0 0 0 0 #17685700' }
+    { boxShadow: 'none' },
+    { boxShadow: `inset 0 0 0 3px ${accent}, 0 0 18px ${accent}55`, offset: .5 },
+    { boxShadow: 'none' }
   ], 400);
   if (ready) {
-    const openingCard = slides[destination].querySelector('.iso-risk-flow > li');
-    await morphProductCard(topic, openingCard, () => navigate(destination, true, 1));
+    const openingCard = slide.querySelector('[data-product-opening="first"]');
+    await morphProductCard(topic, openingCard, () => navigate(destination, true));
   }
 }
 
-function returnToProductAgendaFromRisk(destination) {
-  const openingCard = slides[current].querySelector('.iso-risk-flow > li');
-  const topic = productTopicLinks[1].closest('li');
-  return morphProductCard(openingCard, topic, () => navigate(destination, true, productDemo.agenda));
+function returnToProductAgendaFromTopic(index) {
+  const openingCard = slides[current].querySelector('[data-product-opening="first"]');
+  const topic = productTopicLinks[index].closest('li');
+  return morphProductCard(openingCard, topic, () => showProductAgenda(index));
 }
 
 async function openDispatchFromRiskFollowThrough() {
@@ -1240,23 +1269,28 @@ const productCardRetraction = [
   { opacity: 0, transform: 'translateY(8px) scale(.96)' }
 ];
 
-async function returnToControlMapping(destination) {
-  const cards = [...slides[current].querySelectorAll('.product-planning-sources > article:not([hidden])')];
-  const ready = await pulseBeforeSlideAdvance(cards, productCardRetraction, 340, { fill: 'forwards' });
-  if (!ready) return;
-
-  const slide = slides[destination];
-  await navigate(destination, true, revealSequences[slide.id].steps.length);
-  if (slides[current] !== slide || reducedMotion.matches) return;
-  const beat = slide.querySelector('.iso-control-beat:not([hidden])');
-  for (const animation of beat.getAnimations({ subtree: true })) animation.finish();
-}
-
 const firstLineTakeawayPulse = [
   { boxShadow: '0 0 0 0 transparent' },
   { boxShadow: '0 0 0 3px #92c8e5, 0 0 20px #79bde08a', offset: .48 },
   { boxShadow: '0 0 0 0 transparent' }
 ];
+
+async function moveProductOpeningBeat(direction, firstStep) {
+  const slide = slides[current];
+  const first = slide.querySelector('[data-product-opening="first"]');
+  if (direction > 0) {
+    if (await pulseBeforeSlideAdvance(first, firstLineTakeawayPulse, 400)) {
+      setRevealStep(firstStep + 1, activeReveal.steps[firstStep][1]);
+    }
+    return;
+  }
+  const second = slide.querySelector('[data-product-opening="second"]');
+  if (!await pulseBeforeSlideAdvance(second, productCardRetraction, 300, { fill: 'forwards' })) return;
+  setRevealStep(firstStep, `回到${first.querySelector('h3').textContent}`);
+  if (!reducedMotion.matches) {
+    first.animate(firstLineTakeawayPulse, { duration: 380, easing: 'ease-in-out' });
+  }
+}
 
 async function openProductResultsFromPlanning() {
   const destination = current + 1;
@@ -1265,36 +1299,13 @@ async function openProductResultsFromPlanning() {
   if (ready) await navigate(destination, true, 1, { fromProductPlanning: true });
 }
 
-async function openMarketFromVerification() {
-  const destination = current + 1;
+function openDevelopmentAgenda() {
+  return showProductAgenda(2);
+}
+
+async function openMarketAgendaFromVerification() {
   const ready = await pulseBeforeSlideAdvance(slides[current].querySelector('.delivery-complete'), firstLineTakeawayPulse, 400);
-  if (ready) await navigate(destination, true);
-}
-
-async function returnToVerificationFromMarket(destination) {
-  const cloud = slides[current].querySelector('[data-product-audience="cloud"]');
-  const ready = await pulseBeforeSlideAdvance(cloud, productCardRetraction, 300, { fill: 'forwards' });
-  if (!ready) return;
-
-  const verification = slides[destination];
-  await navigate(destination, true, revealSequences[verification.id].steps.length);
-  if (slides[current] === verification && !reducedMotion.matches) {
-    verification.querySelector('.delivery-complete')
-      .animate(firstLineTakeawayPulse, { duration: 400, easing: 'ease-in-out' });
-  }
-}
-
-async function returnToCloudFromConsultant() {
-  const market = slides[current];
-  const consultant = market.querySelector('[data-product-audience="iso"]');
-  const ready = await pulseBeforeSlideAdvance(consultant, productCardRetraction, 280, { fill: 'forwards' });
-  if (!ready) return;
-
-  setRevealStep(0, '回到 N-Cloud 既有客戶');
-  if (!reducedMotion.matches) {
-    market.querySelector('[data-product-audience="cloud"]')
-      .animate(firstLineTakeawayPulse, { duration: 360, easing: 'ease-in-out' });
-  }
+  if (ready) await showProductAgenda(3);
 }
 
 const consultantPulse = [
@@ -2044,6 +2055,7 @@ function move(direction, focusHeading = false) {
   if (productCardMorph || productSceneMotion || workflowCardHandoff?.returning
     || marketAiHandoff?.returning || aiOkrHandoff?.returning) return;
   const slideId = slides[current].id;
+  const topicIndex = productTopicStarts.indexOf(current);
   if (direction > 0 && (marketAiHandoff || aiOkrHandoff
     || (featureUpgradeHandoff && slideId !== 'nticket-product-verification'))) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
@@ -2069,6 +2081,22 @@ function move(direction, focusHeading = false) {
   openingSlide.removeAttribute('data-cover-gathering');
   endStoryTransition();
   if (activeReveal) {
+    if (topicIndex > 0) {
+      const firstStep = activeReveal.minimumStep ?? 0;
+      if (direction < 0 && revealed === firstStep) {
+        returnToProductAgendaFromTopic(topicIndex);
+        return;
+      }
+      if ((direction > 0 && revealed === firstStep) || (direction < 0 && revealed === firstStep + 1)) {
+        moveProductOpeningBeat(direction, firstStep);
+        return;
+      }
+    }
+    if (direction < 0 && topicIndex === 0 && revealed === productDemo.agenda && selectedProductTopic() > 1) {
+      const previousTopicEnd = productTopicStarts[selectedProductTopic()] - 1;
+      navigate(previousTopicEnd, true, revealSequences[slides[previousTopicEnd].id].steps.length);
+      return;
+    }
     if (slideId === 'nticket-market-perspective') {
       if (direction > 0 && revealed === 1) {
         revealMarketSignals();
@@ -2084,10 +2112,6 @@ function move(direction, focusHeading = false) {
       }
       if (direction < 0 && revealed === 2) {
         returnToConsultantFromSignals();
-        return;
-      }
-      if (direction < 0 && revealed === 1) {
-        returnToCloudFromConsultant();
         return;
       }
     }
@@ -2193,14 +2217,8 @@ function move(direction, focusHeading = false) {
     returnFromIsmsMap();
   } else if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
     returnToIncidentRetest(destination);
-  } else if (direction < 0 && slideId === 'nticket-risk-follow-through') {
-    returnToProductAgendaFromRisk(destination);
   } else if (direction < 0 && target?.id === 'nticket-risk-follow-through') {
     navigate(destination, true, revealSequences[target.id].steps.length);
-  } else if (direction < 0 && slides[current].id === 'nticket-product' && target?.id === 'nticket-isms-map') {
-    returnToControlMapping(destination);
-  } else if (direction < 0 && slideId === 'nticket-market-perspective') {
-    returnToVerificationFromMarket(destination);
   } else if (direction < 0 && slideId === 'nticket-business') {
     returnToMarketFeedback(destination);
   } else if (direction < 0 && slideId === 'nticket-product-verification') {
@@ -2256,8 +2274,7 @@ for (const [index, link] of productTopicLinks.entries()) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (index === 0) openProductAlertFromAgenda();
-    else if (index === 1) openRiskFollowThroughFromProductOverview();
-    else navigate(start, true);
+    else openProductTopic(index);
   });
   if (index === 0) continue;
   const end = productTopicStarts[index + 1] ?? slides.findIndex(slide => slide.id === 'ai-work-overview');

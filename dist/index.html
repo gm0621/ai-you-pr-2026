@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=nticket-iso-card-morph">
-  <script src="slides.js?v=nticket-iso-card-morph" defer></script>
+  <link rel="stylesheet" href="slides.css?v=nticket-four-topic-flow">
+  <script src="slides.js?v=nticket-four-topic-flow" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -480,27 +480,34 @@
             </div>
           </header>
           <div class="iso-risk-layout">
-            <ol class="iso-story-flow iso-risk-flow" aria-label="從告警到改善追蹤">
-              <li data-reveal-step="1">
-                <h3>告警有人接手</h3>
-                <p>N-Cloud 發出告警，N-Ticket 把工單交給負責人處理、驗收。</p>
-              </li>
-              <li class="iso-story-gap" data-reveal-step="2" data-reveal-from="2" hidden>
-                <h3>結案後，誰追改善？</h3>
-                <p>同樣的問題會不會再發生？<br>怎麼確認改善有效？</p>
-              </li>
-              <li class="iso-risk-followup" data-reveal-step="3" data-reveal-from="3" hidden>
-                <h3>用 ISO 場景接續追蹤</h3>
-                <ul class="iso-risk-actions">
-                  <li>指派改善</li>
-                  <li>安排複查</li>
-                  <li>留下證據</li>
-                </ul>
-              </li>
-            </ol>
+            <div class="iso-risk-board">
+              <p class="iso-risk-board-title">備援案例示意 <span>從搶修結案到驗證改善</span></p>
+              <ol class="iso-story-flow iso-risk-flow" aria-label="從告警到改善追蹤">
+                <li data-reveal-step="1" data-product-opening="first">
+                  <span class="iso-risk-status">事件工單已結案</span>
+                  <h3>告警有人接手</h3>
+                  <p>N-Cloud 發出告警，N-Ticket 派給工程師處理。臨時處置後，分點恢復連線。</p>
+                </li>
+                <li class="iso-story-gap" data-reveal-step="2" data-reveal-from="2" data-product-opening="second" hidden>
+                  <span class="iso-risk-status">備援能力待驗證</span>
+                  <h3>結案後，誰追改善？</h3>
+                  <p>下次切到備援，分點同仁能順利登入總部系統嗎？</p>
+                </li>
+                <li class="iso-risk-followup" data-reveal-step="3" data-reveal-from="3" hidden>
+                  <span class="iso-risk-status">改善工單接手</span>
+                  <h3>用 ISO 場景接續追蹤</h3>
+                  <ul class="iso-risk-actions">
+                    <li><strong>指派改善</strong><span>指定備援改善負責人</span></li>
+                    <li><strong>安排複查</strong><span>再跑一次切換演練</span></li>
+                    <li><strong>留下證據</strong><span>記錄分點登入結果</span></li>
+                  </ul>
+                </li>
+              </ol>
+              <p class="iso-risk-criterion" data-reveal-from="3" hidden><strong>演練通過條件</strong><span>不用工程師臨時處置，分點同仁就能登入總部系統。</span></p>
+            </div>
             <ul class="iso-product-outcomes" data-reveal-from="3" aria-label="對產品與公司資安的價值" hidden>
-              <li><strong>補齊 N-Ticket</strong><span>從告警處理延伸到結案後的風險管理。</span></li>
-              <li><strong>支援公司資安營運</strong><span>把 ISO 27001 取證後的例行工作落實到日常。</span></li>
+              <li><strong>補齊 N-Ticket</strong><span>結案後也能追蹤風險。</span></li>
+              <li><strong>支援資安營運</strong><span>落實取證後的例行工作。</span></li>
             </ul>
             <p class="iso-product-next" data-reveal-from="3" hidden>保留場景設定彈性，未來可評估延伸到 ISO 27701 等管理需求。</p>
           </div>
@@ -508,8 +515,8 @@
         <template class="speaker-script">
           <p><strong>第一拍｜告警有人接手</strong>　N-Cloud 偵測到異常後，N-Ticket 把工單交給負責人，依流程處理、驗收。這條線先處理當下的事件。</p>
           <p class="speaker-cue"><strong>返回總覽</strong>　停在第一拍時，按一次左鍵，這張卡會滑回四塊工單的 02，停在「ISO 27001 日常維運」亮著的畫面。</p>
-          <p><strong>第二拍｜結案後要追什麼</strong>　按一次右鍵。回想前面的備援案例，先把服務救回來之後，下一次切到備援能不能正常用？誰追改善、怎麼確認有效？這些要另外有人接手。</p>
-          <p><strong>第三拍｜用 ISO 場景接住後續</strong>　再按一次右鍵。把改善交給負責人，安排複查，最後把執行過程和結果留作證據。對 N-Ticket，這把追蹤延伸到工單結案以後。對公司，也能支援取證後的日常資安工作。場景保留設定彈性，未來可以評估延伸到 ISO 27701。</p>
+          <p><strong>第二拍｜結案後要追什麼</strong>　按一次右鍵，「告警有人接手」先輕亮，再帶出「結案後，誰追改善？」並停住。回想前面的備援案例，先把服務救回來之後，下一次切到備援能不能正常用？誰追改善、怎麼確認有效？這些要另外有人接手。從第二拍按左鍵，第二張卡先收回，第一張再輕亮。再按一次才滑回總覽。</p>
+          <p><strong>第三拍｜用 ISO 場景接住後續</strong>　再按一次右鍵。指定備援改善負責人，排好時間重跑切換演練，留下分點登入的結果。底下的通過條件是「不用工程師臨時處置，分點同仁就能登入總部系統」。這樣能把追蹤延伸到工單結案以後，也能支援公司取證後的日常資安工作。場景保留設定彈性，未來可以評估延伸到 ISO 27701。</p>
           <p class="speaker-cue"><strong>轉場</strong>　兩個價值講完，按一次右鍵接到「ISO 27001 自動化流程派單」。接下來用季度帳號權限複查示範，怎麼讓這些工作到了時間就有人接。</p>
         </template>
       </section>
@@ -697,7 +704,7 @@
         <template class="speaker-script">
           <p><strong>第一拍｜用適用性聲明書逐項核對</strong>　從企業現行的適用性聲明書開始。依 ISMS 的範圍和風險，比對附錄 A 的 93 項，記下採用或排除的理由，以及目前的實施狀態。適用項目要能找到負責人、作業文件和執行紀錄，也要寫清楚哪段由 N-Ticket 支援，哪段交給其他系統或人員。找不到對應或還沒實跑的，就標為待驗證。</p>
           <p><strong>第二拍｜調職後，舊權限還在嗎？</strong>　以存取權限 A.5.18 為例，這位同仁從業務部調到財務部。先看 N-Ticket 工單，裡面記著業務部的客戶資料查閱權限應移除，也查得到誰複查、誰簽核。接著用同一個帳號到管理權限的系統看清單。移除後只剩財務部的費用報表查閱，這才是舊權限確實移除的證據。畫面是示例，正式查核還是要看實際的系統紀錄。</p>
-          <p class="speaker-cue"><strong>播放與返回</strong>　進頁先亮適用性聲明書。按一次右鍵或點「看 A.5.18 查證示例」，依序亮工單要求、移除前、移除後，演示會停在第二拍。再按右鍵接產品規劃。左鍵可回看上一拍，點「回看兩家公司」可直接回到原本的文件畫面。</p>
+          <p class="speaker-cue"><strong>播放與返回</strong>　進頁先亮適用性聲明書。按一次右鍵或點「看 A.5.18 查證示例」，依序亮工單要求、移除前、移除後，演示會停在第二拍。再按右鍵回到四塊工單總覽，停在 03「開發成果與交付」。下一次右鍵才滑入產品規劃。左鍵可回看上一拍，點「回看兩家公司」可直接回到原本的文件畫面。</p>
         </template>
         <template class="speaker-reference">
           <details class="slide-notes"><summary>適用性與查核依據</summary><div class="slide-notes-body">
@@ -721,12 +728,12 @@
           </header>
           <div class="product-planning">
             <div class="product-stage-grid product-planning-sources">
-              <article class="product-stage-card" data-reveal-from="1" hidden>
+              <article class="product-stage-card" data-reveal-from="1" data-product-opening="first" hidden>
                 <p class="product-stage-label">自己導入 ISO 27001</p>
                 <h3>跟第一線走一遍</h3>
                 <p>實際走過建檔、簽核與留證，找出卡住或重複的步驟。</p>
               </article>
-              <article class="product-stage-card" data-reveal-from="2" hidden>
+              <article class="product-stage-card" data-reveal-from="2" data-product-opening="second" hidden>
                 <p class="product-stage-label">和 ISO 顧問討論</p>
                 <h3>對照企業維運情境</h3>
                 <p>找出容易漏做的工作，以及稽核時最難補齊的證據。</p>
@@ -743,9 +750,9 @@
         </div>
         <template class="speaker-script">
           <p><strong>進頁・跟第一線走一遍</strong>　我們自己導入 ISO 27001 的時候，我和實際做事的人把建檔、送簽、留證走一遍，記下哪裡卡住、哪些資料一直重填。</p>
-          <p><strong>第一下・看顧問觀察</strong>　我再拿這些情境去問顧問，確認不同企業是不是也會漏做同樣的工作、缺同樣的證據。</p>
+          <p><strong>第一下・看顧問觀察</strong>　按一次右鍵，先輕亮「跟第一線走一遍」，再亮出「對照企業維運情境」並停住。我再拿這些情境去問顧問，確認不同企業是不是也會漏做同樣的工作、缺同樣的證據。</p>
           <p><strong>第二下・收斂成設計標準</strong>　兩邊都看完，我的標準是讓第一線容易上手。使用者接到工作，就要看得懂下一步，能少做一遍重複的事。</p>
-          <p class="speaker-cue"><strong>左鍵回看</strong>　左鍵逐拍回到公司自己的做法，從第一拍再按一次就回到 11A 的角色清單對照。</p>
+          <p class="speaker-cue"><strong>左鍵回看</strong>　從第二拍按左鍵，顧問卡先收回，第一線的卡再輕亮。再按一次，第一張卡滑回總覽，停在 03「開發成果與交付」。</p>
           <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，先輕亮「讓第一線容易上手」，再亮出 42 項開發成果。可以接著說「有了這些第一線的需求，我們把它做成哪些功能？接下來看今年做到哪裡。」兩種場景的完整動畫可從投影片選單的「備查」回看。</p>
         </template>
       </section>
@@ -922,7 +929,7 @@
         <template class="speaker-script">
           <p><strong>進頁・6.69 功能交付</strong>　前面是今年盤點的成果。這裡講交付，我分批把 ISO 和流程相關功能放進 6.69。</p>
           <p><strong>按一次・2.86 升級準備</strong>　同時也在準備 2.86。我請 AI 協助盤點和起草腳本，自己做隔離還原並核對結果。技術細節到 AI 段再講。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　可以接著問「6.69 的功能交付了，那誰最可能先用起來？」按一次右鍵，6.69 會輕亮，再帶到下一頁的「N-Cloud 既有客戶」並停住。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　可以接著問「6.69 的功能交付了，那誰最可能先用起來？」按一次右鍵，6.69 先輕亮，再回到四塊工單總覽並停在 04「客群與市場」。再按一次才滑入「N-Cloud 既有客戶」。</p>
           <p class="speaker-cue"><strong>播放提示</strong>　點「2.86 升級準備」可直接從隔離預演第 1 步開講。從預演第 1 步按左鍵會回到本頁並亮起那張卡片。</p>
         </template>
       </section>
@@ -941,12 +948,12 @@
             </div>
           </header>
           <div class="market-audiences" role="group" aria-label="優先接觸的客戶與夥伴">
-            <article data-product-audience="cloud">
+            <article data-product-audience="cloud" data-product-opening="first">
               <p class="market-entry-point">N-Cloud 既有客戶</p>
               <h3>還在人工追進度的客戶</h3>
               <p>先問已取證的客戶，哪些跨部門例行工作仍要人工催辦。</p>
             </article>
-            <article class="reveal-detail" data-product-audience="iso" data-reveal-from="1" hidden>
+            <article class="reveal-detail" data-product-audience="iso" data-reveal-from="1" data-product-opening="second" hidden>
               <p class="market-entry-point">ISO 27001 顧問公司</p>
               <h3>請顧問引介試用客戶</h3>
               <p>優先找仍常催辦，或到了稽核前才發現漏做的企業。</p>
@@ -988,11 +995,12 @@
         </div>
         <template class="speaker-script">
           <p><strong>進頁・N-Cloud 既有客戶</strong>　功能講完，換到客戶的位置。第一批先請 NP 業務找已有 ISO 27001、平常還在用郵件或試算表追進度的 N-Cloud 客戶。這一拍講完再按右鍵。</p>
-          <p><strong>第一下・透過 ISO 顧問引介</strong>　另一條路是請 ISO 顧問引介取證後經常催辦、容易漏做的企業，先確認哪一家有合適的工作可以試用。</p>
+          <p><strong>第一下・透過 ISO 顧問引介</strong>　先輕亮「N-Cloud 既有客戶」，再帶出「ISO 27001 顧問公司」並停住。另一條路是請 ISO 顧問引介取證後經常催辦、容易漏做的企業，先確認哪一家有合適的工作可以試用。</p>
           <p><strong>第二下・未來需求從哪裡來</strong>　顧問能幫我們找到第一批試用客戶。往後要找更多有需求的企業，我會看三個線索。按一次右鍵，顧問卡先輕亮，接著依序亮出資安法納管機關、政府資訊服務標案、上市櫃與雲端及 SaaS。三項亮完會停在這一拍。</p>
           <p><strong>第三下・我怎麼用回饋改產品</strong>　按一次右鍵，三張需求卡先輕亮，接著依序亮出三步。業務帶回真實的工作情境，我先看客戶卡在哪一步，再決定用設定解決還是改版，最後用同一個情境驗證修改有沒有用。</p>
           <p class="speaker-cue"><strong>轉場</strong>　三步講完可以接一句「改完要用客戶的情境確認值不值得，那第一批要找誰試？」按一次右鍵，「確認修改有用」會輕亮，再接到「先找誰試用」並停住。</p>
           <p class="speaker-cue"><strong>左鍵回看</strong>　從「先找誰試用」按左鍵，回到三步回饋都亮著的畫面，「確認修改有用」會輕亮。再按一次，回饋區收回，三張需求卡輕亮並停住。</p>
+          <p class="speaker-cue"><strong>返回總覽</strong>　從顧問卡亮著的畫面按左鍵，顧問卡收回，N-Cloud 既有客戶輕亮。再按一次，卡片滑回總覽，停在 04「客群與市場」。</p>
         </template>
       </section>
 
