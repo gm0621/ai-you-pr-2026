@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=ai-robot-step-assembly">
-  <script src="slides.js?v=ai-robot-step-assembly" defer></script>
+  <link rel="stylesheet" href="slides.css?v=ai-development-module">
+  <script src="slides.js?v=ai-development-module" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1138,7 +1138,10 @@
           </header>
           <div class="ai-development-grid">
             <section class="ai-development-cases" aria-labelledby="ai-development-cases-title">
-              <h3 id="ai-development-cases-title">42 項成果中的四個協作案例</h3>
+              <div class="ai-development-board-head">
+                <span class="ai-development-port" aria-hidden="true"></span>
+                <h3 id="ai-development-cases-title">42 項成果中的四個協作案例</h3>
+              </div>
               <dl>
                 <div class="ai-development-featured"><dt>場景、流程與表單串接</dt><dd>先設流程再管多張表單，跨頁編輯後回到原分類。</dd></div>
                 <div><dt>工單分類設定頁</dt><dd>整合摘要、五項導覽及樣板載入，完成 6.69 部署查核。</dd></div>
@@ -1147,16 +1150,16 @@
               </dl>
             </section>
             <section class="ai-development-time reveal-detail" data-reveal-from="1" aria-labelledby="ai-development-time-title" hidden>
-              <h3 id="ai-development-time-title">AI 怎麼解開流程與表單的卡點</h3>
+              <h3 id="ai-development-time-title">工時比較</h3>
               <p class="ai-development-role">拆成六步設定、列出流程版本、保留返回位置。</p>
               <dl>
                 <div class="ai-development-record"><dt>AI 協作 · 日誌實際記錄</dt><dd>2 小時 50 分</dd></div>
                 <div class="ai-development-estimate"><dt>純人工 · 同範圍事後估算</dt><dd>4 小時 30 分–7 小時</dd></div>
                 <div class="ai-development-saving"><dt>這個案例推估省下</dt><dd><strong>1 小時 40 分–4 小時 10 分</strong></dd></div>
               </dl>
+              <p class="ai-development-scope">人工以熟悉系統的工程師估算。僅比較 8/31 這段實作，42 項整體省時、效率與完成度提升待確認。</p>
             </section>
           </div>
-          <p class="ai-development-scope reveal-detail" data-reveal-from="1" hidden>人工以熟悉系統的工程師估算。僅比較 8/31 這段實作，42 項整體省時、效率與完成度提升待確認。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>開發案例、工時口徑與證據</summary><div class="slide-notes-body">
             <p><strong>可核對的開發案例</strong>　電子簽章與待簽篩選有本機提交及 4 項語法檢查；圖片預覽有上傳驗證，單張樣本預覽檔縮小 6.4%，載入時間待確認；工單 API 修正已合併並部署到 2.86，冒煙測試通過，正式整合驗收待確認。</p>
             <p><strong>估算假設</strong>　假設由一位熟悉 N-Ticket 的工程師，沿用同一版程式及既有元件。低值為改動順利，高值含一輪局部修正與複驗。日誌記的是協作時段，包含我在過程中的操作，未細分各階段時間。</p>
@@ -1170,8 +1173,8 @@
           </div></details></template>
         </div>
         <template class="speaker-script">
-          <p><strong>進頁・先講四個開發案例</strong>　四十二項功能裡，我挑幾個有協作紀錄的例子。最難的是把場景、分類、流程和表單接起來。你在同一分類要先設定流程，再管理多張表單樣板。去別頁改流程，回來還要留在剛剛的分類。其他像工單分類設定頁、電子簽章和工單 API，也各有可核對的開發紀錄。</p>
-          <p><strong>點一次・亮出工時比較</strong>　我先定操作順序和怎麼才算做對，AI 幫我把設定拆成六步、整理目前流程版本，並把跨頁的分類和返回位置接起來。八月三十一日這段協作，日誌記的是兩小時五十分。同樣範圍由熟悉系統的工程師純人工做，事後估四個半到七小時，推估省一小時四十分到四小時十分。完整驗收和四十二項合計的工時另外算。</p>
+          <p><strong>進頁・先講四個開發案例</strong>　上一頁的程式開發左臂會滑到這裡，四個案例依序亮起後停住。從四十二項功能裡，我挑幾個有協作紀錄的例子。最難的是把場景、分類、流程和表單接起來。你在同一分類要先設定流程，再管理多張表單樣板。去別頁改流程，回來還要留在剛剛的分類。其他像工單分類設定頁、電子簽章和工單 API，也各有可核對的開發紀錄。</p>
+          <p><strong>按右鍵・展開工時比較</strong>　下方依序亮出協作日誌、人工估算和推估省時。我先定操作順序和怎麼才算做對，AI 幫我把設定拆成六步、整理目前流程版本，並把跨頁的分類和返回位置接起來。八月三十一日這段協作，日誌記的是兩小時五十分。同樣範圍由熟悉系統的工程師純人工做，事後估四個半到七小時，推估省一小時四十分到四小時十分。完整驗收和四十二項合計的工時另外算。</p>
           <p class="speaker-cue"><strong>轉場</strong>　工時比較講完，再按一次右方向鍵進入 2.86 隔離預演，說明 AI 怎麼協助準備升級查核。在案例第一拍按左鍵，可反向滑回完整機器人。</p>
         </template>
       </section>
