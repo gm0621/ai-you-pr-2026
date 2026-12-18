@@ -934,9 +934,10 @@ async function pulseBeforeSlideAdvance(target, keyframes, duration, { stagger = 
   if (slideExitPulses) return false;
   if (reducedMotion.matches) return true;
   const elements = Array.isArray(target) ? target : [target];
-  const pulses = elements.map((element, index) => element.animate(keyframes, {
-    duration, delay: index * stagger, easing: 'ease-in-out', fill
-  }));
+  const pulses = elements.map((element, index) => {
+    const frames = typeof keyframes === 'function' ? keyframes(element) : keyframes;
+    return element.animate(frames, { duration, delay: index * stagger, easing: 'ease-in-out', fill });
+  });
   slideExitPulses = pulses;
   await Promise.allSettled(pulses.map(animation => animation.finished));
   if (slideExitPulses !== pulses) return false;
@@ -1465,31 +1466,46 @@ const consultantPulse = [
   { boxShadow: '0 0 0 0 transparent' }
 ];
 
+function moveMarketSignalCards(consultant, cards, returning) {
+  const origin = consultant.getBoundingClientRect();
+  return pulseBeforeSlideAdvance(cards, card => {
+    const bounds = card.getBoundingClientRect();
+    const x = origin.left + origin.width / 2 - bounds.left - bounds.width / 2;
+    const y = origin.bottom - 8 - bounds.top - bounds.height / 2;
+    const frames = [
+      { opacity: 0, transform: `translate(${x}px, ${y}px) scale(.42)` },
+      { opacity: .92 },
+      { opacity: 1, transform: 'none' }
+    ];
+    return returning ? frames.reverse() : frames;
+  }, 370, { stagger: 180, fill: 'both' });
+}
+
 async function revealMarketSignals() {
-  const consultant = slides[current].querySelector('[data-product-audience="iso"]');
-  const ready = await pulseBeforeSlideAdvance(consultant, consultantPulse, 420);
-  if (ready) setRevealStep(2, activeReveal.steps[1][1]);
+  const market = slides[current];
+  const consultant = market.querySelector('[data-product-audience="iso"]');
+  const cue = consultant.querySelector('.market-entry-point');
+  if (!await pulseBeforeSlideAdvance(cue, consultantPulse, 400)) return;
+
+  setRevealStep(2, activeReveal.steps[1][1]);
+  const cards = [...market.querySelectorAll('.market-signals dl > div')];
+  await moveMarketSignalCards(consultant, cards, false);
 }
 
 async function returnToConsultantFromSignals() {
   const market = slides[current];
-  const signals = market.querySelector('.market-signals');
-  const ready = await pulseBeforeSlideAdvance(signals, productCardRetraction, 300, { fill: 'forwards' });
-  if (!ready) return;
+  const consultant = market.querySelector('[data-product-audience="iso"]');
+  const cards = [...market.querySelectorAll('.market-signals dl > div')].reverse();
+  if (!await moveMarketSignalCards(consultant, cards, true)) return;
 
   setRevealStep(1, activeReveal.steps[0][1]);
   if (!reducedMotion.matches) {
-    market.querySelector('[data-product-audience="iso"]')
-      .animate(consultantPulse, { duration: 380, easing: 'ease-in-out' });
+    consultant.animate(consultantPulse, { duration: 380, easing: 'ease-in-out' });
   }
 }
 
 async function revealMarketFeedback() {
-  const market = slides[current];
-  const ready = await waitForRevealAnimation('.market-signals dl > div:last-child', 'market-signal-arrive');
-  if (!ready || revealed !== 2) return;
-
-  const cards = [...market.querySelectorAll('.market-signals dl > div')];
+  const cards = [...slides[current].querySelectorAll('.market-signals dl > div')];
   if (await pulseBeforeSlideAdvance(cards, firstLineTakeawayPulse, 390)) {
     setRevealStep(3, activeReveal.steps[2][1]);
   }
