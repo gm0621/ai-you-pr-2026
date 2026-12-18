@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=nticket-dispatch-studio">
-  <script src="slides.js?v=nticket-dispatch-studio" defer></script>
+  <link rel="stylesheet" href="slides.css?v=nticket-dispatch-archives">
+  <script src="slides.js?v=nticket-dispatch-archives" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -529,7 +529,7 @@
             <div>
               <p class="eyebrow">N-Ticket × ISO 27001</p>
               <h2 id="nticket-iso-dispatch-title" tabindex="-1">ISO 27001 自動化流程派單</h2>
-              <p class="iso-dispatch-example">以季度帳號權限複查為例</p>
+              <p class="iso-dispatch-example">季度帳號權限複查 · 自動派單規劃示意</p>
             </div>
             <div class="reveal-controls">
               <button type="button" class="reveal-next">播放自動派單</button>
@@ -538,6 +538,11 @@
             </div>
           </header>
           <div class="iso-dispatch-studio" data-dispatch-step="0">
+            <ol class="iso-dispatch-stages" aria-label="派單進度">
+              <li data-reveal-step="0">規則就緒</li>
+              <li data-reveal-step="1">工單派出</li>
+              <li data-reveal-step="2">紀錄歸檔</li>
+            </ol>
             <div class="iso-risk-route iso-dispatch-route" aria-hidden="true">
               <i></i><i></i><i></i>
               <span class="iso-risk-token iso-dispatch-dock"></span>
@@ -548,29 +553,30 @@
                   <h3>第 1–3 階定規則</h3>
                 </header>
                 <dl class="iso-dispatch-records">
-                  <div><dt>制度</dt><dd>哪些權限要定期複查</dd></div>
-                  <div><dt>程序</dt><dd>誰複查、誰確認</dd></div>
-                  <div><dt>作業方式</dt><dd>按什麼步驟核對</dd></div>
+                  <div><dt>制度</dt><dd>定義定期複查的權限範圍</dd></div>
+                  <div><dt>程序</dt><dd>指定複查與確認的人員</dd></div>
+                  <div><dt>作業方式</dt><dd>寫明核對步驟</dd></div>
                 </dl>
               </li>
               <li class="iso-dispatch-ticket" data-reveal-step="1" data-reveal-from="1" hidden>
                 <div class="iso-dispatch-printer" aria-hidden="true"></div>
                 <div class="iso-dispatch-sheet">
                   <header class="iso-dispatch-ticket-heading">
-                    <p class="iso-story-label">N-Ticket 工單 · 規劃示意</p>
+                    <p class="iso-story-label">N-Ticket 排程工單</p>
                     <h3>到時間，自動派單</h3>
                   </header>
                   <dl class="iso-dispatch-records">
-                    <div><dt>何時</dt><dd>每季首月 1 日</dd></div>
+                    <div><dt>何時派單</dt><dd>每季首月 1 日</dd></div>
                     <div><dt>誰負責</dt><dd>系統負責人</dd></div>
                     <div><dt>做什麼</dt><dd>複查帳號權限</dd></div>
                   </dl>
                 </div>
               </li>
               <li class="iso-dispatch-evidence" data-reveal-step="2" data-reveal-from="2" hidden>
+                <span class="iso-dispatch-archive-slot" aria-hidden="true"></span>
                 <header>
                   <p class="iso-story-label">第 4 階紀錄</p>
-                  <h3>做完留下證據</h3>
+                  <h3>執行結果留檔</h3>
                 </header>
                 <ul class="iso-dispatch-records">
                   <li><span class="iso-dispatch-checklist">複查清冊</span></li>
@@ -585,7 +591,7 @@
           <p><strong>進頁・第 1–3 階先定規則</strong>　以帳號權限複查為例，先定哪些權限要查、誰負責確認，再把怎麼核對寫成作業方式。規則定完，日常最容易忘的是什麼時候、什麼人、該做什麼事。</p>
           <p class="speaker-cue"><strong>返回上一頁</strong>　停在規則時按一次左鍵，小工單會沿原路滑回上一頁的第三站。</p>
           <p><strong>第一下右鍵・到時間，自動派單</strong>　小工單從規則移到出單口，依序填入三個欄位。時間是每季首月 1 日，負責人是系統負責人，要做的事是複查帳號權限。工單印出後先停。這是排程功能的規劃示意，頻率與分工可依公司制度設定。</p>
-          <p><strong>第二下右鍵・第 4 階是做過的證據</strong>　工作做完，畫面會依序亮出複查清冊、權限調整結果和完成日期。下次複查或稽核時，這些紀錄能幫我們回查當時做了什麼。</p>
+          <p><strong>第二下右鍵・第 4 階是做過的證據</strong>　整張工單先輕亮，再滑入歸檔區。依序亮出複查清冊、權限調整結果和完成日期。完成後依這些紀錄回查當時做了什麼。按一次左鍵，工單會滑回已派出的畫面，三個欄位都保留。</p>
           <p class="speaker-cue"><strong>第三下右鍵・從清冊接到各家的做法</strong>　先輕亮「複查清冊」，再換頁依序亮出 A、B 公司的做法。這時可以說「同樣都要留下執行紀錄，A 公司是按系統複查，B 公司則是按部門盤點。」</p>
         </template>
       </section>
@@ -603,20 +609,28 @@
             </div>
           </header>
           <section class="iso-file-demo" aria-labelledby="iso-file-demo-title">
-            <h3 id="iso-file-demo-title">三階文件示例 · 季度帳號權限複查</h3>
+            <h3 id="iso-file-demo-title">同一項季度複查，兩套公司制度</h3>
             <div class="iso-file-grid">
               <article class="iso-file-example">
-                <span class="iso-file-icon" aria-hidden="true"></span>
-                <div>
-                  <p>A 公司 × A 顧問 <span>三階 · 作業指引</span></p>
-                  <strong>帳號權限複查作業指引.docx</strong><p class="iso-file-definition">按系統複查，由系統負責人確認</p>
+                <header class="iso-company-heading">
+                  <span class="iso-company-mark" aria-hidden="true">A</span>
+                  <div><h4>A 公司</h4><p>與 A 顧問訂定複查制度</p></div>
+                </header>
+                <div class="iso-company-manual">
+                  <p>三階 · 作業指引</p>
+                  <strong>帳號權限複查作業指引.docx</strong>
+                  <dl><div><dt>複查方式</dt><dd>按系統複查</dd></div><div><dt>確認人</dt><dd>系統負責人</dd></div></dl>
                 </div>
               </article>
               <article class="iso-file-example">
-                <span class="iso-file-icon" aria-hidden="true"></span>
-                <div>
-                  <p>B 公司 × B 顧問 <span>三階 · 操作手冊</span></p>
-                  <strong>使用者權限盤點操作手冊.docx</strong><p class="iso-file-definition">按部門盤點，由部門主管確認</p>
+                <header class="iso-company-heading">
+                  <span class="iso-company-mark" aria-hidden="true">B</span>
+                  <div><h4>B 公司</h4><p>與 B 顧問訂定盤點制度</p></div>
+                </header>
+                <div class="iso-company-manual">
+                  <p>三階 · 操作手冊</p>
+                  <strong>使用者權限盤點操作手冊.docx</strong>
+                  <dl><div><dt>複查方式</dt><dd>按部門盤點</dd></div><div><dt>確認人</dt><dd>部門主管</dd></div></dl>
                 </div>
               </article>
             </div>
@@ -630,7 +644,7 @@
                   <div class="iso-file-org"><strong>A 公司設定</strong><span>沿用系統別複查與權限清冊</span></div>
                   <div class="iso-file-org"><strong>B 公司設定</strong><span>沿用部門別盤點與盤點紀錄</span></div>
                 </div>
-                <p><strong>N-Ticket</strong><span>產品方向 · 讓文件、欄位和流程貼合各家的 ISMS</span></p>
+                <p><strong>N-Ticket</strong><span>讓不同制度沿用各自的文件、欄位和流程</span></p>
               </div>
             </div>
           </section>
