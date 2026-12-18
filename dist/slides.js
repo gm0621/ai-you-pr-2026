@@ -803,8 +803,10 @@ function renderProductOverview(slide, step) {
   productTicket.hidden = showingDemo;
   slide.querySelector('.product-overview-question').hidden = showingDemo;
   slide.querySelector('.product-overview-prompt').hidden = step !== productDemo.alert || !isProductEntryFromAnnualGantt();
+  const activeTopic = returnedToAgenda ? selectedProductTopic() : step;
   for (const [index, card] of [...productAgenda.children].entries()) {
-    card.toggleAttribute('data-current', index === (returnedToAgenda ? selectedProductTopic() : step));
+    card.toggleAttribute('data-current', index === activeTopic);
+    card.toggleAttribute('data-topic-complete', returnedToAgenda && index < activeTopic);
   }
   const shownTopics = Math.min(step + 1, productTopicLinks.length);
   productTicketCount.textContent = String(shownTopics);
@@ -1346,7 +1348,64 @@ async function openDevelopmentAgenda() {
   if (isIsmsFileHandoffPlaying(handoff)) return;
   const settings = [...handoff.querySelectorAll('.iso-file-org')];
   const ready = await pulseBeforeSlideAdvance(settings, ismsSettingsPulse, 450);
-  if (ready) await showProductAgenda(2);
+  if (!ready) return;
+  if (reducedMotion.matches) {
+    await showProductAgenda(2);
+    return;
+  }
+
+  const sources = [...handoff.querySelectorAll('.iso-file-packet')].map(packet => {
+    const style = getComputedStyle(packet);
+    return {
+      bounds: packet.getBoundingClientRect(),
+      tone: style.getPropertyValue('--iso-lane-tone'),
+      color: style.color,
+      fontSize: style.fontSize,
+      copy: packet.cloneNode(true)
+    };
+  });
+  await showProductAgenda(2);
+  if (!slides[current].contains(productTicket)) return;
+  for (const animation of productTicket.getAnimations({ subtree: true })) {
+    if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
+  }
+
+  const finishedTopic = productTopicLinks[1].closest('li');
+  const nextTopic = productTopicLinks[2].closest('li');
+  const receiver = finishedTopic.querySelector('.product-agenda-number').getBoundingClientRect();
+  const flight = document.createElement('div');
+  flight.className = 'iso-agenda-flight';
+  flight.inert = true;
+  flight.setAttribute('aria-hidden', 'true');
+  presentation.append(flight);
+
+  const duration = 600;
+  const stagger = 90;
+  const animations = sources.map(({ bounds, tone, color, fontSize, copy }, index) => {
+    copy.style.setProperty('--iso-lane-tone', tone);
+    Object.assign(copy.style, { left: `${bounds.left}px`, top: `${bounds.top}px`, color, fontSize });
+    flight.append(copy);
+    const x = receiver.left + (receiver.width - bounds.width) / 2 - bounds.left;
+    const y = receiver.top + (receiver.height - bounds.height) / 2 - bounds.top;
+    return copy.animate([
+      { transform: 'none', opacity: 1 },
+      { opacity: 1, offset: .68 },
+      { transform: `translate(${x}px, ${y}px) scale(.24)`, opacity: 0 }
+    ], { duration, delay: index * stagger, easing: 'cubic-bezier(.24,.71,.27,1)', fill: 'both' });
+  });
+  animations.push(
+    finishedTopic.animate([
+      { opacity: 1, boxShadow: 'none' },
+      { opacity: 1, boxShadow: 'inset 0 0 0 2px #4b9f8b', offset: .55 },
+      { opacity: 1, boxShadow: 'none' }
+    ], { duration: 280, delay: duration - 100, easing: 'ease-out' }),
+    nextTopic.animate([
+      { boxShadow: 'inset 0 3px 0 #59408d' },
+      { boxShadow: 'inset 0 3px 0 #59408d, inset 0 0 0 2px #8e73bf, inset 0 0 24px #ab95d077', offset: .5 },
+      { boxShadow: 'inset 0 3px 0 #59408d' }
+    ], { duration: 400, delay: duration + stagger - 65, easing: 'ease-in-out' })
+  );
+  await finishProductCardFlight(flight, finishedTopic, animations);
 }
 
 const productCardRetraction = [

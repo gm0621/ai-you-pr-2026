@@ -1794,6 +1794,13 @@ h3 { font-size: 1.22rem; }
   background: linear-gradient(140deg, #fff, color-mix(in srgb, var(--agenda-accent) 14%, white));
   box-shadow: inset 0 3px 0 var(--agenda-accent);
 }
+.product-agenda li[data-topic-complete]:not(:hover, :focus-within) {
+  background: linear-gradient(140deg, #f2f5f9, #edf0f5);
+}
+.product-agenda li[data-topic-complete]:not(:hover, :focus-within) > * {
+  opacity: .72;
+  filter: saturate(.48);
+}
 .product-agenda a { color: inherit; text-decoration: none; }
 .product-agenda a:hover { text-decoration: underline; }
 .product-agenda a::after { position: absolute; inset: 0; content: ""; }
@@ -3828,6 +3835,16 @@ h3 { font-size: 1.22rem; }
   border: 1px solid var(--iso-lane-tone);
   border-radius: 2px 4px 2px 2px;
   background: repeating-linear-gradient(var(--iso-lane-tone) 0 1px, transparent 1px 3px) center / 5px 6px no-repeat;
+}
+.iso-agenda-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+.iso-agenda-flight .iso-file-packet {
+  transform: none;
+  box-shadow: 0 4px 14px #1728432b;
 }
 .iso-file-platform {
   overflow: hidden;
