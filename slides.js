@@ -948,13 +948,21 @@ async function pulseBeforeSlideAdvance(target, keyframes, duration, { stagger = 
 }
 
 async function openMarkdownFromModuleAudit(destination) {
-  const row = slides[current].querySelector('.module-audit-example');
-  const ready = await pulseBeforeSlideAdvance(row, [
-    { outlineColor: '#8c79ad', outlineWidth: '2px', outlineOffset: '-2px' },
-    { outlineColor: '#7855af', outlineWidth: '4px', outlineOffset: '-4px', offset: .45 },
-    { outlineColor: '#8c79ad', outlineWidth: '2px', outlineOffset: '-2px' }
-  ], 510);
-  if (ready) await navigate(destination, true, 1, { fromModuleAudit: true });
+  const reuse = slides[current].querySelector('.module-audit-reuse');
+  const spec = slides[destination].querySelector('.ai-precision-spec');
+  const ready = await pulseBeforeSlideAdvance(reuse, [
+    { boxShadow: '0 0 0 0 #47a68f00' },
+    { boxShadow: '0 0 0 2px #47a68f, 0 0 16px #57b49c65', backgroundColor: '#ceeee3', offset: .58 },
+    { boxShadow: '0 0 0 0 #47a68f00' }
+  ], 360);
+  if (ready) await morphProductCard(reuse, spec, () => navigate(destination, true, 1, { fromModuleAudit: true }));
+}
+
+function returnToModuleAudit() {
+  const destination = current - 1;
+  const spec = slides[current].querySelector('.ai-precision-spec');
+  const reuse = slides[destination].querySelector('.module-audit-reuse');
+  return morphProductCard(spec, reuse, () => navigate(destination, true, 0, { fromMarkdown: true }));
 }
 
 async function openProductOverviewFromAnnualGantt() {
@@ -2409,7 +2417,7 @@ function move(direction, focusHeading = false) {
       return;
     }
     if (direction < 0 && revealed === 1 && isMarkdownEntryFromModuleAudit()) {
-      navigate(current - 1, true, 0, { fromMarkdown: true });
+      returnToModuleAudit();
       return;
     }
     if (direction < 0 && revealed === 0 && isProductEntryFromAnnualGantt()) {
