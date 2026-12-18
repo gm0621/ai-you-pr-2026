@@ -46,13 +46,6 @@ const speakerDialogTitle = document.querySelector('#speaker-dialog-title');
 const speakerSlideTitle = document.querySelector('#speaker-slide-title');
 const speakerContent = document.querySelector('#speaker-dialog-content');
 const upgradePreflightLink = document.querySelector('.upgrade-preflight-link');
-const moduleAuditDemo = document.querySelector('.module-audit-demo');
-const moduleAuditDemoButton = moduleAuditDemo.querySelector('button');
-const moduleAuditDemoAction = moduleAuditDemo.querySelector('.module-audit-demo-action');
-const moduleAuditDemoIntro = moduleAuditDemo.querySelector('.module-audit-demo-intro');
-const moduleAuditDemoView = moduleAuditDemo.querySelector('.module-audit-demo-view');
-const moduleAuditDemoField = moduleAuditDemoView.querySelector('.module-audit-demo-field');
-const moduleAuditDemoResult = { page: '表單設定', status: '繼續編輯', showField: true };
 const productAgenda = document.querySelector('.product-agenda');
 const productTicket = productAgenda.closest('.product-ticket');
 const productTicketCount = productTicket.querySelector('.product-ticket-count');
@@ -368,7 +361,6 @@ let featureUpgradeHandoff;
 let slideExitPulses;
 let productCardMorph;
 let productSceneMotion;
-let moduleAuditDemoAnimation;
 
 function cancelAnnualTrackHighlights() {
   for (const animation of annualTrackHighlights) animation.cancel();
@@ -599,7 +591,6 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   cancelSlideExitPulse();
   cancelProductCardMorph();
   cancelProductSceneMotion();
-  if (slides[current].id === 'nticket-module-audit') resetModuleAuditDemo();
   cancelAnnualTrackHighlights();
   incidentTicketTravel?.cancel();
   incidentGuideTravel?.cancel();
@@ -619,7 +610,6 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   if (slides[current].id === 'nticket-isms-fit') {
     slides[current].toggleAttribute('data-iso-evidence-arrival', history.state?.fromDispatchEvidence === true);
   }
-  if (returnedFromMarkdown) finishModuleAuditDemo();
   slides.forEach((slide, slideIndex) => {
     slide.hidden = slideIndex !== current;
     slide.toggleAttribute('data-active', slideIndex === current);
@@ -1610,65 +1600,6 @@ async function openCompanySuggestionsFromLaunch() {
   if (ready) await navigate(destination, true);
 }
 
-function resetModuleAuditDemo() {
-  moduleAuditDemoAnimation?.cancel();
-  moduleAuditDemoAnimation = undefined;
-  moduleAuditDemoIntro.hidden = false;
-  moduleAuditDemoView.hidden = true;
-  moduleAuditDemoField.removeAttribute('data-returned');
-  moduleAuditDemoButton.removeAttribute('aria-disabled');
-  moduleAuditDemoAction.textContent = '播放示範';
-}
-
-function renderModuleAuditDemoScreen({ page, status, showField }) {
-  moduleAuditDemoView.querySelector('strong').textContent = page;
-  moduleAuditDemoView.querySelector('.module-audit-demo-status').textContent = status;
-  moduleAuditDemoField.hidden = !showField;
-  moduleAuditDemoView.hidden = false;
-}
-
-function finishModuleAuditDemo() {
-  moduleAuditDemoIntro.hidden = true;
-  renderModuleAuditDemoScreen(moduleAuditDemoResult);
-  moduleAuditDemoField.setAttribute('data-returned', '');
-  moduleAuditDemoButton.removeAttribute('aria-disabled');
-  moduleAuditDemoAction.textContent = '重播';
-}
-
-async function playModuleAuditDemo() {
-  if (moduleAuditDemoAnimation) return;
-
-  const screens = [
-    { page: '表單設定', status: '編輯中', showField: true, offset: 0, duration: 700 },
-    { page: '簽核流程', status: '修改中', offset: 14, duration: 740 },
-    { page: '簽核流程', status: '已儲存', offset: 0, duration: 560 },
-    { ...moduleAuditDemoResult, offset: -14, duration: 370 }
-  ];
-  moduleAuditDemoField.removeAttribute('data-returned');
-  moduleAuditDemoButton.setAttribute('aria-disabled', 'true');
-  moduleAuditDemoAction.textContent = '播放中';
-  moduleAuditDemoIntro.hidden = true;
-
-  for (const screen of screens) {
-    const { offset, duration } = screen;
-    renderModuleAuditDemoScreen(screen);
-    const frames = reducedMotion.matches
-      ? [{ opacity: 1 }, { opacity: 1 }]
-      : [
-          { opacity: .55, transform: `translateX(${offset}px)` },
-          { opacity: 1, transform: 'none', offset: .35 },
-          { opacity: 1, transform: 'none' }
-        ];
-    const animation = moduleAuditDemoView.animate(frames, { duration, easing: 'ease-out' });
-    moduleAuditDemoAnimation = animation;
-    await animation.finished.catch(() => {});
-    if (moduleAuditDemoAnimation !== animation) return;
-  }
-
-  moduleAuditDemoAnimation = undefined;
-  finishModuleAuditDemo();
-}
-
 function renderAiCollaborationChecks(slide, step) {
   renderRevealItems(slide, step);
   for (const pair of slide.querySelectorAll('.ai-check-pair')) {
@@ -2590,7 +2521,6 @@ function move(direction, focusHeading = false) {
 document.querySelector('.ai-chapter-next').addEventListener('click', () => move(1, true));
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
-moduleAuditDemoButton.addEventListener('click', playModuleAuditDemo);
 coverGatherArtwork.addEventListener('animationend', () => openingSlide.removeAttribute('data-cover-gathering'));
 openingSlide.querySelector('.cover-brand').addEventListener('click', event => {
   if (!event.target.closest('a')) expandPausedYear();
