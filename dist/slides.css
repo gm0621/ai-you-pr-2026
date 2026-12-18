@@ -4065,7 +4065,7 @@ h3 { font-size: 1.22rem; }
 .delivery-task-summary :is(dt, dd) { margin: 0; }
 .delivery-task-summary dt { color: #285574; font-weight: 800; }
 .delivery-task-summary dl > div + div dt { color: #5c4098; }
-.delivery-task-summary ol {
+.delivery-upgrade-tasks {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
@@ -4073,7 +4073,7 @@ h3 { font-size: 1.22rem; }
   padding: 0;
   list-style: none;
 }
-.delivery-task-summary li {
+.delivery-upgrade-tasks li {
   padding-inline: .44em;
   border-radius: 4px;
   background: #eae2f9;
@@ -4087,8 +4087,8 @@ h3 { font-size: 1.22rem; }
   .delivery-task-summary dl > div:not([hidden]) li {
     animation: delivery-check-enter 290ms ease-out var(--delivery-task-delay, 280ms) both;
   }
-  .delivery-task-summary li:nth-child(2) { --delivery-task-delay: 420ms; }
-  .delivery-task-summary li:nth-child(3) { --delivery-task-delay: 560ms; }
+  .delivery-upgrade-tasks li:nth-child(2) { --delivery-task-delay: 420ms; }
+  .delivery-upgrade-tasks li:nth-child(3) { --delivery-task-delay: 560ms; }
 }
 @keyframes delivery-summary-focus {
   from { opacity: .6; transform: translateY(4px); }
@@ -5296,7 +5296,12 @@ h3 { font-size: 1.22rem; }
   color: #e7ddff;
   font-weight: 700;
 }
-.product-card-flight:has(.feature-delivery-ticket, .delivery-complete) { overflow: clip; }
+.product-card-flight:has(.feature-delivery-ticket, .delivery-complete, .delivery-upgrade-tasks) { overflow: clip; }
+.product-card-flight .delivery-upgrade-tasks li {
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+}
 .product-card-flight .product-card-face.delivery-board-tracks::before,
 .product-card-flight .product-card-face.delivery-board-tracks::after { display: none; }
 .upgrade-preflight-link {
