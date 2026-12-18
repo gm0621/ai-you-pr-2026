@@ -302,7 +302,7 @@ const revealSequences = {
     pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [['看試用成效怎麼量', '先比較人工催辦工時，再比較到期工作未執行的比例。兩項均待實測']],
-    done: '進入 AI 協作'
+    done: '進入 AI 與驗證'
   },
   'nticket-gantt': {
     render: renderLaunchMilestone,
@@ -1806,7 +1806,7 @@ async function openAiFromMarket() {
   if (marketAiHandoff) return;
   const destination = current + 1;
   const target = slides[destination];
-  if (target?.id !== 'ai-work-overview' || reducedMotion.matches) {
+  if (target?.id !== 'ai-validation-cover' || reducedMotion.matches) {
     await navigate(destination, true);
     return;
   }
@@ -1877,7 +1877,7 @@ async function transferMarketSubtitle(destination, question, subtitle, returning
   const ai = returning ? origin : landing;
   const arrival = { flight, question, landingElement, returning, animation: flight.animate([
     { ...market, backgroundColor: '#302953', boxShadow: '0 0 0 7px #302953' },
-    { color: ai.color, backgroundColor: '#f4f7fc', boxShadow: '0 0 0 4px #f4f7fc', offset: .54 },
+    { color: '#e6f4ff', backgroundColor: '#28335d', boxShadow: '0 0 0 4px #28335d', offset: .54 },
     { ...ai, backgroundColor: 'transparent', boxShadow: '0 0 0 0 #f4f7fc00' }
   ], { duration: 700, direction: returning ? 'reverse' : 'normal', easing: 'cubic-bezier(.24,.72,.24,1)', fill: 'both' }) };
   marketAiHandoff = arrival;
@@ -1904,6 +1904,13 @@ async function transferMarketSubtitle(destination, question, subtitle, returning
     await arrival.animation.finished.catch(() => {});
   }
   if (marketAiHandoff === arrival) cancelMarketAiHandoff();
+}
+
+async function openAiOverviewFromCover(destination) {
+  const chip = slides[current].querySelector('.ai-chapter-chip');
+  if (await pulseBeforeSlideAdvance(chip, firstLineTakeawayPulse, 360)) {
+    await navigate(destination, true);
+  }
 }
 
 function cancelOkrSummaryExit() {
@@ -2460,7 +2467,7 @@ function move(direction, focusHeading = false) {
     : direction > 0 && activeReveal?.advanceWithFirstStep ? 1 : 0;
   const destination = current + direction;
   const target = slides[destination];
-  const returnQuestion = direction < 0 && slides[current].id === 'ai-work-overview'
+  const returnQuestion = direction < 0 && slideId === 'ai-validation-cover'
     ? target?.querySelector('.market-ai-question')
     : null;
   if (direction < 0 && slides[current].id === 'annual-gantt' && target?.id === 'nticket-iso-controls') {
@@ -2471,7 +2478,9 @@ function move(direction, focusHeading = false) {
     returnToMarketFeedback(destination);
   } else if (direction < 0 && slideId === 'nticket-product-verification') {
     navigate(destination, true, revealSequences[target.id].steps.length);
-  } else if (direction > 0 && slides[current].id === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
+  } else if (direction > 0 && slideId === 'ai-validation-cover') {
+    openAiOverviewFromCover(destination);
+  } else if (direction > 0 && slideId === 'ai-work-overview' && target?.id === 'nticket-feature-comparison') {
     openSlideFromCard(destination, slides[current].querySelector('.ai-work-development'));
   } else if (direction > 0 && slides[current].id === 'nticket-module-audit' && target?.id === 'ai-precision') {
     openMarkdownFromModuleAudit(destination);
@@ -2484,6 +2493,7 @@ function move(direction, focusHeading = false) {
   }
 }
 
+document.querySelector('.ai-chapter-next').addEventListener('click', () => move(1, true));
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
 moduleAuditDemoButton.addEventListener('click', playModuleAuditDemo);
@@ -2524,7 +2534,7 @@ for (const [index, link] of productTopicLinks.entries()) {
     else openProductTopic(index);
   });
   if (index === 0) continue;
-  const end = productTopicStarts[index + 1] ?? slides.findIndex(slide => slide.id === 'ai-work-overview');
+  const end = productTopicStarts[index + 1] ?? slides.findIndex(slide => slide.id === 'ai-validation-cover');
   for (const slide of slides.slice(start, end)) {
     const label = document.createElement('span');
     label.className = 'product-topic-label';
@@ -2564,6 +2574,7 @@ window.addEventListener('keydown', event => {
   if (['ArrowLeft', 'PageUp', 'ArrowRight', 'PageDown'].includes(event.key)) {
     event.preventDefault();
     if (event.repeat && slides[current] === openingSlide && revealed === 0) return;
+    if (event.repeat && slides[current].id === 'ai-validation-cover') return;
     if (event.repeat && openingSlide.hasAttribute('data-year-paused')) return;
     if (event.repeat && activeReveal?.pauseAtSteps?.includes(revealed)) return;
     if (event.repeat && slides[current].id === 'nticket-product' && history.state?.fromSceneAlert) return;
