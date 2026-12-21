@@ -5278,6 +5278,7 @@ h3 { font-size: 1.22rem; }
 }
 .delivery-task-summary :is(dt, dd) { margin: 0; }
 .delivery-task-summary dt { color: #285574; font-weight: 800; }
+.delivery-deployment-check { border-radius: 5px; }
 .delivery-task-summary dl > div + div dt { color: #5c4098; }
 .delivery-upgrade-tasks {
   display: flex;
@@ -5295,9 +5296,9 @@ h3 { font-size: 1.22rem; }
   font-weight: 700;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .delivery-task-summary dl > div:first-child { animation: delivery-summary-focus 540ms ease-out both; }
+  .delivery-deployment-check { animation: delivery-summary-focus 540ms ease-out both; }
   #nticket-product-verification .slide-content:has(.delivery-complete.product-card-landing)
-    .delivery-task-summary dl > div:first-child { animation: none; }
+    .delivery-deployment-check { animation: none; }
   .delivery-task-summary dl > div:not([hidden]) li {
     animation: delivery-check-enter 290ms ease-out var(--delivery-task-delay, 280ms) both;
   }
@@ -5306,8 +5307,8 @@ h3 { font-size: 1.22rem; }
 }
 @keyframes delivery-summary-focus {
   from { opacity: .6; transform: translateY(4px); }
-  58% { opacity: 1; color: #22638a; }
-  to { opacity: 1; transform: none; }
+  58% { opacity: 1; box-shadow: 0 0 0 3px #b8dcee80; }
+  to { opacity: 1; transform: none; box-shadow: 0 0 0 3px transparent; }
 }
 @media (max-width: 680px) {
   :is(.delivery-task-summary, .delivery-task-summary dl) { grid-template-columns: minmax(0, 1fr); }
