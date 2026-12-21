@@ -2190,6 +2190,10 @@ h3 { font-size: 1.22rem; }
   border-color: #49897b;
   background: #e5f2ee;
 }
+#company-support .key-cards .support-exchange {
+  border-color: #7996bd;
+  background: #eaf1f9;
+}
 #company-support .support-ask {
   margin-block: .55em;
   color: #154e44;
