@@ -3037,6 +3037,11 @@ h3 { font-size: 1.22rem; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .product-agenda li[data-current] { z-index: 1; animation: product-ticket-fit 330ms cubic-bezier(.2,.76,.3,1) both; }
+  .product-agenda li[data-topic-complete] > * { transition: opacity 340ms ease-out, filter 340ms ease-out; }
+  .product-ticket[data-market-handoff] .product-agenda li[data-topic-complete] > * {
+    opacity: .92;
+    filter: saturate(.78);
+  }
   .product-ticket-track::before { transition: width 300ms ease-out; }
   .product-ticket[data-complete] .product-ticket-stub { animation: product-ticket-complete 530ms ease-out 220ms both; }
 }
@@ -6520,6 +6525,18 @@ h3 { font-size: 1.22rem; }
   font-weight: 700;
 }
 .product-card-flight:has(.feature-delivery-ticket, .delivery-complete, .delivery-upgrade-tasks) { overflow: clip; }
+.product-card-flight:has(.delivery-ticket-anchor.product-card-face) {
+  overflow: visible;
+  box-shadow: none;
+}
+.product-card-flight:has(.delivery-ticket-anchor.product-card-face) > .product-card-face:not(.delivery-ticket-anchor) {
+  overflow: clip;
+}
+.product-card-flight .delivery-ticket-anchor.product-card-face {
+  inset: 50% auto auto 50%;
+  width: min(15rem, 72vw);
+  transform: translate(-50%, -50%);
+}
 .product-card-flight .delivery-upgrade-tasks li {
   display: grid;
   place-items: center;
