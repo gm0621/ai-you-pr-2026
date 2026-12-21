@@ -338,6 +338,7 @@ const revealSequences = {
   },
   'company-support': {
     continueTo: openClosingFromCompanySupport,
+    pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [
       ['亮出員工自辦交流', '同事可提案、自辦交流活動並自由參加，也可邀請外部人士交流']
@@ -575,6 +576,7 @@ function renderReveal(incidentOrigin) {
     : slide.dataset.backupReturn ? '回主線' : '上一頁';
   if (revealed === 0 && slide.id === 'workflow') previous.textContent = '回到工時比較';
   if (revealed === 0 && slide.id === 'nticket-gantt') previous.textContent = '回到三個目標';
+  if (revealed === 0 && slide.id === 'company-support') previous.textContent = '回到 3 月修正與補驗';
   if (revealed === 1 && isUpgradeRehearsalEntry()) previous.textContent = '回到升級準備';
   if (revealed === 1 && isOkrEntryFromAiChecks()) previous.textContent = '回到 AI 協作';
   if (revealed === 1 && isMarkdownEntryFromModuleAudit()) previous.textContent = '回到開發工時';
@@ -1073,7 +1075,7 @@ function morphProductAlert(step) {
   return morphProductCard(source, target, () => setRevealStep(step, status));
 }
 
-async function morphProductCard(source, target, showDestination) {
+async function morphProductCard(source, target, showDestination, { lightTrail = false } = {}) {
   if (reducedMotion.matches) {
     await showDestination();
     return;
@@ -1109,7 +1111,26 @@ async function morphProductCard(source, target, showDestination) {
     sourceFace.animate([{ opacity: 1 }, { opacity: 1, offset: .18 }, { opacity: 0, offset: .66 }, { opacity: 0 }], timing),
     targetFace.animate([{ opacity: 0 }, { opacity: 0, offset: .28 }, { opacity: 1, offset: .82 }, { opacity: 1 }], timing)
   ];
+  if (lightTrail) animations.push(animateCardLightTrail(flight, origin, destination, timing));
   await finishProductCardFlight(flight, target, animations);
+}
+
+function animateCardLightTrail(flight, origin, destination, timing) {
+  const left = origin.left + origin.width / 2;
+  const top = origin.top + origin.height / 2;
+  const dx = destination.left + destination.width / 2 - left;
+  const dy = destination.top + destination.height / 2 - top;
+  const rotation = `rotate(${Math.atan2(dy, dx)}rad)`;
+
+  const trail = document.createElement('div');
+  trail.className = 'product-card-light-trail';
+  Object.assign(trail.style, { left: `${left}px`, top: `${top}px`, width: `${Math.hypot(dx, dy)}px` });
+  flight.prepend(trail);
+  return trail.animate([
+    { opacity: .16, transform: `${rotation} scaleX(.06)` },
+    { opacity: .86, transform: `${rotation} scaleX(.81)`, offset: .53 },
+    { opacity: 0, transform: `${rotation} scaleX(1)` }
+  ], { ...timing, easing: 'cubic-bezier(.25,.75,.3,1)' });
 }
 
 async function finishProductCardFlight(flight, target, animations) {
@@ -1746,15 +1767,33 @@ async function projectLaunchTimeline(destination, returning) {
   }
 }
 
+const marchMilestone = '.launch-station[data-launch-milestone="3"]';
+
 async function openCompanySuggestionsFromLaunch() {
+  const slide = slides[current];
   const destination = current + 1;
-  const march = slides[current].querySelector('.gantt-bar[data-launch-milestone="3"]');
-  const ready = await pulseBeforeSlideAdvance(march, [
-    { filter: 'brightness(1)', boxShadow: '0 0 0 0 #8dd8bb00' },
-    { filter: 'brightness(1.26)', boxShadow: '0 0 0 3px #8dd8bb', offset: .45 },
-    { filter: 'brightness(1)', boxShadow: '0 0 0 0 #8dd8bb00' }
-  ], 540);
-  if (ready) await navigate(destination, true);
+  const march = slide.querySelector(marchMilestone);
+  const staffing = slides[destination].querySelector('.support-staffing');
+  if (!await waitForRevealAnimation(marchMilestone, 'launch-focus')) return;
+
+  const buffer = slide.querySelector('.gantt-bar[data-launch-milestone="3"]');
+  const ready = await pulseBeforeSlideAdvance([march, buffer], [
+    { boxShadow: '0 0 0 0 #8dd8bb00' },
+    { boxShadow: '0 0 0 2px #74baa8, 0 0 18px #91dcca75', offset: .52 },
+    { boxShadow: '0 0 0 0 #8dd8bb00' }
+  ], 400);
+  if (ready && slides[current] === slide && march.hasAttribute('data-launch-active')) {
+    await morphProductCard(march, staffing, () => navigate(destination, true), { lightTrail: true });
+  }
+}
+
+function returnToMarchFromCompanySuggestions() {
+  const destination = current - 1;
+  const slide = slides[destination];
+  const staffing = slides[current].querySelector('.support-staffing');
+  const march = slide.querySelector(marchMilestone);
+  return morphProductCard(staffing, march,
+    () => navigate(destination, true, revealSequences[slide.id].steps.length), { lightTrail: true });
 }
 
 async function openClosingFromCompanySupport() {
@@ -2637,6 +2676,10 @@ function move(direction, focusHeading = false) {
     }
     if (direction < 0 && slideId === 'nticket-gantt' && revealed === 0) {
       returnToFuturePlansFromLaunch();
+      return;
+    }
+    if (direction < 0 && slideId === 'company-support' && revealed === 0) {
+      returnToMarchFromCompanySuggestions();
       return;
     }
     if (direction < 0 && slideId === 'nticket-product-verification') {
