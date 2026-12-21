@@ -5600,7 +5600,7 @@ h3 { font-size: 1.22rem; }
   background: linear-gradient(140deg, #194942, #102d39);
   color: #ecfbf5;
 }
-#nticket-business .launch-pilot h3 {
+#nticket-business .launch-pilot h3, .product-card-flight .launch-pilot h3 {
   color: #fff;
   font-size: clamp(1.6rem, 3.1vw, 2.75rem);
   line-height: 1.13;
@@ -5617,6 +5617,11 @@ h3 { font-size: 1.22rem; }
   background: #e6f4ee;
   color: #155d52;
   font-weight: 750;
+}
+.product-card-flight:has(.launch-pilot) .product-card-face { overflow: clip; }
+.product-card-flight .market-validation > li {
+  align-content: center;
+  background: #dcf2e8;
 }
 .launch-channel-panel {
   display: grid;

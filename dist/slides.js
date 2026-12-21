@@ -313,6 +313,7 @@ const revealSequences = {
   },
   'nticket-business': {
     continueTo: openAiFromMarket,
+    initialStatus: '先找誰試用？',
     pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [['看試用成效怎麼量', '先比較人工催辦工時，再比較到期工作未執行的比例。兩項均待實測']],
@@ -593,6 +594,7 @@ function renderReveal(incidentOrigin) {
     previous.textContent = '回到兩段任務摘要';
   }
   if (revealed === 0 && slide.id === 'nticket-market-perspective') previous.textContent = '回到 04 客群與市場';
+  if (revealed === 0 && slide.id === 'nticket-business') previous.textContent = '回到三個業務回饋步驟';
   if (revealed === 0 && slide.id === 'nticket-feature-comparison') previous.textContent = '回到完整機器人';
   previous.disabled = current === 0 && revealed === 0;
   if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
@@ -878,27 +880,30 @@ async function openBusinessFromMarket() {
   const destination = current + 1;
   const result = slides[current].querySelector(marketFeedbackResult);
   if (await pulseBeforeSlideAdvance(result, marketFeedbackPulse, 420)) {
-    await navigate(destination, true);
+    const pilot = slides[destination].querySelector('.launch-pilot');
+    await morphProductCard(result, pilot, () => navigate(destination, true, 0));
   }
 }
 
 async function returnToMarketFeedback(destination) {
   const pilot = slides[current].querySelector('.launch-pilot');
-  const ready = await pulseBeforeSlideAdvance(pilot, productCardRetraction, 300, { fill: 'forwards' });
-  if (!ready) return;
-
   const market = slides[destination];
-  await navigate(destination, true, revealSequences[market.id].steps.length);
+  const result = market.querySelector(marketFeedbackResult);
+  const lastStep = revealSequences[market.id].steps.length;
+  await morphProductCard(pilot, result, async () => {
+    await navigate(destination, true, lastStep);
+    if (reducedMotion.matches) return;
+
+    // Restore the complete feedback beat before the last step lands.
+    for (const section of market.querySelectorAll('.market-audiences, .market-signals, .market-validation')) {
+      for (const animation of section.getAnimations({ subtree: true })) {
+        if (Number.isFinite(animation.effect?.getComputedTiming().endTime)) animation.finish();
+      }
+    }
+  });
   if (slides[current] !== market || reducedMotion.matches) return;
 
-  // Restore the finished beat before highlighting its last item.
-  for (const section of market.querySelectorAll('.market-audiences, .market-signals, .market-validation')) {
-    for (const animation of section.getAnimations({ subtree: true })) {
-      if (Number.isFinite(animation.effect?.getComputedTiming().endTime)) animation.finish();
-    }
-  }
-  market.querySelector(marketFeedbackResult)
-    .animate(marketFeedbackPulse, { duration: 400, easing: 'ease-in-out' });
+  result.animate(marketFeedbackPulse, { duration: 400, easing: 'ease-in-out' });
 }
 
 function replayAnnualTrack(slide, step) {
