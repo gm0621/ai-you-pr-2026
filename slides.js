@@ -337,6 +337,7 @@ const revealSequences = {
     done: '看 N-Ticket 首發時程'
   },
   'company-support': {
+    continueTo: openClosingFromCompanySupport,
     pauseAtEnd: true,
     steps: [
       ['亮出員工自辦交流', '同事可提案、自辦交流活動並自由參加，也可邀請外部人士交流']
@@ -611,6 +612,9 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   current = Math.max(0, index);
   slides[current].toggleAttribute('data-market-ai-return', history.state?.fromAiMarketReturn === true);
   const returnedFromOkr = slides[current].id === 'ai-collaboration-checks' && history.state?.fromOkr === true;
+  if (slides[current].id === 'company-support') {
+    slides[current].toggleAttribute('data-closing-return', history.state?.fromClosing === true);
+  }
   const returnedFromMarkdown = slides[current].id === 'nticket-module-audit' && history.state?.fromMarkdown === true;
   slides[current].toggleAttribute('data-okr-return', returnedFromOkr);
   slides[current].toggleAttribute('data-markdown-return', returnedFromMarkdown);
@@ -1705,6 +1709,31 @@ async function openCompanySuggestionsFromLaunch() {
   if (ready) await navigate(destination, true);
 }
 
+async function openClosingFromCompanySupport() {
+  const slide = slides[current];
+  const destination = current + 1;
+  const exchange = slide.querySelector('.support-exchange');
+  const closing = slides[destination].querySelector('.closing-card');
+  if (!await waitForRevealAnimation('.support-exchange', 'launch-focus')) return;
+  const ready = await pulseBeforeSlideAdvance(exchange, [
+    { boxShadow: '0 0 0 0 #84c8e000' },
+    { boxShadow: '0 0 0 3px #80bfd7, 0 0 22px #84c8e080', offset: .55 },
+    { boxShadow: '0 0 0 0 #84c8e000' }
+  ], 360);
+  if (ready && slides[current] === slide && !exchange.hidden) {
+    await morphProductCard(exchange, closing, () => navigate(destination, true));
+  }
+}
+
+function returnToCompanySupportFromClosing() {
+  const destination = current - 1;
+  const slide = slides[destination];
+  const closing = slides[current].querySelector('.closing-card');
+  const exchange = slide.querySelector('.support-exchange');
+  return morphProductCard(closing, exchange,
+    () => navigate(destination, true, revealSequences[slide.id].steps.length, { fromClosing: true }));
+}
+
 function renderAiCollaborationChecks(slide, step) {
   renderRevealItems(slide, step);
   for (const pair of slide.querySelectorAll('.ai-check-pair')) {
@@ -2395,6 +2424,10 @@ function move(direction, focusHeading = false) {
   if (productCardMorph || productSceneMotion || workflowCardHandoff?.returning
     || marketAiHandoff?.returning || aiOkrHandoff?.returning || featureUpgradeHandoff) return;
   const slideId = slides[current].id;
+  if (direction < 0 && slideId === 'thank-you') {
+    returnToCompanySupportFromClosing();
+    return;
+  }
   const topicIndex = productTopicStarts.indexOf(current);
   if (direction > 0 && (marketAiHandoff || aiOkrHandoff || (slideId === 'ai-work-overview' && slideExitPulses))) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
