@@ -588,6 +588,9 @@ function renderReveal(incidentOrigin) {
   if (revealed === 0 && isProductEntryFromAnnualGantt()) previous.textContent = '回到年度總表';
   if (revealed === 1 && slide.id === 'nticket-completed' && history.state?.fromProductPlanning) previous.textContent = '回到產品規劃';
   if (revealed === 0 && isDeliveryEntryFromFeatures()) previous.textContent = '回到三項特色';
+  if (slide.id === 'nticket-product-demo' && revealed === productDemo.agenda && history.state?.fromDeliveryBoard) {
+    previous.textContent = '回到兩段任務摘要';
+  }
   if (revealed === 0 && slide.id === 'nticket-market-perspective') previous.textContent = '回到總覽';
   if (revealed === 0 && slide.id === 'nticket-feature-comparison') previous.textContent = '回到完整機器人';
   previous.disabled = current === 0 && revealed === 0;
@@ -1085,7 +1088,7 @@ function morphProductAlert(step) {
   return morphProductCard(source, target, () => setRevealStep(step, status));
 }
 
-async function morphProductCard(source, target, showDestination, { lightTrail = false } = {}) {
+async function morphProductCard(source, target, showDestination, { lightTrail = false, intermediateFace } = {}) {
   if (reducedMotion.matches) {
     await showDestination();
     return;
@@ -1108,19 +1111,27 @@ async function morphProductCard(source, target, showDestination, { lightTrail = 
   flight.className = 'product-card-flight';
   flight.inert = true;
   flight.setAttribute('aria-hidden', 'true');
-  flight.append(sourceFace, targetFace);
+  flight.append(sourceFace);
+  if (intermediateFace) flight.append(intermediateFace);
+  flight.append(targetFace);
   target.classList.add('product-card-landing');
   slide.querySelector('.slide-content').append(flight);
 
   const box = ({ left, top, width, height }) => ({
     left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`
   });
-  const timing = { duration: 560, fill: 'both' };
+  const timing = { duration: intermediateFace ? 820 : 560, fill: 'both' };
+  const fadeOut = intermediateFace ? .37 : .66;
+  const fadeIn = intermediateFace ? .58 : .28;
   const animations = [
     flight.animate([box(origin), box(destination)], { ...timing, easing: 'cubic-bezier(.25,.75,.3,1)' }),
-    sourceFace.animate([{ opacity: 1 }, { opacity: 1, offset: .18 }, { opacity: 0, offset: .66 }, { opacity: 0 }], timing),
-    targetFace.animate([{ opacity: 0 }, { opacity: 0, offset: .28 }, { opacity: 1, offset: .82 }, { opacity: 1 }], timing)
+    sourceFace.animate([{ opacity: 1 }, { opacity: 1, offset: .18 }, { opacity: 0, offset: fadeOut }, { opacity: 0 }], timing),
+    targetFace.animate([{ opacity: 0 }, { opacity: 0, offset: fadeIn }, { opacity: 1, offset: .82 }, { opacity: 1 }], timing)
   ];
+  if (intermediateFace) animations.push(intermediateFace.animate([
+    { opacity: 0 }, { opacity: 1, offset: .35 }, { opacity: 1, offset: .58 },
+    { opacity: 0, offset: .82 }, { opacity: 0 }
+  ], timing));
   if (lightTrail) animations.push(animateCardLightTrail(flight, origin, destination, timing));
   await finishProductCardFlight(flight, target, animations);
 }
@@ -1600,6 +1611,13 @@ async function returnToFeatureCategories() {
 
 const deliveryScriptTest = '.delivery-upgrade-tasks li:last-child';
 
+function makeDeliveryAgendaTicket(delivery) {
+  const face = delivery.querySelector('.delivery-ticket-template').content.firstElementChild.cloneNode(true);
+  face.classList.add('product-card-face');
+  face.querySelector('small').textContent = '2.86 · 腳本測試';
+  return face;
+}
+
 async function openDeliveryUpgrade() {
   if (!await waitForRevealAnimation('.delivery-deployment-check', 'delivery-summary-focus')) return;
 
@@ -1612,12 +1630,19 @@ async function openDeliveryUpgrade() {
 async function openMarketAgendaFromVerification() {
   if (!await waitForRevealAnimation(deliveryScriptTest, 'delivery-check-enter')) return;
 
-  const task = slides[current].querySelector(deliveryScriptTest);
+  const delivery = slides[current];
+  const task = delivery.querySelector(deliveryScriptTest);
   const fromFeatureHighlights = isDeliveryEntryFromFeatures();
   if (!await pulseBeforeSlideAdvance(task, firstLineTakeawayPulse, 400)) return;
 
   const topic = productTopicLinks[3].closest('li');
-  await morphProductCard(task, topic, () => showProductAgenda(3, { fromDeliveryBoard: true, fromFeatureHighlights }));
+  productTicket.setAttribute('data-market-handoff', '');
+  try {
+    await morphProductCard(task, topic, () => showProductAgenda(3, { fromDeliveryBoard: true, fromFeatureHighlights }),
+      { intermediateFace: makeDeliveryAgendaTicket(delivery) });
+  } finally {
+    productTicket.removeAttribute('data-market-handoff');
+  }
 }
 
 async function returnToDeliveryDeployment() {
@@ -2669,9 +2694,11 @@ function move(direction, focusHeading = false) {
       const lastBeat = revealSequences[slides[previousTopicEnd].id].steps.length;
       if (history.state?.fromDeliveryBoard) {
         const topic = productTopicLinks[3].closest('li');
-        const task = slides[previousTopicEnd].querySelector(deliveryScriptTest);
+        const delivery = slides[previousTopicEnd];
+        const task = delivery.querySelector(deliveryScriptTest);
         const { fromFeatureHighlights } = history.state;
-        morphProductCard(topic, task, () => navigate(previousTopicEnd, true, lastBeat, { fromFeatureHighlights }));
+        morphProductCard(topic, task, () => navigate(previousTopicEnd, true, lastBeat, { fromFeatureHighlights }),
+          { intermediateFace: makeDeliveryAgendaTicket(delivery) });
       } else {
         navigate(previousTopicEnd, true, lastBeat);
       }
