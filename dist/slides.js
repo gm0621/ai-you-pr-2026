@@ -1600,6 +1600,15 @@ async function returnToFeatureCategories() {
 
 const deliveryScriptTest = '.delivery-upgrade-tasks li:last-child';
 
+async function openDeliveryUpgrade() {
+  if (!await waitForRevealAnimation('.delivery-deployment-check', 'delivery-summary-focus')) return;
+
+  const deployment = slides[current].querySelector('.delivery-deployment-check');
+  if (await pulseBeforeSlideAdvance(deployment, firstLineTakeawayPulse, 380)) {
+    setRevealStep(1, activeReveal.steps[0][1]);
+  }
+}
+
 async function openMarketAgendaFromVerification() {
   if (!await waitForRevealAnimation(deliveryScriptTest, 'delivery-check-enter')) return;
 
@@ -1612,13 +1621,20 @@ async function openMarketAgendaFromVerification() {
 }
 
 async function returnToDeliveryDeployment() {
+  if (!await waitForRevealAnimation(deliveryScriptTest, 'delivery-check-enter')) return;
+
   const slide = slides[current];
   const upgrade = slide.querySelector('.upgrade-preparation');
-  const tasks = slide.querySelector('.delivery-task-summary dl > div:last-child');
-  if (!await pulseBeforeSlideAdvance([upgrade, tasks], productCardRetraction, 300, { fill: 'forwards' })) return;
+  const tasks = slide.querySelector('.delivery-upgrade-summary');
+  const chips = [...tasks.querySelectorAll('li')].reverse();
+  const ready = await pulseBeforeSlideAdvance([...chips, tasks, upgrade],
+    productCardRetraction, 210, { stagger: 55, fill: 'forwards' });
+  if (!ready) return;
 
+  const restoreFocus = upgrade.contains(document.activeElement);
   setRevealStep(0, '回到 6.69 部署查核');
-  await pulseBeforeSlideAdvance(slide.querySelector('.delivery-task-summary dl > div:first-child'), firstLineTakeawayPulse, 380);
+  if (restoreFocus) slide.querySelector('.reveal-next').focus({ preventScroll: true });
+  await pulseBeforeSlideAdvance(slide.querySelector('.delivery-deployment-check'), firstLineTakeawayPulse, 380);
 }
 
 const consultantPulse = [
@@ -2782,12 +2798,16 @@ function move(direction, focusHeading = false) {
       returnToMarchFromCompanySuggestions();
       return;
     }
-    if (direction < 0 && slideId === 'nticket-product-verification') {
-      if (revealed === 1) {
+    if (slideId === 'nticket-product-verification') {
+      if (direction > 0 && revealed === 0) {
+        openDeliveryUpgrade();
+        return;
+      }
+      if (direction < 0 && revealed === 1) {
         returnToDeliveryDeployment();
         return;
       }
-      if (isDeliveryEntryFromFeatures()) {
+      if (direction < 0 && isDeliveryEntryFromFeatures()) {
         transferFeatureDelivery(true);
         return;
       }
