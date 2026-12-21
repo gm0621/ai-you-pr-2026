@@ -314,9 +314,12 @@ const revealSequences = {
   'nticket-business': {
     continueTo: openAiFromMarket,
     initialStatus: '先找誰試用？',
-    pauseAtSteps: [0],
+    pauseAtSteps: [0, 1],
     pauseAtEnd: true,
-    steps: [['看試用成效怎麼量', '先比較人工催辦工時，再比較到期工作未執行的比例。兩項均待實測']],
+    steps: [
+      ['看五個客戶情境', '五個客戶情境已顯示。每一列列出客戶問題、展示功能和客戶價值'],
+      ['看試用成效怎麼量', '先比較人工催辦工時，再比較到期工作未執行的比例。兩項均待實測']
+    ],
     done: '進入 AI 與驗證'
   },
   'nticket-gantt': {
@@ -907,23 +910,28 @@ async function returnToMarketFeedback(destination) {
   result.animate(marketFeedbackPulse, { duration: 400, easing: 'ease-in-out' });
 }
 
-async function movePilotEvidence(direction) {
+async function moveBusinessBeat(direction) {
   const slide = slides[current];
+  const step = revealed;
   const pilot = slide.querySelector('.launch-pilot');
+  const demo = slide.querySelector('.launch-demo');
+  const [selector, animation] = [
+    ['.launch-pilot', 'launch-focus'],
+    ['.launch-demo tbody tr:last-child', 'launch-demo-row'],
+    ['.launch-evidence > div:last-child', 'launch-focus']
+  ][step];
+  if (!await waitForRevealAnimation(selector, animation)) return;
+
   if (direction > 0) {
-    if (!await waitForRevealAnimation('.launch-pilot', 'launch-focus')) return;
-    if (await pulseBeforeSlideAdvance(pilot, marketFeedbackPulse, 380)) {
-      setRevealStep(1, activeReveal.steps[0][1]);
+    if (await pulseBeforeSlideAdvance(step === 0 ? pilot : demo, marketFeedbackPulse, 380)) {
+      setRevealStep(step + 1, activeReveal.steps[step][1]);
     }
     return;
   }
-  if (!await waitForRevealAnimation('.launch-evidence > div:last-child', 'launch-focus')) return;
 
-  const indicators = [...slide.querySelectorAll('.launch-evidence > div')].reverse();
-  if (!await pulseBeforeSlideAdvance(indicators, productCardRetraction, 230, { stagger: 90, fill: 'forwards' })) return;
-
-  setRevealStep(0, '兩項試用指標已收回，停在先找誰試用？');
-  await pulseBeforeSlideAdvance(pilot, marketFeedbackPulse, 360);
+  const outgoing = step === 1 ? demo : [...slide.querySelectorAll('.launch-evidence > div')].reverse();
+  if (!await pulseBeforeSlideAdvance(outgoing, productCardRetraction, 230, { stagger: 90, fill: 'forwards' })) return;
+  setRevealStep(step - 1, step === 1 ? '回到先找誰試用？' : '兩項試用指標已收回，回到五個客戶情境');
 }
 
 function replayAnnualTrack(slide, step) {
@@ -2937,8 +2945,8 @@ function move(direction, focusHeading = false) {
       moveAiRobotHead(direction);
       return;
     }
-    if (slideId === 'nticket-business' && ((direction > 0 && revealed === 0) || (direction < 0 && revealed === 1))) {
-      movePilotEvidence(direction);
+    if (slideId === 'nticket-business' && (direction > 0 ? revealed < activeReveal.steps.length : revealed > 0)) {
+      moveBusinessBeat(direction);
       return;
     }
     if (slideId === 'nticket-product-verification') {
