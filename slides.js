@@ -1702,7 +1702,7 @@ async function moveMarketConsultant(direction) {
   await pulseBeforeSlideAdvance(cloud, firstLineTakeawayPulse, 340);
 }
 
-function moveMarketCards(source, cards, returning, cue = source) {
+function moveMarketCards(source, cards, returning, { cue = source, arrivalGlow } = {}) {
   const origin = source.getBoundingClientRect();
   const cueBounds = cue.getBoundingClientRect();
   const fromX = cueBounds.left + cueBounds.width / 2;
@@ -1715,8 +1715,8 @@ function moveMarketCards(source, cards, returning, cue = source) {
       { opacity: .92 },
       { opacity: 1, transform: 'none' }
     ];
-    if (cue !== source) {
-      frames.splice(2, 0, { opacity: 1, transform: 'none', boxShadow: '0 0 0 2px #b79bdc85' });
+    if (arrivalGlow) {
+      frames.splice(2, 0, { opacity: 1, transform: 'none', boxShadow: arrivalGlow });
     }
     return returning ? frames.reverse() : frames;
   }, 370, { stagger: 180, fill: 'both' });
@@ -1732,7 +1732,7 @@ async function revealMarketSignals() {
 
   setRevealStep(2, activeReveal.steps[1][1]);
   const cards = [...market.querySelectorAll('.market-signals dl > div')];
-  await moveMarketCards(consultant, cards, false, cue);
+  await moveMarketCards(consultant, cards, false, { cue, arrivalGlow: '0 0 0 2px #b79bdc85' });
 }
 
 async function returnToConsultantFromSignals() {
@@ -1740,7 +1740,7 @@ async function returnToConsultantFromSignals() {
   const consultant = market.querySelector('[data-product-audience="iso"]');
   const cue = consultant.querySelector('.market-entry-point');
   const cards = [...market.querySelectorAll('.market-signals dl > div')].reverse();
-  if (!await moveMarketCards(consultant, cards, true, cue)) return;
+  if (!await moveMarketCards(consultant, cards, true, { cue, arrivalGlow: '0 0 0 2px #b79bdc85' })) return;
 
   setRevealStep(1, '三張市場需求卡已收回，ISO 27001 顧問公司保持亮起');
   await pulseBeforeSlideAdvance(consultant, consultantPulse, 380);
@@ -1754,7 +1754,7 @@ async function revealMarketFeedback() {
 
   setRevealStep(3, activeReveal.steps[2][1]);
   const steps = [...market.querySelectorAll('.market-validation li')];
-  await moveMarketCards(signals, steps, false);
+  await moveMarketCards(signals, steps, false, { arrivalGlow: '0 0 0 2px #80b99d85' });
 }
 
 async function returnToMarketSignalsFromFeedback() {
@@ -1763,12 +1763,8 @@ async function returnToMarketSignalsFromFeedback() {
   const steps = [...market.querySelectorAll('.market-validation li')].reverse();
   if (!await moveMarketCards(signals, steps, true)) return;
 
-  setRevealStep(2, activeReveal.steps[1][1]);
-  if (!reducedMotion.matches) {
-    for (const card of signals.querySelectorAll('dl > div')) {
-      card.animate(firstLineTakeawayPulse, { duration: 380, easing: 'ease-in-out' });
-    }
-  }
+  setRevealStep(2, '三個業務回饋步驟已收回，三張市場需求卡保持亮起');
+  await pulseBeforeSlideAdvance([...signals.querySelectorAll('dl > div')], firstLineTakeawayPulse, 360);
 }
 
 async function returnToPlanningFromAlert() {
