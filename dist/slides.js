@@ -932,7 +932,8 @@ async function moveBusinessBeat(direction) {
   if (direction > 0 && (step === 0 || step === lastDemoStep)) {
     const selector = step === 0 ? '.launch-pilot' : currentRow;
     if (!await waitForRevealAnimation(selector, step === 0 ? 'launch-focus' : 'launch-demo-row')) return;
-    if (!await pulseBeforeSlideAdvance(slide.querySelector(selector), marketFeedbackPulse, 380)) return;
+    const pulseTarget = slide.querySelector(step === 0 ? selector : '.launch-demo-evidence');
+    if (!await pulseBeforeSlideAdvance(pulseTarget, marketFeedbackPulse, 380)) return;
   } else if (direction < 0) {
     if (step === steps.length) {
       if (!await waitForRevealAnimation('.launch-evidence > div:last-child', 'launch-focus')) return;
