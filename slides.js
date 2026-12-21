@@ -214,6 +214,7 @@ const revealSequences = {
   },
   'nticket-market-perspective': {
     continueTo: openBusinessFromMarket,
+    initialStatus: 'N-Cloud 既有客戶已顯示',
     pauseAtSteps: [0, 1, 2],
     pauseAtEnd: true,
     steps: [
@@ -591,7 +592,7 @@ function renderReveal(incidentOrigin) {
   if (slide.id === 'nticket-product-demo' && revealed === productDemo.agenda && history.state?.fromDeliveryBoard) {
     previous.textContent = '回到兩段任務摘要';
   }
-  if (revealed === 0 && slide.id === 'nticket-market-perspective') previous.textContent = '回到總覽';
+  if (revealed === 0 && slide.id === 'nticket-market-perspective') previous.textContent = '回到 04 客群與市場';
   if (revealed === 0 && slide.id === 'nticket-feature-comparison') previous.textContent = '回到完整機器人';
   previous.disabled = current === 0 && revealed === 0;
   if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
@@ -846,6 +847,9 @@ function renderProductOverview(slide, step) {
   for (const [index, card] of [...productAgenda.children].entries()) {
     card.toggleAttribute('data-current', index === activeTopic);
     card.toggleAttribute('data-topic-complete', returnedToAgenda && index < activeTopic);
+    const link = productTopicLinks[index];
+    if (returnedToAgenda && index === activeTopic) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
   }
   const topicPosition = Math.min(activeTopic + 1, productTopicLinks.length);
   productTicketCount.textContent = String(topicPosition);
@@ -1058,7 +1062,8 @@ function makeProductCardFace(card) {
   const face = document.createElement(card.matches('li') ? 'ol' : 'div');
   face.classList.add('product-card-face', ...card.parentElement.classList);
   if (card.matches('.product-overview-ticket')) face.classList.add('product-overview');
-  const { fontSize, lineHeight, padding } = getComputedStyle(card);
+  const style = getComputedStyle(card);
+  const { fontSize, lineHeight, padding } = style;
   Object.assign(face.style, { fontSize, lineHeight });
   const copy = card.cloneNode(true);
   copy.removeAttribute('id');
@@ -1066,6 +1071,11 @@ function makeProductCardFace(card) {
   copy.style.padding = padding;
   copy.classList.remove('reveal-detail');
   copy.removeAttribute('data-current');
+  if (card.parentElement === productAgenda) {
+    copy.style.setProperty('--agenda-accent', style.getPropertyValue('--agenda-accent'));
+    copy.style.backgroundImage = style.backgroundImage;
+    copy.style.boxShadow = style.boxShadow;
+  }
   if (card.matches('.closing-card')) {
     [...card.children].forEach((child, index) => {
       const { opacity, translate } = getComputedStyle(child);
@@ -1274,11 +1284,13 @@ async function openProductTopic(index) {
   const destination = productTopicStarts[index];
   const slide = slides[destination];
   const topic = productTopicLinks[index].closest('li');
-  const accent = getComputedStyle(topic).getPropertyValue('--agenda-accent').trim();
+  const style = getComputedStyle(topic);
+  const accent = style.getPropertyValue('--agenda-accent').trim();
+  const restingShadow = style.boxShadow;
   const ready = await pulseBeforeSlideAdvance(topic, [
-    { boxShadow: 'none' },
+    { boxShadow: restingShadow },
     { boxShadow: `inset 0 0 0 3px ${accent}, 0 0 18px ${accent}55`, offset: .5 },
-    { boxShadow: 'none' }
+    { boxShadow: restingShadow }
   ], 400);
   if (ready) {
     const openingCard = slide.querySelector('[data-product-opening="first"]');
