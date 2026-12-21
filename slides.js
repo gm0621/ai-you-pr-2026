@@ -906,6 +906,25 @@ async function returnToMarketFeedback(destination) {
   result.animate(marketFeedbackPulse, { duration: 400, easing: 'ease-in-out' });
 }
 
+async function movePilotEvidence(direction) {
+  const slide = slides[current];
+  const pilot = slide.querySelector('.launch-pilot');
+  if (direction > 0) {
+    if (!await waitForRevealAnimation('.launch-pilot', 'launch-focus')) return;
+    if (await pulseBeforeSlideAdvance(pilot, marketFeedbackPulse, 380)) {
+      setRevealStep(1, activeReveal.steps[0][1]);
+    }
+    return;
+  }
+  if (!await waitForRevealAnimation('.launch-evidence > div:last-child', 'launch-focus')) return;
+
+  const indicators = [...slide.querySelectorAll('.launch-evidence > div')].reverse();
+  if (!await pulseBeforeSlideAdvance(indicators, productCardRetraction, 230, { stagger: 90, fill: 'forwards' })) return;
+
+  setRevealStep(0, '兩項試用指標已收回，停在先找誰試用？');
+  await pulseBeforeSlideAdvance(pilot, marketFeedbackPulse, 360);
+}
+
 function replayAnnualTrack(slide, step) {
   const card = slide.querySelector(`.annual-track-results > button[data-reveal-step="${step}"]`);
   if (!card) return;
@@ -2680,7 +2699,7 @@ function move(direction, focusHeading = false) {
   if (productCardMorph || productSceneMotion || workflowCardHandoff?.returning
     || marketAiHandoff?.returning || aiOkrHandoff?.returning || featureUpgradeHandoff) return;
   const slideId = slides[current].id;
-  if ((slideId === 'company-support' || slideId === 'nticket-market-perspective') && slideExitPulses) return;
+  if (slideExitPulses && ['company-support', 'nticket-market-perspective', 'nticket-business'].includes(slideId)) return;
   if (direction < 0 && slideId === 'thank-you') {
     returnToCompanySupportFromClosing();
     return;
@@ -2868,6 +2887,10 @@ function move(direction, focusHeading = false) {
     }
     if (direction < 0 && slideId === 'company-support' && revealed === 0) {
       returnToMarchFromCompanySuggestions();
+      return;
+    }
+    if (slideId === 'nticket-business' && ((direction > 0 && revealed === 0) || (direction < 0 && revealed === 1))) {
+      movePilotEvidence(direction);
       return;
     }
     if (slideId === 'nticket-product-verification') {

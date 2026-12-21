@@ -5600,6 +5600,10 @@ h3 { font-size: 1.22rem; }
   background: linear-gradient(140deg, #194942, #102d39);
   color: #ecfbf5;
 }
+.launch-sales:has(.launch-evidence[hidden]) .launch-pilot {
+  outline: 1px solid #a4d7c6;
+  outline-offset: 1px;
+}
 #nticket-business .launch-pilot h3, .product-card-flight .launch-pilot h3 {
   color: #fff;
   font-size: clamp(1.6rem, 3.1vw, 2.75rem);
@@ -5676,7 +5680,7 @@ h3 { font-size: 1.22rem; }
   .launch-evidence { margin-top: 12px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  #nticket-business:not([data-market-ai-return]) .launch-sales:has(.launch-evidence[hidden]) .launch-pilot { animation: launch-focus 480ms ease-out both; }
+  #nticket-business[data-active]:not([data-market-ai-return]) .launch-pilot { animation: launch-focus 480ms ease-out both; }
   #nticket-business:not([data-market-ai-return]) .launch-evidence:not([hidden]) > div { animation: launch-focus 400ms ease-out both; }
   #nticket-business:not([data-market-ai-return]) .launch-evidence:not([hidden]) > div:nth-child(2) { animation-delay: 260ms; }
 }
