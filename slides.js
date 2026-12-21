@@ -684,7 +684,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
       countFeatureTotal();
     }
   } else {
-    previous.textContent = '上一頁';
+    previous.textContent = slides[current].id === 'ai-validation-cover' ? '回到兩項試用指標' : '上一頁';
     next.textContent = nextSlideLabel();
   }
   const backupProgress = `備查 ${current - mainSlideEnd + 1} / ${slides.length - mainSlideEnd}`;
@@ -2159,6 +2159,17 @@ function marketSubtitleFrame(element) {
   return { left: `${left}px`, top: `${top}px`, width: `${width}px`, fontSize, fontWeight, lineHeight, color, textAlign };
 }
 
+function pulseTrialIndicators(validation) {
+  return pulseBeforeSlideAdvance([...validation.querySelectorAll('.launch-evidence > div')], indicator => {
+    const tone = getComputedStyle(indicator).getPropertyValue('--pilot-tone').trim();
+    return [
+      { boxShadow: '0 0 0 0 transparent' },
+      { boxShadow: `0 0 0 2px ${tone}80, 0 0 16px ${tone}55`, offset: .48 },
+      { boxShadow: '0 0 0 0 transparent' }
+    ];
+  }, 400);
+}
+
 async function openAiFromMarket() {
   if (marketAiHandoff) return;
   const destination = current + 1;
@@ -2174,25 +2185,18 @@ async function openAiFromMarket() {
   const entrances = validation.querySelector('.launch-evidence').getAnimations({ subtree: true });
   await Promise.allSettled(entrances.map(animation => animation.finished));
   if (slides[current] !== source || revealed !== activeReveal.steps.length || marketAiHandoff || speakerDialog.open) return;
+  if (!await pulseTrialIndicators(validation)) return;
+
   const line = question.querySelector('span');
   const subtitle = target.querySelector('.ai-work-bridge');
-  const handoff = { question, animation: validation.animate([
-    { boxShadow: '0 0 0 0 #318f7600' },
-    { boxShadow: '0 0 0 3px #318f768c, 0 0 22px #50b59870', backgroundColor: '#cbf0e1', offset: .58 },
-    { boxShadow: '0 0 0 2px #318f766b', backgroundColor: '#def5eb' }
-  ], { duration: 400, easing: 'ease-out', fill: 'forwards' }) };
-  marketAiHandoff = handoff;
-  await handoff.animation.finished.catch(() => {});
-  if (marketAiHandoff !== handoff) return;
-
-  handoff.animation.cancel();
   question.hidden = false;
   line.textContent = subtitle.textContent;
-  handoff.animation = question.animate([
+  const handoff = { question, animation: question.animate([
     { opacity: 0 },
     { opacity: 1, offset: .26 },
     { opacity: 1 }
-  ], { duration: 1000, easing: 'linear', fill: 'both' });
+  ], { duration: 1000, easing: 'linear', fill: 'both' }) };
+  marketAiHandoff = handoff;
   await handoff.animation.finished.catch(() => {});
   if (marketAiHandoff === handoff) await transferMarketSubtitle(destination, question, subtitle);
 }
@@ -2251,14 +2255,9 @@ async function transferMarketSubtitle(destination, question, subtitle, returning
     ], { duration: 430, easing: 'ease-out', fill: 'both' });
     await arrival.animation.finished.catch(() => {});
     if (marketAiHandoff !== arrival) return;
-    arrival.animation.cancel();
-    question.hidden = true;
-    arrival.animation = question.parentElement.animate([
-      { boxShadow: '0 0 0 0 #318f7600' },
-      { boxShadow: '0 0 0 2px #318f7675, 0 0 14px #50b59848', backgroundColor: '#dcf3e9', offset: .4 },
-      { boxShadow: '0 0 0 0 #318f7600' }
-    ], { id: 'market-validation-return', duration: 520, easing: 'ease-in-out' });
-    await arrival.animation.finished.catch(() => {});
+    cancelMarketAiHandoff();
+    await pulseTrialIndicators(question.parentElement);
+    return;
   }
   if (marketAiHandoff === arrival) cancelMarketAiHandoff();
 }
