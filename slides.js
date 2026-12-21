@@ -1073,7 +1073,7 @@ function morphProductAlert(step) {
   return morphProductCard(source, target, () => setRevealStep(step, status));
 }
 
-async function morphProductCard(source, target, showDestination, waypoint) {
+async function morphProductCard(source, target, showDestination) {
   if (reducedMotion.matches) {
     await showDestination();
     return;
@@ -1104,10 +1104,8 @@ async function morphProductCard(source, target, showDestination, waypoint) {
     left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`
   });
   const timing = { duration: 560, fill: 'both' };
-  const route = [box(origin), box(destination)];
-  if (waypoint) route.splice(1, 0, { ...box(waypoint(destination)), offset: .43 });
   const animations = [
-    flight.animate(route, { ...timing, easing: 'cubic-bezier(.25,.75,.3,1)' }),
+    flight.animate([box(origin), box(destination)], { ...timing, easing: 'cubic-bezier(.25,.75,.3,1)' }),
     sourceFace.animate([{ opacity: 1 }, { opacity: 1, offset: .18 }, { opacity: 0, offset: .66 }, { opacity: 0 }], timing),
     targetFace.animate([{ opacity: 0 }, { opacity: 0, offset: .28 }, { opacity: 1, offset: .82 }, { opacity: 1 }], timing)
   ];
@@ -1645,63 +1643,107 @@ async function returnToAlertFromIso() {
   }
 }
 
-function futurePortalWaypoint(card, portal) {
-  const width = card.width * .4;
-  return {
-    left: portal.left + (portal.width - width) / 2,
-    top: portal.top + portal.height / 2,
-    width,
-    height: card.height * .4
-  };
+function futurePortalCenter(slide) {
+  const portal = slide.querySelector('.future-portal').getBoundingClientRect();
+  return { x: portal.left + portal.width / 2, y: portal.top + portal.height / 2 };
+}
+
+function animateGoalsAtPortal(slide, returning) {
+  const center = futurePortalCenter(slide);
+  return [...slide.querySelectorAll('.future-goal')].map((goal, index) => {
+    const box = goal.getBoundingClientRect();
+    const dx = center.x - box.left - box.width / 2;
+    const dy = center.y - box.top - box.height / 2;
+    return goal.animate([
+      { transform: 'none', opacity: 1 },
+      { transform: `translate(${dx * .72}px, ${dy * .72}px) scale(.47)`, opacity: 1, offset: .68 },
+      { transform: `translate(${dx}px, ${dy}px) scale(.08)`, opacity: 0 }
+    ], {
+      duration: 570,
+      delay: (returning ? 145 : 0) + index * 55,
+      direction: returning ? 'reverse' : 'normal',
+      easing: 'cubic-bezier(.35,.16,.3,1)',
+      fill: 'both'
+    });
+  });
 }
 
 async function openLaunchTimelineFromFuturePlans() {
-  const source = slides[current];
-  const destination = current + 1;
-  const goal = source.querySelector('.future-goal');
-  const station = slides[destination].querySelector('.launch-station');
-  const showTimeline = () => navigate(destination, true, 0);
+  const slide = slides[current];
   if (reducedMotion.matches) {
-    await showTimeline();
+    await navigate(current + 1, true, 0);
     return;
   }
+  if (!await waitForRevealAnimation('.future-goal:last-child', 'future-goal-arrive') || productSceneMotion) return;
 
-  if (!await waitForRevealAnimation('.future-goal:last-child', 'future-goal-arrive')) return;
-  const ready = await pulseBeforeSlideAdvance(goal, [
-    { boxShadow: '0 0 0 0 #58bea100' },
-    { boxShadow: '0 0 0 3px #57bba4, 0 0 22px #60c9b47a', offset: .52 },
-    { boxShadow: '0 0 0 0 #58bea100' }
-  ], 390);
-  if (!ready) return;
-
-  const box = goal.getBoundingClientRect();
-  const portal = source.querySelector('.future-portal').getBoundingClientRect();
-  const waypoint = futurePortalWaypoint(box, portal);
-  const dx = portal.left + portal.width / 2 - box.left - box.width / 2;
-  const dy = waypoint.top - box.top;
-  const travel = goal.animate([
-    { transformOrigin: 'top center', transform: 'none' },
-    { transformOrigin: 'top center', transform: `translate(${dx}px, ${dy}px) scale(${waypoint.width / box.width})` }
-  ], { duration: 410, easing: 'cubic-bezier(.3,.1,.28,1)', fill: 'forwards' });
-  source.setAttribute('data-future-handoff', '');
+  slide.setAttribute('data-future-handoff', '');
+  const goals = animateGoalsAtPortal(slide, false);
   try {
-    if (await finishProductSceneMotion([travel]) && !speakerDialog.open) {
-      await morphProductCard(goal, station, showTimeline);
+    if (await finishProductSceneMotion(goals) && !speakerDialog.open) {
+      await projectLaunchTimeline(current + 1, false);
     }
   } finally {
-    travel.cancel();
-    source.removeAttribute('data-future-handoff');
+    goals.forEach(animation => animation.cancel());
+    slide.removeAttribute('data-future-handoff');
   }
 }
 
 function returnToFuturePlansFromLaunch() {
   const destination = current - 1;
+  if (reducedMotion.matches) {
+    return navigate(destination, true, revealSequences['future-plans'].steps.length, { fromLaunchTimeline: true });
+  }
+  return projectLaunchTimeline(destination, true);
+}
+
+async function projectLaunchTimeline(destination, returning) {
+  const source = slides[current];
   const slide = slides[destination];
-  const station = slides[current].querySelector('.launch-station');
-  const goal = slide.querySelector('.future-goal');
-  const showGoals = () => navigate(destination, true, revealSequences[slide.id].steps.length, { fromLaunchTimeline: true });
-  return morphProductCard(station, goal, showGoals,
-    box => futurePortalWaypoint(box, slide.querySelector('.future-portal').getBoundingClientRect()));
+  const bounds = source.querySelector('.slide-content').getBoundingClientRect();
+  const center = returning
+    ? { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height * .27 }
+    : futurePortalCenter(source);
+  const origin = `${center.x - bounds.left}px ${center.y - bounds.top}px`;
+  const circle = radius => `circle(${radius} at ${origin})`;
+  const light = document.createElement('div');
+  light.className = 'future-projection';
+  light.setAttribute('aria-hidden', 'true');
+  Object.assign(light.style, { left: `${bounds.left}px`, top: `${bounds.top}px`,
+    width: `${bounds.width}px`, height: `${bounds.height}px` });
+  light.style.setProperty('--projection-origin', origin);
+  presentation.append(light);
+
+  const charge = light.animate([
+    { clipPath: circle('5%'), opacity: .36 },
+    { clipPath: circle('90%'), opacity: .94 }
+  ], { duration: 320, easing: 'cubic-bezier(.23,.7,.35,1)', fill: 'both' });
+  const departure = returning ? [charge, source.querySelector('.slide-content').animate([
+    { clipPath: circle('145%'), opacity: 1 },
+    { clipPath: circle('20%'), opacity: .4 }
+  ], { duration: 320, easing: 'ease-in', fill: 'both' })] : [charge];
+  let arrival = [];
+  try {
+    if (!await finishProductSceneMotion(departure) || speakerDialog.open) return;
+    const step = returning ? revealSequences[slide.id].steps.length : 0;
+    await navigate(destination, true, step, returning ? { fromLaunchTimeline: true } : null);
+
+    const lightFade = light.animate([
+      { clipPath: circle('90%'), opacity: .94 },
+      { clipPath: circle('145%'), opacity: 0 }
+    ], { duration: 620, easing: 'ease-out', fill: 'both' });
+    const reveal = returning ? animateGoalsAtPortal(slide, true) : [
+      slide.querySelector('.slide-content').animate([
+        { clipPath: circle('6%'), opacity: .36 },
+        { clipPath: circle('145%'), opacity: 1 }
+      ], { duration: 660, easing: 'cubic-bezier(.16,.62,.3,1)', fill: 'both' })
+    ];
+    arrival = [lightFade, ...reveal];
+    await finishProductSceneMotion(arrival);
+  } finally {
+    departure.forEach(animation => animation.cancel());
+    arrival.forEach(animation => animation.cancel());
+    light.remove();
+  }
 }
 
 async function openCompanySuggestionsFromLaunch() {
