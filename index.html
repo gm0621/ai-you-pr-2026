@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=market-demo">
-  <script src="slides.js?v=market-demo" defer></script>
+  <link rel="stylesheet" href="slides.css?v=market-demo-rows">
+  <script src="slides.js?v=market-demo-rows" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1045,21 +1045,24 @@
                 </ul>
               </section>
             </div>
-            <section class="launch-demo" data-reveal-from="1" data-reveal-until="2" aria-labelledby="launch-demo-title" hidden>
-              <h3 id="launch-demo-title">客戶卡在哪裡，Demo 就從哪裡開始</h3>
+            <section class="launch-demo" data-reveal-from="1" data-reveal-until="6" aria-labelledby="launch-demo-title" hidden>
+              <div class="launch-demo-header">
+                <h3 id="launch-demo-title">客戶卡在哪裡，Demo 就從哪裡開始</h3>
+                <span class="launch-demo-progress" aria-hidden="true"></span>
+              </div>
               <table aria-labelledby="launch-demo-title">
                 <thead><tr><th scope="col">企業遇到的問題</th><th scope="col">展示 N-Ticket 功能</th><th scope="col">帶給客戶的價值</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">ISO 文件散落，找不到最新版</th><td>一至四階文件管理、版本控制</td><td>集中管理，查得到最新版</td></tr>
-                  <tr><th scope="row">文件改了，不知道誰核准</th><td>電子簽核、流程管理、操作歷程</td><td>查得到誰核准、改了什麼</td></tr>
-                  <tr><th scope="row">每家公司的表單都不同</th><td>自訂表單、動態欄位</td><td>沿用企業既有制度</td></tr>
-                  <tr><th scope="row">例行工作容易忘記</th><td>例行派單、負責人、待辦事項</td><td>把制度落實到日常工作</td></tr>
-                  <tr><th scope="row">稽核前才開始四處補資料</th><td>週期追蹤、執行紀錄、附件與缺件查詢</td><td>平時累積證據，提早發現缺件</td></tr>
+                  <tr data-reveal-from="1" data-reveal-step="1" hidden><th scope="row">ISO 文件散落，找不到最新版</th><td>一至四階文件管理、版本控制</td><td>集中管理，查得到最新版</td></tr>
+                  <tr data-reveal-from="2" data-reveal-step="2" hidden><th scope="row">文件改了，不知道誰核准</th><td>電子簽核、流程管理、操作歷程</td><td>查得到誰核准、改了什麼</td></tr>
+                  <tr data-reveal-from="3" data-reveal-step="3" hidden><th scope="row">每家公司的表單都不同</th><td>自訂表單、動態欄位</td><td>沿用企業既有制度</td></tr>
+                  <tr data-reveal-from="4" data-reveal-step="4" hidden><th scope="row">例行工作容易忘記</th><td>例行派單、負責人、待辦事項</td><td>把制度落實到日常工作</td></tr>
+                  <tr data-reveal-from="5" data-reveal-step="5" hidden><th scope="row">稽核前才開始四處補資料</th><td>週期追蹤、執行紀錄、附件與缺件查詢</td><td>平時累積證據，提早發現缺件</td></tr>
                 </tbody>
               </table>
             </section>
             <div class="launch-validation">
-              <dl class="launch-evidence" data-reveal-from="2" hidden>
+              <dl class="launch-evidence" data-reveal-from="6" hidden>
                 <div><dt>少催辦 <small>待實測</small></dt><dd>比較試用前後的提醒與追進度工時</dd></div>
                 <div><dt>少漏做 <small>待實測</small></dt><dd>比較到期工作中，未執行的比例</dd></div>
               </dl>
@@ -1077,10 +1080,14 @@
         </div>
         <template class="speaker-script">
           <p><strong>進頁・先找誰試用？</strong>　「確認修改有用」滑成這張試用卡後停住。先請業務找已取得 ISO 27001、還靠試算表或郵件催辦的 N-Cloud 客戶，或由顧問引介有同樣問題的企業。</p>
-          <p><strong>第一下・用客戶的問題帶出 Demo</strong>　講完試用對象後按一次右鍵，「先找誰試用？」先輕亮，再依序帶出五個情境，亮完停住。可用季度權限複查串起最後兩列：展示到期怎麼派單、誰接手，完成後怎麼留存紀錄和附件，讓稽核前就能追缺件。</p>
-          <p><strong>第二下・少催辦、少漏做</strong>　Demo 講完後按一次右鍵，再依序亮出兩項試用指標。用同一家客戶、同一類工作比較試用前後的可比週期，先看提醒和追進度花多少時間，再看應到期的工作裡，到檢查日還沒做的比例。</p>
+          <p><strong>第一列・找得到最新版</strong>　講完試用對象後按一次右鍵，先輕亮「先找誰試用？」，再亮第一列。拿一份散落在不同地方的 ISO 文件，示範怎麼集中管理和找到最新版。</p>
+          <p><strong>第二列・查得到誰核准</strong>　按右鍵亮第二列。示範文件送簽後，怎麼從歷程查到核准人，以及文件改了什麼。</p>
+          <p><strong>第三列・沿用既有表單</strong>　按右鍵亮第三列。拿客戶原有的表單，示範如何用自訂表單與動態欄位對應既有做法。</p>
+          <p><strong>第四列・例行工作有人做</strong>　按右鍵亮第四列。以季度權限複查為例，示範到期怎麼派單、誰接手、從哪裡看待辦。</p>
+          <p><strong>第五列・稽核前找出缺件</strong>　按右鍵亮第五列。接著同一個例子，說明完成後在哪裡留存紀錄和附件，讓稽核前就能追缺件。</p>
+          <p><strong>少催辦、少漏做</strong>　第五列講完再按一次右鍵，依序亮出兩項試用指標。用同一家客戶、同一類工作的可比週期，先比較提醒和追進度的工時，再比較應到期的工作裡，到檢查日還沒做的比例。</p>
           <p class="speaker-cue"><strong>轉場</strong>　「少催辦」和「少漏做」講完後按一次右鍵，兩張指標卡一起輕亮。接著「市場需求靠客戶試用，技術結果靠實測確認。」會滑進「AI 與驗證」封面，停在封面這一拍。</p>
-          <p class="speaker-cue"><strong>左鍵回看</strong>　從「AI 與驗證」封面按一次左鍵，轉場句反向滑回，停在兩項指標都亮著的畫面。再按左鍵，兩項指標依序收回，回到五個 Demo 情境。再按一次左鍵，回到「先找誰試用？」。</p>
+          <p class="speaker-cue"><strong>左鍵回看</strong>　從「AI 與驗證」封面按左鍵會先回到兩項試用指標。再按一次收回指標，回到第五列亮著的畫面。每按一次左鍵，就收回目前這一列、重新亮起上一列。從第一列再按左鍵，回到「先找誰試用？」。</p>
         </template>
       </section>
 

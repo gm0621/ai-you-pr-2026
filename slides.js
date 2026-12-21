@@ -312,12 +312,17 @@ const revealSequences = {
     done: '回到總覽 · 開發成果與交付'
   },
   'nticket-business': {
+    render: renderBusinessDemo,
     continueTo: openAiFromMarket,
     initialStatus: '先找誰試用？',
-    pauseAtSteps: [0, 1],
+    pauseAtSteps: [0, 1, 2, 3, 4, 5],
     pauseAtEnd: true,
     steps: [
-      ['看五個客戶情境', '五個客戶情境已顯示。每一列列出客戶問題、展示功能和客戶價值'],
+      ['看五個客戶情境', '第一列，共五列：找得到最新版'],
+      ['看文件核准', '第二列，共五列：查得到誰核准'],
+      ['看自訂表單', '第三列，共五列：沿用企業既有表單'],
+      ['看例行派單', '第四列，共五列：例行工作有人做'],
+      ['看稽核缺件', '第五列，共五列：稽核前找出缺件'],
       ['看試用成效怎麼量', '先比較人工催辦工時，再比較到期工作未執行的比例。兩項均待實測']
     ],
     done: '進入 AI 與驗證'
@@ -910,28 +915,36 @@ async function returnToMarketFeedback(destination) {
   result.animate(marketFeedbackPulse, { duration: 400, easing: 'ease-in-out' });
 }
 
+function renderBusinessDemo(slide, step) {
+  renderRevealItems(slide, step);
+  slide.querySelector('.launch-demo-progress').textContent = `${step} / ${revealSequences[slide.id].steps.length - 1}`;
+}
+
 async function moveBusinessBeat(direction) {
   const slide = slides[current];
   const step = revealed;
-  const pilot = slide.querySelector('.launch-pilot');
-  const demo = slide.querySelector('.launch-demo');
-  const [selector, animation] = [
-    ['.launch-pilot', 'launch-focus'],
-    ['.launch-demo tbody tr:last-child', 'launch-demo-row'],
-    ['.launch-evidence > div:last-child', 'launch-focus']
-  ][step];
-  if (!await waitForRevealAnimation(selector, animation)) return;
+  const nextStep = step + direction;
+  const { steps, initialStatus } = activeReveal;
+  const lastDemoStep = steps.length - 1;
+  const currentRow = '.launch-demo tbody [aria-current="step"]';
+  const nextStatus = nextStep === 0 ? initialStatus : steps[nextStep - 1][1];
 
-  if (direction > 0) {
-    if (await pulseBeforeSlideAdvance(step === 0 ? pilot : demo, marketFeedbackPulse, 380)) {
-      setRevealStep(step + 1, activeReveal.steps[step][1]);
+  if (direction > 0 && (step === 0 || step === lastDemoStep)) {
+    const selector = step === 0 ? '.launch-pilot' : currentRow;
+    if (!await waitForRevealAnimation(selector, step === 0 ? 'launch-focus' : 'launch-demo-row')) return;
+    if (!await pulseBeforeSlideAdvance(slide.querySelector(selector), marketFeedbackPulse, 380)) return;
+  } else if (direction < 0) {
+    if (step === steps.length) {
+      if (!await waitForRevealAnimation('.launch-evidence > div:last-child', 'launch-focus')) return;
+      const indicators = [...slide.querySelectorAll('.launch-evidence > div')].reverse();
+      if (!await pulseBeforeSlideAdvance(indicators, productCardRetraction, 230, { stagger: 90, fill: 'forwards' })) return;
+    } else if (step === 1) {
+      if (!await waitForRevealAnimation(currentRow, 'launch-demo-row')) return;
+      if (!await pulseBeforeSlideAdvance(slide.querySelector('.launch-demo'), productCardRetraction, 230, { fill: 'forwards' })) return;
     }
-    return;
   }
 
-  const outgoing = step === 1 ? demo : [...slide.querySelectorAll('.launch-evidence > div')].reverse();
-  if (!await pulseBeforeSlideAdvance(outgoing, productCardRetraction, 230, { stagger: 90, fill: 'forwards' })) return;
-  setRevealStep(step - 1, step === 1 ? '回到先找誰試用？' : '兩項試用指標已收回，回到五個客戶情境');
+  setRevealStep(nextStep, nextStatus);
 }
 
 function replayAnnualTrack(slide, step) {

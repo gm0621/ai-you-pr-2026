@@ -5667,10 +5667,23 @@ h3 { font-size: 1.22rem; }
   padding: clamp(10px, 2vh, 26px) clamp(12px, 2.2vw, 30px);
   background: linear-gradient(145deg, #edf8f5, #f7fafc 65%, #e7f2ef);
 }
-#nticket-business .launch-demo h3 {
+.launch-demo-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0 0 clamp(6px, 1.3vh, 18px);
+}
+#nticket-business .launch-demo h3 {
+  margin: 0;
   color: #15483f;
   font-size: clamp(1.05rem, 2.2vw, 1.85rem);
+}
+.launch-demo-progress {
+  flex: none;
+  color: #326058;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .launch-demo table {
   width: 100%;
@@ -5692,18 +5705,19 @@ h3 { font-size: 1.22rem; }
 .launch-demo tbody td:last-child { background: #ddf0e7; color: #174e41; font-weight: 720; }
 @media screen {
   .launch-sales:has(.launch-demo:not([hidden])) .launch-story { display: none; }
+  .launch-demo tbody tr[hidden] { display: table-row; visibility: hidden; }
+  .launch-demo tbody tr:not([hidden], [aria-current]) > :is(th, td) { opacity: .7; }
+  .launch-demo tbody tr[aria-current="step"] th { box-shadow: inset 4px 0 #1b806a; }
+  .launch-demo tbody tr[aria-current="step"] td:last-child { background: #c9eadc; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .launch-demo:not([hidden]) tbody tr {
-    animation: launch-demo-row 300ms ease-out both;
+  .launch-demo tbody tr[aria-current="step"] {
+    animation: launch-demo-row 260ms ease-out;
   }
-  .launch-demo:not([hidden]) tbody tr:nth-child(2) { animation-delay: 70ms; }
-  .launch-demo:not([hidden]) tbody tr:nth-child(3) { animation-delay: 140ms; }
-  .launch-demo:not([hidden]) tbody tr:nth-child(4) { animation-delay: 210ms; }
-  .launch-demo:not([hidden]) tbody tr:nth-child(5) { animation-delay: 280ms; }
+  .launch-demo tbody :is(th, td) { transition: opacity 200ms ease-out; }
 }
 @keyframes launch-demo-row {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: .3; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .launch-validation { position: relative; border-radius: 7px; }
@@ -5754,6 +5768,8 @@ h3 { font-size: 1.22rem; }
   .product-stage-card[hidden] { display: grid; visibility: visible; }
   .product-planning-result[hidden] { display: block; }
   .launch-demo[hidden] { display: block; margin-top: 12px; }
+  .launch-demo tr[hidden] { display: table-row; }
+  .launch-demo-progress { display: none; }
   .launch-evidence[hidden] { display: grid; }
 }
 .restore-purpose {
