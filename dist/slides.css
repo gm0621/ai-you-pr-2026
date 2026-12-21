@@ -3468,6 +3468,7 @@ h3 { font-size: 1.22rem; }
   min-height: 0;
   border-radius: inherit;
 }
+.product-card-flight .product-card-face.product-agenda > li { border: 0; }
 .product-card-light-trail {
   position: fixed;
   height: 4px;
