@@ -595,6 +595,7 @@ function renderReveal(incidentOrigin) {
   }
   if (revealed === 0 && slide.id === 'nticket-market-perspective') previous.textContent = '回到 04 客群與市場';
   if (revealed === 0 && slide.id === 'nticket-business') previous.textContent = '回到三個業務回饋步驟';
+  if (revealed === 0 && slide.id === 'ai-work-overview') previous.textContent = '回到 AI 與驗證封面';
   if (revealed === 0 && slide.id === 'nticket-feature-comparison') previous.textContent = '回到完整機器人';
   previous.disabled = current === 0 && revealed === 0;
   if (atEnd && advanceHadFocus) slide.querySelector('h1, h2').focus({ preventScroll: true });
@@ -2263,10 +2264,25 @@ async function transferMarketSubtitle(destination, question, subtitle, returning
 }
 
 async function openAiOverviewFromCover(destination) {
+  if (!await waitForRevealAnimation('.ai-chapter-chip', 'ai-chapter-power-on')) return;
+
   const chip = slides[current].querySelector('.ai-chapter-chip');
-  if (await pulseBeforeSlideAdvance(chip, firstLineTakeawayPulse, 360)) {
-    await navigate(destination, true);
+  const shadow = getComputedStyle(chip).boxShadow;
+  const ready = await pulseBeforeSlideAdvance(chip, [
+    { filter: 'brightness(1)', boxShadow: shadow },
+    { filter: 'brightness(1.23)', boxShadow: `${shadow}, 0 0 24px #9df6ff86`, offset: .5 },
+    { filter: 'brightness(1)', boxShadow: shadow }
+  ], 390);
+  if (ready) {
+    const core = slides[destination].querySelector('.ai-robot-core');
+    await morphProductCard(chip, core, () => navigate(destination, true, 0));
   }
+}
+
+function returnToAiCoverFromCore(destination) {
+  const core = slides[current].querySelector('.ai-robot-core');
+  const chip = slides[destination].querySelector('.ai-chapter-chip');
+  return morphProductCard(core, chip, () => navigate(destination, true));
 }
 
 async function openAiDevelopmentFromRobot() {
@@ -2948,6 +2964,8 @@ function move(direction, focusHeading = false) {
     navigate(destination, true, revealSequences[target.id].steps.length);
   } else if (direction > 0 && slideId === 'ai-validation-cover') {
     openAiOverviewFromCover(destination);
+  } else if (direction < 0 && slideId === 'ai-work-overview' && target?.id === 'ai-validation-cover') {
+    returnToAiCoverFromCore(destination);
   } else if (direction < 0 && slideId === 'delivery' && target?.id === 'workflow') {
     returnToWorkflowResult(destination);
   } else if (direction < 0 && slideId === 'workflow' && target?.id === 'nticket-feature-comparison') {

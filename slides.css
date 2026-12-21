@@ -1045,6 +1045,12 @@ h3 { font-size: 1.22rem; }
   width: 100%;
   max-height: none;
 }
+.product-card-flight .ai-chapter-circuit.product-card-face {
+  min-height: 0;
+  overflow: visible;
+}
+.product-card-flight:has(.ai-robot-core) .ai-robot.product-card-face { overflow: clip; }
+.product-card-flight .ai-robot-core { grid-area: auto; min-height: 0; }
 .product-card-flight .ai-robot-build { grid-area: auto; }
 .product-card-flight .ai-robot-build::before { content: none; }
 :is(.ai-work-cards, .key-cards) .workflow-card-flight {
