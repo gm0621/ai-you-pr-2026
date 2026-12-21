@@ -617,7 +617,7 @@ h3 { font-size: 1.22rem; }
 #nticket-gantt .scroll-hint { display: none; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  #nticket-gantt[data-active] :is(.gantt-bar, .launch-station)[data-launch-active] {
+  #nticket-gantt[data-active] :is(.gantt-bar, .launch-station)[data-launch-active]:not(.product-card-face *) {
     animation: launch-focus 420ms ease-out both;
   }
 }
@@ -2189,7 +2189,7 @@ h3 { font-size: 1.22rem; }
 }
 #company-support .card-label { margin-block-end: .4em; }
 #company-support .key-cards h3 { margin-block-start: 0; }
-#company-support .key-cards .support-staffing {
+:is(#company-support, .product-card-flight) .key-cards .support-staffing {
   border-color: #49897b;
   background: #e5f2ee;
 }
@@ -2197,14 +2197,14 @@ h3 { font-size: 1.22rem; }
   border-color: #7996bd;
   background: #eaf1f9;
 }
-#company-support .support-ask {
+:is(#company-support, .product-card-flight) .support-ask {
   margin-block: .55em;
   color: #154e44;
   font-size: clamp(1.25rem, 2.45vw, 2.1rem);
   font-weight: 750;
   line-height: 1.25;
 }
-#company-support .support-ask span { display: block; }
+:is(#company-support, .product-card-flight) .support-ask span { display: block; }
 @media (min-width: 761px) and (max-height: 640px) {
   #company-support .slide-content { padding-block: 16px 12px; }
   #company-support .key-cards { margin-block-start: 18px; }
@@ -2225,8 +2225,8 @@ h3 { font-size: 1.22rem; }
   #company-support .reveal-next { padding: 5px 8px; font-size: .85rem; }
   #company-support .key-cards { gap: 8px; margin-block-start: 10px; }
   #company-support .key-cards article { min-height: 0; padding: 10px 12px; }
-  #company-support .support-ask { margin-block: .35em; font-size: 1.12rem; }
-  #company-support .support-ask span { display: inline; }
+  :is(#company-support, .product-card-flight) .support-ask { margin-block: .35em; font-size: 1.12rem; }
+  :is(#company-support, .product-card-flight) .support-ask span { display: inline; }
 }
 #thank-you { border-top-color: #247e88; }
 #thank-you > .slide-content {
@@ -3454,6 +3454,17 @@ h3 { font-size: 1.22rem; }
   min-height: 0;
   border-radius: inherit;
 }
+.product-card-light-trail {
+  position: fixed;
+  height: 4px;
+  border-radius: 50%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #97dcf370, #f8fff1 52%, #63c8aa);
+  box-shadow: 0 0 9px 2px #83daca99, 0 0 22px 3px #b3ebdf85;
+}
+.product-card-flight:has(.product-card-light-trail) .product-card-face { overflow: clip; }
+.product-card-flight .launch-runway::before, .product-card-flight .launch-station::before { display: none; }
+.product-card-flight .launch-station { height: 100%; }
 .product-card-flight .product-agenda > li { border: 1px solid #9babca; }
 .product-card-flight .product-overview-ticket { align-content: center; }
 .product-card-landing { visibility: hidden; }
