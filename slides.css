@@ -2293,6 +2293,27 @@ h3 { font-size: 1.22rem; }
   min-height: 0;
   border-radius: inherit;
 }
+@media screen and (prefers-reduced-motion: no-preference) {
+  #thank-you .closing-sky {
+    transition: opacity 620ms ease-out, scale 620ms ease-out;
+  }
+  #thank-you:has(.closing-card.product-card-landing) .closing-sky {
+    opacity: .18;
+    scale: .98;
+    transition: none;
+  }
+  #thank-you > .slide-content > .closing-card > * {
+    transition: opacity 760ms ease-out 620ms, translate 760ms ease-out 620ms;
+  }
+  #thank-you > .slide-content > .closing-card.product-card-landing > * {
+    opacity: 0;
+    translate: 0 7px;
+    transition: none;
+  }
+  .product-card-flight .product-card-face:last-child .closing-card > * {
+    visibility: hidden;
+  }
+}
 @media screen and (max-width: 760px) {
   .closing-sky .future-portal { height: min(58%, 53vw); }
   .closing-card { min-height: clamp(140px, 35vh, 240px); }
