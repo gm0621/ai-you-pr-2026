@@ -1051,6 +1051,12 @@ function makeProductCardFace(card) {
   copy.style.padding = padding;
   copy.classList.remove('reveal-detail');
   copy.removeAttribute('data-current');
+  if (card.matches('.closing-card')) {
+    [...card.children].forEach((child, index) => {
+      const { opacity, translate } = getComputedStyle(child);
+      Object.assign(copy.children[index].style, { opacity, translate });
+    });
+  }
   face.append(copy);
   return face;
 }
