@@ -529,7 +529,7 @@ h3 { font-size: 1.22rem; }
   padding: 10px 0 0;
   background: radial-gradient(ellipse at 13% 0, #fff3c4 0%, #e4f8f38f 28%, transparent 60%);
 }
-.launch-runway:not(.product-card-face)::before {
+.launch-runway::before {
   content: "";
   position: absolute;
   top: 3px;
@@ -617,7 +617,7 @@ h3 { font-size: 1.22rem; }
 #nticket-gantt .scroll-hint { display: none; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  #nticket-gantt[data-active] :is(.gantt-bar, .launch-station)[data-launch-active]:not(.product-card-landing, .product-card-face *) {
+  #nticket-gantt[data-active] :is(.gantt-bar, .launch-station)[data-launch-active] {
     animation: launch-focus 420ms ease-out both;
   }
 }
@@ -654,7 +654,7 @@ h3 { font-size: 1.22rem; }
   #nticket-gantt > .slide-content { padding-inline: 3.5%; }
   .sales-gantt-heading .reveal-next { padding: 4px 8px; font-size: .85rem; }
   .launch-runway { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
-  .launch-runway:not(.product-card-face)::before, .launch-station::before { display: none; }
+  .launch-runway::before, .launch-station::before { display: none; }
   .launch-station { grid-template-columns: auto 1fr; column-gap: 5px; align-items: center; }
   .launch-station > span { font-size: .8rem; }
   .launch-station > strong { font-size: .84rem; }
@@ -2085,13 +2085,16 @@ h3 { font-size: 1.22rem; }
   background: linear-gradient(145deg, var(--future-tint), #fff 82%);
   box-shadow: 0 9px 20px #243b6a0e;
 }
-.product-card-flight:has(.launch-runway .launch-station) { overflow: clip; border-radius: 10px; }
-.product-card-flight .launch-station { height: 100%; border-radius: inherit; }
-.product-card-flight .launch-station::before { display: none; }
-.product-card-flight .future-goal { height: 100%; }
-#future-plans[data-future-handoff] .future-goal:first-child { z-index: 1; }
-#future-plans[data-future-handoff] .future-trail:nth-of-type(2) {
-  background: linear-gradient(#fffae5, #b8f3df 35%, #39a38a 85%, #176e5b);
+#future-plans[data-future-handoff] .future-goals { z-index: 1; }
+#future-plans[data-future-handoff] .future-trail { filter: brightness(1.23); }
+.future-projection {
+  position: fixed;
+  z-index: 12;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--projection-origin), #fffdef 2%, #fcffefed 13%, #ecfaf4c9 28%, #e5f6fe90 53%, transparent 80%),
+    conic-gradient(from 115deg at var(--projection-origin), transparent, #b6e7f466 12deg, transparent 32deg,
+      #fff3bb99 52deg, transparent 62deg, #d9e9ff9e 100deg, transparent 128deg 1turn);
 }
 .future-goal:nth-child(2) {
   --future-tone: var(--future-violet);
