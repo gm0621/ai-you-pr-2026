@@ -2285,6 +2285,35 @@ function returnToAiCoverFromCore(destination) {
   return morphProductCard(core, chip, () => navigate(destination, true));
 }
 
+async function moveAiRobotHead(direction) {
+  const slide = slides[current];
+  const core = slide.querySelector('.ai-robot-core');
+  const shadow = getComputedStyle(core).boxShadow;
+  const corePulse = [
+    { boxShadow: shadow },
+    { boxShadow: `${shadow}, 0 0 0 2px #c6b5f2, 0 0 20px #ae96f08c`, offset: .5 },
+    { boxShadow: shadow }
+  ];
+  if (direction > 0) {
+    if (!await waitForRevealAnimation('.ai-robot-core', 'ai-robot-assemble')) return;
+    if (await pulseBeforeSlideAdvance(core, corePulse, 380)) {
+      setRevealStep(1, activeReveal.steps[0][1]);
+    }
+    return;
+  }
+  if (!await waitForRevealAnimation('.ai-robot-head', 'ai-robot-assemble')) return;
+
+  const head = slide.querySelector('.ai-robot-head');
+  const ready = await pulseBeforeSlideAdvance(head, [
+    { opacity: 1, transform: 'none' },
+    { opacity: 0, transform: 'translateY(14px) scale(.93)' }
+  ], 300, { fill: 'forwards' });
+  if (!ready) return;
+
+  setRevealStep(0, '回到胸口：2.86 升級預演');
+  await pulseBeforeSlideAdvance(core, corePulse, 360);
+}
+
 async function openAiDevelopmentFromRobot() {
   const arm = slides[current].querySelector('.ai-work-development');
   const destination = current + 1;
@@ -2714,13 +2743,13 @@ function move(direction, focusHeading = false) {
   if (productCardMorph || productSceneMotion || workflowCardHandoff?.returning
     || marketAiHandoff?.returning || aiOkrHandoff?.returning || featureUpgradeHandoff) return;
   const slideId = slides[current].id;
-  if (slideExitPulses && ['company-support', 'nticket-market-perspective', 'nticket-business'].includes(slideId)) return;
+  if (slideExitPulses && ['company-support', 'nticket-market-perspective', 'nticket-business', 'ai-work-overview'].includes(slideId)) return;
   if (direction < 0 && slideId === 'thank-you') {
     returnToCompanySupportFromClosing();
     return;
   }
   const topicIndex = productTopicStarts.indexOf(current);
-  if (direction > 0 && (marketAiHandoff || aiOkrHandoff || (slideId === 'ai-work-overview' && slideExitPulses))) return;
+  if (direction > 0 && (marketAiHandoff || aiOkrHandoff)) return;
   if (direction > 0 && storyTransition.hasAttribute('data-year-circle')) return;
   if (direction > 0 && current === mainSlideEnd - 1) return;
   if (slides[current] === openingSlide && (chapterJourneySource || openingSlide.hasAttribute('data-year-paused'))) {
@@ -2902,6 +2931,10 @@ function move(direction, focusHeading = false) {
     }
     if (direction < 0 && slideId === 'company-support' && revealed === 0) {
       returnToMarchFromCompanySuggestions();
+      return;
+    }
+    if (slideId === 'ai-work-overview' && ((direction > 0 && revealed === 0) || (direction < 0 && revealed === 1))) {
+      moveAiRobotHead(direction);
       return;
     }
     if (slideId === 'nticket-business' && ((direction > 0 && revealed === 0) || (direction < 0 && revealed === 1))) {

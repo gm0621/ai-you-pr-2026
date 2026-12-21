@@ -967,6 +967,10 @@ h3 { font-size: 1.22rem; }
   background: var(--rehearsal-surface);
   box-shadow: inset 0 0 18px #baa9f434;
 }
+.ai-robot:has(.ai-robot-head[hidden]) > .ai-robot-core {
+  outline: 1px solid #bba5eb;
+  outline-offset: 2px;
+}
 .ai-robot-core-copy {
   display: grid;
   gap: .3em;
@@ -1069,7 +1073,7 @@ h3 { font-size: 1.22rem; }
   #ai-work-overview[data-active] .ai-robot:not(.product-card-face) > article:not([hidden]) {
     animation: ai-robot-assemble 340ms cubic-bezier(.23,.7,.24,1) both;
   }
-  .ai-robot-head { --robot-y: -13px; }
+  .ai-robot-head { --robot-y: 14px; }
   .ai-robot-build { --robot-x: -19px; }
   .ai-robot-test { --robot-x: 19px; }
   .ai-robot-foot { --robot-y: 12px; }
