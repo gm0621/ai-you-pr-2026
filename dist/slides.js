@@ -1568,6 +1568,35 @@ function countFeatureTotal() {
   featureTotalFrame = requestAnimationFrame(tick);
 }
 
+const lastFeatureCard = '.feature-highlights-grid li:last-child';
+
+async function openFeatureHighlights() {
+  if (!await waitForRevealAnimation('.feature-bars > div:last-child b', 'feature-number-pop')) return;
+
+  const bars = [...slides[current].querySelectorAll('.feature-bars dd span')];
+  const ready = await pulseBeforeSlideAdvance(bars, [
+    { filter: 'brightness(1)', boxShadow: '0 0 0 0 transparent' },
+    { filter: 'brightness(1.16)', boxShadow: '0 0 0 1px #9fc4e9, 0 0 10px #85b8e475', offset: .48 },
+    { filter: 'brightness(1)', boxShadow: '0 0 0 0 transparent' }
+  ], 380);
+  if (ready) setRevealStep(3, activeReveal.steps[2][1]);
+}
+
+async function returnToFeatureCategories() {
+  if (!await waitForRevealAnimation(lastFeatureCard, 'feature-highlight-enter')) return;
+
+  const slide = slides[current];
+  const highlights = slide.querySelector('.feature-highlights');
+  const cards = [...highlights.querySelectorAll('li')].reverse();
+  const ready = await pulseBeforeSlideAdvance([...cards, highlights.querySelector('h3')],
+    productCardRetraction, 220, { stagger: 65, fill: 'forwards' });
+  if (!ready) return;
+
+  const restoreFocus = highlights.contains(document.activeElement);
+  setRevealStep(2, '回到六類功能，長條和數字都已亮起');
+  if (restoreFocus) slide.querySelector('.reveal-next').focus({ preventScroll: true });
+}
+
 const deliveryScriptTest = '.delivery-upgrade-tasks li:last-child';
 
 async function openMarketAgendaFromVerification() {
@@ -2488,7 +2517,7 @@ async function transferFeatureDelivery(returning) {
     return;
   }
 
-  if (!await waitForRevealAnimation('.feature-highlights-grid li:last-child', 'feature-highlight-enter')) return;
+  if (!await waitForRevealAnimation(lastFeatureCard, 'feature-highlight-enter')) return;
   if (!await pulseBeforeSlideAdvance(grid.lastElementChild, firstLineTakeawayPulse, 400)) return;
   const handoff = stageFeatureDeliveryTicket(grid, anchor);
   if (await animateFeatureAssembly(handoff, false)) await morphProductCard(ticket, card, navigateToBeat);
@@ -2655,12 +2684,16 @@ function move(direction, focusHeading = false) {
         return;
       }
       if (revealed === 2) {
-        advanceAfterReveal(3, '.feature-bars > div:last-child b', 'feature-number-pop');
+        openFeatureHighlights();
         return;
       }
     }
     if (direction < 0 && revealed === 2 && slideId === 'nticket-completed') {
       setRevealStep(1, '回到 48 項功能開發成果');
+      return;
+    }
+    if (direction < 0 && revealed === 3 && slideId === 'nticket-completed') {
+      returnToFeatureCategories();
       return;
     }
     if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-completed' && history.state?.fromProductPlanning) {

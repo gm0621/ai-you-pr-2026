@@ -6468,6 +6468,9 @@ h3 { font-size: 1.22rem; }
   box-shadow: 0 4px 12px #1e386322;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
+  .feature-highlights:not([hidden]) > h3 {
+    animation: slide-enter 240ms ease-out both;
+  }
   .feature-highlights:not([hidden]) li {
     animation: feature-highlight-enter 340ms ease-out calc(80ms + var(--feature-delay)) both;
   }
