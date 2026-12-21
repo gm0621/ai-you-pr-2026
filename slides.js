@@ -1680,6 +1680,28 @@ const consultantPulse = [
   { boxShadow: '0 0 0 0 transparent' }
 ];
 
+async function moveMarketConsultant(direction) {
+  const slide = slides[current];
+  const cloud = slide.querySelector('[data-product-audience="cloud"]');
+  const consultant = slide.querySelector('[data-product-audience="iso"]');
+  const route = slide.querySelector('.market-audience-route');
+  if (direction > 0) {
+    if (await pulseBeforeSlideAdvance(cloud, firstLineTakeawayPulse, 390)) {
+      setRevealStep(1, activeReveal.steps[0][1]);
+    }
+    return;
+  }
+  if (!await waitForRevealAnimation('[data-product-audience="iso"]', 'market-consultant-arrive')) return;
+  const ready = await pulseBeforeSlideAdvance([consultant, route], element => [
+    { opacity: 1, transform: 'none' },
+    { opacity: 0, transform: getComputedStyle(element).getPropertyValue('--market-entry-transform').trim() }
+  ], 260, { stagger: 95, fill: 'forwards' });
+  if (!ready) return;
+
+  setRevealStep(0, '回到 N-Cloud 既有客戶');
+  await pulseBeforeSlideAdvance(cloud, firstLineTakeawayPulse, 340);
+}
+
 function moveMarketCards(source, cards, returning) {
   const origin = source.getBoundingClientRect();
   return pulseBeforeSlideAdvance(cards, card => {
@@ -2688,6 +2710,10 @@ function move(direction, focusHeading = false) {
         return;
       }
       if ((direction > 0 && revealed === firstStep) || (direction < 0 && revealed === firstStep + 1)) {
+        if (slideId === 'nticket-market-perspective') {
+          moveMarketConsultant(direction);
+          return;
+        }
         const slide = slides[current];
         moveProductCardBeat(direction, firstStep,
           slide.querySelector('[data-product-opening="first"]'),
