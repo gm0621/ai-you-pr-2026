@@ -2212,13 +2212,13 @@ async function openAiFromMarket() {
 
   const line = question.querySelector('span');
   const subtitle = target.querySelector('.ai-work-bridge');
+  line.replaceChildren(...subtitle.cloneNode(true).childNodes);
   question.hidden = false;
-  line.textContent = subtitle.textContent;
   const handoff = { question, animation: question.animate([
     { opacity: 0 },
     { opacity: 1, offset: .26 },
     { opacity: 1 }
-  ], { duration: 1000, easing: 'linear', fill: 'both' }) };
+  ], { duration: 740, easing: 'linear', fill: 'both' }) };
   marketAiHandoff = handoff;
   await handoff.animation.finished.catch(() => {});
   if (marketAiHandoff === handoff) await transferMarketSubtitle(destination, question, subtitle);
@@ -2236,7 +2236,7 @@ async function transferMarketSubtitle(destination, question, subtitle, returning
   const line = question.querySelector('span');
   const origin = marketSubtitleFrame(returning ? subtitle : line);
   const flight = document.createElement('span');
-  flight.textContent = subtitle.textContent;
+  flight.replaceChildren(...subtitle.cloneNode(true).childNodes);
   flight.className = 'market-ai-question-flight';
   flight.setAttribute('aria-hidden', 'true');
   Object.assign(flight.style, origin);
@@ -2250,7 +2250,7 @@ async function transferMarketSubtitle(destination, question, subtitle, returning
   const landingElement = returning ? question : subtitle;
   landingElement.classList.add('market-ai-subtitle-waiting');
   if (returning) {
-    line.textContent = subtitle.textContent;
+    line.replaceChildren(...subtitle.cloneNode(true).childNodes);
     question.hidden = false;
   }
   const landing = marketSubtitleFrame(returning ? line : subtitle);
