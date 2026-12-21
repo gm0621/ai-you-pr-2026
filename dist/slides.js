@@ -50,6 +50,8 @@ const productAgenda = document.querySelector('.product-agenda');
 const productTicket = productAgenda.closest('.product-ticket');
 const productTicketCount = productTicket.querySelector('.product-ticket-count');
 const productTopicLinks = [...productAgenda.querySelectorAll('a')];
+const featureTotalNumber = document.querySelector('#nticket-completed .feature-total strong');
+const featureTotalValue = Number(featureTotalNumber.textContent);
 const productDemo = { alert: 4, scene: 5, benefits: 6, agenda: 7 };
 const revealSequences = {
   'ai-opening': {
@@ -179,7 +181,8 @@ const revealSequences = {
   },
   'nticket-completed': {
     continueTo: openFeatureUpgrade,
-    pauseAtSteps: [2],
+    minimumStep: 1,
+    pauseAtSteps: [1, 2],
     pauseAtEnd: true,
     steps: [
       ['揭曉開發成果', '盤點 48 項功能開發成果'],
@@ -361,6 +364,7 @@ let okrSummaryExit;
 let marketAiHandoff;
 let workflowCardHandoff;
 let featureUpgradeHandoff;
+let featureTotalFrame;
 let slideExitPulses;
 let productCardMorph;
 let productSceneMotion;
@@ -590,6 +594,7 @@ function renderReveal(incidentOrigin) {
 }
 
 function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOrigin) {
+  cancelFeatureTotalCount();
   slides[current].removeAttribute('data-iso-evidence-return');
   slides[current].removeAttribute('data-okr-checkpoint-arrival');
   slides[current].removeAttribute('data-okr-step-handoff');
@@ -667,6 +672,10 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   if (activeReveal) {
     slides[current].querySelector('.reveal-status').textContent = activeReveal.steps[revealed - 1]?.[1] ?? activeReveal.initialStatus ?? '';
     renderReveal(incidentOrigin);
+    const arrivingFromPlanning = startingStep === 1 && history.state?.fromProductPlanning;
+    if (revealed === 1 && slides[current].contains(featureTotalNumber) && !arrivingFromPlanning) {
+      countFeatureTotal();
+    }
   } else {
     previous.textContent = '上一頁';
     next.textContent = nextSlideLabel();
@@ -1528,10 +1537,35 @@ async function openProductResultsFromPlanning() {
 
   const total = slides[destination].querySelector('.feature-total');
   await morphProductCard(takeaway, total, () => navigate(destination, true, 1, { fromProductPlanning: true }));
-  if (!reducedMotion.matches && current === destination && revealed === 1) {
-    const tally = total.querySelector('strong').getAnimations().find(animation => animation.animationName === 'feature-total-focus');
-    if (tally?.playState === 'finished') tally.play();
+  if (current === destination && revealed === 1) countFeatureTotal();
+}
+
+function cancelFeatureTotalCount() {
+  if (featureTotalFrame === undefined) return;
+  cancelAnimationFrame(featureTotalFrame);
+  featureTotalFrame = undefined;
+  featureTotalNumber.textContent = featureTotalValue;
+}
+
+function countFeatureTotal() {
+  if (reducedMotion.matches) return;
+  const startHold = 115;
+  const duration = 835;
+  let start;
+  featureTotalNumber.textContent = '0';
+  function tick(now) {
+    start ??= now;
+    const progress = Math.max(0, (now - start - startHold) / duration);
+    if (progress >= 1 || reducedMotion.matches) {
+      featureTotalNumber.textContent = featureTotalValue;
+      featureTotalFrame = undefined;
+      return;
+    }
+    const easeOut = 1 - (1 - progress) ** 2;
+    featureTotalNumber.textContent = Math.floor(featureTotalValue * easeOut);
+    featureTotalFrame = requestAnimationFrame(tick);
   }
+  featureTotalFrame = requestAnimationFrame(tick);
 }
 
 const deliveryScriptTest = '.delivery-upgrade-tasks li:last-child';
@@ -2617,13 +2651,17 @@ function move(direction, focusHeading = false) {
     }
     if (direction > 0 && slideId === 'nticket-completed') {
       if (revealed === 1) {
-        advanceAfterReveal(2, '.feature-total strong', 'feature-total-focus');
+        if (featureTotalFrame === undefined) setRevealStep(2, activeReveal.steps[1][1]);
         return;
       }
       if (revealed === 2) {
         advanceAfterReveal(3, '.feature-bars > div:last-child b', 'feature-number-pop');
         return;
       }
+    }
+    if (direction < 0 && revealed === 2 && slideId === 'nticket-completed') {
+      setRevealStep(1, '回到 48 項功能開發成果');
+      return;
     }
     if (direction < 0 && revealed === 1 && slides[current].id === 'nticket-completed' && history.state?.fromProductPlanning) {
       const destination = current - 1;

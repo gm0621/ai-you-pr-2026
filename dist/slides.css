@@ -6353,7 +6353,7 @@ h3 { font-size: 1.22rem; }
 @media screen and (prefers-reduced-motion: no-preference) {
   .feature-total:not([hidden]) strong { animation: feature-total-focus 460ms cubic-bezier(.2,.75,.3,1) both; }
   #nticket-completed[data-active] .feature-reveal .feature-bars:not([hidden]) > div {
-    --feature-bar-delay: calc(310ms + var(--feature-bar-index, 0) * 120ms);
+    --feature-bar-delay: calc(280ms + var(--feature-bar-index, 0) * 155ms);
     animation: slide-enter 220ms ease-out var(--feature-bar-delay) both;
   }
   .feature-reveal .feature-bars:not([hidden]) dd span {
@@ -6571,6 +6571,10 @@ h3 { font-size: 1.22rem; }
   .feature-reveal:has(.feature-bars[hidden]) {
     grid-template-columns: minmax(8rem, 1fr) minmax(0, 0fr);
     column-gap: 0;
+  }
+  .feature-reveal:has(.feature-bars[hidden]) .feature-total strong {
+    display: block;
+    font-size: clamp(4.75rem, 15vh, 7rem);
   }
 }
 @media (max-width: 680px) {
