@@ -1796,12 +1796,35 @@ function returnToMarchFromCompanySuggestions() {
     () => navigate(destination, true, revealSequences[slide.id].steps.length), { lightTrail: true });
 }
 
+async function moveCompanySupportExchange(direction) {
+  const slide = slides[current];
+  const opening = direction > 0;
+  const selector = opening ? '.support-staffing' : '.support-exchange';
+  const animation = opening ? 'launch-focus' : 'support-exchange-enter';
+  if (!await waitForRevealAnimation(selector, animation)) return;
+
+  if (opening) {
+    const ask = slide.querySelector('.support-ask');
+    const ready = await pulseBeforeSlideAdvance(ask, [
+      { backgroundColor: '#c5eadd00', boxShadow: '0 0 0 0 #a1d9c400' },
+      { backgroundColor: '#c5eadd', boxShadow: '0 0 0 4px #c5eadd, 0 0 16px #90cdb27a', offset: .52 },
+      { backgroundColor: '#c5eadd00', boxShadow: '0 0 0 0 #a1d9c400' }
+    ], 390);
+    if (ready) setRevealStep(1, activeReveal.steps[0][1]);
+    return;
+  }
+
+  const exchange = slide.querySelector(selector);
+  const ready = await pulseBeforeSlideAdvance(exchange, productCardRetraction, 290, { fill: 'forwards' });
+  if (ready) setRevealStep(0, '回到 N-Ticket 人力支援');
+}
+
 async function openClosingFromCompanySupport() {
   const slide = slides[current];
   const destination = current + 1;
   const exchange = slide.querySelector('.support-exchange');
   const closing = slides[destination].querySelector('.closing-card');
-  if (!await waitForRevealAnimation('.support-exchange', 'launch-focus')) return;
+  if (!await waitForRevealAnimation('.support-exchange', 'support-exchange-enter')) return;
   const ready = await pulseBeforeSlideAdvance(exchange, [
     { boxShadow: '0 0 0 0 #84c8e000' },
     { boxShadow: '0 0 0 3px #80bfd7, 0 0 22px #84c8e080', offset: .55 },
@@ -2511,6 +2534,7 @@ function move(direction, focusHeading = false) {
   if (productCardMorph || productSceneMotion || workflowCardHandoff?.returning
     || marketAiHandoff?.returning || aiOkrHandoff?.returning || featureUpgradeHandoff) return;
   const slideId = slides[current].id;
+  if (slideId === 'company-support' && slideExitPulses) return;
   if (direction < 0 && slideId === 'thank-you') {
     returnToCompanySupportFromClosing();
     return;
@@ -2676,6 +2700,10 @@ function move(direction, focusHeading = false) {
     }
     if (direction < 0 && slideId === 'nticket-gantt' && revealed === 0) {
       returnToFuturePlansFromLaunch();
+      return;
+    }
+    if (slideId === 'company-support' && ((direction > 0 && revealed === 0) || (direction < 0 && revealed === 1))) {
+      moveCompanySupportExchange(direction);
       return;
     }
     if (direction < 0 && slideId === 'company-support' && revealed === 0) {
