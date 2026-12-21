@@ -67,7 +67,7 @@ const revealSequences = {
   },
   'goal-review': {
     steps: [
-      ['亮起 N-Ticket', 'N-Ticket 截至 12 月 6 日盤點 42 項功能開發成果，獨立版待驗收'],
+      ['亮起 N-Ticket', 'N-Ticket 共盤點 48 項功能開發成果，獨立版待驗收'],
       ['亮起 ISO 27001', '公司於 11 月 11 日取得 ISO 27001 證書'],
       ['匯成產品方案', '提出 N-Ticket 與 ISO 產品方案，接續 2027 年的產品化目標']
     ],
@@ -106,7 +106,7 @@ const revealSequences = {
     pauseAtEnd: true,
     steps: [
       ['亮起 N-APP', '1 至 2 月登入整合，7 至 8 月雙平台驗證，9 至 10 月改版上架'],
-      ['亮起 N-Ticket', '2 月啟動 N-Ticket。截至 12 月 6 日盤點 42 項功能開發成果，12 月持續推進部署與測試'],
+      ['亮起 N-Ticket', '2 月啟動 N-Ticket。截至 12 月 21 日盤點 48 項功能開發成果'],
       ['亮起 ISO 27001', '4 月 22 日啟動，11 月 11 日取證，12 月持續維護 N-Ticket，辦理 ISO 文件簽核與留證'],
       ['亮起組織轉型／開發品質', '4 至 5 月制定 Coding Style 與 IDE 規範。4 至 6 月 Playwright 測試，7 至 10 月 AI 腳本測試，11 至 12 月整合上線、測試與還原演練']
     ]
@@ -175,15 +175,15 @@ const revealSequences = {
       ['看顧問觀察', '對照 ISO 顧問看過的企業案例，找出容易漏做的工作和證據缺口'],
       ['亮出設計標準', '兩條經驗匯合，讓第一線容易上手、看得懂下一步，少做重複的事']
     ],
-    done: '看 42 項開發成果'
+    done: '看 N-Ticket 功能盤點'
   },
   'nticket-completed': {
     continueTo: openFeatureUpgrade,
     pauseAtSteps: [2],
     pauseAtEnd: true,
     steps: [
-      ['揭曉開發成果', '截至 2026 年 12 月 6 日，盤點 42 項功能開發成果'],
-      ['展開六類功能', 'ISO 文件管理 10 項、ISO 執行紀錄 5 項、角色與權限 6 項、場景與工單操作 8 項、欄位與表單 7 項、流程與歷程 6 項'],
+      ['揭曉開發成果', '盤點 48 項功能開發成果'],
+      ['展開六類功能', 'ISO 文件管理 10 項、ISO 執行紀錄 6 項、角色與權限 7 項、場景與工單操作 10 項、欄位與表單 7 項、流程與歷程 8 項'],
       ['亮出三項特色', '三項特色已展開：舊單保留原表單、ISO 文件三方簽章、工單異動前後可比對']
     ],
     done: '查看功能交付與升級準備'
@@ -2923,7 +2923,7 @@ document.querySelector('#nticket-completed').addEventListener('click', event => 
     item.classList.add('feature-guide-target');
     item.tabIndex = -1;
   }
-  showSpeakerDialog('42 項功能簡介', 'N-Ticket · 六個分類', guide);
+  showSpeakerDialog('48 項功能簡介', 'N-Ticket · 六個分類', guide);
   item?.focus();
 });
 

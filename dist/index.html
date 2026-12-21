@@ -355,7 +355,7 @@
         <template class="speaker-script">
           <p class="speaker-cue"><strong>播放提示</strong>　右鍵依序亮四條工作線。全螢幕可按 1–4 跳到對應主線，重按可重播。按 0 或點「顯示全部」可展開總表。講完按一次右鍵，總表會先亮一下 N-Ticket，再接到「N-Ticket 功能與賣點」的四個面向。</p>
           <p><strong>第一下・N-APP</strong>　年初我把登入和登出狀態接起來。七到八月，我參與 7.2.0 的 Android 和 iOS 上傳驗證，九到十月接著改版上架。推播這邊，我也把三張資料表的 SQL 交給 DBA。</p>
-          <p><strong>第二下・N-Ticket</strong>　二月啟動開發，上半年先做工單動態篩選，接著做單次簽署和待簽文件篩選。九月我修正工單 API，確認只更新指定欄位時，其他資料會保留。第四季交付了 6.69 的流程、權限與表單版本功能，也完成 2.86 隔離還原驗證，171 項腳本測試通過。截至 12 月 6 日共盤點 42 項開發成果，十二月繼續做首發前的優化與測試。</p>
+          <p><strong>第二下・N-Ticket</strong>　二月啟動開發，上半年先做工單動態篩選，接著做單次簽署和待簽文件篩選。九月我修正工單 API，確認只更新指定欄位時，其他資料會保留。第四季交付了 6.69 的流程、權限與表單版本功能，也完成 2.86 隔離還原驗證，171 項腳本測試通過。截至 12 月 21 日共盤點 48 項開發成果，首發前繼續做整合和測試。</p>
           <p><strong>第三下・ISO 27001</strong>　4 月 22 日啟動 ISMS，7 月 16 日我主講資安意識內訓，也參與把 ISO 文件、簽核和執行紀錄放進 N-Ticket。十月完成 10 場會議紀錄和 18 份檔案的歸檔核對，11 月 11 日公司取得 ISO 27001 證書。取證後，我們也持續做文件簽核和留證。</p>
           <p><strong>第四下・組織轉型／開發品質</strong>　四到五月我們推動 Coding Style 和 IDE 共用規範，我用 PHP 提交前自動排版做了一個示範。測試方面，上半年先用 Playwright，下半年加入 AI 腳本，年底做整合上線測試和還原演練。</p>
           <p class="speaker-cue"><strong>轉場</strong>　剛才看了今年的交付。接下來我會從一張 N-Cloud 告警工單講起，說明為什麼加入 ISO 日常維運、今年做到了哪裡，以及接下來要找誰驗證需求。</p>
@@ -708,7 +708,7 @@
           <p><strong>第一下・看顧問觀察</strong>　按一次右鍵，先輕亮「跟第一線走一遍」，再亮出「對照企業維運情境」並停住。我再拿這些情境去問顧問，確認不同企業是不是也會漏做同樣的工作、缺同樣的證據。</p>
           <p><strong>第二下・把觀察寫成需求工單</strong>　兩張觀察卡匯入右側的需求工單。以季度帳號權限複查為例，工單要帶出範圍、負責人與期限。驗收時用一筆工單實際走完複查、送審與結案，確認結果能回查。第一線接到工作就知道下一步，也能少填一次重複資料。</p>
           <p class="speaker-cue"><strong>左鍵回看</strong>　從第二拍按左鍵，顧問卡先收回，第一線的卡再輕亮。再按一次，第一張卡滑回總覽，停在 03「開發成果與交付」。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，先輕亮需求工單，讓工單滑入下一頁，停在 42 項開發成果。可以接著說「把第一線遇到的問題寫成規格，做完再逐一驗收。接下來看今年做了哪些功能，再挑三個最能看出差異的例子。」兩種場景的完整動畫可從投影片選單的「備查」回看。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，先輕亮需求工單，讓工單滑入下一頁，停在功能盤點。可以接著說「把第一線遇到的問題寫成規格，做完再逐一驗收。接下來看今年盤點的 48 項，再挑三個代表性功能來看。」兩種場景的完整動畫可從投影片選單的「備查」回看。</p>
         </template>
       </section>
 
@@ -720,21 +720,21 @@
               <h2 id="nticket-completed-title" tabindex="-1">N-Ticket 功能開發成果</h2>
             </div>
             <div class="reveal-controls">
-              <button type="button" id="open-feature-guide" class="feature-guide-button" aria-haspopup="dialog" aria-controls="speaker-dialog">查看 42 項功能</button>
+              <button type="button" id="open-feature-guide" class="feature-guide-button" aria-haspopup="dialog" aria-controls="speaker-dialog">查看 48 項功能</button>
               <button type="button" class="reveal-next">揭曉開發成果</button>
               <span class="reveal-count" aria-hidden="true">0 / 3</span>
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
           <div class="feature-reveal">
-            <p class="feature-total reveal-detail" data-reveal-from="1" hidden><strong>42</strong> 項功能開發成果 <small>截至 2026/12/6</small></p>
-            <dl class="feature-bars reveal-detail" aria-label="六類功能開發成果" data-reveal-from="2" hidden>
+            <p class="feature-total reveal-detail" data-reveal-from="1" hidden><strong>48</strong> 項功能開發成果</p>
+            <dl class="feature-bars reveal-detail" aria-label="48 項功能開發成果，分為六類" data-reveal-from="2" hidden>
               <div class="feature-iso"><dt><button type="button" data-feature-category="iso-documents" aria-haspopup="dialog" aria-controls="speaker-dialog">ISO 文件管理</button></dt><dd><span aria-hidden="true" style="--bar-size:100%"></span><b>10</b></dd></div>
-              <div class="feature-iso"><dt><button type="button" data-feature-category="iso-records" aria-haspopup="dialog" aria-controls="speaker-dialog">ISO 執行紀錄</button></dt><dd><span aria-hidden="true" style="--bar-size:50%"></span><b>5</b></dd></div>
-              <div><dt><button type="button" data-feature-category="access" aria-haspopup="dialog" aria-controls="speaker-dialog">角色與權限</button></dt><dd><span aria-hidden="true" style="--bar-size:60%"></span><b>6</b></dd></div>
-              <div><dt><button type="button" data-feature-category="ticket-operations" aria-haspopup="dialog" aria-controls="speaker-dialog">場景與工單操作</button></dt><dd><span aria-hidden="true" style="--bar-size:80%"></span><b>8</b></dd></div>
+              <div class="feature-iso"><dt><button type="button" data-feature-category="iso-records" aria-haspopup="dialog" aria-controls="speaker-dialog">ISO 執行紀錄</button></dt><dd><span aria-hidden="true" style="--bar-size:60%"></span><b>6</b></dd></div>
+              <div><dt><button type="button" data-feature-category="access" aria-haspopup="dialog" aria-controls="speaker-dialog">角色與權限</button></dt><dd><span aria-hidden="true" style="--bar-size:70%"></span><b>7</b></dd></div>
+              <div><dt><button type="button" data-feature-category="ticket-operations" aria-haspopup="dialog" aria-controls="speaker-dialog">場景與工單操作</button></dt><dd><span aria-hidden="true" style="--bar-size:100%"></span><b>10</b></dd></div>
               <div><dt><button type="button" data-feature-category="fields-and-forms" aria-haspopup="dialog" aria-controls="speaker-dialog">欄位與表單</button></dt><dd><span aria-hidden="true" style="--bar-size:70%"></span><b>7</b></dd></div>
-              <div><dt><button type="button" data-feature-category="workflow-history" aria-haspopup="dialog" aria-controls="speaker-dialog">流程與歷程</button></dt><dd><span aria-hidden="true" style="--bar-size:60%"></span><b>6</b></dd></div>
+              <div><dt><button type="button" data-feature-category="workflow-history" aria-haspopup="dialog" aria-controls="speaker-dialog">流程與歷程</button></dt><dd><span aria-hidden="true" style="--bar-size:80%"></span><b>8</b></dd></div>
             </dl>
           </div>
           <section class="feature-highlights reveal-detail" data-reveal-from="3" aria-labelledby="feature-highlights-title" hidden>
@@ -769,7 +769,23 @@
               <div class="feature-guide-panel" id="feature-guide-panel"></div>
             </div>
           </template>
-          <template class="speaker-reference"><details class="slide-notes"><summary>42 項功能簡介與盤點口徑</summary><div class="slide-notes-body">
+          <template class="speaker-reference"><details class="slide-notes"><summary>12/7–12/21 新增 6 項與交付狀態</summary><div class="slide-notes-body">
+            <p><strong>已部署 4 項</strong></p>
+            <ul>
+              <li>組織共用人員群組，可跨多關、多層批次加人。2.86 已操作驗收。</li>
+              <li>流程節點指派設定稽核，可查各關各層的人員和提醒設定異動。2.86 已操作驗收。</li>
+              <li>分層逾時提醒，可分開設定接手人與逐層通知，並定義重複通知。2.86 排程已執行，實際到期收信待驗。</li>
+              <li>依動態欄位值反查工單 API，可用 Seq 等欄位查詢。2.86 程式已部署，正式 API 回應、權限與分頁待驗。</li>
+            </ul>
+            <p><strong>已送審、待部署 2 項</strong></p>
+            <ul>
+              <li>一般工單會議批次派單，可先試算，再依來源關卡授權整批派送。</li>
+              <li>ISO 例行自動派單，可按工作日或每週規則自動開單，包含巡檢與備份兩種情境。</li>
+            </ul>
+            <p><strong>僅本機測試 0 項</strong>　兩項派單都有本機測試與送審紀錄，歸在送審階段。</p>
+            <p><strong>去重口徑</strong>　同一能力只計一次，依其最遠已核實的交付狀態列示。工單分享直開沿用既有分享能力，流程中心雙版面沿用既有流程設定，舊工單補填新版欄位在 12/6 前已有實作。文字、版面、權限修正和後續測試併回原功能。</p>
+          </div></details>
+          <details class="slide-notes"><summary>48 項功能與盤點口徑</summary><div class="slide-notes-body">
           <div class="feature-inventory">
             <article data-feature-group="iso-documents">
               <h3>ISO 文件管理 <span>10 項</span></h3>
@@ -787,17 +803,18 @@
               </dl>
             </article>
             <article data-feature-group="iso-records">
-              <h3>ISO 執行紀錄 <span>5 項</span></h3>
+              <h3>ISO 執行紀錄 <span>6 項</span></h3>
               <dl class="feature-guide-list">
                 <div><dt>多檔上傳與逐檔日期版本</dt><dd>一次上傳多個檔案，逐一設定日期與版本。</dd></div>
                 <div><dt>作廢／恢復</dt><dd>將紀錄標為作廢，需要時恢復。</dd></div>
                 <div><dt>紀錄機密等級</dt><dd>依執行紀錄的內容設定機密等級。</dd></div>
                 <div><dt>指定閱覽人</dt><dd>為個別紀錄指定可閱覽的人員。</dd></div>
                 <div><dt>PPTX／掃描報告等格式支援</dt><dd>歸檔簡報、掃描報告等執行證據。</dd></div>
+                <div><dt>ISO 例行排程自動派單</dt><dd>依工作日或每週規則自動開出巡檢、備份等例行工單。</dd></div>
               </dl>
             </article>
             <article data-feature-group="access">
-              <h3>角色與權限 <span>6 項</span></h3>
+              <h3>角色與權限 <span>7 項</span></h3>
               <dl class="feature-guide-list">
                 <div><dt>場景等級</dt><dd>依使用者在各場景的等級開放操作。</dd></div>
                 <div><dt>分類可見範圍</dt><dd>控制誰能看到指定工單分類。</dd></div>
@@ -805,10 +822,11 @@
                 <div><dt>組織成員維護授權</dt><dd>授權指定角色維護組織成員。</dd></div>
                 <div><dt>多角色與個別權限編輯</dt><dd>為使用者配置多個角色或個別權限。</dd></div>
                 <div><dt>角色名單與人員設定跳轉</dt><dd>從角色名單直接前往對應人員的設定。</dd></div>
+                <div><dt>組織共用人員群組</dt><dd>管理組織共用群組，將成員一次加到多個關卡和層級。</dd></div>
               </dl>
             </article>
             <article data-feature-group="ticket-operations">
-              <h3>場景與工單操作 <span>8 項</span></h3>
+              <h3>場景與工單操作 <span>10 項</span></h3>
               <dl class="feature-guide-list">
                 <div><dt>場景／分類導覽</dt><dd>先選場景，再進入需要的工單分類。</dd></div>
                 <div><dt>組織優先設定工作台</dt><dd>依組織設定呈現適用的工作入口。</dd></div>
@@ -818,6 +836,8 @@
                 <div data-feature-item="category-pinning"><dt>分類釘選與拖曳排序 <span class="feature-guide-new">新增</span></dt><dd>將常用分類釘起來，拖曳調整順序。</dd></div>
                 <div data-feature-item="ticket-followers"><dt>工單關注人 <span class="feature-guide-new">新增</span></dt><dd>讓共事者能在待辦找到需要追蹤的工單。</dd></div>
                 <div data-feature-item="bulk-ticket-edit"><dt>工單批次修改 <span class="feature-guide-new">新增</span></dt><dd>一次更新多張工單共有的指定欄位。</dd></div>
+                <div><dt>一般工單會議批次派單</dt><dd>先試算工作分配，再依來源關卡授權整批轉關派送。</dd></div>
+                <div><dt>動態欄位值反查工單 API</dt><dd>透過 API 依 Seq 等動態欄位及其值查詢工單。</dd></div>
               </dl>
             </article>
             <article data-feature-group="fields-and-forms">
@@ -833,7 +853,7 @@
               </dl>
             </article>
             <article data-feature-group="workflow-history">
-              <h3>流程與歷程 <span>6 項</span></h3>
+              <h3>流程與歷程 <span>8 項</span></h3>
               <dl class="feature-guide-list">
                 <div><dt>流程中心與流程圖</dt><dd>集中找到流程，查看關卡及其連接方式。</dd></div>
                 <div><dt>表格直接選處理人</dt><dd>從流程表格直接指定處理人員。</dd></div>
@@ -841,16 +861,18 @@
                 <div><dt>版本比較與檢查</dt><dd>比對兩版流程的設定差異。</dd></div>
                 <div data-feature-item="stage-history"><dt>處置歷程依關卡查閱 <span class="feature-guide-new">新增</span></dt><dd>選取關卡，快速查到當時的處置紀錄。</dd></div>
                 <div data-feature-item="ticket-value-diff"><dt>工單編輯前後值比對 <span class="feature-guide-new">新增</span></dt><dd>看出誰改了哪些欄位，以及修改前後的值。</dd></div>
+                <div><dt>流程節點分層逾時提醒</dt><dd>分別設定接手人及逐層通知，並指定提醒時間與重複次數。</dd></div>
+                <div><dt>流程節點指派設定稽核</dt><dd>依各關各層查閱處理人與提醒規則的異動。</dd></div>
               </dl>
             </article>
           </div>
-          <p><strong>盤點口徑</strong>　以獨立使用能力為單位。「新增」標記為 2.86 改版紀錄有實際操作或查閱證據的 7 項新增能力。篩選及效能的既有功能優化併回原項，欄位搬遷只計匯入能力一次。正式機成功路徑待驗的 API、仍在規劃的排程自動開單另案追蹤。</p>
-          <p><strong>驗收狀態</strong>　42 項為截至 2026/12/6 的功能開發成果盤點。獨立版仍待整機回歸與開賣驗收。</p>
+          <p><strong>12/6 基準口徑</strong>　以獨立使用能力為單位。「新增」為截至 12/6 的改版紀錄中有實際操作或查閱證據的項目。篩選及效能的優化併回原項，欄位搬遷只計匯入能力一次。當時正式機成功路徑待驗的 API 與仍在規劃的排程另案追蹤。</p>
+          <p><strong>獨立版驗收</strong>　獨立版仍待整機回歸與開賣驗收。</p>
           </div></details></template>
         </div>
         <template class="speaker-script">
-          <p><strong>進頁・42 項</strong>　需求工單滑入後，總數 42 會跳出。可說「截至 12/6，N-Ticket 盤點出 42 項開發成果，這些功能會納入新 kernel 獨立版的回歸驗收。」</p>
-          <p><strong>第一下・六類成果</strong>　按一次右鍵，42 移到左側，右邊六條長條依序展開，各自的數字跟到末端跳一下。等數字亮完，可先講兩條綠色的 ISO 文件管理 10 項和執行紀錄 5 項，再帶過角色與權限、工單操作、欄位表單及流程歷程。點分類可看細項。關閉後會留在這一拍，再按右鍵亮出三項特色。</p>
+          <p><strong>進頁</strong>　需求工單滑入後，可說「截至 12 月 21 日，N-Ticket 共盤點 48 項功能開發成果。」新增功能的交付與驗收細節可從下方備查。</p>
+          <p><strong>第一下・六類成果</strong>　按一次右鍵，右邊六條長條依序展開。可先講兩條綠色的 ISO 文件管理 10 項和執行紀錄 6 項，其餘四類帶過。點分類可看細項。關閉後會留在這一拍，再按右鍵亮出三項特色。</p>
           <p><strong>第二下・三項特色</strong>　第一，表單改了，新單用新版，回頭查舊工單時還能看到當時用的表單。第二，ISO 文件從制定、審核到核准，三個環節各自留簽章，歷次改版也查得到。第三，有人改工單時，可以看出誰改了哪個欄位，以及原本和後來的值。點卡片可看功能簡介，關閉後停在這一拍。</p>
           <p class="speaker-cue"><strong>轉場</strong>　講完按一次右鍵，先輕亮「工單異動前後可比對」，三張卡會收成一張交付工單，滑到「6.69 功能交付」，停在部署查核這一拍。可以接著說「工單記得每次改了什麼，交付時也要說清楚哪些功能已交付、哪些升級還在驗證。」</p>
         </template>
@@ -1140,7 +1162,7 @@
             <section class="ai-development-cases" aria-labelledby="ai-development-cases-title">
               <div class="ai-development-board-head">
                 <span class="ai-development-port" aria-hidden="true"></span>
-                <h3 id="ai-development-cases-title">42 項成果中的四個協作案例</h3>
+                <h3 id="ai-development-cases-title">四個開發協作案例</h3>
               </div>
               <dl>
                 <div class="ai-development-featured"><dt>場景、流程與表單串接</dt><dd data-reveal-until="1">先設流程再管多張表單，跨頁編輯後回到原分類。</dd></div>
@@ -1707,7 +1729,7 @@
             <p class="eyebrow">2026 年度總結 · 給主管的三個重點</p>
             <h2 id="executive-summary-title" tabindex="-1">並行交付，並把 ISO 經驗轉成產品提案</h2>
           </header>
-          <div class="key-cards "><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg></span>資安成果</p><h3>ISO 27001</h3><p>11/11 取得證書</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>AI 實際貢獻</p><h3>協助除錯與預演</h3><p>171 項腳本測試通過</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></svg></span>N-Ticket 交付</p><h3>42 項功能開發成果</h3><p>納入獨立版回歸驗收</p></article></div><p class="slide-takeaway">AI 節省工時與完成度提升待確認。</p>
+          <div class="key-cards "><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg></span>資安成果</p><h3>ISO 27001</h3><p>11/11 取得證書</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span>AI 實際貢獻</p><h3>協助除錯與預演</h3><p>171 項腳本測試通過</p></article><article><p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></svg></span>N-Ticket 交付</p><h3>48 項功能開發成果</h3><p>獨立版待驗收</p></article></div><p class="slide-takeaway">AI 節省工時與完成度提升待確認。</p>
           <template class="speaker-reference"><details class="slide-notes"><summary>備查資料</summary><div class="slide-notes-body"><div class="executive-points">
             <article>
               <h3>四條工作線並行推進</h3>
@@ -1730,7 +1752,7 @@
             <p><strong>完成度提升</strong>　待確認</p>
           </div></div></details></template>
         </div>
-        <template class="speaker-script"><p>回到今年自訂的兩個重點。N-Ticket 截至 12/6 盤點 42 項功能開發成果，公司於 11/11 取得 ISO 27001 證書。同步推進的 N-APP 也完成雙平台上傳驗證。我用 AI 協助除錯和預演準備，自己負責執行與驗證。接下來，會用今年的 ISO 經驗推進 N-Ticket 第一期獨立首發，先確認人力和技術前提。</p><p><strong>轉場</strong>　下一頁對照去年定下的兩個目標，確認今年的成果和還待驗收的項目。</p></template>
+        <template class="speaker-script"><p>回到今年自訂的兩個重點。N-Ticket 共盤點 48 項功能開發成果。公司於 11/11 取得 ISO 27001 證書。同步推進的 N-APP 也完成雙平台上傳驗證。我用 AI 協助除錯和預演準備，自己負責執行與驗證。接下來，會用今年的 ISO 經驗推進 N-Ticket 第一期獨立首發，先確認人力和技術前提。</p><p><strong>轉場</strong>　下一頁對照去年定下的兩個目標，確認今年的成果和還待驗收的項目。</p></template>
       </section>
 
       <section class="slide paper visual-slide goal-pair" id="goal-review" aria-labelledby="goal-review-title">
@@ -1750,7 +1772,7 @@
             <article data-reveal-step="1" data-reveal-step-end="3">
               <p class="card-label"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2Z" /><path d="M13 8h.01M13 12h.01M13 16h.01" /></svg></span>N-Ticket</p>
               <div class="goal-outcome" data-reveal-from="1" hidden>
-                <h3><strong>42</strong> 項功能開發成果</h3>
+                <h3><strong>48</strong> 項功能開發成果</h3>
                 <p>獨立版待驗收</p>
               </div>
             </article>
@@ -1769,12 +1791,12 @@
           </div>
         </div>
         <template class="speaker-reference"><details class="slide-notes"><summary>對帳範圍與備查</summary><div class="slide-notes-body">
-          <p>N-Ticket 截至 12/6 盤點 42 項功能開發成果。若以獨立版可銷售為驗收終點，整機回歸及開賣驗收尚未完成。是否把 ISO 產品方案歸為超過預期，待對照原訂範圍。</p>
+          <p>截至 12/21，N-Ticket 共盤點 48 項功能開發成果。獨立版仍待整機回歸及開賣驗收。是否把 ISO 產品方案歸為超過預期，待對照原訂範圍。</p>
           <p>Notion 另列任務分配、測試小組及 CI/CD 推動小組，整體達成狀態待確認。已知個人交付可參照「組織轉型」頁的 PHP 提交前檢查示範。</p>
           <p class="source"><a href="https://app.notion.com/p/3199dd732cdf800894fcefc7ad88f0c9">Notion 自我設定年度目標</a> · AFNOR ASIA 證書 TTI26269-00</p>
         </div></details></template>
         <template class="speaker-script">
-          <p><strong>第一下・N-Ticket</strong>　回到去年訂下的兩個目標。N-Ticket 截至 12/6 盤點 42 項功能開發成果，獨立版的回歸測試與開賣驗收列入 2027 Q1 計畫。</p>
+          <p><strong>第一下・N-Ticket</strong>　回到去年訂下的兩個目標。N-Ticket 共盤點 48 項功能開發成果。獨立版的回歸測試與開賣驗收列入 2027 Q1 計畫。</p>
           <p><strong>第二下・ISO 27001</strong>　公司在 11 月 11 日取得證書。我主講資安內訓，也參與文件、簽核與驗收。</p>
           <p><strong>第三下・兩線匯流</strong>　和顧問討論後，我把公司導入 ISO 的經驗帶回 N-Ticket，提出讓企業在日常派工、驗收時就能留存證據、追蹤改善的產品方案。這個方向會帶進 2027 年的 N-Ticket 產品化。</p>
           <p><strong>轉場</strong>　點「前往 2027」。等機器人停在亮起的 2027 下方，再點一下或按右方向鍵進入 2027 未來規劃。</p>
@@ -1824,7 +1846,7 @@
             <li><strong>登入入口</strong>　主入口從 <code>www_ticket</code> 改為 <code>www</code>，驗證登入、登出與登入後導頁。</li>
             <li><strong>4 TB 磁區</strong>　無 NFS 時，圖像伺服器使用 Cassandra 磁區的做法待 Alan 驗證。有 NFS 時驗證掛載讀寫。ISO 文件類寫入 DB，驗證儲存與還原。</li>
             <li><strong>管理設定</strong>　新增設定介面並呼叫 N-Reporter 原有功能，涵蓋 firmware／kernel 升級、SMTP、DB 設定檔／備份／回復／Purge 和憑證管理。</li>
-            <li><strong>PHP 8</strong>　在新 kernel 映像驗證 PHP 8 相容性，回歸已盤點的 42 項功能與新接入的管理功能。</li>
+            <li><strong>PHP 8</strong>　在新 kernel 映像驗證 PHP 8 相容性，回歸列入首發範圍的功能與新接入的管理功能。</li>
             <li><strong>使用者手冊</strong>　涵蓋部署、登入、N-Cloud 註冊、日常維運與常見問題，依候選版實測校對。</li>
           </ol>
             </div></details>
@@ -1834,7 +1856,7 @@
             <li><span class="phase-date">12/14–12/18</span><div><h3>定案與盤點</h3><p>確認新 kernel 版本與測試映像、N-Cloud 納管規格、停用清單和 4 TB 磁區設計。用樣機驗證有／無 NFS 的路徑。</p></div></li>
             <li><span class="phase-date">12/21–1/8</span><div><h3>整合獨立版</h3><p>接通 N-Cloud 註冊、切換登入入口、調整保留服務並整合儲存。同步盤點 PHP 8 相容性，先處理可獨立進行的項目。</p></div></li>
             <li><span class="phase-date">1/11–1/29</span><div><h3>完成功能與候選版</h3><p>完成管理設定與 PHP 8 修正，通過功能自測並交付測試映像。同步撰寫使用者手冊。</p></div></li>
-            <li><span class="phase-date">2027 年 2 月</span><div><h3>整機驗收與上市準備</h3><p>驗收已盤點的 42 項功能與首發範圍，演練安裝、升級回復及 DB 備份還原，交付正式映像及手冊。阻擋開賣的缺陷關閉且驗收簽核後，即可獨立開賣。</p></div></li>
+            <li><span class="phase-date">2027 年 2 月</span><div><h3>整機驗收與上市準備</h3><p>逐項驗收核定的首發功能，演練安裝、升級回復及 DB 備份還原，交付正式映像及手冊。阻擋開賣的缺陷關閉且驗收簽核後，即可獨立開賣。</p></div></li>
           </ol>
               <p class="product-note">12/14 啟動，目標在 12/18 前確認人力、測試環境與技術方案，以便下一階段展開整合。若規格延後或既有維運占用開發人力，需重估交付日。<a href="https://app.notion.com/p/4229dd732cdf8199879bd8c51edeffe6">11/24 升級預演紀錄</a></p>
             </div></details>
@@ -1921,7 +1943,7 @@
           <p><strong>進頁・12/14–12/18 啟動與定案</strong>　等柔光展開甘特圖後，畫面會停在第一站。12/14 起先確認規格、資源與技術方案，可同步盤點 PHP 8。12/21 起並行處理 N-Cloud 納管串接、登入入口切換、保留服務調整與儲存整合。候選版交付後，整機回歸與手冊校對也可同步進行。在第一站按左鍵，甘特圖會收回柔光裡，三張目標卡從光環展回來並停住。</p>
           <p><strong>Alan 待確認事項</strong>　12/14 啟動後，目標在 12/18 前定案。請 Alan 確認獨立運行時可停用的 N-Reporter 服務，以及無 NFS 時圖像伺服器如何使用 Cassandra 磁區。兩項方案定案後，再進入對應實作。</p>
           <p><strong>第一下・1 月底交候選版</strong>　前提是納管規格、新 kernel 測試映像、專責工程師與測試支援到位，並確認可沿用的管理設定。首發功能整合與自測通過後交版。</p>
-          <p><strong>第二下・2 月下旬完成開賣驗收</strong>　候選版須如期交付。整機回歸涵蓋已盤點的 42 項與首發功能，另需通過升級回復、備份還原演練，並關閉阻擋開賣的缺陷、完成驗收簽核。</p>
+          <p><strong>第二下・2 月下旬完成開賣驗收</strong>　候選版須如期交付。整機回歸涵蓋核定的首發功能，另需通過升級回復、備份還原演練，並關閉阻擋開賣的缺陷、完成驗收簽核。</p>
           <p><strong>第三下・3 月修正與補驗</strong>　3 月留作緩衝，安排修正、回歸測試與補驗。講完再按一次右鍵，「3 月修正與補驗」會先輕亮，再沿光軌滑到「給公司的建議」，停在「N-Ticket 人力支援」。</p>
         </template>
       </section>
@@ -2140,7 +2162,7 @@
             <option value="nticket-iso-dispatch">ISO 27001 自動化流程派單</option>
             <option value="nticket-isms-fit">ISMS 相容性｜兩家公司做法</option>
             <option value="nticket-product">產品規劃從第一線工作開始</option>
-            <option value="nticket-completed">42 項功能開發成果</option>
+            <option value="nticket-completed">N-Ticket 功能盤點</option>
             <option value="nticket-product-verification">功能交付與升級準備</option>
             <option value="nticket-market-perspective">商業視角｜誰真的需要 N-Ticket？</option>
             <option value="nticket-business">商業切入視角｜ISO 27001 日常維運</option>
