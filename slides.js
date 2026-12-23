@@ -321,17 +321,11 @@ const revealSequences = {
     done: '回到總覽 · 開發成果與交付'
   },
   'nticket-business': {
-    render: renderBusinessDemo,
     continueTo: openAiFromMarket,
     initialStatus: '優先向誰推廣？',
-    pauseAtSteps: [0, 1, 2, 3, 4, 5],
+    pauseAtSteps: [0],
     pauseAtEnd: true,
     steps: [
-      ['看五個客戶情境', '第一列，共五列：找得到最新版'],
-      ['看文件核准', '第二列，共五列：查得到誰核准'],
-      ['看自訂表單', '第三列，共五列：沿用企業既有表單'],
-      ['看例行派單', '第四列，共五列：例行工作有人做'],
-      ['看稽核缺件', '第五列，共五列：稽核前找出缺件'],
       ['看試用成效怎麼量', '若業務安排試用，先比較人工催辦工時，再比較到期工作未執行的比例']
     ],
     done: '進入 AI 與驗證'
@@ -922,37 +916,22 @@ async function returnToMarketFeedback(destination) {
   result.animate(marketFeedbackPulse, { duration: 400, easing: 'ease-in-out' });
 }
 
-function renderBusinessDemo(slide, step) {
-  renderRevealItems(slide, step);
-  slide.querySelector('.launch-demo-progress').textContent = `${step} / ${revealSequences[slide.id].steps.length - 1}`;
-}
-
-async function moveBusinessBeat(direction) {
-  const slide = slides[current];
-  const step = revealed;
-  const nextStep = step + direction;
-  const { steps, initialStatus } = activeReveal;
-  const lastDemoStep = steps.length - 1;
-  const currentRow = '.launch-demo tbody [aria-current="step"]';
-  const nextStatus = nextStep === 0 ? initialStatus : steps[nextStep - 1][1];
-
-  if (direction > 0 && (step === 0 || step === lastDemoStep)) {
-    const selector = step === 0 ? '.launch-pilot' : currentRow;
-    if (!await waitForRevealAnimation(selector, step === 0 ? 'launch-focus' : 'launch-demo-row')) return;
-    const pulseTarget = slide.querySelector(step === 0 ? selector : '.launch-demo-evidence');
-    if (!await pulseBeforeSlideAdvance(pulseTarget, marketFeedbackPulse, 380)) return;
-  } else if (direction < 0) {
-    if (step === steps.length) {
-      if (!await waitForRevealAnimation('.launch-evidence > div:last-child', 'launch-focus')) return;
-      const indicators = [...slide.querySelectorAll('.launch-evidence > div')].reverse();
-      if (!await pulseBeforeSlideAdvance(indicators, productCardRetraction, 230, { stagger: 90, fill: 'forwards' })) return;
-    } else if (step === 1) {
-      if (!await waitForRevealAnimation(currentRow, 'launch-demo-row')) return;
-      if (!await pulseBeforeSlideAdvance(slide.querySelector('.launch-demo'), productCardRetraction, 230, { fill: 'forwards' })) return;
+async function moveBusinessIndicators(direction) {
+  if (direction > 0) {
+    const pilot = '.launch-pilot';
+    if (!await waitForRevealAnimation(pilot, 'launch-focus')) return;
+    const card = slides[current].querySelector(pilot);
+    if (await pulseBeforeSlideAdvance(card, marketFeedbackPulse, 380)) {
+      setRevealStep(1, activeReveal.steps[0][1]);
     }
+    return;
   }
 
-  setRevealStep(nextStep, nextStatus);
+  if (!await waitForRevealAnimation('.launch-evidence > div:last-child', 'launch-focus')) return;
+  const indicators = [...slides[current].querySelectorAll('.launch-evidence > div')].reverse();
+  if (await pulseBeforeSlideAdvance(indicators, productCardRetraction, 230, { stagger: 90, fill: 'forwards' })) {
+    setRevealStep(0, activeReveal.initialStatus);
+  }
 }
 
 function replayAnnualTrack(slide, step) {
@@ -2314,33 +2293,39 @@ function returnToAiCoverFromCore(destination) {
   return morphProductCard(core, chip, () => navigate(destination, true));
 }
 
-async function moveAiRobotHead(direction) {
+async function moveAiRobotPart(direction) {
   const slide = slides[current];
-  const core = slide.querySelector('.ai-robot-core');
-  const shadow = getComputedStyle(core).boxShadow;
-  const corePulse = [
+  const parts = ['.ai-robot-core', '.ai-robot-head', '.ai-robot-build'];
+  const nextStep = revealed + direction;
+  const activePart = parts[revealed];
+  if (!await waitForRevealAnimation(activePart, 'ai-robot-assemble')) return;
+
+  const anchor = slide.querySelector(parts[Math.min(revealed, nextStep)]);
+  const shadow = getComputedStyle(anchor).boxShadow;
+  const pulse = [
     { boxShadow: shadow },
     { boxShadow: `${shadow}, 0 0 0 2px #c6b5f2, 0 0 20px #ae96f08c`, offset: .5 },
     { boxShadow: shadow }
   ];
   if (direction > 0) {
-    if (!await waitForRevealAnimation('.ai-robot-core', 'ai-robot-assemble')) return;
-    if (await pulseBeforeSlideAdvance(core, corePulse, 380)) {
-      setRevealStep(1, activeReveal.steps[0][1]);
+    if (await pulseBeforeSlideAdvance(anchor, pulse, 380)) {
+      setRevealStep(nextStep, activeReveal.steps[nextStep - 1][1]);
     }
     return;
   }
-  if (!await waitForRevealAnimation('.ai-robot-head', 'ai-robot-assemble')) return;
 
-  const head = slide.querySelector('.ai-robot-head');
-  const ready = await pulseBeforeSlideAdvance(head, [
+  const leaving = slide.querySelector(activePart);
+  const style = getComputedStyle(leaving);
+  const x = style.getPropertyValue('--robot-x').trim() || '0px';
+  const y = style.getPropertyValue('--robot-y').trim() || '0px';
+  if (!await pulseBeforeSlideAdvance(leaving, [
     { opacity: 1, transform: 'none' },
-    { opacity: 0, transform: 'translateY(14px) scale(.93)' }
-  ], 300, { fill: 'forwards' });
-  if (!ready) return;
+    { opacity: 0, transform: `translate(${x}, ${y}) scale(.93)` }
+  ], 300, { fill: 'forwards' })) return;
 
-  setRevealStep(0, '回到胸口：2.86 升級預演');
-  await pulseBeforeSlideAdvance(core, corePulse, 360);
+  const status = nextStep === 0 ? '回到胸口：2.86 升級預演' : '程式開發手臂已收回，胸口與頭部保持亮起';
+  setRevealStep(nextStep, status);
+  await pulseBeforeSlideAdvance(anchor, pulse, 360);
 }
 
 async function openAiDevelopmentFromRobot() {
@@ -2989,12 +2974,12 @@ function move(direction, focusHeading = false) {
       returnToMarchFromCompanySuggestions();
       return;
     }
-    if (slideId === 'ai-work-overview' && ((direction > 0 && revealed === 0) || (direction < 0 && revealed === 1))) {
-      moveAiRobotHead(direction);
+    if (slideId === 'ai-work-overview' && ((direction > 0 && revealed < 2) || (direction < 0 && revealed > 0 && revealed <= 2))) {
+      moveAiRobotPart(direction);
       return;
     }
     if (slideId === 'nticket-business' && (direction > 0 ? revealed < activeReveal.steps.length : revealed > 0)) {
-      moveBusinessBeat(direction);
+      moveBusinessIndicators(direction);
       return;
     }
     if (slideId === 'nticket-product-verification') {
