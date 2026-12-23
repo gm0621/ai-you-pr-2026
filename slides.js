@@ -53,6 +53,7 @@ const productTopicLinks = [...productAgenda.querySelectorAll('a')];
 const featureTotalNumber = document.querySelector('#nticket-completed .feature-total strong');
 const featureTotalValue = Number(featureTotalNumber.textContent);
 const productDemo = { alert: 4, scene: 5, benefits: 6, agenda: 7 };
+const marketSteps = { consultant: 1, firstOnboarding: 2, lastOnboarding: 4, signals: 5, feedback: 6 };
 const revealSequences = {
   'ai-opening': {
     steps: [
@@ -215,10 +216,13 @@ const revealSequences = {
   'nticket-market-perspective': {
     continueTo: openBusinessFromMarket,
     initialStatus: 'N-Cloud 既有客戶已顯示',
-    pauseAtSteps: [0, 1, 2],
+    pauseAtSteps: [0, 1, 2, 3, 4, 5],
     pauseAtEnd: true,
     steps: [
       ['看 ISO 顧問公司', '請 ISO 27001 顧問引介有相同問題的企業，確認不同公司是否也能採用這套做法'],
+      ['看導入引導', '下一步待驗證。導入引導依階段列出應備文件'],
+      ['看草稿到正式文件', '草稿保留版控與退回歷程，送審確認後再正式發布'],
+      ['看顧問協作', '執行人員可在文件上發問，顧問從後台甘特圖查看進度與卡點'],
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
       ['看我怎麼用回饋改產品', '依序亮出釐清客戶卡點、決定先改什麼、確認修改有用']
     ],
@@ -1732,7 +1736,7 @@ async function moveMarketConsultant(direction) {
   const route = slide.querySelector('.market-audience-route');
   if (direction > 0) {
     if (await pulseBeforeSlideAdvance(cloud, firstLineTakeawayPulse, 390)) {
-      setRevealStep(1, activeReveal.steps[0][1]);
+      setRevealStep(marketSteps.consultant, activeReveal.steps[marketSteps.consultant - 1][1]);
     }
     return;
   }
@@ -1767,28 +1771,38 @@ function moveMarketCards(source, cards, returning, { cue = source, arrivalGlow }
   }, 370, { stagger: 180, fill: 'both' });
 }
 
-async function revealMarketSignals() {
+async function openMarketOnboarding() {
   if (!await waitForRevealAnimation('[data-product-audience="iso"]', 'market-consultant-arrive')) return;
+
+  const cue = slides[current].querySelector('[data-product-audience="iso"] .market-entry-point');
+  if (await pulseBeforeSlideAdvance(cue, consultantPulse, 380)) {
+    const step = marketSteps.firstOnboarding;
+    setRevealStep(step, activeReveal.steps[step - 1][1]);
+  }
+}
+
+async function revealMarketSignals() {
+  if (!await waitForRevealAnimation('.market-onboarding li:last-child', 'market-onboarding-arrive')) return;
 
   const market = slides[current];
   const consultant = market.querySelector('[data-product-audience="iso"]');
   const cue = consultant.querySelector('.market-entry-point');
-  if (!await pulseBeforeSlideAdvance(cue, consultantPulse, 400)) return;
+  const collaboration = market.querySelector('.market-onboarding li:last-child');
+  if (!await pulseBeforeSlideAdvance(collaboration, consultantPulse, 380)) return;
 
-  setRevealStep(2, activeReveal.steps[1][1]);
+  setRevealStep(marketSteps.signals, activeReveal.steps[marketSteps.signals - 1][1]);
   const cards = [...market.querySelectorAll('.market-signals dl > div')];
   await moveMarketCards(consultant, cards, false, { cue, arrivalGlow: '0 0 0 2px #b79bdc85' });
 }
 
-async function returnToConsultantFromSignals() {
+async function returnToOnboardingFromSignals() {
   const market = slides[current];
   const consultant = market.querySelector('[data-product-audience="iso"]');
   const cue = consultant.querySelector('.market-entry-point');
   const cards = [...market.querySelectorAll('.market-signals dl > div')].reverse();
   if (!await moveMarketCards(consultant, cards, true, { cue, arrivalGlow: '0 0 0 2px #b79bdc85' })) return;
 
-  setRevealStep(1, '三張市場需求卡已收回，ISO 27001 顧問公司保持亮起');
-  await pulseBeforeSlideAdvance(consultant, consultantPulse, 380);
+  setRevealStep(marketSteps.lastOnboarding, '三張市場需求卡已收回，回到三項導入構想');
 }
 
 async function revealMarketFeedback() {
@@ -1797,7 +1811,7 @@ async function revealMarketFeedback() {
   const cards = [...signals.querySelectorAll('dl > div')];
   if (!await pulseBeforeSlideAdvance(cards, firstLineTakeawayPulse, 390)) return;
 
-  setRevealStep(3, activeReveal.steps[2][1]);
+  setRevealStep(marketSteps.feedback, activeReveal.steps[marketSteps.feedback - 1][1]);
   const steps = [...market.querySelectorAll('.market-validation li')];
   await moveMarketCards(signals, steps, false, { arrivalGlow: '0 0 0 2px #80b99d85' });
 }
@@ -1808,7 +1822,7 @@ async function returnToMarketSignalsFromFeedback() {
   const steps = [...market.querySelectorAll('.market-validation li')].reverse();
   if (!await moveMarketCards(signals, steps, true)) return;
 
-  setRevealStep(2, '三個業務回饋步驟已收回，三張市場需求卡保持亮起');
+  setRevealStep(marketSteps.signals, '三個業務回饋步驟已收回，三張市場需求卡保持亮起');
   await pulseBeforeSlideAdvance([...signals.querySelectorAll('dl > div')], firstLineTakeawayPulse, 360);
 }
 
@@ -2833,20 +2847,28 @@ function move(direction, focusHeading = false) {
       return;
     }
     if (slideId === 'nticket-market-perspective') {
-      if (direction > 0 && revealed === 1) {
+      if (direction > 0 && revealed === marketSteps.consultant) {
+        openMarketOnboarding();
+        return;
+      }
+      if (direction > 0 && revealed === marketSteps.lastOnboarding) {
         revealMarketSignals();
         return;
       }
-      if (direction > 0 && revealed === 2) {
+      if (direction > 0 && revealed === marketSteps.signals) {
         revealMarketFeedback();
         return;
       }
-      if (direction < 0 && revealed === 3) {
+      if (direction < 0 && revealed === marketSteps.feedback) {
         returnToMarketSignalsFromFeedback();
         return;
       }
-      if (direction < 0 && revealed === 2) {
-        returnToConsultantFromSignals();
+      if (direction < 0 && revealed === marketSteps.signals) {
+        returnToOnboardingFromSignals();
+        return;
+      }
+      if (revealed >= marketSteps.firstOnboarding && revealed <= marketSteps.lastOnboarding) {
+        selectRevealStep(revealed + direction);
         return;
       }
     }
