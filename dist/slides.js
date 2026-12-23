@@ -77,11 +77,16 @@ const revealSequences = {
     done: '前往 2027'
   },
   'nticket-alert-handoff': {
+    render: renderIncidentHandoff,
     replay: replayIncidentStep,
     advanceWithFirstStep: true,
+    pauseAtSteps: [0, 1],
     pauseAtEnd: true,
+    initialStatus: '3P：Product 看見異常、Process 定義處理步驟、People 接手並驗收',
+    stepOffset: -1,
     sequenceLength: 6,
     steps: [
+      ['看 09:10 告警', '3P 已收到底部。09:10，N-Cloud 發現分點對外線路中斷'],
       ['誰來處理？', '誰接手？幾點前回應？要做什麼？'],
       ['N-Ticket 接住告警', '告警展開為 N-Ticket 工單，狀態為待接單'],
       ['值班工程師接手', '網管值班工程師已接單，工單移到處理中'],
@@ -2710,6 +2715,17 @@ async function transferFeatureDelivery(returning) {
   if (await animateFeatureAssembly(handoff, false)) await morphProductCard(ticket, card, navigateToBeat);
 }
 
+function renderIncidentHandoff(slide, step) {
+  renderRevealItems(slide, step);
+  slide.querySelector('.incident-summary').toggleAttribute('data-expanded', step === 0);
+}
+
+function moveIncidentThreeP(step) {
+  const summary = slides[current].querySelector('.incident-summary');
+  const status = activeReveal.steps[step - 1]?.[1] ?? activeReveal.initialStatus;
+  return morphProductCard(summary, summary, () => setRevealStep(step, status));
+}
+
 function replayIncidentStep(slide, step) {
   slide.classList.add('incident-rewind');
   renderRevealItems(slide, Math.max(0, step - 1));
@@ -2814,6 +2830,10 @@ function move(direction, focusHeading = false) {
   openingSlide.removeAttribute('data-cover-gathering');
   endStoryTransition();
   if (activeReveal) {
+    if (slideId === 'nticket-alert-handoff' && (direction > 0 ? revealed === 0 : revealed === 1)) {
+      moveIncidentThreeP(revealed + direction);
+      return;
+    }
     if (topicIndex > 0) {
       const firstStep = activeReveal.minimumStep ?? 0;
       if (direction < 0 && revealed === firstStep) {
