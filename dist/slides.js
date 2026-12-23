@@ -1751,10 +1751,8 @@ async function moveMarketConsultant(direction) {
   await pulseBeforeSlideAdvance(cloud, firstLineTakeawayPulse, 340);
 }
 
-function moveMarketCards(source, cards, returning, { cue = source, arrivalGlow } = {}) {
-  const origin = source.getBoundingClientRect();
-  const cueBounds = cue.getBoundingClientRect();
-  const fromX = cueBounds.left + cueBounds.width / 2;
+function moveMarketCards(origin, cards, returning, { arrivalGlow } = {}) {
+  const fromX = origin.left + origin.width / 2;
   return pulseBeforeSlideAdvance(cards, card => {
     const bounds = card.getBoundingClientRect();
     const x = fromX - bounds.left - bounds.width / 2;
@@ -1785,24 +1783,33 @@ async function revealMarketSignals() {
   if (!await waitForRevealAnimation('.market-onboarding li:last-child', 'market-onboarding-arrive')) return;
 
   const market = slides[current];
-  const consultant = market.querySelector('[data-product-audience="iso"]');
-  const cue = consultant.querySelector('.market-entry-point');
   const collaboration = market.querySelector('.market-onboarding li:last-child');
   if (!await pulseBeforeSlideAdvance(collaboration, consultantPulse, 380)) return;
 
+  const origin = collaboration.getBoundingClientRect();
   setRevealStep(marketSteps.signals, activeReveal.steps[marketSteps.signals - 1][1]);
   const cards = [...market.querySelectorAll('.market-signals dl > div')];
-  await moveMarketCards(consultant, cards, false, { cue, arrivalGlow: '0 0 0 2px #b79bdc85' });
+  await moveMarketCards(origin, cards, false, { arrivalGlow: '0 0 0 2px #b79bdc85' });
 }
 
 async function returnToOnboardingFromSignals() {
   const market = slides[current];
-  const consultant = market.querySelector('[data-product-audience="iso"]');
-  const cue = consultant.querySelector('.market-entry-point');
-  const cards = [...market.querySelectorAll('.market-signals dl > div')].reverse();
-  if (!await moveMarketCards(consultant, cards, true, { cue, arrivalGlow: '0 0 0 2px #b79bdc85' })) return;
+  const onboarding = market.querySelector('.market-onboarding');
+  const signals = market.querySelector('.market-signals');
+  const collaboration = onboarding.querySelector('li:last-child');
+
+  // Measure the return target in its normal layout before showing it.
+  signals.hidden = true;
+  onboarding.hidden = false;
+  const origin = collaboration.getBoundingClientRect();
+  onboarding.hidden = true;
+  signals.hidden = false;
+
+  const cards = [...signals.querySelectorAll('dl > div')].reverse();
+  if (!await moveMarketCards(origin, cards, true, { arrivalGlow: '0 0 0 2px #b79bdc85' })) return;
 
   setRevealStep(marketSteps.lastOnboarding, '三張市場需求卡已收回，回到三項導入構想');
+  collaboration.getAnimations().find(animation => animation.animationName === 'market-onboarding-arrive')?.finish();
 }
 
 async function revealMarketFeedback() {
@@ -1813,14 +1820,14 @@ async function revealMarketFeedback() {
 
   setRevealStep(marketSteps.feedback, activeReveal.steps[marketSteps.feedback - 1][1]);
   const steps = [...market.querySelectorAll('.market-validation li')];
-  await moveMarketCards(signals, steps, false, { arrivalGlow: '0 0 0 2px #80b99d85' });
+  await moveMarketCards(signals.getBoundingClientRect(), steps, false, { arrivalGlow: '0 0 0 2px #80b99d85' });
 }
 
 async function returnToMarketSignalsFromFeedback() {
   const market = slides[current];
   const signals = market.querySelector('.market-signals');
   const steps = [...market.querySelectorAll('.market-validation li')].reverse();
-  if (!await moveMarketCards(signals, steps, true)) return;
+  if (!await moveMarketCards(signals.getBoundingClientRect(), steps, true)) return;
 
   setRevealStep(marketSteps.signals, '三個業務回饋步驟已收回，三張市場需求卡保持亮起');
   await pulseBeforeSlideAdvance([...signals.querySelectorAll('dl > div')], firstLineTakeawayPulse, 360);
