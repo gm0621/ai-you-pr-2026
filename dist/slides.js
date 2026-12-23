@@ -241,7 +241,7 @@ const revealSequences = {
       ['看 Markdown 範例', '以工單編號搜尋為例，依序列出需求、可改範圍、保留的資料與權限，以及通過驗收的條件'],
       ['交給 AI 分段實作', '我確認 Markdown 的四項條件，再讓 AI 照範圍分段實作與測試'],
       ['看改動與驗收對照', 'AI 這輪新增工單編號搜尋。對照 Markdown，有權限查得到且無權限查不到才通過，無權限仍查得到就退回修正'],
-      ['看修正重測與上線', '把無權限仍可查到工單的結果交回 AI 修正。用原本無權限的帳號重查 T-042，確認查不到，再由人決定何時上線']
+      ['看上線決定', '人決定何時上線']
     ],
     done: '看 AI 開發的限制'
   },
@@ -278,6 +278,7 @@ const revealSequences = {
     done: '查看驗證明細'
   },
   'nticket-preflight-impact': {
+    continueTo: openModuleAuditFromPreflight,
     pauseAtSteps: [0, 1, 2],
     pauseAtEnd: true,
     steps: [
@@ -1038,6 +1039,26 @@ async function transferMarkdownToImplementation(step) {
     setRevealStep(step, activeReveal.steps[step - 1][1]);
     slide.toggleAttribute('data-markdown-spec-return', !forward);
   });
+}
+
+async function openModuleAuditFromPreflight() {
+  const destination = current + 1;
+  const decision = slides[current].querySelector('.preflight-decision');
+  const table = slides[destination].querySelector('.module-audit-table');
+  const shadow = getComputedStyle(decision).boxShadow;
+  const ready = await pulseBeforeSlideAdvance(decision, [
+    { boxShadow: shadow },
+    { boxShadow: '0 0 0 2px #9eddf4, 0 0 18px #7ec9ea80', offset: .5 },
+    { boxShadow: shadow }
+  ], 400);
+  if (ready) await morphProductCard(decision, table, () => navigate(destination, true));
+}
+
+function returnToPreflightFromModuleAudit(destination) {
+  const preflight = slides[destination];
+  const decision = preflight.querySelector('.preflight-decision');
+  const table = slides[current].querySelector('.module-audit-table');
+  return morphProductCard(table, decision, () => navigate(destination, true, revealSequences[preflight.id].steps.length));
 }
 
 async function openMarkdownFromModuleAudit(destination) {
@@ -2778,7 +2799,7 @@ function move(direction, focusHeading = false) {
   if (productCardMorph || productSceneMotion || workflowCardHandoff?.returning
     || marketAiHandoff?.returning || aiOkrHandoff?.returning || featureUpgradeHandoff) return;
   const slideId = slides[current].id;
-  if (slideExitPulses && ['company-support', 'nticket-market-perspective', 'nticket-business', 'ai-work-overview'].includes(slideId)) return;
+  if (slideExitPulses && ['company-support', 'nticket-market-perspective', 'nticket-business', 'ai-work-overview', 'nticket-preflight-impact'].includes(slideId)) return;
   if (direction < 0 && slideId === 'thank-you') {
     returnToCompanySupportFromClosing();
     return;
@@ -3054,7 +3075,9 @@ function move(direction, focusHeading = false) {
     returnToDevelopmentTiming(destination);
   } else if (direction < 0 && slideId === 'nticket-feature-comparison' && target?.id === 'ai-work-overview') {
     returnToAiRobot(destination);
-  } else if (direction > 0 && slides[current].id === 'nticket-module-audit' && target?.id === 'ai-precision') {
+  } else if (direction < 0 && slideId === 'nticket-module-audit' && target?.id === 'nticket-preflight-impact') {
+    returnToPreflightFromModuleAudit(destination);
+  } else if (direction > 0 && slideId === 'nticket-module-audit' && target?.id === 'ai-precision') {
     openMarkdownFromModuleAudit(destination);
   } else if (returnQuestion) {
     transferMarketSubtitle(destination, returnQuestion, slides[current].querySelector('.ai-work-bridge'), true);
