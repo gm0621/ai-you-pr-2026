@@ -234,7 +234,7 @@ const revealSequences = {
       ['看未來市場需求', '依序亮出三個未來市場需求來源：納管機關的分級要求、政府標案的證書條件，以及上市櫃與供應商的採購條件'],
       ['看我怎麼用回饋改產品', '依序亮出釐清客戶卡點、決定先改什麼、確認修改有用']
     ],
-    done: '先找誰試用'
+    done: '優先向誰推廣？'
   },
   'ai-precision': {
     render: renderAiPrecision,
@@ -326,7 +326,7 @@ const revealSequences = {
   'nticket-business': {
     render: renderBusinessDemo,
     continueTo: openAiFromMarket,
-    initialStatus: '先找誰試用？',
+    initialStatus: '優先向誰推廣？',
     pauseAtSteps: [0, 1, 2, 3, 4, 5],
     pauseAtEnd: true,
     steps: [
@@ -335,7 +335,7 @@ const revealSequences = {
       ['看自訂表單', '第三列，共五列：沿用企業既有表單'],
       ['看例行派單', '第四列，共五列：例行工作有人做'],
       ['看稽核缺件', '第五列，共五列：稽核前找出缺件'],
-      ['看試用成效怎麼量', '先比較人工催辦工時，再比較到期工作未執行的比例。兩項均待實測']
+      ['看試用成效怎麼量', '若業務安排試用，先比較人工催辦工時，再比較到期工作未執行的比例']
     ],
     done: '進入 AI 與驗證'
   },
