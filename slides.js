@@ -240,8 +240,7 @@ const revealSequences = {
     steps: [
       ['看 Markdown 範例', '以工單編號搜尋為例，依序列出需求、可改範圍、保留的資料與權限，以及通過驗收的條件'],
       ['交給 AI 分段實作', '我確認 Markdown 的四項條件，再讓 AI 照範圍分段實作與測試'],
-      ['看改動與驗收對照', 'AI 這輪新增工單編號搜尋。對照 Markdown，有權限查得到且無權限查不到才通過，無權限仍查得到就退回修正'],
-      ['看上線決定', '人決定何時上線']
+      ['看驗收與上線決定', '依工單搜尋規格驗收改動，再由人決定何時上線']
     ],
     done: '看 AI 開發的限制'
   },
@@ -995,11 +994,6 @@ async function waitForRevealAnimation(selector, animationName) {
     return false;
   }
   return slides[current] === slide && revealed === step && !speakerDialog.open;
-}
-
-async function advanceAfterReveal(step, selector, animationName) {
-  if (!await waitForRevealAnimation(selector, animationName) || revealed !== step - 1) return;
-  setRevealStep(step, activeReveal.steps[step - 1][1]);
 }
 
 async function pulseBeforeSlideAdvance(target, keyframes, duration, { stagger = 0, fill = 'none' } = {}) {
@@ -2984,10 +2978,6 @@ function move(direction, focusHeading = false) {
       transferMarkdownToImplementation(revealed + direction);
       return;
     }
-    if (direction > 0 && revealed === 3 && slides[current].id === 'ai-precision') {
-      advanceAfterReveal(4, '.ai-precision-retry', 'ai-precision-item-reveal');
-      return;
-    }
     if (direction < 0 && slideId === 'nticket-gantt' && revealed === 0) {
       returnToFuturePlansFromLaunch();
       return;
@@ -3168,7 +3158,6 @@ window.addEventListener('keydown', event => {
     if (event.repeat && openingSlide.hasAttribute('data-year-paused')) return;
     if (event.repeat && activeReveal?.pauseAtSteps?.includes(revealed)) return;
     if (event.repeat && slides[current].id === 'nticket-product' && history.state?.fromSceneAlert) return;
-    if (event.repeat && slides[current].id === 'ai-precision' && revealed === 3) return;
     if (event.repeat && slides[current].id === 'okr' && revealed === 2) return;
     if (event.repeat && (activeReveal?.continueTo || activeReveal?.pauseAtEnd) && revealed === activeReveal.steps.length) return;
     move(['ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 1, true);
