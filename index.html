@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=first-iso-onboarding">
-  <script src="slides.js?v=onboarding-market-handoff" defer></script>
+  <link rel="stylesheet" href="slides.css?v=incident-three-p">
+  <script src="slides.js?v=incident-three-p" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -165,20 +165,21 @@
             <div>
               <p class="eyebrow">2026 · 工作構思 · 流程概念示意</p>
               <h2 id="nticket-alert-handoff-title" tabindex="-1">告警響了，誰來接手？</h2>
+              <p class="incident-3p-label" data-reveal-until="1">3P · 從告警到驗收</p>
             </div>
             <div class="reveal-controls">
-              <span class="reveal-count" aria-hidden="true">0 / 6</span>
+              <span class="reveal-count" data-reveal-from="1" aria-hidden="true" hidden>0 / 6</span>
               <span class="reveal-status sr-only" role="status"></span>
             </div>
           </header>
-          <ol class="reveal-step-list incident-shortcuts" aria-label="告警處理步驟">
-            <li><button type="button" class="reveal-step-button" data-reveal-step="0"><kbd aria-hidden="true">0</kbd>從頭</button></li>
-            <li><button type="button" class="reveal-step-button" data-reveal-step="1"><kbd aria-hidden="true">1</kbd>提問</button></li>
-            <li><button type="button" class="reveal-step-button" data-reveal-step="2"><kbd aria-hidden="true">2</kbd>轉工單</button></li>
-            <li><button type="button" class="reveal-step-button" data-reveal-step="3"><kbd aria-hidden="true">3</kbd>接手</button></li>
-            <li><button type="button" class="reveal-step-button" data-reveal-step="4"><kbd aria-hidden="true">4</kbd>驗收結案</button></li>
+          <ol class="reveal-step-list incident-shortcuts" data-reveal-from="1" aria-label="告警處理步驟" hidden>
+            <li><button type="button" class="reveal-step-button" data-reveal-step="1" data-reveal-key="0" aria-keyshortcuts="0"><kbd aria-hidden="true">0</kbd>告警</button></li>
+            <li><button type="button" class="reveal-step-button" data-reveal-step="2" data-reveal-key="1" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>提問</button></li>
+            <li><button type="button" class="reveal-step-button" data-reveal-step="3" data-reveal-key="2" aria-keyshortcuts="2"><kbd aria-hidden="true">2</kbd>轉工單</button></li>
+            <li><button type="button" class="reveal-step-button" data-reveal-step="4" data-reveal-key="3" aria-keyshortcuts="3"><kbd aria-hidden="true">3</kbd>接手</button></li>
+            <li><button type="button" class="reveal-step-button" data-reveal-step="5" data-reveal-key="4" aria-keyshortcuts="4"><kbd aria-hidden="true">4</kbd>驗收結案</button></li>
           </ol>
-          <div class="incident-stage incident-workspace">
+          <div class="incident-stage incident-workspace" data-reveal-from="1" hidden>
             <p class="incident-origin">N-Ticket 從接住 N-Cloud 的告警開始</p>
             <div class="incident-source">
               <div class="incident-monitor">
@@ -186,50 +187,60 @@
                 <h3>分點連線監測</h3>
                 <div class="incident-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 <p class="incident-monitor-status">09:10 對外線路 <strong>中斷</strong></p>
-                <p class="incident-return" data-reveal-from="4" hidden>關聯工單 <strong>NT-0910</strong> · 已驗收</p>
+                <p class="incident-return" data-reveal-from="5" hidden>關聯工單 <strong>NT-0910</strong> · 已驗收</p>
               </div>
             </div>
             <div class="incident-link" aria-hidden="true"><span></span></div>
             <article class="incident-card">
-              <p class="incident-role"><span data-reveal-until="2">N-Cloud 告警</span><span data-reveal-from="2" hidden>N-Ticket 工單 · NT-0910 · 來源 N-Cloud</span></p>
+              <p class="incident-role"><span data-reveal-until="3">N-Cloud 告警</span><span data-reveal-from="3" hidden>N-Ticket 工單 · NT-0910 · 來源 N-Cloud</span></p>
               <h3><time datetime="09:10">09:10</time>｜分點對外線路中斷</h3>
-              <ul class="incident-questions" data-reveal-from="1" data-reveal-until="2" hidden>
+              <ul class="incident-questions" data-reveal-from="2" data-reveal-until="3" hidden>
                 <li>誰接手？</li><li>幾點前回應？</li><li>要做什麼？</li>
               </ul>
-              <div class="incident-flow" data-reveal-from="2" hidden>
+              <div class="incident-flow" data-reveal-from="3" hidden>
                 <ol aria-label="工單處理狀態">
-                  <li data-reveal-step="2">待接單</li>
-                  <li data-reveal-step="3">處理中</li>
+                  <li data-reveal-step="3">待接單</li>
+                  <li data-reveal-step="4">處理中</li>
                   <li class="incident-review">待驗收</li>
-                  <li data-reveal-step="4">結案</li>
+                  <li data-reveal-step="5">結案</li>
                 </ol>
               </div>
-              <div class="incident-person" data-reveal-from="3" data-reveal-until="4" hidden>
+              <div class="incident-person" data-reveal-from="4" data-reveal-until="5" hidden>
                 <p><strong>網管值班工程師已接單</strong><span class="incident-deadline">09:25 前回應</span></p>
                 <p>確認影響、切換備援、驗證服務</p>
               </div>
-              <div class="incident-resolution" data-reveal-from="4" hidden>
+              <div class="incident-resolution" data-reveal-from="5" hidden>
                 <p><strong>09:26｜臨時處置後，服務恢復</strong></p>
                 <p>09:30｜值班主管驗收</p>
               </div>
-              <div class="incident-bridge" data-reveal-from="4" hidden>
+              <div class="incident-bridge" data-reveal-from="5" hidden>
                 <span class="incident-bridge-guide" aria-hidden="true"><img class="np-mascot" src="assets/np-mascot.png" alt=""></span>
                 <p>服務恢復了，但備援真的有用嗎？</p>
               </div>
             </article>
           </div>
-          <ul class="incident-summary" aria-label="Product、Process、People">
-            <li data-reveal-step="0" data-reveal-step-end="1"><strong>Product</strong><span>看見異常</span></li>
-            <li data-reveal-step="2"><strong>Process</strong><span>定義處理步驟</span></li>
-            <li data-reveal-step="3" data-reveal-step-end="4"><strong>People</strong><span>接手並驗收</span></li>
+          <ul class="incident-summary" data-expanded aria-label="Product、Process、People">
+            <li data-reveal-step="1" data-reveal-step-end="2">
+              <strong>Product</strong><span>看見異常</span>
+              <p data-reveal-until="1">N-Cloud 發現分點線路中斷，保留告警時間與來源。</p>
+            </li>
+            <li data-reveal-step="3">
+              <strong>Process</strong><span>定義處理步驟</span>
+              <p data-reveal-until="1">N-Ticket 把告警接成工單，依序接單、處理、驗收與結案。</p>
+            </li>
+            <li data-reveal-step="4" data-reveal-step-end="5">
+              <strong>People</strong><span>接手並驗收</span>
+              <p data-reveal-until="1">值班工程師接手並處置，主管確認服務是否恢復。</p>
+            </li>
           </ul>
         </div>
         <template class="speaker-script">
-          <p>N-Ticket 最初是為了接住 N-Cloud 的告警。看這一筆案例，九點十分，N-Cloud 發現分點的對外線路中斷。</p>
-          <p><strong>第一下</strong>　先在這張告警停一下。誰接手？幾點前要回應？要做什麼？</p>
-          <p><strong>第二、三下</strong>　同一筆告警接成工單，來源和時間都保留。工單先等人接手。值班工程師一接單，流程就進到處理中，他要確認影響、切換備援、驗證服務。</p>
-          <p><strong>第四下</strong>　九點二十六分服務恢復，九點三十分主管驗收。從 N-Cloud 的原告警也查得到這張工單。機器人指向驗收紀錄時，停一拍問大家：「服務恢復了，但備援真的有用嗎？」</p>
-          <p><strong>轉場</strong>　問完再按右方向鍵進入 ISO 控制檢視。到下一頁接著講，切到備援後還是登入失敗，服務最後是怎麼救回來的。全螢幕按 0 可從頭重播，再按 4 可重播結案和提問。</p>
+          <p><strong>進頁・先講 3P</strong>　Product 讓我們看見異常，Process 定義處理步驟，People 負責接手和驗收。三個面向說完再按一次右鍵，三張卡會一起縮到底部，畫面停在 09:10 的 N-Cloud 告警。從告警按左鍵可放大回看 3P。</p>
+          <p><strong>告警・0</strong>　N-Ticket 最初是為了接住 N-Cloud 的告警。看這一筆案例，九點十分，N-Cloud 發現分點的對外線路中斷。</p>
+          <p><strong>提問・1</strong>　按右鍵帶出三個問題。誰接手？幾點前要回應？要做什麼？</p>
+          <p><strong>轉工單、接手・2、3</strong>　同一筆告警接成工單，來源和時間都保留。工單先等人接手。值班工程師一接單，流程就進到處理中，他要確認影響、切換備援、驗證服務。</p>
+          <p><strong>驗收結案・4</strong>　九點二十六分服務恢復，九點三十分主管驗收。從 N-Cloud 的原告警也查得到這張工單。機器人指向驗收紀錄時，停一拍問大家：「服務恢復了，但備援真的有用嗎？」</p>
+          <p><strong>轉場</strong>　問完再按右方向鍵進入 ISO 控制檢視。到下一頁接著講，切到備援後還是登入失敗，服務最後是怎麼救回來的。全螢幕按 0 回到 09:10 告警，按 4 可重播結案和提問。</p>
         </template>
       </section>
 
