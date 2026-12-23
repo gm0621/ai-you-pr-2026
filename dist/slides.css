@@ -1268,18 +1268,20 @@ h3 { font-size: 1.22rem; }
   45% { box-shadow: 0 0 0 2px #23776985, 0 0 14px #2377694d; }
 }
 .ai-precision-result {
-  margin-top: clamp(10px, 2.2vh, 24px);
-  padding: clamp(15px, 3vh, 32px) clamp(10px, 1.8vw, 24px);
+  grid-template-columns: minmax(7rem, .8fr) repeat(3, minmax(0, 1.27fr));
+  gap: 7px clamp(9px, 1.65vw, 22px);
+  align-items: start;
+  margin-top: clamp(7px, 1.8vh, 20px);
+  padding: clamp(7px, 1.4vh, 14px) clamp(10px, 1.8vw, 24px);
   border: 1px solid #a6c9bc;
   border-radius: 8px;
   color: #1e554b;
   background: #e9f5ef;
-  text-align: center;
 }
-#ai-precision .ai-precision-result h3 {
-  margin: 0;
-  font-size: clamp(1.45rem, 3vw, 2.6rem);
-}
+.ai-precision-result:not([hidden]) { display: grid; }
+#ai-precision .ai-precision-result h3 { margin: 0; font-size: clamp(1rem, 1.6vw, 1.35rem); }
+.ai-precision-result p { line-height: 1.36; font-size: clamp(.875rem, 1.22vw, 1.06rem); }
+.ai-precision-result strong { display: block; margin-bottom: 2px; }
 @media screen and (prefers-reduced-motion: no-preference) {
   .ai-precision-result:not([hidden]) { animation: ai-precision-item-reveal 300ms ease-out both; }
 }
@@ -1300,10 +1302,12 @@ h3 { font-size: 1.22rem; }
 @media screen and (max-width: 760px) {
   .ai-precision-flow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ai-precision-flow li:nth-child(odd)::before { display: none; }
+  .ai-precision-result { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media screen and (max-width: 470px) {
   .ai-precision-flow ol { grid-template-columns: 1fr; }
   .ai-precision-flow li + li::before { display: none; }
+  .ai-precision-result { grid-template-columns: 1fr; }
   .ai-precision-verdicts { grid-template-columns: 1fr; }
 }
 @media screen and (min-width: 761px) {
@@ -1402,7 +1406,7 @@ h3 { font-size: 1.22rem; }
 }
 @media print {
   #ai-precision .ai-precision-flow li[hidden] { display: list-item; }
-  #ai-precision .ai-precision-result[hidden] { display: block; }
+  #ai-precision .ai-precision-result[hidden] { display: grid; }
 }
 
 .ai-work-table {

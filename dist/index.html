@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=preflight-audit-and-release">
+  <link rel="stylesheet" href="slides.css?v=release-section-details">
   <script src="slides.js?v=preflight-audit-and-release" defer></script>
 </head>
 <body>
@@ -1498,6 +1498,9 @@
           </section>
           <section class="ai-precision-result reveal-detail" data-reveal-from="4" hidden aria-labelledby="ai-precision-release-title">
             <h3 id="ai-precision-release-title">人決定何時上線</h3>
+            <p><strong>上線前演練</strong>走完測試流程，驗證如何退回可用版本。</p>
+            <p><strong>上線後監看</strong>觀察錯誤與關鍵流程，異常時暫停或回退。</p>
+            <p><strong>維護與交接</strong>把設計理由、部署方式和待辦寫回 Markdown。</p>
           </section>
           <template class="speaker-reference">
             <p class="source"><a href="https://dora.dev/capabilities/working-in-small-batches/">DORA · 小批次變更</a> · <a href="https://sre.google/workbook/canarying-releases/">Google SRE · 分批發布、監看與回退</a></p>
@@ -1508,7 +1511,7 @@
           <p><strong>Markdown 範例・看交給 AI 的規格</strong>　拿工單搜尋當示意。我要用編號查工單，只開放修改搜尋欄和查詢條件，原有資料和查看權限要保留。驗收時，同一個編號要分別用有權限和無權限的帳號測。有權限要查得到，無權限的結果不能出現。從工時頁進來，範例亮完會停在第一拍。停在這一拍時，按左鍵會把 Markdown 收回「規格先寫清楚」，回到七個模組的工時表。講完再按一次右鍵，「可改」和「保留」會一起輕亮，接到「小步實作」後先停住。</p>
           <p><strong>小步實作・照規格分段做</strong>　我確認可改的搜尋欄和查詢條件，以及要保留的資料和權限，再讓 AI 分段做。先完成編號搜尋，再補有權限和無權限的測試。每段都說明改了什麼、測了什麼，改動分批進 Git。講完再按右鍵看驗收，按左鍵會反向滑回工單搜尋範例。</p>
           <p><strong>第三下・看 AI 改了什麼，再照 Markdown 驗收</strong>　這輪 AI 加了編號搜尋。對照剛才的規格，我用有權限和無權限的帳號各查一次 T-042。前者查得到、後者查不到，才算通過。兩種結果亮完後先停住，講一下什麼情況要退回。</p>
-          <p><strong>第四下・人決定何時上線</strong>　講完驗收，按一次右鍵帶出「人決定何時上線」，停在這句。按一次左鍵可回看前一拍的驗收對照。</p>
+          <p><strong>第四下・人決定何時上線</strong>　講完驗收，按一次右鍵帶出「人決定何時上線」區塊。先演練部署與回退，上線後監看錯誤和關鍵流程，再把設計理由、部署方式與待辦寫回 Markdown。按一次左鍵可回看前一拍的驗收對照。</p>
           <p class="speaker-cue"><strong>轉場</strong>　接下來看用 AI 開發的六個限制，以及哪些結果還要人親自確認。</p>
         </template>
       </section>
