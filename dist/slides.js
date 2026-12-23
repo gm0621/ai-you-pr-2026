@@ -235,6 +235,7 @@ const revealSequences = {
   },
   'ai-precision': {
     render: renderAiPrecision,
+    continueTo: openAiChecksFromPrecision,
     pauseAtSteps: [1, 2],
     pauseAtEnd: true,
     steps: [
@@ -290,10 +291,10 @@ const revealSequences = {
   'ai-collaboration-checks': {
     render: renderAiCollaborationChecks,
     continueTo: openOkrFromAiChecks,
-    pauseAtSteps: [3],
+    pauseAtSteps: [1, 3],
     pauseAtEnd: true,
     steps: [
-      ['看開發卡點', '找出反覆出現的 Bug 為什麼重現，再走完整段工單流程'],
+      ['看除錯與流程', '找出反覆出現的 Bug 為什麼重現，再走完整段工單流程'],
       ['看完成度與需求', '實際驗收功能是否做完，確認客戶真正想解決的問題'],
       ['看維護與 UX', '由工程師規劃長期維護，再確認使用者操作時是否順手'],
       ['看品質結語', 'AI 能加快開發，品質仍要靠人介入，逐步測試、反覆確認']
@@ -2034,6 +2035,42 @@ function returnToCompanySupportFromClosing() {
     () => navigate(destination, true, revealSequences[slide.id].steps.length, { fromClosing: true }));
 }
 
+async function openAiChecksFromPrecision() {
+  const selector = '.ai-precision-result';
+  if (!await waitForRevealAnimation(selector, 'ai-precision-item-reveal')) return;
+
+  const release = slides[current].querySelector(selector);
+  const destination = current + 1;
+  const firstPair = slides[destination].querySelector('.ai-check-pair');
+  const ready = await pulseBeforeSlideAdvance(release, [
+    { boxShadow: '0 0 0 0 transparent' },
+    { boxShadow: '0 0 0 2px #7ebda8, 0 0 18px #8bc9b778', offset: .5 },
+    { boxShadow: '0 0 0 0 transparent' }
+  ], 400);
+  if (ready) await morphProductCard(release, firstPair, () => navigate(destination, true, 1));
+}
+
+async function returnToPrecisionFromAiChecks() {
+  const source = slides[current];
+  const destination = current - 1;
+  const precision = slides[destination];
+  const release = precision.querySelector('.ai-precision-result');
+  const firstPair = source.querySelector('.ai-check-pair');
+  const showPrecision = async () => {
+    await navigate(destination, true, revealSequences[precision.id].steps.length);
+    if (slides[current] !== precision || reducedMotion.matches) return;
+
+    for (const animation of precision.querySelector('.slide-content').getAnimations({ subtree: true })) {
+      if (Number.isFinite(animation.effect.getComputedTiming().endTime)) animation.finish();
+    }
+  };
+  if (revealed === 0) {
+    await showPrecision();
+    return;
+  }
+  await morphProductCard(firstPair, release, showPrecision);
+}
+
 function renderAiCollaborationChecks(slide, step) {
   renderRevealItems(slide, step);
   for (const pair of slide.querySelectorAll('.ai-check-pair')) {
@@ -2793,7 +2830,7 @@ function move(direction, focusHeading = false) {
   if (productCardMorph || productSceneMotion || workflowCardHandoff?.returning
     || marketAiHandoff?.returning || aiOkrHandoff?.returning || featureUpgradeHandoff) return;
   const slideId = slides[current].id;
-  if (slideExitPulses && ['company-support', 'nticket-market-perspective', 'nticket-business', 'ai-work-overview', 'nticket-preflight-impact'].includes(slideId)) return;
+  if (slideExitPulses && ['company-support', 'nticket-market-perspective', 'nticket-business', 'ai-work-overview', 'nticket-preflight-impact', 'ai-precision'].includes(slideId)) return;
   if (direction < 0 && slideId === 'thank-you') {
     returnToCompanySupportFromClosing();
     return;
@@ -2972,6 +3009,10 @@ function move(direction, focusHeading = false) {
     }
     if (direction < 0 && revealed === 2 && slides[current].id === 'nticket-iso-dispatch') {
       transferDispatchedPaper(true);
+      return;
+    }
+    if (direction < 0 && slideId === 'ai-collaboration-checks' && revealed <= 1) {
+      returnToPrecisionFromAiChecks();
       return;
     }
     if (slideId === 'ai-precision' && ((direction > 0 && revealed === 1) || (direction < 0 && revealed === 2))) {

@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>AI × YOU｜Gimmy 的 2026 Personal Review</title>
   <link rel="preload" as="image" href="assets/np-mascot.png">
-  <link rel="stylesheet" href="slides.css?v=precision-final-beat">
-  <script src="slides.js?v=precision-final-beat" defer></script>
+  <link rel="stylesheet" href="slides.css?v=release-to-ai-checks">
+  <script src="slides.js?v=release-to-ai-checks" defer></script>
 </head>
 <body>
   <main class="presentation">
@@ -1514,7 +1514,7 @@
           <p><strong>小步實作・照規格分段做</strong>　我確認可改的搜尋欄和查詢條件，以及要保留的資料和權限，再讓 AI 分段做。先完成編號搜尋，再補有權限和無權限的測試。每段都說明改了什麼、測了什麼，改動分批進 Git。講完再按右鍵看驗收，按左鍵會反向滑回工單搜尋範例。</p>
           <p><strong>第三下・看 AI 改了什麼，再照 Markdown 驗收</strong>　這輪 AI 加了編號搜尋。對照剛才的規格，我用有權限和無權限的帳號各查一次 T-042。前者查得到、後者查不到，才算通過。兩種結果亮起後，下方會接著亮出「人決定何時上線」，同一拍停住。</p>
           <p><strong>同一拍・人決定何時上線</strong>　先演練部署與回退，上線後監看錯誤和關鍵流程，再把設計理由、部署方式與待辦寫回 Markdown。按一次左鍵回到「小步實作」。</p>
-          <p class="speaker-cue"><strong>轉場</strong>　驗收與上線決定講完後，按一次右鍵直接進入「用 AI 開發的六個限制」。</p>
+          <p class="speaker-cue"><strong>轉場</strong>　講完「人決定何時上線」後，按一次右鍵。整個上線區塊會先輕亮，再滑成「用 AI 開發的六個限制」的第一組「除錯與流程」並停住。</p>
         </template>
       </section>
 
@@ -1579,9 +1579,9 @@
           </template>
         </div>
         <template class="speaker-script">
-          <p><strong>第一下・開發卡點</strong>　同一個 Bug 改了幾次還會出現，我會先找出怎麼重現，再回頭查真正的原因。另一種卡點是每個畫面單看都能用，串起來卻走不通，所以我也會把工單流程從頭走到尾。</p>
-          <p><strong>第二下・完成度與需求</strong>　AI 說做完，我還是會照驗收條件操作一次，看看有沒有漏掉的情境或 Bug。做之前也要把需求問清楚，客戶想知道這週哪幾件沒做完，一張清單就可能夠了。</p>
-          <p><strong>第三下・長期維護與 UX</strong>　AI 可以很快做出第一版，但我要先想好下一個功能怎麼接、別人怎麼維護，再分步實作。也要讓使用者真的操作一次，看看他找不找得到每天要用的功能。AI 能幫我加快開發，品質還是要靠我介入，逐步測試、反覆確認。</p>
+          <p><strong>進頁・除錯與流程</strong>　上線區塊滑入後，先停在第一組。按一次左鍵，會反向滑回驗收結果和上線區塊都亮著的畫面。同一個 Bug 改了幾次還會出現，我會先找出怎麼重現，再回頭查真正的原因。另一種卡點是每個畫面單看都能用，串起來卻走不通，所以我也會把工單流程從頭走到尾。</p>
+          <p><strong>再按右鍵・驗收與需求</strong>　AI 說做完，我還是會照驗收條件操作一次，看看有沒有漏掉的情境或 Bug。做之前也要把需求問清楚，客戶想知道這週哪幾件沒做完，一張清單就可能夠了。</p>
+          <p><strong>再按右鍵・維護與體驗</strong>　AI 可以很快做出第一版，但我要先想好下一個功能怎麼接、別人怎麼維護，再分步實作。也要讓使用者真的操作一次，看看他找不找得到每天要用的功能。AI 能幫我加快開發，品質還是要靠我介入，逐步測試、反覆確認。</p>
           <p><strong>轉場講法</strong>　「所以我們把檢查放進每天的開發流程。接下來看共用規範怎麼訂，以及 Git Flow 裡哪些地方會做檢查。」</p>
           <p class="speaker-cue"><strong>操作提示</strong>　六項講完後按一次「下一步」，單獨亮出品質結語。講完再按右方向鍵進到「組織轉型」。Git Flow 先亮本機 Pre-Commit，再亮 GitLab 的合併前檢查。</p>
         </template>

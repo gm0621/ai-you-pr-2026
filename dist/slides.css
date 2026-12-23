@@ -1279,11 +1279,11 @@ h3 { font-size: 1.22rem; }
   background: #e9f5ef;
 }
 .ai-precision-result:not([hidden]) { display: grid; }
-#ai-precision .ai-precision-result h3 { margin: 0; font-size: clamp(1rem, 1.6vw, 1.35rem); }
+:is(#ai-precision, .product-card-flight) .ai-precision-result h3 { margin: 0; font-size: clamp(1rem, 1.6vw, 1.35rem); }
 .ai-precision-result p { line-height: 1.36; font-size: clamp(.875rem, 1.22vw, 1.06rem); }
 .ai-precision-result strong { display: block; margin-bottom: 2px; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .ai-precision-result:not([hidden]) { animation: ai-precision-item-reveal 300ms ease-out 1050ms both; }
+  .ai-precision-result:not([hidden], .product-card-face *) { animation: ai-precision-item-reveal 300ms ease-out 1050ms both; }
 }
 @media (max-height: 760px) and (min-width: 761px) {
   #ai-precision > .slide-content { padding-block: 9px 6px; }
@@ -2322,6 +2322,8 @@ h3 { font-size: 1.22rem; }
 }
 .ai-check-pair:nth-child(2) { --pair-accent: #315d8b; --pair-surface: #edf4fc; }
 .ai-check-pair:nth-child(3) { --pair-accent: #226452; --pair-surface: #e9f5ef; }
+.product-card-flight .product-card-face:has(> :is(.ai-precision-result, .ai-check-pair)) { overflow: clip; }
+.product-card-flight .ai-precision-result { margin-top: 0; }
 .ai-check-pair:not([hidden]) { display: grid; }
 .ai-check-topic {
   display: grid;
