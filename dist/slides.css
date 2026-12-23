@@ -4000,37 +4000,102 @@ h3 { font-size: 1.22rem; }
   background: color-mix(in srgb, var(--role-color) 13%, white);
   box-shadow: inset 0 -3px var(--role-color);
 }
+.incident-platform {
+  border-radius: 4px;
+  padding: .12em .46em;
+  background: #eee7fb;
+  color: #4b3280;
+  font-size: .72em;
+  font-weight: 750;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.incident-platform.cloud-platform { background: #dceff8; color: #17556f; }
 #nticket-alert-handoff .incident-summary[data-expanded] {
+  --pillar-gap: clamp(10px, 1.5vw, 22px);
+  gap: var(--pillar-gap);
   margin-block: auto;
-  padding: clamp(9px, 2.6vh, 28px);
-  border: 1px solid #554b87;
+  padding: clamp(9px, 2.4vh, 27px);
+  border: 1px solid #514989;
   border-radius: 14px;
   background:
-    radial-gradient(circle, #bbbfff29 1px, transparent 1.5px) 50% 50% / 22px 22px,
-    linear-gradient(125deg, #141c3e, #272251 60%, #15364d);
+    radial-gradient(circle, #b2c5ff26 1px, transparent 1.5px) 50% 50% / 22px 22px,
+    linear-gradient(115deg, #101d3a, #25204d 67%, #162640);
 }
 #nticket-alert-handoff .incident-summary[data-expanded] li {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: clamp(3px, 1vh, 9px);
-  padding: clamp(10px, 2.25vh, 25px) clamp(9px, 1.65vw, 25px);
-  border: 1px solid color-mix(in srgb, var(--role-color) 37%, #fff);
-  border-top: 4px solid color-mix(in srgb, var(--role-color) 60%, #fff);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--role-color) 8%, #fcfdff);
+  --pillar-color: #bca5ff;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  justify-content: stretch;
+  align-items: start;
+  gap: clamp(5px, 1vh, 10px);
+  padding: clamp(11px, 2.2vh, 23px) clamp(9px, 1.5vw, 23px);
+  border: 1px solid color-mix(in srgb, var(--pillar-color) 43%, #2b3458);
+  border-top: 3px solid var(--pillar-color);
+  border-radius: 10px 10px 14px 14px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--pillar-color) 18%, transparent), transparent 72%),
+    #17223e;
+  color: #e2eafe;
   text-align: start;
 }
-.incident-summary[data-expanded] strong {
+#nticket-alert-handoff .incident-summary[data-expanded] li:first-child { --pillar-color: #87ddf4; }
+#nticket-alert-handoff .incident-summary[data-expanded] li[hidden] { visibility: hidden; }
+.incident-summary[data-expanded] li > .incident-platform {
+  justify-self: start;
+  padding: .24em .65em;
+  background: color-mix(in srgb, var(--pillar-color) 20%, #151d35);
+  color: var(--pillar-color);
+}
+.incident-summary[data-expanded] li > strong {
+  color: #f7f8ff;
   font-size: clamp(1.1rem, min(2.6vw, 5vh), 2.6rem);
   line-height: 1.05;
 }
-.incident-summary[data-expanded] span {
-  color: #16243e;
+.incident-summary[data-expanded] .incident-pillar-label {
+  color: var(--pillar-color);
   font-size: clamp(1rem, min(1.9vw, 3.4vh), 1.65rem);
   font-weight: 750;
 }
+.incident-pillar-visual {
+  display: grid;
+  align-self: stretch;
+  align-content: center;
+  gap: 5px;
+  min-height: clamp(48px, 9.5vh, 90px);
+  padding: clamp(5px, 1.1vh, 12px) 8px;
+  border: 1px solid #8599c052;
+  border-radius: 7px;
+  background: #111a32;
+  color: #e8eeff;
+  font-size: clamp(.74rem, 1.15vw, .97rem);
+  line-height: 1.2;
+}
+.incident-pillar-visual[hidden] { display: none; }
+.incident-pillar-signal .incident-signal {
+  height: clamp(19px, 4vh, 36px);
+  margin: 0;
+  gap: 4%;
+  border-color: #75b1c26b;
+}
+.incident-pillar-signal .incident-signal i { background: #72c4dc; }
+.incident-pillar-signal .incident-signal i:last-child { background: #f7b072; }
+.incident-pillar-signal > span:last-child { color: #ffd0a7; font-weight: 700; }
+.incident-pillar-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.incident-pillar-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:is(.incident-pillar-flow, .incident-pillar-people) > span {
+  display: grid;
+  min-height: 27px;
+  place-items: center;
+  padding: 2px;
+  border-radius: 4px;
+  background: #59428e56;
+  color: #f1ebff;
+  text-align: center;
+  font-weight: 700;
+}
+.incident-pillar-people > span:last-child { background: #254d56; color: #dcfbef; }
 .incident-summary[data-expanded] p {
   margin: 0;
   font-size: clamp(.875rem, min(1.25vw, 2.6vh), 1.15rem);
@@ -4045,8 +4110,29 @@ h3 { font-size: 1.22rem; }
   min-height: 100%;
   margin: 0;
 }
+@media (min-width: 576px) {
+  .incident-summary[data-expanded] li + li::before {
+    position: absolute;
+    inset-inline-end: 100%;
+    top: 51%;
+    width: var(--pillar-gap);
+    height: 2px;
+    background: linear-gradient(90deg, #729bc7, #bca5ff);
+    content: "";
+  }
+}
 @media (max-width: 575px) {
   .incident-summary[data-expanded] { grid-template-columns: 1fr; }
+  #nticket-alert-handoff .incident-summary[data-expanded] li[hidden] { display: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .incident-summary[data-expanded]:not(.product-card-face .incident-summary) li:not([hidden]) {
+    animation: incident-pillar-in 310ms ease-out both;
+  }
+}
+@keyframes incident-pillar-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
 }
 .incident-restart { display: inline-block; text-decoration: none; }
 #nticket-iso-controls .slide-content {

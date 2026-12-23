@@ -53,6 +53,7 @@ const productTopicLinks = [...productAgenda.querySelectorAll('a')];
 const featureTotalNumber = document.querySelector('#nticket-completed .feature-total strong');
 const featureTotalValue = Number(featureTotalNumber.textContent);
 const productDemo = { alert: 4, scene: 5, benefits: 6, agenda: 7 };
+const incidentThreeP = { people: 2, alert: 3 };
 const marketSteps = { consultant: 1, firstOnboarding: 2, lastOnboarding: 4, signals: 5, feedback: 6 };
 const revealSequences = {
   'ai-opening': {
@@ -80,12 +81,14 @@ const revealSequences = {
     render: renderIncidentHandoff,
     replay: replayIncidentStep,
     advanceWithFirstStep: true,
-    pauseAtSteps: [0, 1],
+    pauseAtSteps: [0, 1, 2, 3],
     pauseAtEnd: true,
-    initialStatus: '3P：Product 看見異常、Process 定義處理步驟、People 接手並驗收',
-    stepOffset: -1,
+    initialStatus: 'Product：N-Cloud 看見異常',
+    stepOffset: -incidentThreeP.alert,
     sequenceLength: 6,
     steps: [
+      ['亮出 Process', 'Process：N-Ticket 定義處理步驟'],
+      ['亮出 People', 'People：在 N-Ticket 接手並驗收'],
       ['看 09:10 告警', '3P 已收到底部。09:10，N-Cloud 發現分點對外線路中斷'],
       ['誰來處理？', '誰接手？幾點前回應？要做什麼？'],
       ['N-Ticket 接住告警', '告警展開為 N-Ticket 工單，狀態為待接單'],
@@ -2717,12 +2720,17 @@ async function transferFeatureDelivery(returning) {
 
 function renderIncidentHandoff(slide, step) {
   renderRevealItems(slide, step);
-  slide.querySelector('.incident-summary').toggleAttribute('data-expanded', step === 0);
+  slide.querySelector('.incident-summary').toggleAttribute('data-expanded', step < incidentThreeP.alert);
 }
 
-function moveIncidentThreeP(step) {
+async function moveIncidentThreeP(step) {
+  if (step === incidentThreeP.alert
+    && !await waitForRevealAnimation('.incident-summary li:last-child', 'incident-pillar-in')) return;
+
   const summary = slides[current].querySelector('.incident-summary');
-  const status = activeReveal.steps[step - 1]?.[1] ?? activeReveal.initialStatus;
+  const status = step === incidentThreeP.people
+    ? '回到 3P，Product、Process、People 都已亮起'
+    : activeReveal.steps[step - 1][1];
   return morphProductCard(summary, summary, () => setRevealStep(step, status));
 }
 
@@ -2830,9 +2838,16 @@ function move(direction, focusHeading = false) {
   openingSlide.removeAttribute('data-cover-gathering');
   endStoryTransition();
   if (activeReveal) {
-    if (slideId === 'nticket-alert-handoff' && (direction > 0 ? revealed === 0 : revealed === 1)) {
-      moveIncidentThreeP(revealed + direction);
-      return;
+    if (slideId === 'nticket-alert-handoff') {
+      const step = revealed + direction;
+      if (direction > 0 ? revealed === incidentThreeP.people : revealed === incidentThreeP.alert) {
+        moveIncidentThreeP(step);
+        return;
+      }
+      if (revealed <= incidentThreeP.people && step >= 0) {
+        setRevealStep(step, activeReveal.steps[step - 1]?.[1] ?? activeReveal.initialStatus);
+        return;
+      }
     }
     if (topicIndex > 0) {
       const firstStep = activeReveal.minimumStep ?? 0;
