@@ -577,15 +577,13 @@ function renderReveal(incidentOrigin) {
   const slide = slides[current];
   const step = steps[revealed];
   const atEnd = current === mainSlideEnd - 1 && !step;
-  const revealNext = slide.querySelector('.reveal-next');
-  const advanceHadFocus = document.activeElement === next || document.activeElement === revealNext;
+  const advanceHadFocus = document.activeElement === next;
   render(slide, revealed, incidentOrigin);
   slide.querySelector('.reveal-count')?.replaceChildren(`${revealed + stepOffset} / ${sequenceLength}`);
-  if (revealNext) {
-    revealNext.hidden = atEnd;
-    revealNext.replaceChildren(step?.[0] ?? (typeof done === 'function' ? done() : done) ?? '');
-  }
   next.textContent = step ? '下一步' : nextSlideLabel();
+  const nextDescription = step?.[0] ?? (typeof done === 'function' ? done() : done);
+  if (nextDescription) next.setAttribute('aria-description', nextDescription);
+  else next.removeAttribute('aria-description');
   next.disabled = atEnd;
   previous.textContent = revealed > (activeReveal.minimumStep ?? 0) ? '上一步'
     : slide.dataset.backupReturn ? '回主線' : '上一頁';
@@ -695,6 +693,7 @@ function showSlide(focusHeading = false, startingStep, openingOrigin, incidentOr
   } else {
     previous.textContent = slides[current].id === 'ai-validation-cover' ? '回到兩項試用指標' : '上一頁';
     next.textContent = nextSlideLabel();
+    next.removeAttribute('aria-description');
   }
   const backupProgress = `備查 ${current - mainSlideEnd + 1} / ${slides.length - mainSlideEnd}`;
   progress.textContent = backupReturn ? backupProgress : `${page}${suffix} / ${mainPageTotal}`;
@@ -735,8 +734,8 @@ async function openChapterJourney({ from, to, label }) {
   showSlide(true, 2);
   chapterJourneySource = source;
   openingSlide.dataset.yearReturn = to;
-  openingSlide.querySelector('.reveal-next').textContent = `前往 ${to}`;
   next.textContent = `前往 ${to}`;
+  next.removeAttribute('aria-description');
   const arrivalCircle = openingSlide.querySelector(`.cover-years li[data-year="${to}"]`);
   const origin = openingRobotOffset(openingSlide.querySelector(`.cover-years li[data-year="${from}"]`));
   const target = openingRobotOffset(arrivalCircle);
@@ -763,10 +762,9 @@ function pauseOpeningYear(year, label) {
   openingSlide.dataset.yearPaused = year;
   openingRobotTravel?.cancel();
   openingRobotTravel = undefined;
-  const continueLabel = `展開 ${year} ${label}`;
-  openingSlide.querySelector('.reveal-next').textContent = continueLabel;
-  next.textContent = continueLabel;
-  openingSlide.querySelector('.reveal-status').textContent = `${year} 已亮起。點一下或按右方向鍵展開${label}。`;
+  next.textContent = `展開 ${year} ${label}`;
+  next.removeAttribute('aria-description');
+  openingSlide.querySelector('.reveal-status').textContent = `${year} 已亮起。按右方向鍵展開${label}。`;
 }
 
 function expandPausedYear() {
@@ -1665,7 +1663,7 @@ async function returnToFeatureCategories() {
 
   const restoreFocus = highlights.contains(document.activeElement);
   setRevealStep(2, '回到六類功能，長條和數字都已亮起');
-  if (restoreFocus) slide.querySelector('.reveal-next').focus({ preventScroll: true });
+  if (restoreFocus) slide.querySelector('h2').focus({ preventScroll: true });
 }
 
 const deliveryScriptTest = '.delivery-upgrade-tasks li:last-child';
@@ -1717,7 +1715,7 @@ async function returnToDeliveryDeployment() {
 
   const restoreFocus = upgrade.contains(document.activeElement);
   setRevealStep(0, '回到 6.69 部署查核');
-  if (restoreFocus) slide.querySelector('.reveal-next').focus({ preventScroll: true });
+  if (restoreFocus) slide.querySelector('h2').focus({ preventScroll: true });
   await pulseBeforeSlideAdvance(slide.querySelector('.delivery-deployment-check'), firstLineTakeawayPulse, 380);
 }
 
@@ -3038,7 +3036,6 @@ function move(direction, focusHeading = false) {
   }
 }
 
-document.querySelector('.ai-chapter-next').addEventListener('click', () => move(1, true));
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
 coverGatherArtwork.addEventListener('animationend', () => openingSlide.removeAttribute('data-cover-gathering'));
@@ -3058,10 +3055,7 @@ for (const button of document.querySelectorAll('button[data-overview-step]')) {
     }
   });
 }
-for (const button of document.querySelectorAll('.reveal-next')) {
-  button.addEventListener('click', () => move(1, true));
-}
-for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .cover-start, .cover-years a, .incident-restart')) {
+for (const link of document.querySelectorAll('.storyline a, .chapters a, .agenda-list a, .product-launch-link a, .cover-years a, .incident-restart')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
