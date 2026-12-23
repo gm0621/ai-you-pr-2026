@@ -4416,58 +4416,6 @@ h3 { font-size: 1.22rem; }
     calc(100% - 9px) 100%, calc(100% - 9px) 57%, 0 57%);
   transform-origin: left center;
 }
-.market-onboarding {
-  margin-top: var(--market-gap);
-  padding: clamp(9px, 2vh, 24px) clamp(12px, 2vw, 28px);
-  border: 1px solid #cdbce7;
-  border-radius: 12px;
-  background: linear-gradient(120deg, #f0eafa, #faf7ff 67%, #eff7fa);
-}
-.market-onboarding header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px clamp(8px, 1.15vw, 17px);
-}
-.market-onboarding-status {
-  padding: .15em .65em;
-  border-radius: 5px;
-  background: #533782;
-  color: #fff;
-  font-size: .83em;
-  font-weight: 740;
-}
-.market-onboarding h3 {
-  color: #38275c;
-  font-size: clamp(1.12rem, min(2.3vw, 3.9vh), 2rem);
-}
-.market-onboarding ol {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(7px, 1.25vw, 18px);
-  margin: clamp(6px, 1.25vh, 16px) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.market-onboarding li {
-  padding: clamp(7px, 1.35vh, 15px) clamp(9px, 1.15vw, 16px);
-  border: 1px solid #d8cbea;
-  border-top: 3px solid #a98dc8;
-  border-radius: 8px;
-  background: #fff;
-  color: #2c3e58;
-}
-.market-onboarding li[aria-current="step"] {
-  border-color: #8b64bb;
-  background: #fbf7ff;
-  box-shadow: 0 3px 12px #5937821d;
-}
-.market-onboarding h4 {
-  margin: 0 0 3px;
-  color: #533782;
-  font-size: 1.08em;
-}
-.market-onboarding li p { margin: 0; }
 .market-signals, .market-validation { margin-top: var(--market-gap); }
 .market-signals h3, .market-validation h3 {
   color: var(--navy);
@@ -4540,9 +4488,6 @@ h3 { font-size: 1.22rem; }
   text-wrap: balance;
 }
 .market-ai-subtitle-waiting { visibility: hidden; }
-@media screen and (min-width: 681px) {
-  .market-onboarding li[hidden] { display: list-item; visibility: hidden; }
-}
 @media screen and (prefers-reduced-motion: no-preference) {
   #nticket-market-perspective[data-active] .market-audiences:not(.product-card-face) [data-product-audience="cloud"] {
     animation: market-audience-arrive 460ms ease-out both;
@@ -4553,19 +4498,12 @@ h3 { font-size: 1.22rem; }
   .market-audience-route:not([hidden]) {
     animation: market-route-draw 260ms ease-out both;
   }
-  .market-onboarding li[aria-current="step"] {
-    animation: market-onboarding-arrive 310ms ease-out both;
-  }
   .market-validation:not([hidden]) > h3 {
     animation: slide-enter 220ms ease-out both;
   }
   :is(.market-signals, .market-validation).reveal-detail:not([hidden]) { animation: none; }
 }
 @keyframes market-route-draw { from { transform: var(--market-entry-transform); } }
-@keyframes market-onboarding-arrive {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
 @keyframes market-consultant-arrive {
   from { opacity: 0; transform: var(--market-entry-transform); }
   to { opacity: 1; transform: none; }
@@ -4599,7 +4537,7 @@ h3 { font-size: 1.22rem; }
 }
 @media (max-width: 680px) {
   #nticket-market-perspective .slide-header { align-items: flex-start; }
-  :is(.market-signals dl, .market-validation ol, .market-onboarding ol) { grid-template-columns: 1fr; }
+  :is(.market-signals dl, .market-validation ol) { grid-template-columns: 1fr; }
   .market-audiences:not(.product-card-face) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "cloud" "route" "consultant";
