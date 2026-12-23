@@ -2293,21 +2293,21 @@ function returnToAiCoverFromCore(destination) {
   return morphProductCard(core, chip, () => navigate(destination, true));
 }
 
-async function moveAiRobotPart(direction) {
+const aiRobotPartSelectors = ['.ai-robot-core', '.ai-robot-head', '.ai-robot-build', '.ai-robot-test'];
+
+async function moveAiRobotPart(nextStep) {
   const slide = slides[current];
-  const parts = ['.ai-robot-core', '.ai-robot-head', '.ai-robot-build'];
-  const nextStep = revealed + direction;
-  const activePart = parts[revealed];
+  const activePart = aiRobotPartSelectors[revealed];
   if (!await waitForRevealAnimation(activePart, 'ai-robot-assemble')) return;
 
-  const anchor = slide.querySelector(parts[Math.min(revealed, nextStep)]);
+  const anchor = slide.querySelector(aiRobotPartSelectors[Math.min(revealed, nextStep)]);
   const shadow = getComputedStyle(anchor).boxShadow;
   const pulse = [
     { boxShadow: shadow },
     { boxShadow: `${shadow}, 0 0 0 2px #c6b5f2, 0 0 20px #ae96f08c`, offset: .5 },
     { boxShadow: shadow }
   ];
-  if (direction > 0) {
+  if (nextStep > revealed) {
     if (await pulseBeforeSlideAdvance(anchor, pulse, 380)) {
       setRevealStep(nextStep, activeReveal.steps[nextStep - 1][1]);
     }
@@ -2323,8 +2323,12 @@ async function moveAiRobotPart(direction) {
     { opacity: 0, transform: `translate(${x}, ${y}) scale(.93)` }
   ], 300, { fill: 'forwards' })) return;
 
-  const status = nextStep === 0 ? '回到胸口：2.86 升級預演' : '程式開發手臂已收回，胸口與頭部保持亮起';
-  setRevealStep(nextStep, status);
+  const returnStatuses = [
+    activeReveal.initialStatus,
+    '程式開發手臂已收回，胸口與頭部保持亮起',
+    '測試手臂已收回，胸口、頭部與程式開發手臂保持亮起'
+  ];
+  setRevealStep(nextStep, returnStatuses[nextStep]);
   await pulseBeforeSlideAdvance(anchor, pulse, 360);
 }
 
@@ -2974,9 +2978,12 @@ function move(direction, focusHeading = false) {
       returnToMarchFromCompanySuggestions();
       return;
     }
-    if (slideId === 'ai-work-overview' && ((direction > 0 && revealed < 2) || (direction < 0 && revealed > 0 && revealed <= 2))) {
-      moveAiRobotPart(direction);
-      return;
+    if (slideId === 'ai-work-overview') {
+      const nextStep = revealed + direction;
+      if (aiRobotPartSelectors[revealed] && aiRobotPartSelectors[nextStep]) {
+        moveAiRobotPart(nextStep);
+        return;
+      }
     }
     if (slideId === 'nticket-business' && (direction > 0 ? revealed < activeReveal.steps.length : revealed > 0)) {
       moveBusinessIndicators(direction);
